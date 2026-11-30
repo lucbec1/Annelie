@@ -3067,7 +3067,7 @@
               "suche": "Camping Clervaux"
             }
           ],
-          "foto": "Luxembourg-Clervaux-Castle from Abbey-01ESD.jpg",
+          "foto": "Luxembourg-Clervaux-Castle-01ESD.jpg",
           "credit": "Rikki Mitterer, CC BY-SA 4.0",
           "tipps": [
             {
@@ -3142,8 +3142,8 @@
               "text": "Das weiße Schloss über dem Ort. Außer Family of Man gibt es Modelle aller Luxemburger Burgen.",
               "adresse": "Montée du Château, 9712 Clervaux",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": "Luxembourg-Clervaux-Castle-01ESD.jpg",
-              "credit": "Rikki Mitterer, CC BY-SA 4.0",
+              "foto": null,
+              "credit": "",
               "suche": "Château de Clervaux",
               "lat": 50.05422,
               "lon": 6.031
