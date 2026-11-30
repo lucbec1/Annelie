@@ -75,10 +75,13 @@ const bahnKm = (a, b) => luftKm(a, b) * 1.3; // Gleise fahren Umwege
 // Fahrzeit: ab/bis Leipzig die echte Zeit aus den Daten (Feld „std“),
 // sonst Schätzung aus der Luftlinie, abgeglichen mit echten Fahrplänen (2026)
 const schaetzStd = luft => .018 * Math.pow(Math.max(luft, 5), .961);
+// Ziele, die nur per Regionalzug angebunden sind (z. B. Riesengebirge), brauchen länger als die Luftlinie sagt:
+// die Hälfte der Abweichung ab Leipzig wird als Anschluss-Zuschlag angerechnet (max. 1½ Std)
+const zuschlag = z => z.std ? Math.min(1.5, Math.max(0, (z.std - schaetzStd(luftKm(D.start, z))) / 2)) : 0;
 function bahnStd(a, b) {
   if (a === D.start && b.std) return b.std;
   if (b === D.start && a.std) return a.std;
-  return schaetzStd(luftKm(a, b));
+  return schaetzStd(luftKm(a, b)) + zuschlag(a) + zuschlag(b);
 }
 function zeitText(std) {
   const halbe = Math.max(1, Math.round(std * 2));
@@ -643,7 +646,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
     <p class="einstieg">${esc(z.einstieg)}</p>
     ${z.anreise ? `<div class="anreise"><b>So kommst du hin</b>${esc(z.anreise)}</div>` : ''}
     ${z.musik ? `<a class="musik" href="${youtube(z.musik)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
-      <span class="musik-text"><b>Dein Soundtrack</b><strong>${esc(z.musik.song)}</strong> · ${esc(z.musik.von)}<small>${esc(z.musik.text)}</small></span><span class="musik-los" aria-label="Anhören">▶</span></a>` : ''}
+      <span class="musik-text"><b>Dein Soundtrack</b><span><strong>${esc(z.musik.song)}</strong> · ${esc(z.musik.von)}</span><small>${esc(z.musik.text)}</small></span><span class="musik-los" aria-label="Anhören">▶</span></a>` : ''}
     <div class="tipps">${z.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
         ${t.foto ? `<img class="tipp-bild hat-gross" src="${foto(t.foto, 160)}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
         <span class="tipp-text">
