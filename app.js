@@ -35,6 +35,7 @@ const FLAGGEN = {
   LT: h('#fdb913', '#006a44', '#c1272d'), EE: h('#0072ce', '#1d1d1b', '#ffffff'), BG: h('#ffffff', '#00966e', '#d62612'),
   LV: h('#9e3039', '#9e3039', '#ffffff', '#9e3039', '#9e3039'), UA: h('#0057b7', '#ffd700'),
   ES: h('#aa151b', '#f1bf00', '#f1bf00', '#aa151b'), PT: '<rect width="12" height="20" fill="#006600"/><rect x="12" width="18" height="20" fill="#ff0000"/>',
+  GB: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.5"/>',
   GR: h('#0d5eaf', '#fff', '#0d5eaf', '#fff', '#0d5eaf', '#fff', '#0d5eaf', '#fff', '#0d5eaf') + '<rect width="11" height="11.1" fill="#0d5eaf"/><rect x="4.4" width="2.2" height="11.1" fill="#fff"/><rect y="4.45" width="11" height="2.2" fill="#fff"/>'
 };
 const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAGGEN[id]}</svg>` : '';
@@ -1148,7 +1149,7 @@ function lucasTippsZeigen() {
 /* =========================================================
    Kleine Animationen (B31): nie länger als 2 Sekunden, jede nur einmal
    ========================================================= */
-const GRUSS = { CZ: 'Ahoj', PL: 'Cześć', AT: 'Servus', DK: 'Hej', NL: 'Hoi', BE: 'Bonjour', LU: 'Moien', FR: 'Bonjour', CH: 'Grüezi' };
+const GRUSS = { CZ: 'Ahoj', PL: 'Cześć', AT: 'Servus', DK: 'Hej', NL: 'Hoi', BE: 'Bonjour', LU: 'Moien', FR: 'Bonjour', CH: 'Grüezi', SK: 'Ahoj', HU: 'Szia', SI: 'Živjo', IT: 'Ciao', SE: 'Hej', GB: 'Hello' };
 const flaggenFarben = id => [...new Set((FLAGGEN[id] || '').match(/#[0-9a-f]{3,6}/gi) || [])];
 function konfetti(farben) {
   if (ruhig) return;

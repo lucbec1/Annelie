@@ -2134,7 +2134,8 @@
       "name": "Niederlande",
       "nachbarn": [
         "BE",
-        "DE"
+        "DE",
+        "GB"
       ],
       "ziele": [
         {
@@ -2644,7 +2645,8 @@
         "NL",
         "LU",
         "FR",
-        "DE"
+        "DE",
+        "GB"
       ],
       "ziele": [
         {
@@ -3407,7 +3409,8 @@
         "CH",
         "DE",
         "ES",
-        "IT"
+        "IT",
+        "GB"
       ],
       "ziele": [
         {
@@ -4448,13 +4451,1849 @@
         "AT",
         "HU"
       ],
-      "ziele": [],
+      "ziele": [
+        {
+          "id": "bratislava",
+          "name": "Bratislava",
+          "art": "Stadt & Musik",
+          "icon": "🎸",
+          "farbe": "--akzent",
+          "lat": 48.1435,
+          "lon": 17.1077,
+          "einstieg": "Klein, entspannt und günstig: Bratislava hat eine hübsche Altstadt, ein lebendiges Kulturzentrum auf einem Kaufhausdach und erstaunlich viele vegane Bistros. Wien liegt nur eine Stunde entfernt, du musst aber nicht hin.",
+          "anreise": "Über Prag mit dem Eurocity (ca. 4 Std. ab Prag) oder über Wien mit dem Regionalzug (ca. 1 Std.). Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Blues",
+              "text": "Bunt und zentral am Rand der Altstadt, mit Schlafsälen, auch nur für Frauen.",
+              "preis": 18,
+              "suche": "Hostel Blues Bratislava"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Zentrum",
+              "text": "Kleine Apartments rund um die Altstadt, oft günstig.",
+              "preis": 45,
+              "suche": "Apartment Bratislava Staré Mesto"
+            }
+          ],
+          "foto": "Bratislava Novy most - panorama 1.jpg",
+          "credit": "Czech Wikipedia user Marzper, gemeinfrei",
+          "std": 8,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Pokoj v duši",
+            "von": "Jana Kirschner",
+            "text": "Slowakische Sängerin, singt auf Slowakisch. Ruhiger Song für den Blick über die Donau."
+          },
+          "tipps": [
+            {
+              "titel": "Slowakische Nationalgalerie",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderner Umbau direkt an der Donau, slowakische Kunst von alt bis heute. Die Dauerausstellung ist kostenlos.",
+              "adresse": "Rázusovo nábrežie 2, Bratislava",
+              "halt": "📍 Zu Fuß von der Altstadt, am Donauufer",
+              "foto": "Bratislava - Slovenská národná galéria (SNG).jpg",
+              "credit": "Fred Romero from Paris, France, CC BY 2.0",
+              "suche": "Slovenská národná galéria Esterházyho palác Bratislava",
+              "lat": 48.14027,
+              "lon": 17.10903
+            },
+            {
+              "titel": "KC Dunaj",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kulturzentrum oben auf einem alten Kaufhaus: Konzerte, Lesungen, Bar und eine Terrasse über der Altstadt.",
+              "adresse": "Nedbalova 3, Bratislava",
+              "halt": "📍 Am Rand der Altstadt, nahe Kamenné námestie",
+              "foto": null,
+              "credit": "",
+              "suche": "KC Dunaj Nedbalova 3 Bratislava",
+              "lat": 48.14509,
+              "lon": 17.10988
+            },
+            {
+              "titel": "Burg Devín",
+              "typ": "Ausblick & Natur",
+              "icon": "🏰",
+              "farbe": "--zweit",
+              "text": "Burgruine auf einem Felsen, wo March und Donau zusammenfließen. Gegenüber liegt schon Österreich.",
+              "adresse": "Muránska, Bratislava-Devín",
+              "halt": "Bus ab der Brücke Most SNP, ca. 30 Min.",
+              "foto": "Devín Castle and Morava-Danube Confluence 02.jpg",
+              "credit": "Uoaei1, CC BY-SA 4.0",
+              "suche": "Hrad Devín",
+              "lat": 48.17311,
+              "lon": 16.98037
+            },
+            {
+              "titel": "Blaue Kirche",
+              "typ": "Sehenswürdigkeit",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Die Elisabethkirche ist komplett himmelblau, innen und außen. Kurzer Abstecher, kostet nichts.",
+              "adresse": "Bezručova 2, Bratislava",
+              "halt": "📍 Ca. 10 Min. zu Fuß östlich der Altstadt",
+              "foto": "Blue Church, Bratislava 01.jpg",
+              "credit": "Thomas Ledl, CC BY-SA 4.0",
+              "suche": "Modrý kostolík Bratislava",
+              "lat": 48.14336,
+              "lon": 17.11674
+            },
+            {
+              "titel": "Balans Bistro",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett vegan: slowakische Klassiker, Burritos, Burger und ein günstiges Mittagsmenü.",
+              "adresse": "Jozefská 19, Bratislava",
+              "halt": "📍 Ca. 10 Min. zu Fuß von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Balans Bistro Jozefská 19 Bratislava",
+              "lat": 48.15062,
+              "lon": 17.11081
+            },
+            {
+              "titel": "VíK – Vegan Venue",
+              "typ": "Café",
+              "icon": "☕",
+              "farbe": "--sonne-dunkel",
+              "text": "Veganes Café mit Pflanzen und Kunst an den Wänden: Kuchen, Bagels, Limonaden, Brunch.",
+              "adresse": "Dunajská 25, Bratislava",
+              "halt": "📍 Zu Fuß von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "VíK Vegan Venue Dunajská 25 Bratislava",
+              "lat": 48.14599,
+              "lon": 17.11937
+            }
+          ]
+        },
+        {
+          "id": "hohe-tatra",
+          "name": "Hohe Tatra",
+          "art": "Natur & Berge",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 49.1393,
+          "lon": 20.2205,
+          "einstieg": "Das kleinste Hochgebirge der Welt: Granitgipfel, Bergseen und Wälder, mitten in der Slowakei. Eine kleine Elektrobahn verbindet die Bergdörfer, du brauchst also kein Auto.",
+          "anreise": "Über Prag bis Poprad-Tatry (ca. 7–8 Std. ab Prag). Reservierung Pflicht, meist kostenlos oder ca. 2 €. Oben fährt die Tatra-Elektrobahn der Staatsbahn ZSSK bis Štrbské Pleso und Tatranská Lomnica, falls der Pass dort nicht gilt, kostet sie ca. 4 €.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Poprad oder Smokovec",
+              "text": "Einfache Hostels und Pensionen, gut an der Tatra-Bahn.",
+              "preis": 22,
+              "suche": "Hostel Starý Smokovec"
+            },
+            {
+              "art": "pension",
+              "name": "Pension in den Bergdörfern",
+              "text": "Holzhäuser mit Blick, z. B. in Tatranská Lomnica.",
+              "preis": 40,
+              "suche": "Penzión Tatranská Lomnica"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Fuß der Berge",
+              "text": "Zeltplätze bei Tatranská Lomnica, nur im Sommer.",
+              "preis": 15,
+              "suche": "Camping Tatranská Lomnica"
+            }
+          ],
+          "foto": "Panorama High Tatras from Poprad.jpg",
+          "credit": "Kristo, CC BY-SA 2.5",
+          "std": 11.5,
+          "arten": [
+            "berge"
+          ],
+          "musik": {
+            "song": "Spellbound",
+            "von": "Siouxsie and the Banshees",
+            "text": "Post-Punk-Klassiker von 1981. Treibt dich jeden Anstieg hoch."
+          },
+          "tipps": [
+            {
+              "titel": "Štrbské Pleso",
+              "typ": "See & Spaziergang",
+              "icon": "🏞️",
+              "farbe": "--akzent",
+              "text": "Bergsee auf 1350 m, Endstation der Tatra-Bahn. Ein flacher Weg führt einmal rundherum (ca. 45 Min.).",
+              "adresse": "Štrbské Pleso",
+              "halt": "Tatra-Bahn bis Štrbské Pleso",
+              "foto": "Štrbské pleso & Hotel Patria 2022.jpg",
+              "credit": "Adrian Tync, CC BY-SA 4.0",
+              "suche": "Štrbské pleso",
+              "lat": 49.12957,
+              "lon": 20.05396
+            },
+            {
+              "titel": "Popradské pleso",
+              "typ": "Wanderung",
+              "icon": "🥾",
+              "farbe": "--zweit",
+              "text": "Ca. 1 Std. durch den Wald zu einem See mit Berghütte. Der Weg ist ganzjährig offen. Hohe Wege sind vom 1. November bis 15. Juni gesperrt.",
+              "adresse": "Popradské pleso",
+              "halt": "Tatra-Bahn bis Popradské pleso, dann zu Fuß",
+              "foto": "Popradzki Staw, Popradské pleso.jpg",
+              "credit": "Zalasem1, CC BY-SA 4.0",
+              "suche": "Popradské pleso chata",
+              "lat": 49.15501,
+              "lon": 20.07991
+            },
+            {
+              "titel": "Wasserfälle am Hrebienok",
+              "typ": "Natur",
+              "icon": "💧",
+              "farbe": "--lila",
+              "text": "Mit der Standseilbahn hinauf (kostet extra) oder in ca. 1 Std. zu Fuß, dann zu den Wasserfällen des Studená-Tals.",
+              "adresse": "Hrebienok, Vysoké Tatry",
+              "halt": "Tatra-Bahn bis Starý Smokovec",
+              "foto": "01 037 Vodopády Studeného potoka.jpg",
+              "credit": "Falk2, CC BY-SA 4.0",
+              "suche": "Studenovodské vodopády",
+              "lat": 49.15856,
+              "lon": 20.22465
+            },
+            {
+              "titel": "Skalnaté pleso",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--akzent",
+              "text": "Seilbahn von Tatranská Lomnica zu einem Bergsee auf 1750 m. Teuer (ca. 30–40 €), aber der Blick ist gewaltig.",
+              "adresse": "Tatranská Lomnica",
+              "halt": "Tatra-Bahn bis Tatranská Lomnica",
+              "foto": "Skalnaté pleso, from the west, Skalnaté Pleso, Vysoké Tatry, 2026.jpg",
+              "credit": "Antimuonium, CC BY-SA 4.0",
+              "suche": "Skalnaté pleso lanovka",
+              "lat": 49.16458,
+              "lon": 20.2806
+            },
+            {
+              "titel": "Spišská Sobota",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Kleines, ruhiges Altstädtchen mit bunten Häusern, ein Stadtteil von Poprad.",
+              "adresse": "Sobotské námestie, Poprad",
+              "halt": "📍 Ca. 25 Min. zu Fuß vom Bahnhof Poprad-Tatry",
+              "foto": "Square of Spisska Sobota 9.jpg",
+              "credit": "Kristo, CC BY-SA 3.0",
+              "suche": "Spišská Sobota námestie",
+              "lat": 49.0544,
+              "lon": 20.2997
+            },
+            {
+              "titel": "Proviant für die Berge",
+              "typ": "Vegan essen",
+              "icon": "🥪",
+              "farbe": "--zweit",
+              "text": "Vegane Lokale gibt es oben kaum. Kauf im Supermarkt in Poprad ein und mach Picknick am See. In Hütten gibt es oft Tee und Strudel.",
+              "adresse": "Poprad",
+              "halt": "📍 Supermärkte nahe dem Bahnhof Poprad-Tatry",
+              "foto": null,
+              "credit": "",
+              "suche": "Supermarket Poprad"
+            }
+          ]
+        }
+      ],
       "sprache": "sk"
     },
     "DE": {
       "name": "Deutschland",
       "nachbarn": [],
       "ziele": []
+    },
+    "HU": {
+      "name": "Ungarn",
+      "nachbarn": [
+        "AT",
+        "SK",
+        "SI",
+        "HR",
+        "RO"
+      ],
+      "ziele": [
+        {
+          "id": "budapest",
+          "name": "Budapest",
+          "art": "Stadt & Musik",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 47.4979,
+          "lon": 19.0402,
+          "einstieg": "Große Stadt an der Donau: Ruinenbars in alten Hinterhöfen, Thermalbäder, Hügel mit Aussicht und eine wachsende vegane Szene. Hier kannst du gut ein paar Tage bleiben.",
+          "anreise": "Über Prag (Eurocity) oder Wien (Railjet, ca. 2½ Std. ab Wien). Im Pass enthalten, Platzreservierung empfohlen (wenige Euro).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Maverick City Lodge",
+              "text": "Designhostel im jüdischen Viertel, mitten im Ausgehviertel.",
+              "preis": 20,
+              "suche": "Maverick City Lodge Budapest"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Újlipótváros",
+              "text": "Ruhiges Viertel nahe der Margareteninsel.",
+              "preis": 40,
+              "suche": "Apartment Újlipótváros Budapest"
+            },
+            {
+              "art": "camping",
+              "name": "Camping in Buda",
+              "text": "Kleiner Zeltplatz in den Budaer Hügeln, im Sommer.",
+              "preis": 18,
+              "suche": "Camping Budapest Buda"
+            }
+          ],
+          "foto": "HUN-2015-Budapest-Hungarian Parliament (Budapest) 2015-02.jpg",
+          "credit": "Godot13, CC BY-SA 4.0",
+          "std": 10,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Allegro barbaro",
+            "von": "Béla Bartók",
+            "text": "Bartók lebte in Budapest. Sein Wohnhaus in den Budaer Hügeln ist heute ein Museum."
+          },
+          "tipps": [
+            {
+              "titel": "Szimpla Kert",
+              "typ": "Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Die erste Ruinenbar der Stadt: verwinkelter Altbau voller Krempel, Pflanzen und Lichterketten. Abends oft Live-Musik.",
+              "adresse": "Kazinczy utca 14, Budapest",
+              "halt": "📍 Jüdisches Viertel, nahe Astoria",
+              "foto": null,
+              "credit": "",
+              "suche": "Szimpla Kert",
+              "lat": 47.49693,
+              "lon": 19.06331
+            },
+            {
+              "titel": "Bartók-Gedenkhaus",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--akzent",
+              "text": "Das letzte Wohnhaus von Béla Bartók, mit seinen Möbeln und kleinen Konzerten im Salon.",
+              "adresse": "Csalán út 29, Budapest",
+              "halt": "📍 Bus in die Budaer Hügel, ca. 30 Min. ab Zentrum",
+              "foto": "Bartók Béla emlékház.jpg",
+              "credit": "Petru suciu, CC BY-SA 3.0",
+              "suche": "Bartók Béla Emlékház",
+              "lat": 47.52798,
+              "lon": 18.99203
+            },
+            {
+              "titel": "Gellértberg",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--zweit",
+              "text": "Zu Fuß den Hügel hinauf, oben liegt die ganze Stadt mit Donau und Parlament vor dir. Kostet nichts.",
+              "adresse": "Gellérthegy, Budapest",
+              "halt": "📍 Aufstieg an der Elisabethbrücke, ca. 30 Min.",
+              "foto": "Lto-bud2016-buda-from-gellért-hill-citadella.png",
+              "credit": "LordToran, gemeinfrei",
+              "suche": "Gellért Hill lookout",
+              "lat": 47.4868,
+              "lon": 19.0469
+            },
+            {
+              "titel": "Ludwig Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne und Gegenwartskunst im Kulturpalast an der Donau, oft mit spannenden Wechselausstellungen.",
+              "adresse": "Komor Marcell utca 1, Budapest",
+              "halt": "Straßenbahn 2 bis Müpa – Nemzeti Színház",
+              "foto": "Budapest Palace of Arts R01.jpg",
+              "credit": "Marc Ryckaert (MJJR), CC BY 3.0",
+              "suche": "Ludwig Múzeum Budapest",
+              "lat": 47.46935,
+              "lon": 19.07111
+            },
+            {
+              "titel": "Margareteninsel",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Lange grüne Insel mitten in der Donau, autofrei. Gut zum Laufen, Lesen und Durchatmen.",
+              "adresse": "Margitsziget, Budapest",
+              "halt": "📍 Zu Fuß über die Margaretenbrücke",
+              "foto": "Margaret Island 2014.jpg",
+              "credit": "Perituss, CC0",
+              "suche": "Margitsziget",
+              "lat": 47.52729,
+              "lon": 19.04787
+            },
+            {
+              "titel": "Vegan Garden",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Hof mit veganen Streetfood-Ständen: Burger, Gyros, Bowls. Alles vegan, große Portionen.",
+              "adresse": "Király utca 8–10, Budapest",
+              "halt": "📍 Nahe Deák Ferenc tér",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegan Garden Király utca Budapest",
+              "lat": 47.49877,
+              "lon": 19.05658
+            }
+          ]
+        },
+        {
+          "id": "pecs",
+          "name": "Pécs",
+          "art": "Kunst & Altstadt",
+          "icon": "🎨",
+          "farbe": "--sonne-dunkel",
+          "lat": 46.0727,
+          "lon": 18.2323,
+          "einstieg": "Warme Studentenstadt im Süden Ungarns, nahe Kroatien. Bunte Keramik, römische Grabkammern, eine Moschee als Kirche und viele kleine Cafés. Kaum Touristen.",
+          "anreise": "Ab Budapest mit dem Intercity, ca. 3 Std. Für ungarische Intercitys ist eine Platzreservierung Pflicht (ca. 2–3 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Kleine Hostels rund um den Széchenyi tér.",
+              "preis": 18,
+              "suche": "Hostel Pécs belváros"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Altstadt",
+              "text": "Günstige Apartments in Laufweite zu allem.",
+              "preis": 35,
+              "suche": "Apartman Pécs belváros"
+            }
+          ],
+          "foto": "Pécs, Széchenyi tér 2022 02.jpg",
+          "credit": "Pasztilla aka Attila Terbócs, CC BY-SA 4.0",
+          "std": 13,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Friday I'm in Love",
+            "von": "The Cure",
+            "text": "Für einen sonnigen Tag auf dem Széchenyi tér."
+          },
+          "tipps": [
+            {
+              "titel": "Zsolnay-Kulturviertel",
+              "typ": "Kunst & Kultur",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Alte Keramikfabrik mit schillernden Kacheln, heute Museen, Werkstätten und Konzerte.",
+              "adresse": "Zsolnay Vilmos utca 37, Pécs",
+              "halt": "📍 Bus ab Zentrum, ca. 10 Min.",
+              "foto": "Zsolnay quarter building.JPG",
+              "credit": "Mrszantogabor, CC BY-SA 3.0",
+              "suche": "Zsolnay Kulturális Negyed",
+              "lat": 46.07791,
+              "lon": 18.24823
+            },
+            {
+              "titel": "Frühchristliche Grabkammern",
+              "typ": "Geschichte",
+              "icon": "🏛️",
+              "farbe": "--lila",
+              "text": "Bemalte Grabkammern aus der Römerzeit, unterirdisch und UNESCO-Welterbe.",
+              "adresse": "Szent István tér 12, Pécs",
+              "halt": "📍 Neben dem Dom",
+              "foto": "Pécs Cella Septichora.jpg",
+              "credit": "KovacsDaniel, CC BY-SA 3.0",
+              "suche": "Cella Septichora Pécs",
+              "lat": 46.07777,
+              "lon": 18.22444
+            },
+            {
+              "titel": "Moschee am Széchenyi tér",
+              "typ": "Sehenswürdigkeit",
+              "icon": "🕌",
+              "farbe": "--sonne-dunkel",
+              "text": "Grüne Kuppel aus der Türkenzeit, heute eine Kirche. Mitten auf dem schönsten Platz der Stadt.",
+              "adresse": "Széchenyi tér, Pécs",
+              "halt": "📍 Hauptplatz",
+              "foto": "Pécs- Mosque of Pasha Qasim 2023.jpg",
+              "credit": "Jiri Brozovsky, CC BY 2.0",
+              "suche": "Gázi Kászim pasa dzsámija",
+              "lat": 46.0763,
+              "lon": 18.2283
+            },
+            {
+              "titel": "Csontváry Museum",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Riesige, leuchtende Bilder des Malers Csontváry, eines Außenseiters der ungarischen Kunst.",
+              "adresse": "Janus Pannonius utca 11, Pécs",
+              "halt": "📍 Nahe dem Dom",
+              "foto": "Building of Csontvary Museum Pecs.JPG",
+              "credit": "Mrszantogabor, CC BY-SA 3.0",
+              "suche": "Csontváry Múzeum Pécs",
+              "lat": 46.0774,
+              "lon": 18.22508
+            },
+            {
+              "titel": "Mecsek-Hügel",
+              "typ": "Natur & Ausblick",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Wälder direkt über der Stadt. Wanderwege führen zum Fernsehturm mit Blick über Pécs.",
+              "adresse": "Misina-tető, Pécs",
+              "halt": "Bus bis zum Fernsehturm",
+              "foto": "TV tower Pécs 2018 1.jpg",
+              "credit": "VargaA, CC BY-SA 4.0",
+              "suche": "Pécsi TV-torony",
+              "lat": 46.09912,
+              "lon": 18.22012
+            },
+            {
+              "titel": "LYR",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Café mit Küche: Frühstück, Bowls, Burger, Kuchen. Täglich offen.",
+              "adresse": "Ferencesek utcája 4, Pécs",
+              "halt": "📍 Fußgängerzone im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "LYR Speciality Coffee and Food Pécs",
+              "lat": 46.07568,
+              "lon": 18.22686
+            }
+          ]
+        }
+      ],
+      "sprache": "hu"
+    },
+    "SI": {
+      "name": "Slowenien",
+      "nachbarn": [
+        "AT",
+        "IT",
+        "HU",
+        "HR"
+      ],
+      "ziele": [
+        {
+          "id": "ljubljana",
+          "name": "Ljubljana",
+          "art": "Stadt & Musik",
+          "icon": "🎸",
+          "farbe": "--zweit",
+          "lat": 46.0569,
+          "lon": 14.5058,
+          "einstieg": "Klein, grün und entspannt: Ljubljana hat eine autofreie Altstadt am Fluss, ein besetztes Kulturviertel mit Clubs und Galerien und eine Burg mit Blick auf die Alpen.",
+          "anreise": "Ab München mit dem Eurocity über Salzburg und Villach direkt, ca. 6½ Std. Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Celica",
+              "text": "Ehemaliges Gefängnis, jede Zelle von Künstlern gestaltet. Mitten im Kulturviertel Metelkova.",
+              "preis": 28,
+              "suche": "Hostel Celica Ljubljana"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer nahe der Altstadt",
+              "text": "Kleine Apartments, zu Fuß überall hin.",
+              "preis": 55,
+              "suche": "Apartment Ljubljana center"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Stadtrand",
+              "text": "Zeltplatz an der Save, mit dem Bus ins Zentrum.",
+              "preis": 25,
+              "suche": "Camping Ljubljana Resort"
+            }
+          ],
+          "foto": "Triple Bridge and Preseren Square fron the Ljubljanica.jpg",
+          "credit": "Valerio2468, CC BY-SA 4.0",
+          "std": 10,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Life Is Life",
+            "von": "Laibach",
+            "text": "Slowenische Kultband. Ihr Name ist der alte deutsche Name von Ljubljana."
+          },
+          "tipps": [
+            {
+              "titel": "Metelkova",
+              "typ": "Kultur & Bars",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Ehemalige Kaserne, heute ein selbstverwaltetes Kulturviertel voller Graffiti, kleiner Clubs und Konzerte.",
+              "adresse": "Metelkova ulica, Ljubljana",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Ljubljana Metelkova (23924327639).jpg",
+              "credit": "Rok, CC BY-SA 2.0",
+              "suche": "Metelkova mesto",
+              "lat": 46.0567,
+              "lon": 14.5155
+            },
+            {
+              "titel": "Museum für zeitgenössische Kunst",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst aus Osteuropa, gleich neben Metelkova.",
+              "adresse": "Maistrova ulica 3, Ljubljana",
+              "halt": "📍 Neben Metelkova",
+              "foto": "Place in front of Muzej sodobne umetnosti Metelkova (Museum of Contemporary Art Metelkova) Ljubljana (38459409985).jpg",
+              "credit": "Marcel Haring, CC BY-SA 2.0",
+              "suche": "MSUM Muzej sodobne umetnosti Metelkova",
+              "lat": 46.05588,
+              "lon": 14.51702
+            },
+            {
+              "titel": "Burg Ljubljana",
+              "typ": "Ausblick",
+              "icon": "🏰",
+              "farbe": "--zweit",
+              "text": "Zu Fuß den Burgberg hinauf (oder mit der Standseilbahn, kostet extra). Oben Blick bis zu den Alpen.",
+              "adresse": "Grajska planota 1, Ljubljana",
+              "halt": "📍 Aufstieg ab Altstadt, ca. 20 Min.",
+              "foto": "View from Congress Square, Ljubljana (2025).jpg",
+              "credit": "Petar Milošević, CC BY-SA 4.0",
+              "suche": "Ljubljanski grad",
+              "lat": 46.04878,
+              "lon": 14.50854
+            },
+            {
+              "titel": "Tivoli-Park und Rožnik",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Großer Park am Stadtrand, der in einen Waldhügel übergeht. Oben gibt es ein Gasthaus und Ruhe.",
+              "adresse": "Tivoli, Ljubljana",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Park Tivoli Ljubljana",
+              "lat": 46.05515,
+              "lon": 14.49573
+            },
+            {
+              "titel": "Markt und Plečnik-Arkaden",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunter Markt am Fluss unter Säulengängen des Architekten Plečnik, der die halbe Stadt gestaltet hat.",
+              "adresse": "Vodnikov trg, Ljubljana",
+              "halt": "📍 Altstadt, nahe Drachenbrücke",
+              "foto": "Ljubljana - Central Market.jpg",
+              "credit": "Tiia Monto, CC BY-SA 3.0",
+              "suche": "Ljubljana Central Market",
+              "lat": 46.05118,
+              "lon": 14.50956
+            },
+            {
+              "titel": "Veganika",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant in der Altstadt, saisonal, auch slowenische Gerichte. Besser reservieren.",
+              "adresse": "Gornji trg 33, Ljubljana",
+              "halt": "📍 Altstadt am Fuß des Burgbergs",
+              "foto": null,
+              "credit": "",
+              "suche": "Veganika Gornji trg 33 Ljubljana",
+              "lat": 46.04573,
+              "lon": 14.50913
+            }
+          ]
+        },
+        {
+          "id": "bled-bohinj",
+          "name": "Bled & Bohinj",
+          "art": "Seen & Berge",
+          "icon": "🏞️",
+          "farbe": "--zweit",
+          "lat": 46.3683,
+          "lon": 14.1146,
+          "einstieg": "Zwei Alpenseen in den Julischen Alpen: Bled mit Insel und Burg, Bohinj größer, wilder und viel ruhiger. Wanderwege, Klammen und Wasserfälle direkt vor der Tür.",
+          "anreise": "Der Eurocity München–Ljubljana hält in Lesce-Bled, von dort Bus nach Bled (ca. 10 Min., kostet extra). Die Bohinjbahn ab Jesenice hält in Bled Jezero und Bohinjska Bistrica (im Pass).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Bled",
+              "text": "Einfache Hostels nahe dem See.",
+              "preis": 30,
+              "suche": "Hostel Bled"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Bohinj",
+              "text": "Pensionen in den Dörfern am Bohinjer See, ruhiger und günstiger.",
+              "preis": 50,
+              "suche": "Apartma Bohinj"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Bled",
+              "text": "Zeltplatz am Westende des Sees, im Sommerhalbjahr.",
+              "preis": 25,
+              "suche": "Camping Bled"
+            }
+          ],
+          "foto": "Bled Island & Bled Castle (1).jpg",
+          "credit": "Krzysztof Golik, CC BY-SA 4.0",
+          "std": 9.5,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Ceremony",
+            "von": "New Order",
+            "text": "Post-Punk aus Manchester. Passt zur Ruhe am Bohinjer See."
+          },
+          "tipps": [
+            {
+              "titel": "Aussichtspunkt Ojstrica",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--akzent",
+              "text": "Kurzer, steiler Aufstieg (ca. 30 Min.) zum berühmten Blick auf See, Insel und Burg. Kostet nichts.",
+              "adresse": "Ojstrica, Bled",
+              "halt": "📍 Start am Westende des Sees",
+              "foto": "Lake-Bled-from-Ojstrica-2021-Luka-Peternel.jpg",
+              "credit": "Luka Peternel, CC BY-SA 4.0",
+              "suche": "Ojstrica viewpoint Bled",
+              "lat": 46.35963,
+              "lon": 14.07846
+            },
+            {
+              "titel": "Vintgar-Klamm",
+              "typ": "Natur",
+              "icon": "💧",
+              "farbe": "--gruen-dunkel",
+              "text": "Holzstege durch eine enge, türkisgrüne Schlucht. Eintritt ca. 10–15 €, meist nur April bis Oktober offen.",
+              "adresse": "Podhom, Gorje",
+              "halt": "📍 Ca. 1 Std. zu Fuß von Bled",
+              "foto": "Vintgar Gorge.jpg",
+              "credit": "Kyvuh, CC0",
+              "suche": "Vintgar Gorge",
+              "lat": 46.39862,
+              "lon": 14.09275
+            },
+            {
+              "titel": "Bohinjer See",
+              "typ": "See",
+              "icon": "🏞️",
+              "farbe": "--zweit",
+              "text": "Großer, klarer Bergsee ohne Trubel. Am Ufer entlang wandern oder einfach am Steg sitzen.",
+              "adresse": "Ribčev Laz, Bohinj",
+              "halt": "Bohinjbahn bis Bohinjska Bistrica, dann Bus",
+              "foto": "Bohinjsko jezero 2.jpg",
+              "credit": "Smihael, CC BY-SA 3.0",
+              "suche": "Bohinjsko jezero",
+              "lat": 46.28227,
+              "lon": 13.86453
+            },
+            {
+              "titel": "Wasserfall Savica",
+              "typ": "Wanderung",
+              "icon": "🥾",
+              "farbe": "--lila",
+              "text": "Ca. 20 Min. Treppen hinauf zu einem Wasserfall über dem Bohinjer See. Kleiner Eintritt, im Winter oft geschlossen.",
+              "adresse": "Ukanc, Bohinj",
+              "halt": "Bus bis Ukanc, dann zu Fuß",
+              "foto": "Savica Fall.jpg",
+              "credit": "Tiia Monto, CC BY-SA 3.0",
+              "suche": "Slap Savica",
+              "lat": 46.29316,
+              "lon": 13.79631
+            },
+            {
+              "titel": "Tavči",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Großes veganes Restaurant mit Kuchen und Cremeschnitten, ca. 10 Min. vom Bahnhof Lesce-Bled.",
+              "adresse": "Alpska cesta 19, Lesce",
+              "halt": "📍 Zu Fuß vom Bahnhof Lesce-Bled",
+              "foto": null,
+              "credit": "",
+              "suche": "Tavči vegan Lesce",
+              "lat": 46.3591,
+              "lon": 14.16191
+            },
+            {
+              "titel": "Public & Vegan Kitchen",
+              "typ": "Vegan essen",
+              "icon": "🍔",
+              "farbe": "--sonne-dunkel",
+              "text": "Burger und eine vegane Version der Bleder Cremeschnitte, direkt in Bled.",
+              "adresse": "Ljubljanska cesta 4, Bled",
+              "halt": "📍 Im Einkaufszentrum Bled",
+              "foto": null,
+              "credit": "",
+              "suche": "Public Vegan Kitchen Bled",
+              "lat": 46.36669,
+              "lon": 14.10962
+            }
+          ]
+        }
+      ],
+      "sprache": "sl"
+    },
+    "IT": {
+      "name": "Italien",
+      "nachbarn": [
+        "CH",
+        "AT",
+        "FR",
+        "SI"
+      ],
+      "ziele": [
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "art": "Stadt & Musik",
+          "icon": "🎸",
+          "farbe": "--sonne-dunkel",
+          "lat": 44.4949,
+          "lon": 11.3426,
+          "einstieg": "Rote Dächer, kilometerlange Arkaden und die älteste Universität Europas. Bologna ist jung, links und laut, mit Musikmuseum, Studentenbars und guter veganer Küche.",
+          "anreise": "Ab München mit dem Eurocity über den Brenner, ca. 6½ Std. In Italien kostet ein Zuschlag 10 €. Ohne Zuschlag: Regionalzüge über Brenner, Bozen und Verona (länger).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel nahe Bahnhof",
+              "text": "Mehrere Hostels in Laufweite zur Altstadt.",
+              "preis": 32,
+              "suche": "Hostel Bologna centro"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Universitätsviertel",
+              "text": "Günstiger als die Altstadt, abends belebt.",
+              "preis": 60,
+              "suche": "B&B Bologna zona universitaria"
+            }
+          ],
+          "foto": "Bologna Panorama.jpg",
+          "credit": "Ввласенко, CC BY-SA 3.0",
+          "std": 10.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Piazza Grande",
+            "von": "Lucio Dalla",
+            "text": "Dalla war Bolognese und eine Legende der Stadt. Er wohnte nahe der Piazza Maggiore."
+          },
+          "tipps": [
+            {
+              "titel": "Musikmuseum",
+              "typ": "Museum",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Alte Instrumente und Notenhandschriften, u. a. von Mozart, in einem Palast.",
+              "adresse": "Strada Maggiore 34, Bologna",
+              "halt": "📍 Ca. 5 Min. von den zwei Türmen",
+              "foto": "Bologna, Museo internazionale e biblioteca della musica (1).jpg",
+              "credit": "Palickap, CC BY-SA 4.0",
+              "suche": "Museo internazionale e biblioteca della musica Bologna",
+              "lat": 44.49287,
+              "lon": 11.35025
+            },
+            {
+              "titel": "MAMbo",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Modernes Kunstmuseum in einer alten Bäckerei, mit einem Raum für den Maler Morandi.",
+              "adresse": "Via Don Minzoni 14, Bologna",
+              "halt": "📍 Ca. 10 Min. vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "MAMbo Bologna",
+              "lat": 44.50255,
+              "lon": 11.33696
+            },
+            {
+              "titel": "Arkaden nach San Luca",
+              "typ": "Wanderung & Ausblick",
+              "icon": "🥾",
+              "farbe": "--zweit",
+              "text": "Ca. 4 km unter 666 Bögen den Hügel hinauf zur Kirche San Luca. Oben weiter Blick über die Hügel. Kostet nichts.",
+              "adresse": "Via di San Luca, Bologna",
+              "halt": "📍 Start am Stadttor Porta Saragozza",
+              "foto": "Bologna - Portico di San Luca - Santuario della Madonna di San Luca - 2026-09-23 01-33-55 001.jpg",
+              "credit": "Terragio67, CC BY-SA 4.0",
+              "suche": "Portico di San Luca",
+              "lat": 44.48793,
+              "lon": 11.30657
+            },
+            {
+              "titel": "Torre degli Asinelli",
+              "typ": "Ausblick",
+              "icon": "🗼",
+              "farbe": "--sonne-dunkel",
+              "text": "498 Stufen auf den schiefen Turm, oben liegen alle roten Dächer vor dir. Ticket vorher online.",
+              "adresse": "Piazza di Porta Ravegnana, Bologna",
+              "halt": "📍 Altstadt",
+              "foto": "Torre degli Asinelli e Torre della Garisenda a Bologna.jpg",
+              "credit": "Didier Descouens, CC BY-SA 4.0",
+              "suche": "Torre degli Asinelli",
+              "lat": 44.4942,
+              "lon": 11.34677
+            },
+            {
+              "titel": "Via del Pratello",
+              "typ": "Bars",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Kleine Straße mit Studentenkneipen und Bars, abends voll und günstig.",
+              "adresse": "Via del Pratello, Bologna",
+              "halt": "📍 Westliche Altstadt",
+              "foto": "Bologna Pratello inizio.jpg",
+              "credit": "Velthur, CC BY-SA 4.0",
+              "suche": "Via del Pratello Bologna",
+              "lat": 44.49558,
+              "lon": 11.33585
+            },
+            {
+              "titel": "Botanica Lab",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett pflanzliches Restaurant mitten in der Altstadt, auch vegane Tortellini. Besser reservieren.",
+              "adresse": "Via Battibecco 4/c, Bologna",
+              "halt": "📍 Altstadt, nahe Piazza Maggiore",
+              "foto": null,
+              "credit": "",
+              "suche": "Botanica Lab Cucina Bologna",
+              "lat": 44.49343,
+              "lon": 11.34113
+            }
+          ]
+        },
+        {
+          "id": "turin",
+          "name": "Turin",
+          "art": "Kino & Museen",
+          "icon": "🎬",
+          "farbe": "--akzent",
+          "lat": 45.0703,
+          "lon": 7.6869,
+          "einstieg": "Elegante Stadt vor den Alpen mit dem größten Ägyptischen Museum außerhalb Kairos, einem Kinomuseum im Turm und so vielen veganen Lokalen wie kaum sonst in Italien.",
+          "anreise": "Ab Mailand mit dem Regionalzug, ca. 2 Std., im Pass ohne Aufpreis. Nach Mailand z. B. per Eurocity aus Zürich (Reservierung Pflicht, kostet extra) oder mit Regionalzügen ab Bologna.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Combo Torino",
+              "text": "Hostel in einer alten Feuerwache am Markt Porta Palazzo, mit Bar und Konzerten.",
+              "preis": 30,
+              "suche": "Combo Torino"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in San Salvario",
+              "text": "Lebendiges Viertel nahe Bahnhof und Park.",
+              "preis": 55,
+              "suche": "B&B San Salvario Torino"
+            }
+          ],
+          "foto": "Mole Antonelliana 2016.jpg",
+          "credit": "Caulfield, CC BY-SA 4.0",
+          "std": 13,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Tutti i miei sbagli",
+            "von": "Subsonica",
+            "text": "Elektro-Rockband aus Turin."
+          },
+          "tipps": [
+            {
+              "titel": "Ägyptisches Museum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Mumien, Papyri und ein ganzer Tempel, eine der größten Sammlungen der Welt. Früh hingehen.",
+              "adresse": "Via Accademia delle Scienze 6, Torino",
+              "halt": "📍 Altstadt, nahe Piazza Castello",
+              "foto": "Torino, Museo egizio (082).jpg",
+              "credit": "Gianni Careddu, CC BY-SA 4.0",
+              "suche": "Museo Egizio Torino",
+              "lat": 45.06844,
+              "lon": 7.68435
+            },
+            {
+              "titel": "Kinomuseum in der Mole",
+              "typ": "Museum",
+              "icon": "🎬",
+              "farbe": "--lila",
+              "text": "Filmgeschichte in einem 167 m hohen Turm, mit Liegesesseln im Kinosaal. Der Panoramalift kostet extra.",
+              "adresse": "Via Montebello 20, Torino",
+              "halt": "📍 Ca. 10 Min. zu Fuß von der Piazza Castello",
+              "foto": "Mole Antonelliana di sera.jpg",
+              "credit": "Abbrey82, CC BY-SA 4.0",
+              "suche": "Museo Nazionale del Cinema Mole Antonelliana",
+              "lat": 45.06911,
+              "lon": 7.69297
+            },
+            {
+              "titel": "OGR",
+              "typ": "Kunst & Konzerte",
+              "icon": "🎸",
+              "farbe": "--zweit",
+              "text": "Riesige alte Zug-Werkstatt, heute Ausstellungen, Konzerte und Bars.",
+              "adresse": "Corso Castelfidardo 22, Torino",
+              "halt": "📍 Nahe Bahnhof Porta Susa",
+              "foto": "OGR - Officine Grandi Riparazioni (4618221719).jpg",
+              "credit": "Fulvio Spada, CC BY-SA 2.0",
+              "suche": "OGR Torino",
+              "lat": 45.06669,
+              "lon": 7.65965
+            },
+            {
+              "titel": "Monte dei Cappuccini",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--sonne-dunkel",
+              "text": "Kleiner Hügel über dem Po. Bei klarem Wetter siehst du die Stadt vor den Alpen.",
+              "adresse": "Piazzale Monte dei Cappuccini, Torino",
+              "halt": "📍 Über die Brücke an der Piazza Vittorio, dann bergauf",
+              "foto": "Chiesa di Santa Maria al Monte dei Cappuccini (Torino) 01.jpg",
+              "credit": "Mongolo1984, CC BY-SA 4.0",
+              "suche": "Monte dei Cappuccini Torino",
+              "lat": 45.05958,
+              "lon": 7.69745
+            },
+            {
+              "titel": "Parco del Valentino",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Langer Park am Po mit Schloss und botanischem Garten. Schön zum Spazieren am Abend.",
+              "adresse": "Corso Massimo d'Azeglio, Torino",
+              "halt": "📍 Ca. 10 Min. vom Bahnhof Porta Nuova",
+              "foto": "Torino - Parco del Valentino - 2.jpg",
+              "credit": "Benjamin Smith, CC BY-SA 4.0",
+              "suche": "Parco del Valentino",
+              "lat": 45.05239,
+              "lon": 7.68494
+            },
+            {
+              "titel": "Idem con Patate",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant in der Altstadt, mit veganer Carbonara und eigenem Käse.",
+              "adresse": "Via Giuseppe Barbaroux 5, Torino",
+              "halt": "📍 Altstadt, nahe Via Garibaldi",
+              "foto": null,
+              "credit": "",
+              "suche": "Idem con Patate Torino",
+              "lat": 45.0712,
+              "lon": 7.68249
+            }
+          ]
+        },
+        {
+          "id": "bozen",
+          "name": "Bozen & Südtirol",
+          "art": "Stadt & Berge",
+          "icon": "⛰️",
+          "farbe": "--zweit",
+          "lat": 46.4983,
+          "lon": 11.3548,
+          "einstieg": "Hier treffen sich Alpen und Italien, gesprochen wird Deutsch und Italienisch. Bozen hat den Ötzi, moderne Kunst und Wege in die Weinberge, die Dolomiten liegen direkt dahinter.",
+          "anreise": "Ab München mit dem Eurocity über den Brenner, ca. 4 Std. In Italien kostet ein Zuschlag 10 €. Ohne Aufpreis: Regionalzug Innsbruck–Brenner, dann Regionalzug nach Bozen.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Bozen",
+              "text": "Modern und gleich am Bahnhof.",
+              "preis": 33,
+              "suche": "Jugendherberge Bozen"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in den Weinbergen",
+              "text": "Pensionen am Stadtrand und auf dem Ritten.",
+              "preis": 65,
+              "suche": "Pension Bozen Ritten"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Moosbauer",
+              "text": "Zeltplatz am Stadtrand, mit dem Bus ins Zentrum.",
+              "preis": 30,
+              "suche": "Camping Moosbauer Bozen"
+            }
+          ],
+          "foto": "Waltherplatz Bozen Luftansicht.jpg",
+          "credit": "Aciarium, CC BY-SA 4.0",
+          "std": 7.5,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "A Forest",
+            "von": "The Cure",
+            "text": "Für den Weg durch Wälder und Weinberge."
+          },
+          "tipps": [
+            {
+              "titel": "Ötzi-Museum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Das Südtiroler Archäologiemuseum zeigt den 5300 Jahre alten Mann aus dem Eis, samt Kleidung und Werkzeug.",
+              "adresse": "Museumstraße 43, Bozen",
+              "halt": "📍 Altstadt",
+              "foto": "BozenArchMuseum.jpg",
+              "credit": "Hubert Berberich (HubiB), CC BY 3.0",
+              "suche": "Südtiroler Archäologiemuseum",
+              "lat": 46.4998,
+              "lon": 11.34955
+            },
+            {
+              "titel": "Museion",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--lila",
+              "text": "Glaswürfel für moderne Kunst an der Talfer. Donnerstagabend oft mit Veranstaltungen.",
+              "adresse": "Piero-Siena-Platz 1, Bozen",
+              "halt": "📍 Altstadt, an der Talfer",
+              "foto": "Museion - Lato Talvera (4).jpg",
+              "credit": "CristianNX, CC BY-SA 4.0",
+              "suche": "Museion Bozen",
+              "lat": 46.49728,
+              "lon": 11.34835
+            },
+            {
+              "titel": "Oswaldpromenade",
+              "typ": "Wanderung & Ausblick",
+              "icon": "🥾",
+              "farbe": "--zweit",
+              "text": "Sonniger Weg hoch über der Stadt durch Weinberge, mit Blick auf den Rosengarten.",
+              "adresse": "Oswaldpromenade, Bozen",
+              "halt": "📍 Start in St. Anton oder Rentsch",
+              "foto": null,
+              "credit": "",
+              "suche": "Oswaldpromenade Bozen",
+              "lat": 46.50467,
+              "lon": 11.35975
+            },
+            {
+              "titel": "Ritten und Erdpyramiden",
+              "typ": "Natur",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit der Seilbahn auf den Ritten (kostet extra), oben Wege zu bizarren Erdsäulen und Blick in die Dolomiten.",
+              "adresse": "Rittner Seilbahn, Bozen",
+              "halt": "📍 Talstation ca. 5 Min. vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Rittner Seilbahn Erdpyramiden",
+              "lat": 46.50011,
+              "lon": 11.36491
+            },
+            {
+              "titel": "Obstmarkt",
+              "typ": "Picknick",
+              "icon": "🍎",
+              "farbe": "--sonne-dunkel",
+              "text": "Täglicher Markt mitten in der Altstadt. Brot, Obst und Gemüse für ein Picknick in den Bergen.",
+              "adresse": "Obstplatz, Bozen",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Obstmarkt Bozen",
+              "lat": 46.5,
+              "lon": 11.35284
+            },
+            {
+              "titel": "Contanima",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Rein veganes Bio-Restaurant, eher fein und nicht billig. Zum Gönnen an einem besonderen Abend.",
+              "adresse": "Laurinstraße 4, Bozen",
+              "halt": "📍 Nahe Waltherplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Contanima Bozen",
+              "lat": 46.49797,
+              "lon": 11.35693
+            }
+          ]
+        }
+      ],
+      "sprache": "it"
+    },
+    "SE": {
+      "name": "Schweden",
+      "nachbarn": [
+        "DK",
+        "NO",
+        "FI"
+      ],
+      "ziele": [
+        {
+          "id": "malmoe",
+          "name": "Malmö",
+          "art": "Stadt & Design",
+          "icon": "🎨",
+          "farbe": "--lila",
+          "lat": 55.605,
+          "lon": 13.0038,
+          "einstieg": "Junge, bunte Stadt direkt hinter der Öresundbrücke, nur 40 Minuten von Kopenhagen. Malmö gilt als Hauptstadt des veganen Essens in Schweden.",
+          "anreise": "Über Hamburg nach Kopenhagen, dann mit dem Öresundståg über die Brücke (ca. 40 Min., im Pass, ohne Reservierung). Im Sommer ist für Hamburg–Kopenhagen eine Reservierung Pflicht (wenige Euro).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "STF Malmö City",
+              "text": "Großes Hostel nahe dem Bahnhof.",
+              "preis": 35,
+              "suche": "STF Malmö City vandrarhem"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Möllevången",
+              "text": "Lebendiges, günstiges Viertel mit Markt und Bars.",
+              "preis": 70,
+              "suche": "Möllevången Malmö rum"
+            }
+          ],
+          "foto": "Malmo Skyline from Roof of Emporia Mall.jpg",
+          "credit": "Kestreltail, CC BY-SA 4.0",
+          "std": 9,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Pulling Our Weight",
+            "von": "The Radio Dept.",
+            "text": "Dream-Pop-Band aus der Gegend um Malmö und Lund."
+          },
+          "tipps": [
+            {
+              "titel": "Moderna Museet Malmö",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst in einem alten Elektrizitätswerk mit knallorangem Anbau. Meist kostenlos.",
+              "adresse": "Ola Billgrens plats 2–4, Malmö",
+              "halt": "📍 Ca. 10 Min. vom Hauptbahnhof",
+              "foto": "Moderna Museet i Malmö.jpg",
+              "credit": "Cederskjold, CC BY-SA 4.0",
+              "suche": "Moderna Museet Malmö",
+              "lat": 55.60463,
+              "lon": 13.00957
+            },
+            {
+              "titel": "Folkets Park",
+              "typ": "Konzerte & Park",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Ältester Volkspark Schwedens, mit Konzerten, Bars und Spielplätzen für Große.",
+              "adresse": "Amiralsgatan 35, Malmö",
+              "halt": "📍 Nahe Möllevångstorget",
+              "foto": null,
+              "credit": "",
+              "suche": "Folkets Park Malmö",
+              "lat": 55.59337,
+              "lon": 13.01386
+            },
+            {
+              "titel": "Möllevångstorget",
+              "typ": "Markt & Bars",
+              "icon": "🍹",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunter Platz mit Markt, Gemüse aus aller Welt und günstigen Kneipen ringsum.",
+              "adresse": "Möllevångstorget, Malmö",
+              "halt": "📍 Ca. 15 Min. vom Bahnhof Triangeln",
+              "foto": "Möllevångstorget (92789).jpg",
+              "credit": "Jonaseckerbom, CC BY-SA 4.0",
+              "suche": "Möllevångstorget",
+              "lat": 55.59166,
+              "lon": 13.00812
+            },
+            {
+              "titel": "Västra Hamnen",
+              "typ": "Ausblick & Meer",
+              "icon": "🌊",
+              "farbe": "--zweit",
+              "text": "Spaziergang am Wasser zum gedrehten Hochhaus Turning Torso, mit Blick auf die Öresundbrücke.",
+              "adresse": "Västra Hamnen, Malmö",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "Turning Torso 2.jpg",
+              "credit": "Väsk, CC BY-SA 3.0",
+              "suche": "Turning Torso Malmö",
+              "lat": 55.61333,
+              "lon": 12.97634
+            },
+            {
+              "titel": "Farm2Table",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines veganes Café mit Brunch den ganzen Tag, Kuchen und Hinterhof.",
+              "adresse": "Davidshallsgatan 19, Malmö",
+              "halt": "📍 Davidshall, nahe Triangeln",
+              "foto": null,
+              "credit": "",
+              "suche": "Farm2Table Davidshallsgatan Malmö",
+              "lat": 55.59835,
+              "lon": 12.99962
+            },
+            {
+              "titel": "Manto",
+              "typ": "Vegan essen",
+              "icon": "🍛",
+              "farbe": "--akzent",
+              "text": "Familienrestaurant, komplett vegan, mit afghanischen und asiatischen Gerichten.",
+              "adresse": "Södervärn, Malmö",
+              "halt": "📍 Södervärn",
+              "foto": null,
+              "credit": "",
+              "suche": "Manto vegan Malmö"
+            }
+          ]
+        },
+        {
+          "id": "goeteborg",
+          "name": "Göteborg",
+          "art": "Stadt & Schären",
+          "icon": "⚓",
+          "farbe": "--akzent",
+          "lat": 57.7089,
+          "lon": 11.9746,
+          "einstieg": "Hafenstadt an der Westküste mit Musikszene, Kunstmuseum und Straßenbahnen bis zu den Schären, felsigen Inseln ohne Autos.",
+          "anreise": "Ab Malmö oder Kopenhagen mit dem Öresundståg, ca. 3 bzw. 3½ Std., im Pass ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Majorna",
+              "text": "Gemütliche Hostels im Viertel am Hafen.",
+              "preis": 32,
+              "suche": "Vandrarhem Göteborg Majorna"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Linné",
+              "text": "Altbauviertel mit Cafés, zu Fuß in die Stadt.",
+              "preis": 70,
+              "suche": "Linnéstaden Göteborg rum"
+            }
+          ],
+          "foto": "Harbor skyline (Explored 2018-03-07) - Flickr - blondinrikard.jpg",
+          "credit": "Blondinrikard Fröberg, CC BY 2.0",
+          "std": 11.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Silent Shout",
+            "von": "The Knife",
+            "text": "Elektro-Duo aus Göteborg, düster und genial."
+          },
+          "tipps": [
+            {
+              "titel": "Göteborgs Konstmuseum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Nordische Kunst von Munch bis heute, am Ende der Prachtstraße Avenyn.",
+              "adresse": "Götaplatsen 6, Göteborg",
+              "halt": "Straßenbahn bis Berzeliigatan",
+              "foto": "Goteborg, konstmuseum, salone delle sculture.jpg",
+              "credit": "Francesco Bini, CC BY-SA 4.0",
+              "suche": "Göteborgs konstmuseum",
+              "lat": 57.69656,
+              "lon": 11.98074
+            },
+            {
+              "titel": "Schären",
+              "typ": "Inseln & Natur",
+              "icon": "🌊",
+              "farbe": "--zweit",
+              "text": "Mit der Straßenbahn nach Saltholmen, dann mit der Fähre auf die autofreien Felsinseln (Nahverkehrsticket, kostet extra).",
+              "adresse": "Saltholmen, Göteborg",
+              "halt": "Straßenbahn bis Saltholmen, dann Fähre",
+              "foto": "Styrsö, Southern Archipelago, Gothenburg - panoramio.jpg",
+              "credit": "Alexey Komarov, CC BY 3.0",
+              "suche": "Saltholmen färja skärgården",
+              "lat": 57.6601,
+              "lon": 11.84301
+            },
+            {
+              "titel": "Slottsskogen",
+              "typ": "Park",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Großer Stadtpark mit Hügeln, Teichen und kleinen Tiergehegen, Eintritt frei.",
+              "adresse": "Slottsskogen, Göteborg",
+              "halt": "📍 Ca. 15 Min. zu Fuß von Linné",
+              "foto": "Slottsskogen-snow.jpg",
+              "credit": "Acediscovery, CC BY 4.0",
+              "suche": "Slottsskogen",
+              "lat": 57.68704,
+              "lon": 11.94194
+            },
+            {
+              "titel": "Pustervik",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Altes Theater, heute einer der besten Konzertorte der Stadt für Indie und Punk.",
+              "adresse": "Järntorgsgatan 12, Göteborg",
+              "halt": "Straßenbahn bis Järntorget",
+              "foto": null,
+              "credit": "",
+              "suche": "Pustervik Göteborg",
+              "lat": 57.70146,
+              "lon": 11.95388
+            },
+            {
+              "titel": "Andra Långgatan",
+              "typ": "Bars",
+              "icon": "🍹",
+              "farbe": "--sonne-dunkel",
+              "text": "Lange Straße mit Plattenläden, Second Hand und günstigen Bars.",
+              "adresse": "Andra Långgatan, Göteborg",
+              "halt": "Straßenbahn bis Järntorget",
+              "foto": "Andra Långgatan 15.jpg",
+              "credit": "Vogler, CC BY-SA 4.0",
+              "suche": "Andra Långgatan",
+              "lat": 57.69909,
+              "lon": 11.94787
+            },
+            {
+              "titel": "Blackbird",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant und Bar, ein Kollektiv mit Punk-Flair. Seitan und Käse selbst gemacht.",
+              "adresse": "Stigbergsliden 3, Göteborg",
+              "halt": "Straßenbahn bis Stigbergstorget",
+              "foto": null,
+              "credit": "",
+              "suche": "Blackbird vegankök Göteborg",
+              "lat": 57.69943,
+              "lon": 11.93785
+            }
+          ]
+        },
+        {
+          "id": "stockholm",
+          "name": "Stockholm",
+          "art": "Stadt & Wasser",
+          "icon": "🎨",
+          "farbe": "--zweit",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "einstieg": "Hauptstadt auf 14 Inseln: Altstadtgassen, Fotokunst, kostenlose Museen und überall Wasser. Teuer, aber Södermalm ist entspannt und kreativ.",
+          "anreise": "Ab Malmö mit dem SJ-Schnellzug, ca. 4½ Std., Reservierung Pflicht (ca. 7 €). Oder mit dem Nachtzug ab Berlin (Reservierung Pflicht).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Långholmen",
+              "text": "Hostel in einem alten Gefängnis auf einer grünen Insel.",
+              "preis": 38,
+              "suche": "Långholmen vandrarhem"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer auf Södermalm",
+              "text": "Kreatives Viertel mit Cafés und Ausblick.",
+              "preis": 85,
+              "suche": "Södermalm Stockholm rum"
+            }
+          ],
+          "foto": "Stockholm City Panorama.jpg",
+          "credit": "Anders Pettersson, CC BY 2.0",
+          "std": 13.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Dancing On My Own",
+            "von": "Robyn",
+            "text": "Stockholmer Pop-Ikone. Großer Song für eine Nacht in Södermalm."
+          },
+          "tipps": [
+            {
+              "titel": "Fotografiska",
+              "typ": "Museum",
+              "icon": "📷",
+              "farbe": "--akzent",
+              "text": "Fotografie in einem alten Zollhaus am Wasser, oben ein Café mit Blick.",
+              "adresse": "Stadsgårdshamnen 22, Stockholm",
+              "halt": "📍 Am Ufer von Södermalm, nahe Slussen",
+              "foto": "Fotografiska museet Stockholm 2016 01.jpg",
+              "credit": "Julian Herzog, CC BY 4.0",
+              "suche": "Fotografiska Stockholm",
+              "lat": 59.318,
+              "lon": 18.0847
+            },
+            {
+              "titel": "Moderna Museet",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--lila",
+              "text": "Moderne Kunst auf der Insel Skeppsholmen, die Sammlung ist kostenlos.",
+              "adresse": "Exercisplan 4, Stockholm",
+              "halt": "📍 Zu Fuß über die Brücke nach Skeppsholmen",
+              "foto": "Moderna museet, 2006.jpg",
+              "credit": "unbekannt, gemeinfrei",
+              "suche": "Moderna Museet Stockholm",
+              "lat": 59.32635,
+              "lon": 18.084
+            },
+            {
+              "titel": "Monteliusvägen",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--zweit",
+              "text": "Kurzer Pfad oben auf Södermalm mit Blick über das Wasser auf Rathaus und Altstadt.",
+              "adresse": "Monteliusvägen, Stockholm",
+              "halt": "📍 Nahe Mariatorget",
+              "foto": "Monteliusvägen panorama 2009a.jpg",
+              "credit": "Holger.Ellgaard, CC BY-SA 3.0",
+              "suche": "Monteliusvägen",
+              "lat": 59.32073,
+              "lon": 18.06046
+            },
+            {
+              "titel": "Kunst in der U-Bahn",
+              "typ": "Kunst",
+              "icon": "🚇",
+              "farbe": "--sonne-dunkel",
+              "text": "Viele Stationen sind bemalte Höhlen, z. B. T-Centralen und Kungsträdgården. Kostet nur ein Nahverkehrsticket.",
+              "adresse": "T-Centralen, Stockholm",
+              "halt": "U-Bahn, blaue Linie",
+              "foto": "Kungsträdgården Metro station May 2014 08.jpg",
+              "credit": "Arild Vågen, CC BY-SA 3.0",
+              "suche": "Kungsträdgården tunnelbana konst",
+              "lat": 59.33189,
+              "lon": 18.06094
+            },
+            {
+              "titel": "Djurgården",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Grüne Insel mit Wäldern und Wegen am Wasser, mitten in der Stadt.",
+              "adresse": "Djurgården, Stockholm",
+              "halt": "📍 Zu Fuß oder mit der Fähre ab Slussen",
+              "foto": "Djurgården 8 November 2024 03.jpg",
+              "credit": "ArildV, CC BY-SA 4.0",
+              "suche": "Djurgården",
+              "lat": 59.32667,
+              "lon": 18.11514
+            },
+            {
+              "titel": "Hermans",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegetarisches Buffet mit vielen veganen Gerichten und Terrasse über dem Wasser, seit 1992.",
+              "adresse": "Fjällgatan 23B, Stockholm",
+              "halt": "📍 Södermalm, nahe Slussen",
+              "foto": null,
+              "credit": "",
+              "suche": "Hermans Fjällgatan Stockholm",
+              "lat": 59.31752,
+              "lon": 18.08357
+            }
+          ]
+        }
+      ],
+      "sprache": "sv"
+    },
+    "GB": {
+      "name": "Großbritannien",
+      "nachbarn": [
+        "FR",
+        "BE",
+        "NL"
+      ],
+      "ziele": [
+        {
+          "id": "london",
+          "name": "London",
+          "art": "Stadt & Musik",
+          "icon": "🎸",
+          "farbe": "--akzent",
+          "lat": 51.5074,
+          "lon": -0.1278,
+          "einstieg": "Riesig, laut und voller Musikgeschichte. Viele große Museen kosten nichts, Camden und Brixton erzählen von Punk und Bowie, und vegan essen ist hier einfach.",
+          "anreise": "Über Köln und Brüssel, dann mit dem Eurostar durch den Tunnel (ca. 2 Std.). Eurostar braucht eine Reservierung (ca. 35 €, früh buchen, Plätze begrenzt). Du brauchst einen Reisepass und vorab eine ETA (elektronische Einreiseerlaubnis, 20 £, ca. 23 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "YHA London St Pancras",
+              "text": "Großes Jugendhostel gegenüber dem Eurostar-Bahnhof.",
+              "preis": 40,
+              "suche": "YHA London St Pancras"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Ostlondon",
+              "text": "Günstiger als die Innenstadt, z. B. in Hackney.",
+              "preis": 90,
+              "suche": "Room Hackney London"
+            }
+          ],
+          "foto": "London skyline with the River Thames and St. Paul's Cathedral - geograph.org.uk - 7761231.jpg",
+          "credit": "Paul Bryan, CC BY-SA 2.0",
+          "std": 10,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "London Calling",
+            "von": "The Clash",
+            "text": "Punk-Klassiker von 1979, aufgenommen in London."
+          },
+          "tipps": [
+            {
+              "titel": "Tate Modern",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst in einem alten Kraftwerk an der Themse. Die Sammlung ist kostenlos.",
+              "adresse": "Bankside, London SE1 9TG",
+              "halt": "📍 Über die Millennium Bridge ab St Paul's",
+              "foto": "Tate Modern, Londres, Inglaterra, 2014-08-11, DD 124.JPG",
+              "credit": "Diego Delso, CC BY-SA 4.0",
+              "suche": "Tate Modern",
+              "lat": 51.50743,
+              "lon": -0.09934
+            },
+            {
+              "titel": "British Museum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--lila",
+              "text": "Weltgeschichte in einem Haus, vom Stein von Rosette bis zu Mumien. Eintritt frei.",
+              "adresse": "Great Russell Street, London WC1B 3DG",
+              "halt": "U-Bahn bis Tottenham Court Road",
+              "foto": "British Museum Great Court, London, UK - Diliff.jpg",
+              "credit": "Diliff, CC BY-SA 3.0",
+              "suche": "British Museum",
+              "lat": 51.51931,
+              "lon": -0.12671
+            },
+            {
+              "titel": "Bowie-Wandbild in Brixton",
+              "typ": "Musik",
+              "icon": "⚡",
+              "farbe": "--zweit",
+              "text": "David Bowie wurde in Brixton geboren. Gegenüber der U-Bahn hängt ein großes Wandbild, Fans legen Blumen ab.",
+              "adresse": "Tunstall Road, London SW9",
+              "halt": "U-Bahn bis Brixton",
+              "foto": null,
+              "credit": "",
+              "suche": "David Bowie mural Brixton",
+              "lat": 51.46262,
+              "lon": -0.11567
+            },
+            {
+              "titel": "Rough Trade East",
+              "typ": "Plattenladen",
+              "icon": "💿",
+              "farbe": "--sonne-dunkel",
+              "text": "Legendärer Plattenladen nahe der Brick Lane, oft mit kostenlosen Mini-Konzerten.",
+              "adresse": "Dray Walk, Old Truman Brewery, London E1 6QL",
+              "halt": "U-Bahn bis Aldgate East",
+              "foto": null,
+              "credit": "",
+              "suche": "Rough Trade East",
+              "lat": 51.5212,
+              "lon": -0.07242
+            },
+            {
+              "titel": "Parliament Hill",
+              "typ": "Ausblick & Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Hügel im wilden Park Hampstead Heath, oben liegt die ganze Skyline vor dir.",
+              "adresse": "Hampstead Heath, London NW5",
+              "halt": "Bahn bis Gospel Oak",
+              "foto": "View from Parliament Hill - geograph.org.uk - 7109257.jpg",
+              "credit": "Lauren, CC BY-SA 2.0",
+              "suche": "Parliament Hill Hampstead Heath",
+              "lat": 51.5586,
+              "lon": -0.16156
+            },
+            {
+              "titel": "The Black Heart",
+              "typ": "Bar & vegan essen",
+              "icon": "🖤",
+              "farbe": "--lila",
+              "text": "Rockbar in Camden mit Konzerten, die Küche kocht vegan.",
+              "adresse": "2–3 Greenland Place, London NW1 0AP",
+              "halt": "U-Bahn bis Camden Town",
+              "foto": null,
+              "credit": "",
+              "suche": "The Black Heart Camden",
+              "lat": 51.53892,
+              "lon": -0.14187
+            }
+          ]
+        },
+        {
+          "id": "manchester",
+          "name": "Manchester",
+          "art": "Musik & Industrie",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 53.4808,
+          "lon": -2.2426,
+          "einstieg": "Die Stadt von Joy Division, The Smiths und Oasis: rote Backsteinfabriken, Indie-Läden im Northern Quarter, kostenlose Museen und das Wandergebiet Peak District vor der Tür.",
+          "anreise": "Ab London Euston mit dem Schnellzug, ca. 2 Std., im Pass ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "YHA Manchester",
+              "text": "Jugendhostel am Kanal in Castlefield.",
+              "preis": 30,
+              "suche": "YHA Manchester Castlefield"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Northern Quarter",
+              "text": "Mitten im Szeneviertel, laut, aber gut gelegen.",
+              "preis": 65,
+              "suche": "Room Northern Quarter Manchester"
+            }
+          ],
+          "foto": "Manchester Northern Quarter, Oak Street - geograph.org.uk - 4697374.jpg",
+          "credit": "David Dixon, CC BY-SA 2.0",
+          "std": 12.5,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Love Will Tear Us Apart",
+            "von": "Joy Division",
+            "text": "Die Band kam aus Salford und Macclesfield, gleich bei Manchester."
+          },
+          "tipps": [
+            {
+              "titel": "Salford Lads Club",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Vor diesem Clubhaus entstand das Bandfoto im Album „The Queen Is Dead“ von The Smiths. Innen ein Raum voller Fan-Zettel, meist samstags offen.",
+              "adresse": "St Ignatius Walk, Salford M5 3RX",
+              "halt": "📍 Bus nach Salford, dann zu Fuß",
+              "foto": "Salford Lads' Club, Manchester in April 2023 01.jpg",
+              "credit": "Ridiculopathy, CC0",
+              "suche": "Salford Lads Club",
+              "lat": 53.47678,
+              "lon": -2.27431
+            },
+            {
+              "titel": "Manchester Art Gallery",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunst von den Präraffaeliten bis heute, Eintritt frei.",
+              "adresse": "Mosley Street, Manchester M2 3JL",
+              "halt": "📍 Zentrum, nahe St Peter's Square",
+              "foto": "Manchester Art Gallery - geograph.org.uk - 1748756.jpg",
+              "credit": "David Dixon, CC BY-SA 2.0",
+              "suche": "Manchester Art Gallery",
+              "lat": 53.47864,
+              "lon": -2.24142
+            },
+            {
+              "titel": "John Rylands Library",
+              "typ": "Sehenswürdigkeit",
+              "icon": "📚",
+              "farbe": "--sonne-dunkel",
+              "text": "Neugotische Bibliothek wie aus einem Märchen, Eintritt frei.",
+              "adresse": "150 Deansgate, Manchester M3 3EH",
+              "halt": "📍 Zentrum, Deansgate",
+              "foto": "Rylands Library Deansgate.jpg",
+              "credit": "Stephen Richards, CC BY-SA 2.0",
+              "suche": "John Rylands Library",
+              "lat": 53.48042,
+              "lon": -2.24914
+            },
+            {
+              "titel": "Afflecks",
+              "typ": "Läden",
+              "icon": "🛍️",
+              "farbe": "--zweit",
+              "text": "Vier Etagen Indie-Läden, Vintage, Platten und Kuriositäten im Northern Quarter.",
+              "adresse": "52 Church Street, Manchester M4 1PW",
+              "halt": "📍 Northern Quarter",
+              "foto": null,
+              "credit": "",
+              "suche": "Afflecks Manchester",
+              "lat": 53.48252,
+              "lon": -2.23623
+            },
+            {
+              "titel": "Peak District: Edale",
+              "typ": "Wanderung",
+              "icon": "🥾",
+              "farbe": "--gruen-dunkel",
+              "text": "Ca. 45 Min. mit dem Regionalzug (im Pass) ins Hügelland, dann auf das Hochmoor Kinder Scout.",
+              "adresse": "Edale, Hope Valley",
+              "halt": "Regionalzug ab Manchester Piccadilly bis Edale",
+              "foto": "From Upper Booth, Edale, looking up Crowden Clough towards Kinder Scout - geograph.org.uk - 3069041.jpg",
+              "credit": "Chris Morgan, CC BY-SA 2.0",
+              "suche": "Edale Kinder Scout",
+              "lat": 53.37032,
+              "lon": -1.8165
+            },
+            {
+              "titel": "Purezza",
+              "typ": "Vegan essen",
+              "icon": "🍕",
+              "farbe": "--zweit",
+              "text": "Komplett vegane Sauerteig-Pizzeria im Northern Quarter.",
+              "adresse": "75–77 High Street, Manchester M4 1FS",
+              "halt": "📍 Northern Quarter",
+              "foto": null,
+              "credit": "",
+              "suche": "Purezza Manchester",
+              "lat": 53.48445,
+              "lon": -2.23762
+            }
+          ]
+        }
+      ],
+      "sprache": "en"
     }
   },
   "reisearten": [
