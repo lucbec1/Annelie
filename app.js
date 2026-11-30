@@ -798,7 +798,7 @@ $('kasse').addEventListener('click', kasseDetails);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden) dialogZu(); });
 
 /* ---------- Start ---------- */
-Promise.all([fetch('daten/reise.json').then(r => r.json()), fetch('daten/laender.geojson').then(r => r.json())])
+Promise.all([fetch('daten/reise.json?v=' + Date.now()).then(r => r.json()), fetch('daten/laender.geojson').then(r => r.json())])
   .then(([daten, geo]) => {
     D = daten; GEO = geo;
     laden();
