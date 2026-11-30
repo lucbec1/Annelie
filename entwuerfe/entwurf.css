@@ -202,7 +202,7 @@ body{background:var(--grund);color:var(--text);font-family:var(--fliess)}
 .tipp-ersatz{flex:none;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:28px}
 .tipp-text{flex:1}
 .tipp-kopf{display:flex;align-items:center;gap:8px}
-.tipp-kopf .tipp-nr{width:24px;height:24px;font-size:13px}
+.tipp-kopf .tipp-nr{width:26px;height:26px;font-size:14px;line-height:1}
 .linie{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:13px;font-weight:600;color:var(--text)}
 .linie i{font-style:normal;display:inline-block;border-radius:6px;padding:1px 7px;color:#fff;font-weight:800;font-size:12px}
 .linie i.tram{background:#d9232e}.linie i.metro-a{background:#1a9e4a}.linie i.metro-b{background:#f5b800;color:#14142b}.linie i.metro-c{background:#d9232e}
