@@ -529,7 +529,7 @@ async function zeigeZiele(lid) {
   ziele.forEach(({ z, w, war }) => {
     const el = document.createElement('button');
     el.className = 'pin' + (war ? ' besucht' : ''); el.type = 'button'; el.setAttribute('aria-label', z.name);
-    el.innerHTML = `<span class="pin-punkt" style="background:var(${z.farbe})">${z.icon}</span><span class="pin-name">${esc(z.name)}${z === vonHier ? '' : `<small>${w.zeit.replace('ca. ', '')}</small>`}</span>`;
+    el.innerHTML = `<span class="pin-punkt" style="background:var(${z.farbe})"></span><span class="pin-name">${esc(z.name)}${z === vonHier ? '' : `<small>${w.zeit.replace('ca. ', '')}</small>`}</span>`;
     if (!war) el.onclick = () => zeigeFuehrer(lid, z.id);
     marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
   });

@@ -217,7 +217,7 @@ h1,h2,h3{text-wrap:balance}
 
 /* Pins auf der Karte */
 .pin{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer}
-.pin-punkt{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--schatten);border:3px solid #fff;font-size:20px}
+.pin-punkt{width:18px;height:18px;border-radius:50%;box-shadow:var(--schatten);border:3px solid #fff}
 .pin-name{background:var(--flaeche);color:var(--text);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;box-shadow:var(--schatten);white-space:nowrap}
 .pin-name small{font-weight:600;color:var(--leise);margin-left:4px}
 .pin.besucht .pin-punkt{opacity:.55}
