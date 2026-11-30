@@ -4567,5 +4567,40 @@
         ]
       ]
     }
-  ]
+  ],
+  "post": {
+    "playlist": "",
+    "nachrichten": [
+      {
+        "id": "ticket",
+        "moment": "ticket",
+        "text": "Hey Annelie, viel Spaß beim Reisen! Ich bin gespannt, wohin es dich verschlagen wird! Hab dich lieb :)"
+      },
+      {
+        "id": "erster-halt",
+        "moment": "erster-halt",
+        "text": ""
+      },
+      {
+        "id": "erstes-land",
+        "moment": "erstes-land",
+        "text": ""
+      },
+      {
+        "id": "dritter-halt",
+        "moment": "dritter-halt",
+        "text": ""
+      },
+      {
+        "id": "kasse-leer",
+        "moment": "kasse-leer",
+        "text": ""
+      },
+      {
+        "id": "ende",
+        "moment": "ende",
+        "text": ""
+      }
+    ]
+  }
 }

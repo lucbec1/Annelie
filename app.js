@@ -41,7 +41,7 @@ const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRa
 
 /* ---------- Zustand ---------- */
 let D, GEO; // Inhalte, Ländergrenzen
-const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [] });
+const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [], post: [], anim: {} });
 let st = LEER();
 function laden() {
   try {
@@ -52,6 +52,9 @@ function laden() {
   st.halte = st.halte.filter(x => land(x.land) && land(x.land).ziele.some(z => z.id === x.ziel));
   st.halte.forEach((x, i) => { if (!x.nr) x.nr = i + 1; }); // ältere Speicherstände: Reihenfolge des Hinzufügens
   delete st.routeOk;
+  // ältere Speicherstände: schon geplante Halte lösen keine Animation mehr aus
+  if (st.halte.length && !st.anim.erster) st.anim = { erster: true, laender: [...new Set(st.halte.map(x => x.land))] };
+  if (st.ticket) postMerken('ticket', true);
 }
 const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch (e) {} };
 
@@ -167,7 +170,7 @@ function tween(dauer, fn) {
   });
 }
 function dialog(html) { $('dialog-inhalt').innerHTML = html; $('dialog').hidden = false; const k = $('dialog-inhalt').querySelector('button'); if (k) k.focus(); }
-const dialogZu = () => { $('dialog').hidden = true; };
+const dialogZu = () => { $('dialog').hidden = true; setTimeout(postWeiter, 400); };
 
 /* =========================================================
    Vollbild-Seiten
@@ -272,7 +275,7 @@ seite.addEventListener('click', e => {
   if (b.dataset.wochen) { st.wochen = +b.dataset.wochen || 0; speichern(); return passTippZeigen(); }
   switch (b.dataset.tun) {
     case 'ticket-weiter':
-      st.ticket = true; speichern();
+      st.ticket = true; postMerken('ticket', true); speichern();
       return seite.dataset.ausMenue ? zurKarte() : (st.wie ? (st.plan ? zurKarte() : wannZeigen()) : wieZeigen());
     case 'wie-weiter': st.wie = true; speichern(); return st.plan ? zurKarte() : wannZeigen();
     case 'plan-aendern': return wannZeigen();
@@ -289,6 +292,7 @@ function start() {
 function zurKarte() {
   seiteZu();
   kasseZeigen();
+  setTimeout(() => { datumsPost(); postWeiter(); }, 1500);
   if (st.beendet) return zeigeEnde(false);
   if (st.halte.length) return zeigeHalt();
   return zeigeLaender();
@@ -629,7 +633,8 @@ async function zeigeArt(art) {
   });
   if (liste.length) blickAuf([...liste.map(x => [x.z.lon, x.z.lat]), hierLngLat()], 7.5);
 }
-const youtube = m => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(m.von + ' ' + m.song);
+// Spotify: feste Song-Adresse, wenn hinterlegt („spotify“ = Track-ID), sonst Suche in der Spotify-App
+const spotify = m => m.spotify ? 'https://open.spotify.com/track/' + m.spotify : 'https://open.spotify.com/search/' + encodeURIComponent(m.song + ' ' + m.von);
 
 async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
   ansicht = 'fuehrer'; aktLand = lid; aktZiel = zid;
@@ -644,8 +649,8 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
     <p class="unter">${unterwegs}</p>
     <p class="einstieg">${esc(z.einstieg)}</p>
     ${z.anreise ? `<div class="anreise"><b>So kommst du hin</b>${esc(z.anreise)}</div>` : ''}
-    ${z.musik ? `<a class="musik" href="${youtube(z.musik)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
-      <span class="musik-text"><b>Dein Soundtrack</b><span><strong>${esc(z.musik.song)}</strong> · ${esc(z.musik.von)}</span><small>${esc(z.musik.text)}</small></span><span class="musik-los" aria-label="Anhören">▶</span></a>` : ''}
+    ${z.musik ? `<a class="musik" href="${spotify(z.musik)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
+      <span class="musik-text"><b>Dein Soundtrack</b><span><strong>${esc(z.musik.song)}</strong> · ${esc(z.musik.von)}</span><small>${esc(z.musik.text)}</small></span><span class="musik-los" aria-label="In Spotify anhören">▶</span></a>` : ''}
     <div class="tipps">${z.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
         ${t.foto ? `<img class="tipp-bild hat-gross" src="${foto(t.foto, 160)}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
         <span class="tipp-text">
@@ -739,7 +744,8 @@ async function losfahren() {
   await fahren(von, [z.lon, z.lat], neu);
   karteAktualisieren();
   kasseZeigen();
-  zeigeHalt();
+  await zeigeHalt();
+  momenteNachHalt(neu);
 }
 
 /* Routen-Logik: alle Halte werden zur kürzesten Rundreise ab Leipzig und zurück sortiert */
@@ -860,7 +866,9 @@ sheet.addEventListener('click', e => {
     case 'schlafen-aendern': return zeigeSchlafen(true);
     case 'schlafen-speichern': {
       const x = letzter(); x.schlaf = entwurf.schlaf; x.naechte = entwurf.schlaf === 'durch' ? 0 : entwurf.naechte;
-      speichern(); kasseZeigen(); return zeigeHalt();
+      speichern(); kasseZeigen(); zeigeHalt();
+      if (rechnen().rest < 50) post('kasse-leer');
+      return;
     }
     case 'reisefuehrer': return zeigeFuehrer(letzter().land, letzter().ziel, true);
     case 'noch-hier': return zeigeZiele(letzter().land);
@@ -868,7 +876,12 @@ sheet.addEventListener('click', e => {
     case 'rueckgaengig':
       st.halte = besteRoute(st.halte.filter(x => x !== letzter())); st.hinweis = null; speichern(); kasseZeigen();
       return st.halte.length ? zeigeHalt() : zeigeLaender();
-    case 'beenden': st.beendet = true; speichern(); return zeigeEnde(true);
+    case 'beenden':
+      st.beendet = true; speichern();
+      return zeigeEnde(true).then(async () => {
+        if (!st.anim.pfiff) { st.anim.pfiff = true; speichern(); pfeifen(); await warte(1800); }
+        post('ende');
+      });
     case 'weiterplanen': st.beendet = false; speichern(); karteAktualisieren(); return zeigeHalt();
     case 'neu': return neuFragen();
     case 'wuerfeln': return ueberrasch(b.dataset.ids.split(','));
@@ -889,6 +902,8 @@ function menueZeigen() {
       ${gleis(3, 'm-plan', 'Wann und wie lange', 'Reisezeit ändern')}
       ${st.halte.length ? gleis(4, 'm-reise', 'Meine Reise', 'Alle Halte im Überblick') : ''}
       ${gleis(5, 'packliste', 'Packliste', packStand())}
+      ${gleis(6, 'postfach', 'Post von Luca', postStand())}
+      ${gleis(7, 'soundtrack', 'Dein Soundtrack', st.halte.length ? 'Songs zu deinen Halten' : 'Musik für unterwegs')}
     </div>
     ${st.halte.length ? '<button class="neu-link" data-tun="neu">Ganz neu planen</button>' : ''}
     <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
@@ -924,6 +939,8 @@ $('dialog').addEventListener('click', e => {
   switch (b.dataset.tun) {
     case 'zu': return dialogZu();
     case 'packliste': return packlisteZeigen();
+    case 'postfach': return postfachZeigen();
+    case 'soundtrack': return soundtrackZeigen();
     case 'm-ticket': dialogZu(); return ticketZeigen(true);
     case 'm-wie': dialogZu(); return wieZeigen(true);
     case 'm-plan': dialogZu(); return wannZeigen(true);
@@ -942,11 +959,169 @@ $('menue-knopf').addEventListener('click', menueZeigen);
 $('kasse').addEventListener('click', kasseDetails);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden) dialogZu(); });
 
+
+/* =========================================================
+   Post von Luca (B32; Grundlage für Nachrichten B13, Fotos B29, Überraschungen B33)
+   Inhalte: daten/reise.json → post.nachrichten [{ id, moment?, ab?, text, foto?, unterschrift? }]
+   moment: ticket · erster-halt · erstes-land · dritter-halt · kasse-leer · ende
+   ab: "JJJJ-MM-TT" – erscheint erst ab diesem Tag (ohne moment: beim nächsten Öffnen)
+   ========================================================= */
+const heute = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const postAlle = () => ((D.post && D.post.nachrichten) || []).filter(n => n.text || n.foto);
+const postNachricht = id => postAlle().find(n => n.id === id);
+const erhalten = id => st.post.some(p => p.id === id);
+const ungelesen = () => st.post.filter(p => !p.gelesen && postNachricht(p.id)).length;
+function postMerken(id, gelesen) {
+  if (erhalten(id) || !postNachricht(id)) return false;
+  st.post.push({ id, am: heute(), gelesen: !!gelesen }); speichern(); postZaehler();
+  return true;
+}
+function postStand() {
+  const n = ungelesen(), alle = st.post.filter(p => postNachricht(p.id)).length;
+  return n ? `${n} ${n === 1 ? 'neue Nachricht' : 'neue Nachrichten'}` : `${alle} ${alle === 1 ? 'Nachricht' : 'Nachrichten'}`;
+}
+function postZaehler() {
+  const el = $('post-zahl'); if (!el || !D) return;
+  const n = ungelesen(); el.textContent = n; el.hidden = !n;
+}
+const postSchlange = [];
+let postOffen = false;
+function post(moment) {
+  postAlle().filter(n => n.moment === moment && (!n.ab || n.ab <= heute()))
+    .forEach(n => { if (postMerken(n.id)) postSchlange.push(n.id); });
+  postWeiter();
+}
+function datumsPost() {
+  postAlle().filter(n => n.ab && !n.moment && n.ab <= heute())
+    .forEach(n => { if (postMerken(n.id)) postSchlange.push(n.id); });
+}
+let figurHtml = '';
+const figur = () => figurHtml || (figurHtml = $('ticket-vorlage').content.querySelector('.schaffner').outerHTML
+  .replace('id="gesicht"', 'id="gesicht-post"').replace('url(#gesicht)', 'url(#gesicht-post)'));
+// Zugbegleiter Luca bringt die Nachricht – immer nur eine auf einmal
+function postWeiter() {
+  if (postOffen || !postSchlange.length || !seite.hidden || !$('dialog').hidden || faehrt) return;
+  const n = postNachricht(postSchlange.shift());
+  if (!n) return postWeiter();
+  postOffen = true;
+  const el = $('post-blase');
+  el.innerHTML = `<button type="button" class="post-karte" aria-label="Nachricht von Luca schließen">
+    <span class="post-figur" aria-hidden="true">${figur()}</span>
+    <span class="post-sprech"><small>Post von Luca</small>${n.foto ? `<img src="bilder/${esc(n.foto)}" alt="${esc(n.unterschrift || 'Foto von Luca')}">` : ''}${esc(n.text || n.unterschrift || '')}<em>Antippen zum Schließen</em></span>
+  </button>`;
+  el.hidden = false;
+  requestAnimationFrame(() => el.classList.add('da'));
+  el.querySelector('button').addEventListener('click', () => {
+    const p = st.post.find(x => x.id === n.id); if (p) { p.gelesen = true; speichern(); postZaehler(); }
+    el.classList.remove('da');
+    setTimeout(() => { el.hidden = true; el.innerHTML = ''; postOffen = false; postWeiter(); }, ruhig ? 0 : 300);
+  }, { once: true });
+}
+const datumText = iso => new Date(iso + 'T12:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
+function postfachZeigen() {
+  const liste = st.post.filter(p => postNachricht(p.id)).slice().reverse();
+  const nochMehr = postAlle().some(n => !erhalten(n.id));
+  dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Post von Luca</h2><span>Gleis 6</span></div>
+    <div class="briefe">${liste.map(p => {
+      const n = postNachricht(p.id);
+      return `<article class="brief${p.gelesen ? '' : ' neu'}">
+        <header><img src="bilder/luca-kopf.jpg" alt=""><b>Luca</b><time>${datumText(p.am)}</time>${p.gelesen ? '' : '<span class="neu-marke">Neu</span>'}</header>
+        ${n.foto ? `<figure><img src="bilder/${esc(n.foto)}" alt="" loading="lazy">${n.unterschrift ? `<figcaption>${esc(n.unterschrift)}</figcaption>` : ''}</figure>` : ''}
+        ${n.text ? `<p>${esc(n.text)}</p>` : ''}
+      </article>`;
+    }).join('')}</div>
+    ${nochMehr ? '<p class="post-noch">Unterwegs kommt noch mehr Post. 📮</p>' : ''}
+    <button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+  st.post.forEach(p => { p.gelesen = true; }); speichern(); postZaehler();
+}
+function soundtrackZeigen() {
+  const songs = st.halte.map(x => ({ z: ziel(x), m: ziel(x).musik })).filter(s => s.m);
+  const pl = D.post && D.post.playlist;
+  dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Dein Soundtrack</h2><span>Gleis 7</span></div>
+    ${pl ? `<a class="musik playlist" href="${esc(pl)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
+      <span class="musik-text"><b>Playlist von Luca</b><strong>Annelies Reise</strong><small>Alle Songs der Reise in Spotify</small></span><span class="musik-los" aria-hidden="true">▶</span></a>` : ''}
+    ${songs.length ? `<p class="unter-dunkel">Zu deinen Halten:</p><div class="song-liste">${songs.map(s =>
+      `<a href="${spotify(s.m)}" target="_blank" rel="noopener"><span><b>${esc(s.m.song)}</b><small>${esc(s.m.von)} · ${esc(s.z.name)}</small></span><span class="song-los" aria-label="In Spotify anhören">▶</span></a>`).join('')}</div>`
+    : '<p class="unter-dunkel">Zu jedem Halt gibt es einen Song. Plane deinen ersten Halt, dann sammelt sich hier dein Soundtrack.</p>'}
+    <button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+}
+
+/* =========================================================
+   Kleine Animationen (B31): nie länger als 2 Sekunden, jede nur einmal
+   ========================================================= */
+const GRUSS = { CZ: 'Ahoj', PL: 'Cześć', AT: 'Servus', DK: 'Hej', NL: 'Hoi', BE: 'Bonjour', LU: 'Moien', FR: 'Bonjour', CH: 'Grüezi' };
+const flaggenFarben = id => [...new Set((FLAGGEN[id] || '').match(/#[0-9a-f]{3,6}/gi) || [])];
+function konfetti(farben) {
+  if (ruhig) return;
+  const fx = farben && farben.length ? farben.concat([css('--sonne'), css('--zweit')]) : [css('--sonne'), css('--zweit'), css('--akzent'), css('--lila')];
+  const c = document.createElement('canvas'); c.className = 'konfetti';
+  const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  c.width = W * dpr; c.height = H * dpr; document.body.appendChild(c);
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const teile = Array.from({ length: 110 }, () => ({
+    x: W / 2 + (Math.random() - .5) * 60, y: H * .42, vx: (Math.random() - .5) * 13, vy: -6 - Math.random() * 11,
+    w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+    f: fx[Math.floor(Math.random() * fx.length)]
+  }));
+  const t0 = performance.now();
+  const malen = jetzt => {
+    const t = (jetzt - t0) / 1800;
+    g.clearRect(0, 0, W, H); g.globalAlpha = t < .7 ? 1 : Math.max(0, 1 - (t - .7) / .3);
+    teile.forEach(p => {
+      p.vy += .38; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.f;
+      g.strokeStyle = 'rgba(20,20,43,.18)'; g.lineWidth = .8;
+      g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+    });
+    t < 1 ? requestAnimationFrame(malen) : c.remove();
+  };
+  requestAnimationFrame(malen);
+}
+function flaggenGruss(lid) {
+  const el = document.createElement('div'); el.className = 'gruss'; el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="gruss-flagge">${flaggeSvg(lid)}</span><b>${esc(GRUSS[lid] || 'Hallo')}, ${esc(land(lid).name)}!</b>`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), ruhig ? 1600 : 2000);
+}
+let klang;
+function pfeifen() {
+  if (lokEl && !ruhig) {
+    const d = document.createElement('div'); d.className = 'dampf';
+    d.innerHTML = '<i></i><i></i><i></i><b>Tuuut!</b>';
+    lokEl.appendChild(d); setTimeout(() => d.remove(), 2000);
+  }
+  try { // kurzer Lok-Pfiff, im Browser erzeugt (keine Audiodatei)
+    klang = klang || new (window.AudioContext || window.webkitAudioContext)();
+    const t = klang.currentTime, laut = klang.createGain();
+    laut.gain.setValueAtTime(0, t); laut.gain.linearRampToValueAtTime(.07, t + .06);
+    laut.gain.setValueAtTime(.07, t + .32); laut.gain.linearRampToValueAtTime(0, t + .38);
+    laut.gain.linearRampToValueAtTime(.07, t + .46); laut.gain.setValueAtTime(.07, t + 1.05); laut.gain.linearRampToValueAtTime(0, t + 1.3);
+    laut.connect(klang.destination);
+    [587, 740, 880].forEach(f => { const o = klang.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(laut); o.start(t); o.stop(t + 1.35); });
+  } catch (e) {}
+}
+async function momenteNachHalt(neu) {
+  const erster = !st.anim.erster, laender = st.anim.laender || [];
+  const neuesLand = !laender.includes(neu.land);
+  if (erster || neuesLand) {
+    st.anim = Object.assign({}, st.anim, { erster: true, laender: laender.concat(neuesLand ? [neu.land] : []) });
+    speichern();
+    if (erster) konfetti(flaggenFarben(neu.land));
+    flaggenGruss(neu.land);
+    await warte(2100);
+  }
+  post('erster-halt');
+  post('erstes-land');
+  if (st.halte.length >= 3) post('dritter-halt');
+  if (rechnen().rest < 50) post('kasse-leer');
+}
+
 /* ---------- Start ---------- */
 Promise.all([fetch('daten/reise.json?v=' + Date.now()).then(r => r.json()), fetch('daten/laender.geojson').then(r => r.json())])
   .then(([daten, geo]) => {
     D = daten; GEO = geo;
     laden();
+    postZaehler();
     karteStarten();
     start();
   }, fehler => {
