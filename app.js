@@ -1,4 +1,4 @@
-/* Annelies Reise – Sprint 2
+/* Annelies Reise – Sprint 3
    Ablauf: Ticket → So funktioniert's → Wann? → Wie lange? → Pass-Tipp → Karte:
    Land → Ziele (Pins) → Reiseführer → Schlafen → Zug fährt → Halt → weiter.
    Inhalte: daten/reise.json. Gespeichert wird nur im Browser (kein Konto). */
@@ -487,23 +487,55 @@ function sheetSetzen(html) { sheet.innerHTML = `<div class="griff"></div>${html}
 
 function angebotLaender() {
   if (!st.halte.length) return D.startLaender;
-  const lid = letzter().land;
-  return [lid, ...land(lid).nachbarn.filter(id => id !== 'DE' && land(id))];
+  const lid = letzter().land, l = land(lid);
+  // Nachbarn direkt; grenzt das Land an Deutschland, geht es auch „über Deutschland“ in jedes Startland
+  const ids = [lid, ...l.nachbarn, ...(l.nachbarn.includes('DE') ? D.startLaender : [])];
+  return [...new Set(ids)].filter(id => id !== 'DE' && land(id));
 }
+// kürzeste Fahrzeit von hier zu einem Ziel des Landes (für die Sortierung der Länder)
+const naechstesZiel = lid => land(lid).ziele.filter(z => !besucht(lid, z.id))
+  .map(z => weg(hier(), z)).sort((a, b) => a.km - b.km)[0] || null;
+
+/* Überrasch mich: ein passendes Ziel auswürfeln (nah genug, noch nicht besucht, passt in die Kasse) */
+function wuerfeln(laenderIds, ohne) {
+  const vonHier = hier();
+  const kandidaten = laenderIds.flatMap(lid => land(lid).ziele
+    .filter(z => !besucht(lid, z.id) && z.id !== ohne)
+    .map(z => {
+      const w = weg(vonHier, z);
+      const probe = st.halte.concat([{ land: lid, ziel: z.id, schlaf: z.schlafen[0].art, naechte: 2 }]);
+      const passt = rechnen(probe).rest >= 0;
+      const gewicht = (w.std <= 6 ? 3 : w.std <= 9 ? 1 : .2) * (passt ? 3 : 1);
+      return { lid, z, gewicht };
+    }));
+  if (!kandidaten.length) return null;
+  let r = Math.random() * kandidaten.reduce((a, k) => a + k.gewicht, 0);
+  return kandidaten.find(k => (r -= k.gewicht) <= 0) || kandidaten[kandidaten.length - 1];
+}
+let wuerfelQuelle = null; // Länder, aus denen gewürfelt wurde (für „Nochmal würfeln“)
+function ueberrasch(laenderIds, ohne) {
+  const k = wuerfeln(laenderIds, ohne);
+  if (!k) return;
+  wuerfelQuelle = laenderIds;
+  zeigeFuehrer(k.lid, k.z.id, false, true);
+}
+const wuerfelKnopf = ids => `<button class="knopf knopf-wuerfel" data-tun="wuerfeln" data-ids="${ids.join(',')}">🎲 Überrasch mich</button>`;
 
 async function zeigeLaender() {
   ansicht = 'laender'; aktLand = null;
   const erstes = !st.halte.length;
   const liste = angebotLaender().filter(id => !(st.halte.length && id === letzter().land));
-  const sortiert = liste.slice().sort((a, b) => (land(b).ziele.length > 0) - (land(a).ziele.length > 0));
+  const nah = Object.fromEntries(liste.map(id => [id, naechstesZiel(id)]));
+  const sortiert = liste.slice().sort((a, b) => !!nah[b] - !!nah[a] || (nah[a] && nah[b] ? nah[a].km - nah[b].km : 0));
   sheetSetzen(`
     ${erstes ? '' : '<button class="zurueck" data-tun="halt">← zurück zum Halt</button>'}
     <h2>${erstes ? 'Wohin geht’s zuerst?' : 'Welches Land als Nächstes?'}</h2>
     <p class="unter">${erstes ? 'Dein Zug wartet in Leipzig. Tipp ein Land an, hier oder auf der Karte.' : 'Diese Länder erreichst du gut mit dem Zug.'}</p>
     <div class="laender">${sortiert.map(id => {
       const l = land(id), n = l.ziele.length;
-      return `<button class="land-karte" data-land="${id}" ${n ? '' : 'disabled'}>${flaggeSvg(id)}<b>${esc(l.name)}</b><span>${n ? n + ' Ziele' : 'kommt bald'}</span></button>`;
-    }).join('')}</div>`);
+      return `<button class="land-karte" data-land="${id}" ${nah[id] ? '' : 'disabled'}>${flaggeSvg(id)}<b>${esc(l.name)}</b><span>${nah[id] ? n + ' Ziele' + (erstes ? '' : ' · ab ' + nah[id].zeit.replace('ca. ', '')) : n ? 'alle besucht' : 'kommt bald'}</span></button>`;
+    }).join('')}</div>
+    ${sortiert.some(id => nah[id]) ? `<p class="oder">Keine Lust zu entscheiden?</p>${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
   const mitInhalt = sortiert.filter(id => land(id).ziele.length);
@@ -525,7 +557,8 @@ async function zeigeZiele(lid) {
     <div class="ziele">${ziele.map(({ z, w, war }) => `<button class="ziel" data-ziel="${z.id}" ${war ? 'disabled style="opacity:.6"' : ''}>
         ${zielBild(z)}
         <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length ? '<span class="marke">am nächsten dran</span>' : ''}</span>
-        ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>`);
+        ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>
+    ${naechstes ? wuerfelKnopf([lid]) : ''}`);
   await kartenBereit;
   laenderMarkieren([]);
   markerWeg(); karteAktualisieren();
@@ -536,16 +569,27 @@ async function zeigeZiele(lid) {
     if (!war) el.onclick = () => zeigeFuehrer(lid, z.id);
     marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
   });
+  // Ziele der Nachbarländer blass dazu, damit man vorausplanen kann
+  l.nachbarn.filter(id => land(id) && id !== 'DE').forEach(nid => land(nid).ziele.forEach(z => {
+    if (besucht(nid, z.id)) return;
+    const el = document.createElement('button');
+    el.className = 'pin blass'; el.type = 'button'; el.setAttribute('aria-label', z.name + ', ' + land(nid).name);
+    el.innerHTML = `<span class="pin-punkt"></span><span class="pin-name">${esc(z.name)}</span>`;
+    el.onclick = () => zeigeFuehrer(nid, z.id);
+    marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
+  }));
   blickAuf([...boxPunkte(lid), ...l.ziele.map(z => [z.lon, z.lat]), hierLngLat()], 7.5);
 }
 
-async function zeigeFuehrer(lid, zid, nurAnsehen) {
+async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
   ansicht = 'fuehrer'; aktLand = lid; aktZiel = zid;
+  if (!gewuerfelt) wuerfelQuelle = null;
   const z = zielVon(lid, zid), w = weg(hier(), z);
   const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
   sheetSetzen(`
     <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : 'Alle Ziele in ' + esc(land(lid).name)}</button>
     ${z.foto ? `<figure class="ziel-titelbild"><img src="${foto(z.foto, 800)}" alt="${esc(z.name)}"><figcaption>Foto: ${esc(z.credit)}, Wikimedia Commons</figcaption></figure>` : ''}
+    ${gewuerfelt ? `<p class="gewuerfelt">🎲 Wie wär’s mit ${esc(land(lid).name)}?</p>` : ''}
     <h2>${esc(z.name)}</h2>
     <p class="unter">${unterwegs}</p>
     <p class="einstieg">${esc(z.einstieg)}</p>
@@ -559,7 +603,8 @@ async function zeigeFuehrer(lid, zid, nurAnsehen) {
         <span class="tipp-mehr">${t.foto ? `<img src="${foto(t.foto, 640)}" alt="${esc(t.titel)}" loading="lazy"><small>Foto: ${esc(t.credit)}, Wikimedia Commons</small>` : ''}
           <a href="${mapsLink(t.suche || t.titel + ' ' + z.name)}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></span>
       </div>`).join('')}</div>
-    ${nurAnsehen ? '' : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button></div>`}`);
+    ${nurAnsehen ? '' : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button>
+      ${wuerfelQuelle ? `<button class="knopf knopf-wuerfel" data-tun="nochmal">🎲 Nochmal würfeln</button>` : ''}</div>`}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
   const mitOrt = z.tipps.map((t, i) => ({ t, i })).filter(x => x.t.lat);
@@ -759,6 +804,8 @@ sheet.addEventListener('click', e => {
     case 'beenden': st.beendet = true; speichern(); return zeigeEnde(true);
     case 'weiterplanen': st.beendet = false; speichern(); karteAktualisieren(); return zeigeHalt();
     case 'neu': return neuFragen();
+    case 'wuerfeln': return ueberrasch(b.dataset.ids.split(','));
+    case 'nochmal': return ueberrasch(wuerfelQuelle, aktZiel);
   }
 });
 sheet.addEventListener('keydown', e => {
