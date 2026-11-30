@@ -3,46 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4ead2">
+<meta name="theme-color" content="#e3051b">
 <title>Annelies Reise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="app">
-  <div id="karte-wrap">
-    <svg id="karte" role="img" aria-label="Europakarte mit deinem Zug"></svg>
-    <button id="kasse" class="kasse" type="button" aria-label="Reisekasse anzeigen">
-      <span class="kasse-label">Reisekasse</span>
-      <span class="kasse-betrag"><span id="kasse-zahl">500</span> €</span>
-      <span id="kasse-delta" class="kasse-delta"></span>
-    </button>
-    <button id="brief-btn" class="brief-btn" type="button" aria-label="Gruß von Luca nochmal lesen">✉</button>
+
+<!-- Karte mit Reisekasse und Menü -->
+<div id="karte"></div>
+<div class="oben">
+  <button id="kasse" class="kasse" type="button" aria-label="Reisekasse anzeigen">
+    <span class="kasse-icon" aria-hidden="true">💰</span>
+    <span class="kasse-text"><small>Reisekasse</small><strong><span id="kasse-zahl">500</span> €</strong></span>
+    <span id="kasse-delta" class="kasse-delta"></span>
+  </button>
+  <button id="menue-knopf" class="menue" type="button" aria-label="Menü">☰</button>
+</div>
+<section id="sheet" class="sheet" aria-live="polite"></section>
+
+<!-- Vollbild-Seiten: Ticket, So funktioniert's, Reiseplan -->
+<div id="seite" class="seite" hidden></div>
+
+<!-- Geschenk-Ticket -->
+<template id="ticket-vorlage">
+  <article class="ticket" aria-label="Dein Geschenk-Ticket">
+    <header class="ticket-kopf">
+      <span class="ticket-marke"><span class="lb-zeichen" aria-hidden="true">LB</span>Lucas Bummelzug</span>
+      <span class="ticket-art">Geschenk-Ticket<br>24.12.2026</span>
+    </header>
+    <div class="ticket-koerper">
+      <div class="ticket-reise">
+        <img class="ticket-foto" src="bilder/start.jpg" alt="Luca und Annelie">
+        <div class="ticket-strecke"><b>Leipzig Hbf → Europa</b>Rückfahrt: wann du willst</div>
+      </div>
+      <dl class="ticket-zeilen">
+        <dt>Reisende</dt><dd>Annelie</dd>
+        <dt>Klasse</dt><dd>2. Klasse, Interrail</dd>
+        <dt>Zugbindung</dt><dd>aufgehoben ✓</dd>
+        <dt>Umstiege</dt><dd>so viele du magst</dd>
+        <dt>Prognose</dt><dd class="verspaetung">ca. +5 Min. 😉</dd>
+      </dl>
+    </div>
+    <div class="ticket-riss"><i></i></div>
+    <div class="ticket-preis">
+      <div>
+        <span class="ticket-angebot">Super Sparpreis Europa</span>
+        <s>Normalpreis: unbezahlbar</s>
+        <div class="ticket-betrag">500,00 €</div>
+      </div>
+      <svg class="ticket-code" viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#14142b" aria-hidden="true"></svg>
+    </div>
+    <p class="ticket-wofuer">für dein Interrail-Ticket und deine Schlafplätze</p>
+    <div class="ticket-gruss">
+      <svg class="schaffner" viewBox="0 0 120 150" role="img" aria-label="Luca als Zugbegleiter">
+        <defs><clipPath id="gesicht"><ellipse cx="60" cy="71" rx="26" ry="30"/></clipPath></defs>
+        <g stroke="#14142b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M6 150 V126 Q6 108 30 103 L50 98 H70 L90 103 Q114 108 114 126 V150 Z" fill="#1f2a5a"/>
+          <path d="M50 98 L60 116 L70 98" fill="#fff"/>
+          <path d="M58 104 H62 L64 124 L60 131 L56 124 Z" fill="#e3051b" stroke-width="2"/>
+          <path d="M16 112 H32 M88 112 H104" stroke="#e3051b" stroke-width="3.5"/>
+          <circle cx="47" cy="130" r="2.4" fill="#ffd34d" stroke-width="1.2"/><circle cx="47" cy="143" r="2.4" fill="#ffd34d" stroke-width="1.2"/>
+        </g>
+        <image href="bilder/luca-kopf.jpg" x="28" y="31" width="64" height="73" clip-path="url(#gesicht)" preserveAspectRatio="xMidYMid slice"/>
+        <ellipse cx="60" cy="71" rx="26" ry="30" fill="none" stroke="#14142b" stroke-width="2.5"/>
+        <g stroke="#14142b" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M31 44 Q31 16 60 15 Q89 16 89 44 Z" fill="#1f2a5a"/>
+          <rect x="32" y="35" width="56" height="8" fill="#e3051b"/>
+          <path d="M26 45 Q60 39 94 45 Q92 50 60 49 Q28 50 26 45 Z" fill="#14142b"/>
+          <circle cx="60" cy="25" r="5" fill="#ffd34d" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <p><small>Hinweis vom Zugbegleiter Luca</small>Hey Annelie, viel Spaß beim Reisen! Ich bin gespannt, wohin es dich verschlagen wird! Hab dich lieb :)</p>
+    </div>
+    <div class="ticket-fuss">
+      <button class="knopf knopf-rot" type="button" data-tun="ticket-weiter">Reise planen</button>
+    </div>
+  </article>
+</template>
+
+<!-- Menü und Rückfragen -->
+<div id="dialog" class="dialog" hidden>
+  <div class="dialog-karte" role="dialog" aria-modal="true" aria-labelledby="dialog-titel">
+    <div id="dialog-inhalt"></div>
   </div>
-  <section id="sheet" class="sheet" aria-live="polite"></section>
 </div>
 
-<div id="geschenk" class="geschenk" hidden>
-  <div class="sticker-feld" id="sticker" aria-hidden="true"></div>
-  <div class="ticket">
-    <p class="vorzeile">Frohe Weihnachten, Annelie</p>
-    <div class="stempel"><img src="bilder/annelie.jpg" alt="" width="120" height="120"></div>
-    <p class="summe">500 €</p>
-    <p class="wofuer">für deine Zugreise durch Europa</p>
-    <p class="gruss">Hey Annelie, viel Spaß beim Reisen! Ich bin gespannt, wohin es dich verschlagen wird! Hab dich lieb :)<span class="unterschrift">Luca</span></p>
-    <button id="los" class="btn btn-haupt" type="button">Los geht’s</button>
-  </div>
-</div>
-
-<div id="overlay" class="overlay" hidden>
-  <div class="overlay-karte" role="dialog" aria-modal="true" aria-labelledby="overlay-titel">
-    <div id="overlay-inhalt"></div>
-    <button id="overlay-zu" class="btn btn-zweit" type="button">Schließen</button>
-  </div>
-</div>
-
+<script src="vendor/maplibre-gl.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

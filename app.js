@@ -1,17 +1,21 @@
-/* Annelies Reise – Sprint 1
-   Ablauf: Geschenk → Land wählen → Ziel wählen → Halt → weiter.
-   Inhalte: daten/reise.json, Karte: daten/karte.json. Gespeichert wird nur im Browser. */
+/* Annelies Reise – Sprint 2
+   Ablauf: Ticket → So funktioniert's → Wann? → Wie lange? → Pass-Tipp → Karte:
+   Land → Ziele (Pins) → Reiseführer → Schlafen → Zug fährt → Halt → weiter.
+   Inhalte: daten/reise.json. Gespeichert wird nur im Browser (kein Konto). */
 (() => {
 'use strict';
 
-const SPEICHER = 'annelies-reise-v1';
-const NS = 'http://www.w3.org/2000/svg';
+const SPEICHER = 'annelies-reise-v2';
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const euro = n => Math.round(n).toLocaleString('de-DE') + ' €';
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const euro = n => n.toLocaleString('de-DE') + ' €';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const mapsLink = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const foto = (f, w) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=' + w;
 
-/* ---------- Flaggen (blass im Hintergrund) ---------- */
+/* ---------- Flaggen ---------- */
 const h = (...f) => f.map((c, i) => `<rect y="${i * 20 / f.length}" width="30" height="${20 / f.length + .05}" fill="${c}"/>`).join('');
 const v = (...f) => f.map((c, i) => `<rect x="${i * 30 / f.length}" width="${30 / f.length + .05}" height="20" fill="${c}"/>`).join('');
 const kreuz = (bg, k, innen) => `<rect width="30" height="20" fill="${bg}"/><rect x="8" width="5" height="20" fill="${k}"/><rect y="7.5" width="30" height="5" fill="${k}"/>` +
@@ -30,44 +34,89 @@ const FLAGGEN = {
   ES: h('#aa151b', '#f1bf00', '#f1bf00', '#aa151b'), PT: '<rect width="12" height="20" fill="#006600"/><rect x="12" width="18" height="20" fill="#ff0000"/>',
   GR: h('#0d5eaf', '#fff', '#0d5eaf', '#fff', '#0d5eaf', '#fff', '#0d5eaf', '#fff', '#0d5eaf') + '<rect width="11" height="11.1" fill="#0d5eaf"/><rect x="4.4" width="2.2" height="11.1" fill="#fff"/><rect y="4.45" width="11" height="2.2" fill="#fff"/>'
 };
-const flaggeSvg = (id, klasse = 'wahl-flagge') => FLAGGEN[id]
-  ? `<svg class="${klasse}" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAGGEN[id]}</svg>` : '';
+const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">${FLAGGEN[id]}</svg>` : '';
 
 /* ---------- Zustand ---------- */
-let D, K; // Daten, Karte
-let st = { geschenkGesehen: false, halte: [], beendet: false, auswahlLand: null, landWahl: false };
-const laden = () => { try { const s = JSON.parse(localStorage.getItem(SPEICHER)); if (s && Array.isArray(s.halte)) st = Object.assign(st, s); } catch (e) {} };
+let D, GEO; // Inhalte, Ländergrenzen
+const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, routeOk: '' });
+let st = LEER();
+function laden() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SPEICHER));
+    if (s && s.v === 2 && Array.isArray(s.halte)) st = Object.assign(LEER(), s);
+  } catch (e) {}
+  // nur Halte behalten, die es in den Inhalten noch gibt
+  st.halte = st.halte.filter(x => land(x.land) && land(x.land).ziele.some(z => z.id === x.ziel));
+}
 const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch (e) {} };
 
 const land = id => D.laender[id];
-const ziel = halt => land(halt.land).ziele.find(z => z.id === halt.ziel);
+const zielVon = (lid, zid) => land(lid).ziele.find(z => z.id === zid);
+const ziel = x => zielVon(x.land, x.ziel);
 const letzter = () => st.halte[st.halte.length - 1];
 const besucht = (lid, zid) => st.halte.some(x => x.land === lid && x.ziel === zid);
-const offeneZiele = lid => land(lid).ziele.filter(z => !besucht(lid, z.id));
+const hier = () => st.halte.length ? ziel(letzter()) : D.start;
+const hierLngLat = () => [hier().lon, hier().lat];
+const schlafOption = x => ziel(x).schlafen.find(s => s.art === x.schlaf);
 
-/* ---------- Reisekasse ---------- */
+/* ---------- Entfernungen (Schätzung) ---------- */
+function luftKm(a, b) {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(s));
+}
+const bahnKm = (a, b) => luftKm(a, b) * 1.3; // Gleise fahren Umwege
+const bahnStd = km => km / 75 + .3;            // ca. 75 km/h im Schnitt inkl. Umstieg
+function zeitText(std) {
+  const halbe = Math.max(1, Math.round(std * 2));
+  const ganz = Math.floor(halbe / 2);
+  return 'ca. ' + (ganz ? ganz : '') + (halbe % 2 ? '½' : '') + ' Std';
+}
+const kmText = km => 'ca. ' + (Math.round(km / 10) * 10) + ' km';
+const weg = (a, b) => { const km = bahnKm(a, b); return { km, std: bahnStd(km), zeit: zeitText(bahnStd(km)), kmText: kmText(km) }; };
+
+/* ---------- Interrail-Pass und Reisekasse ---------- */
+function passFuer(reiseTage, dauerTage) {
+  const ok = D.pass.stufen.filter(p => p.art === 'flex'
+    ? reiseTage <= p.tage && dauerTage <= p.monate * 30
+    : dauerTage <= p.dauer);
+  return ok.sort((a, b) => a.preis - b.preis)[0] || null;
+}
+function reiseDaten(halte = st.halte) {
+  const naechte = halte.reduce((a, x) => a + x.naechte, 0);
+  const reiseTage = 1 + halte.filter(x => x.naechte > 0).length; // Hinfahrt + jede Weiterfahrt nach einer Nacht
+  return { naechte, reiseTage, dauer: Math.max(naechte + 1, reiseTage) };
+}
+function planPass() { // Empfehlung aus „Wie lange?“, bevor geplant ist
+  if (!st.wochen) return null;
+  const dauer = st.wochen * 7;
+  return passFuer(Math.max(3, Math.ceil(dauer / 3)), dauer);
+}
 function rechnen(halte = st.halte) {
-  const r = { budget: D.budget, pass: null, tage: 0, naechte: [], rest: D.budget, zuViel: false };
+  const r = { budget: D.budget, pass: null, posten: [], rest: D.budget, zuLang: false };
   if (!halte.length) return r;
-  r.tage = halte.length + 1; // je Halt eine Fahrt + Heimfahrt
-  const stufen = D.pass.stufen;
-  r.pass = stufen.find(s => s.tage >= r.tage) || stufen[stufen.length - 1];
-  r.zuViel = r.tage > stufen[stufen.length - 1].tage;
-  r.naechte = halte.map(x => { const z = ziel(x); const n = x.naechte || D.naechteProHalt; return { name: z.name, n, preis: z.preisNacht, summe: n * z.preisNacht }; });
-  r.rest = D.budget - r.pass.preis - r.naechte.reduce((a, b) => a + b.summe, 0);
+  const rd = reiseDaten(halte);
+  Object.assign(r, rd);
+  r.pass = passFuer(rd.reiseTage, rd.dauer);
+  if (!r.pass) { r.zuLang = true; r.pass = D.pass.stufen.reduce((a, b) => a.preis > b.preis ? a : b); }
+  r.posten = halte.filter(x => x.naechte > 0).map(x => {
+    const s = schlafOption(x);
+    return { name: ziel(x).name, text: `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} ${D.schlafArten[x.schlaf].name} × ca. ${s.preis} €`, summe: x.naechte * s.preis };
+  });
+  r.rest = D.budget - r.pass.preis - r.posten.reduce((a, b) => a + b.summe, 0);
   return r;
 }
+
 let kassenStand = null;
 function kasseZeigen() {
-  const r = rechnen();
-  const el = $('kasse-zahl');
-  $('kasse').classList.toggle('knapp', r.rest < 50);
-  if (kassenStand === null || ruhig) { el.textContent = r.rest; kassenStand = r.rest; return; }
-  const von = kassenStand, bis = r.rest, diff = bis - von;
-  kassenStand = bis;
+  const r = rechnen(), el = $('kasse-zahl');
+  $('kasse').classList.toggle('knapp', r.rest < 40);
+  if (kassenStand === null || ruhig) { el.textContent = Math.round(r.rest); kassenStand = r.rest; return; }
+  const von = kassenStand, diff = r.rest - von;
+  kassenStand = r.rest;
   if (!diff) return;
   const d = $('kasse-delta');
-  d.textContent = (diff > 0 ? '+' : '−') + Math.abs(diff) + ' €';
+  d.textContent = (diff > 0 ? '+' : '−') + Math.abs(Math.round(diff)) + ' €';
   d.classList.toggle('plus', diff > 0);
   d.classList.remove('zeigen'); void d.offsetWidth; d.classList.add('zeigen');
   tween(900, t => { el.textContent = Math.round(von + diff * t); });
@@ -76,138 +125,20 @@ function kasseDetails() {
   const r = rechnen();
   let zeilen = '';
   if (r.pass) {
-    zeilen += `<tr><td>Interrail-Pass<small>${esc(r.pass.text)} · ${r.tage} Fahrten inkl. Heimweg</small></td><td>− ${euro(r.pass.preis)}</td></tr>`;
-    r.naechte.forEach(n => { zeilen += `<tr><td>${esc(n.name)}<small>${n.n} Nächte × ca. ${n.preis} €</small></td><td>− ${euro(n.summe)}</td></tr>`; });
-  } else zeilen = '<tr><td colspan="2">Noch alles drin. Such dir deinen ersten Halt aus!</td></tr>';
-  $('overlay-inhalt').innerHTML = `<h2 id="overlay-titel">Deine Reisekasse</h2>
+    zeilen += `<tr><td>Interrail-Pass<small>${esc(r.pass.text)} · ${r.reiseTage} Reisetage, ${r.dauer} Tage unterwegs</small></td><td>− ${euro(r.pass.preis)}</td></tr>`;
+    r.posten.forEach(p => { zeilen += `<tr><td>${esc(p.name)}<small>${esc(p.text)}</small></td><td>− ${euro(p.summe)}</td></tr>`; });
+  } else {
+    const p = planPass();
+    zeilen = `<tr><td colspan="2">Noch alles drin. Such dir deinen ersten Halt aus!${p ? `<small>Dein Pass-Tipp: ${esc(p.text)} für ca. ${euro(p.preis)}</small>` : ''}</td></tr>`;
+  }
+  dialog(`<h2 id="dialog-titel">Deine Reisekasse</h2>
     <table class="rechnung"><tr><td>Startguthaben</td><td>${euro(r.budget)}</td></tr>${zeilen}
     <tr class="endsumme"><td>Übrig</td><td>${euro(r.rest)}</td></tr></table>
-    <p class="unter">Alles Schätzwerte für Zug und Schlafplatz. Gebucht ist nichts – du entscheidest unterwegs.</p>`;
-  $('overlay').hidden = false;
-  $('overlay-zu').focus();
+    <p class="klein-text">Alles Schätzwerte (${esc(D.pass.zusatz)}, ${esc(D.pass.stand)}). Essen und Platzreservierungen sind nicht drin. Gebucht ist nichts – du entscheidest unterwegs.</p>
+    <button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
 }
 
-/* ---------- Karte ---------- */
-let vb = null, ziehtGerade = false;
-const svg = $('karte');
-const proj = (lon, lat) => [K.proj.s * lon * Math.PI / 180 + K.proj.tx, K.proj.ty - K.proj.s * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
-const el = (tag, attr = {}, eltern) => { const e = document.createElementNS(NS, tag); for (const a in attr) e.setAttribute(a, attr[a]); if (eltern) eltern.appendChild(e); return e; };
-let G = {};
-
-function karteBauen() {
-  const defs = el('defs', {}, svg);
-  for (const id in FLAGGEN) {
-    const p = el('pattern', { id: 'fl-' + id, width: 1, height: 1, patternUnits: 'objectBoundingBox', patternContentUnits: 'objectBoundingBox', preserveAspectRatio: 'none' }, defs);
-    const g = el('g', { transform: 'scale(0.03333,0.05)' }, p);
-    g.innerHTML = FLAGGEN[id];
-  }
-  const clip = el('clipPath', { id: 'fenster' }, defs);
-  el('circle', { cx: 0, cy: 0, r: 15 }, clip);
-  el('rect', { x: -2000, y: -2000, width: K.w + 4000, height: K.h + 4000, fill: 'var(--meer)' }, svg);
-  G.rest = el('path', { d: K.rest, class: 'rest' }, svg);
-  G.laender = {};
-  const lg = el('g', {}, svg);
-  K.laender.forEach(l => {
-    const g = el('g', {}, lg);
-    const basis = el('path', { d: l.d, class: 'land' }, g);
-    const fl = FLAGGEN[l.id] ? el('path', { d: l.d, class: 'flagge', fill: `url(#fl-${l.id})`, 'fill-opacity': .13 }, g) : null;
-    G.laender[l.id] = { basis, fl, b: l.b };
-  });
-  G.linie = el('polyline', { fill: 'none', stroke: 'var(--tomate)', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
-  G.heim = el('polyline', { fill: 'none', stroke: 'var(--petrol)', 'stroke-linecap': 'round', opacity: .8 }, svg);
-  G.punkte = el('g', {}, svg);
-  G.zug = el('g', {}, svg);
-  zugBauen(G.zug);
-  zeichnen();
-}
-
-function zugBauen(g) {
-  // Retro-Lok mit rundem Fenster, gezeichnet in Bildschirm-Pixeln (wird mit der Karte skaliert)
-  g.innerHTML = `
-    <ellipse cx="0" cy="0" rx="30" ry="6" fill="rgba(29,42,44,.25)"/>
-    <g class="lok">
-      <rect x="-34" y="-46" width="58" height="36" rx="9" fill="var(--tomate)" stroke="var(--tinte)" stroke-width="2.5"/>
-      <rect x="20" y="-34" width="16" height="24" rx="5" fill="var(--senf)" stroke="var(--tinte)" stroke-width="2.5"/>
-      <rect x="-26" y="-58" width="9" height="13" rx="2" fill="var(--tinte)"/>
-      <rect x="-34" y="-20" width="70" height="5" fill="var(--senf)" stroke="var(--tinte)" stroke-width="2"/>
-      <circle cx="-20" cy="-6" r="6" fill="var(--tinte)"/><circle cx="2" cy="-6" r="6" fill="var(--tinte)"/><circle cx="26" cy="-6" r="5" fill="var(--tinte)"/>
-    </g>
-    <g transform="translate(-5,-32)">
-      <circle r="17" fill="var(--karte)" stroke="var(--tinte)" stroke-width="2.5"/>
-      <image href="bilder/annelie.jpg" x="-15" y="-15" width="30" height="30" clip-path="url(#fenster)" preserveAspectRatio="xMidYMid slice"/>
-    </g>`;
-}
-
-let zugPos = null, zugRichtung = 1, teilEnde = null;
-function punkteListe() {
-  const pts = [proj(D.start.lon, D.start.lat)];
-  st.halte.forEach(x => { const z = ziel(x); pts.push(proj(z.lon, z.lat)); });
-  return pts;
-}
-function zeichnen() {
-  if (!vb) return;
-  const k = vb[2] / (svg.clientWidth || 1);
-  const pts = punkteListe();
-  const sichtbar = teilEnde ? pts.slice(0, -1).concat([teilEnde]) : pts;
-  G.linie.setAttribute('points', sichtbar.map(p => p.join(',')).join(' '));
-  G.linie.setAttribute('stroke-width', 5 * k);
-  G.linie.setAttribute('stroke-dasharray', `${1 * k} ${11 * k}`);
-  G.heim.setAttribute('stroke-width', 3 * k);
-  G.heim.setAttribute('stroke-dasharray', `${6 * k} ${7 * k}`);
-  G.heim.setAttribute('points', st.beendet && pts.length > 1 ? [pts[pts.length - 1], pts[0]].map(p => p.join(',')).join(' ') : '');
-  // Punkte und Namen
-  let html = '';
-  pts.forEach((p, i) => {
-    const istStart = i === 0, name = istStart ? D.start.name : ziel(st.halte[i - 1]).name;
-    if (teilEnde && i === pts.length - 1) return;
-    html += `<circle cx="${p[0]}" cy="${p[1]}" r="${(istStart ? 7 : 6) * k}" fill="${istStart ? 'var(--petrol)' : 'var(--senf)'}" stroke="var(--tinte)" stroke-width="${2 * k}"/>`;
-    html += `<text x="${p[0] + 10 * k}" y="${p[1] + 18 * k}" font-size="${13 * k}" font-family="Karla, sans-serif" font-weight="700" fill="var(--tinte)" stroke="var(--karte)" stroke-width="${3.5 * k}" paint-order="stroke">${esc(name)}</text>`;
-  });
-  G.punkte.innerHTML = html;
-  const zp = zugPos || pts[pts.length - 1];
-  G.zug.setAttribute('transform', `translate(${zp[0]},${zp[1]}) scale(${k})`);
-  G.zug.querySelector('.lok').setAttribute('transform', `scale(${zugRichtung},1)`);
-}
-
-function laenderFaerben(angebot = []) {
-  const besuchteLaender = new Set(st.halte.map(x => x.land));
-  for (const id in G.laender) {
-    const l = G.laender[id];
-    const an = angebot.includes(id), war = besuchteLaender.has(id);
-    if (l.fl) l.fl.setAttribute('fill-opacity', an ? .38 : war ? .32 : .13);
-    l.basis.classList.toggle('angebot', an);
-  }
-  zeichnen();
-}
-
-/* Sichtfenster passend zur Kartenfläche */
-function box(pts, minimum = 120) {
-  let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
-  pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-  let w = Math.max(x1 - x0, minimum) * 1.25, hh = Math.max(y1 - y0, minimum) * 1.25;
-  // oben Platz lassen für Reisekasse und Zug (der Zug steht über seinem Punkt)
-  const W = svg.clientWidth || 1, H = svg.clientHeight || 1, OBEN = Math.min(90, H * .25);
-  const Hf = H - OBEN;
-  if (w / hh > W / Hf) hh = w * Hf / W; else w = hh * W / Hf;
-  const u = w / W;
-  return [cx - w / 2, cy - hh / 2 - OBEN * u, w, hh + OBEN * u];
-}
-const landEcken = id => { const b = G.laender[id] && G.laender[id].b; return b ? [b[0], b[1]] : []; };
-let ziel_vb = null;
-function blick(pts, minimum, dauer = 900) {
-  const neu = box(pts, minimum);
-  ziel_vb = { pts, minimum };
-  if (!vb || ruhig || !dauer) { vb = neu; svg.setAttribute('viewBox', vb.join(' ')); zeichnen(); return Promise.resolve(); }
-  const alt = vb.slice();
-  return tween(dauer, t => {
-    vb = alt.map((a, i) => a + (neu[i] - a) * t);
-    svg.setAttribute('viewBox', vb.join(' '));
-    zeichnen();
-  });
-}
-new ResizeObserver(() => { if (ziel_vb && !ziehtGerade) { vb = box(ziel_vb.pts, ziel_vb.minimum); svg.setAttribute('viewBox', vb.join(' ')); zeichnen(); } }).observe(svg);
-
+/* ---------- Kleine Helfer ---------- */
 function tween(dauer, fn) {
   return new Promise(ok => {
     if (ruhig) { fn(1); return ok(); }
@@ -220,204 +151,661 @@ function tween(dauer, fn) {
     requestAnimationFrame(schritt);
   });
 }
+function dialog(html) { $('dialog-inhalt').innerHTML = html; $('dialog').hidden = false; const k = $('dialog-inhalt').querySelector('button'); if (k) k.focus(); }
+const dialogZu = () => { $('dialog').hidden = true; };
 
-/* Zug fährt von a nach b */
-async function fahren(von, nach) {
-  ziehtGerade = true;
-  zugRichtung = nach[0] < von[0] ? -1 : 1;
-  const ansicht = blick([von, nach], 190, 700);
-  await ansicht;
-  await tween(1500, t => {
-    zugPos = [von[0] + (nach[0] - von[0]) * t, von[1] + (nach[1] - von[1]) * t - Math.sin(t * Math.PI) * 4];
-    teilEnde = zugPos;
-    zeichnen();
-  });
-  zugPos = null; teilEnde = null; ziehtGerade = false;
-  zeichnen();
+/* =========================================================
+   Vollbild-Seiten
+   ========================================================= */
+const seite = $('seite');
+function seiteZeigen(html, blau = true) {
+  seite.className = 'seite' + (blau ? ' blau' : '');
+  seite.innerHTML = html;
+  seite.hidden = false;
+  seite.scrollTop = 0;
+  $('sheet').innerHTML = '';
+}
+const seiteZu = () => { seite.hidden = true; seite.innerHTML = ''; };
+const punkte = (an, n = 3) => `<div class="schritt-punkte" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i === an ? 'an' : ''}"></i>`).join('')}</div>`;
+
+function ticketZeigen(ausMenue) {
+  seiteZeigen('', false);
+  seite.appendChild($('ticket-vorlage').content.cloneNode(true));
+  if (ausMenue) seite.querySelector('[data-tun="ticket-weiter"]').textContent = 'Zurück zur Karte';
+  seite.dataset.ausMenue = ausMenue ? '1' : '';
+  // Deko-Code auf dem Ticket (kein echter Code)
+  let r = 7, z = '';
+  const zufall = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    const rand = x < 7 && y < 7 || x > 13 && y < 7 || x < 7 && y > 13;
+    const an = rand ? (Math.max(Math.abs(x % 14 - 3), Math.abs(y % 14 - 3)) !== 2) : zufall() > .5;
+    if (an) z += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  seite.querySelector('.ticket-code').innerHTML = z;
 }
 
-/* ---------- Bildschirme ---------- */
-const sheet = $('sheet');
-const ICON = { kultur: '🎨', natur: '🌲', vegan: '🌱', schlafen: '🛏️', musik: '🎵' };
-const zielIcon = z => /natur/i.test(z.art) ? '🌲' : /musik/i.test(z.art) ? '🎸' : /kunst/i.test(z.art) ? '🎨' : '🏙️';
-const mapsLink = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-
-function zeigen() {
-  if (st.beendet) return endeZeigen();
-  if (st.auswahlLand) return zielWahlZeigen(st.auswahlLand);
-  if (!st.halte.length || st.landWahl) return landWahlZeigen();
-  return haltZeigen();
+function wieZeigen(ausMenue) {
+  const p = planPass();
+  seiteZeigen(`<div class="seite-innen">
+    ${ausMenue ? '' : punkte(0)}
+    <h1>So funktioniert’s</h1>
+    <p class="unter">Mit den 500 € kaufst du dir einen Interrail-Pass und bezahlst deine Schlafplätze.</p>
+    <ol class="schritte">
+      <li><span class="nr" style="background:var(--sonne)">🗺️</span><span><b>Route planen</b>Hier in der App: Land für Land, Halt für Halt. Die Reisekasse rechnet mit.</span></li>
+      <li><span class="nr" style="background:#ffd6ea">🎫</span><span><b>Interrail-Pass kaufen</b>Kurz vor der Reise auf der <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">offiziellen Interrail-Seite</a>${p ? `. Dein Tipp: ${esc(p.text)}, ca. ${euro(p.preis)}` : '. Welcher Pass passt, zeigt dir die App'}.</span></li>
+      <li><span class="nr" style="background:#dfe6ff">🚆</span><span><b>Losfahren</b>Mit dem Pass steigst du einfach in die Züge. Schlafplätze kannst du unterwegs spontan buchen.</span></li>
+    </ol>
+    <div class="knoepfe"><button class="knopf" data-tun="${ausMenue ? 'zur-karte' : 'wie-weiter'}">${ausMenue ? 'Zurück zur Karte' : 'Verstanden'}</button></div>
+  </div>`);
 }
 
-function angebotLaender() {
-  if (!st.halte.length) return D.startLaender;
-  const hier = letzter().land;
-  return land(hier).nachbarn.filter(id => id !== 'DE' && id !== hier && land(id));
+const WANN = [
+  { id: 'fm', name: 'Februar – März', text: 'meist vorlesungsfrei, ruhig und günstig', tag: 'Tipp' },
+  { id: 'aj', name: 'April – Juni', text: 'Frühling, angenehm warm' },
+  { id: 'js', name: 'Ende Juli – September', text: 'meist vorlesungsfrei, mehr los' },
+  { id: 'on', name: 'Oktober – November', text: 'bunter Herbst, wenig Touristen' }
+];
+function wannZeigen(ausMenue) {
+  seiteZeigen(`<div class="seite-innen">
+    ${punkte(1)}
+    <h1>Wann ungefähr?</h1>
+    <p class="unter">Nur grob, damit die App den günstigsten Pass findet. Du kannst es jederzeit ändern.</p>
+    <div class="wahl-gitter">${WANN.map(w => `<button class="wahl ${st.wann === w.id ? 'an' : ''}" data-wann="${w.id}"><b>${w.name}</b><span>${w.text}</span>${w.tag ? `<span class="tag">${w.tag}</span>` : ''}</button>`).join('')}</div>
+    <div class="knoepfe"><button class="knopf knopf-hell" data-wann="offen">Weiß ich noch nicht</button></div>
+  </div>`);
+  seite.dataset.ausMenue = ausMenue ? '1' : '';
 }
 
-function landWahlZeigen() {
-  const liste = angebotLaender();
-  const erstes = !st.halte.length;
-  const seiten = [];
-  for (let i = 0; i < liste.length; i += 4) seiten.push(liste.slice(i, i + 4));
-  sheet.innerHTML = `
-    ${erstes ? '' : '<button class="zurueck" data-tun="halt-zurueck">← zurück zum Halt</button>'}
-    <h2>${erstes ? 'Wohin geht’s zuerst?' : 'Welches Land als Nächstes?'}</h2>
-    <p class="unter">${erstes ? 'Dein Zug wartet in Leipzig. Tipp ein Land an.' : 'Diese Länder erreichst du gut mit dem Zug.'}</p>
-    <div class="karussell" id="karussell">${seiten.map(s => `<div class="seite">${s.map(id => {
-      const l = land(id), n = l.ziele.length;
-      return `<button class="wahl land-karte" data-land="${id}" ${n ? '' : 'disabled'}>${flaggeSvg(id)}
-        <span class="wahl-name">${esc(l.name)}</span><span class="wahl-info">${n ? n + ' Ziele' : 'kommt bald'}</span></button>`;
-    }).join('')}</div>`).join('')}</div>
-    ${seiten.length > 1 ? `<div class="punkte" id="punkte">${seiten.map((_, i) => `<i class="${i ? '' : 'an'}"></i>`).join('')}</div>` : ''}`;
-  const kar = $('karussell'), pk = $('punkte');
-  if (pk) kar.addEventListener('scroll', () => { const i = Math.round(kar.scrollLeft / kar.clientWidth); [...pk.children].forEach((p, j) => p.classList.toggle('an', i === j)); }, { passive: true });
-  laenderFaerben(liste);
-  const pts = liste.flatMap(landEcken);
-  pts.push(punkteListe().slice(-1)[0]);
-  blick(pts, 200);
+function dauerZeigen() {
+  const optionen = [1, 2, 3, 4].map(w => {
+    const p = passFuer(Math.max(3, Math.ceil(w * 7 / 3)), w * 7);
+    return `<button class="wahl ${st.wochen === w ? 'an' : ''}" data-wochen="${w}"><b>${w} ${w === 1 ? 'Woche' : 'Wochen'}</b><span>Pass ab ca. ${euro(p.preis)}</span></button>`;
+  }).join('');
+  seiteZeigen(`<div class="seite-innen">
+    ${punkte(2)}
+    <h1>Wie lange?</h1>
+    <p class="unter">Ungefähr reicht. Unterwegs darfst du jederzeit länger bleiben.</p>
+    <div class="wahl-gitter">${optionen}</div>
+    <div class="knoepfe"><button class="knopf knopf-hell" data-wochen="0">Weiß ich noch nicht</button></div>
+  </div>`);
 }
 
-function zielWahlZeigen(lid) {
-  const l = land(lid);
-  const ziele = offeneZiele(lid);
-  sheet.innerHTML = `
-    <button class="zurueck" data-tun="${st.halte.length && letzter().land === lid ? 'halt-zurueck' : 'land-zurueck'}">← ${st.halte.length && letzter().land === lid ? 'zurück zum Halt' : 'anderes Land'}</button>
-    <h2>Wo in ${esc(l.name)}?</h2>
-    <p class="unter">Tipp an, dann fährt dein Zug hin.</p>
-    <div class="ziele">${ziele.map(z => `
-      <button class="wahl ziel-karte" data-ziel="${z.id}">
-        <span class="ziel-icon" aria-hidden="true">${zielIcon(z)}</span>
-        <span class="ziel-text"><b>${esc(z.name)}</b><span>${esc(z.teaser)}</span></span>
-        <span class="ziel-preis">${esc(z.art)}<br>≈ ${z.preisNacht} €/Nacht</span>
-      </button>`).join('')}</div>`;
-  laenderFaerben([lid]);
-  blick([...landEcken(lid), ...ziele.map(z => proj(z.lon, z.lat)), punkteListe().slice(-1)[0]], 150);
-}
-
-function haltZeigen() {
-  const x = letzter(), z = ziel(x), l = land(x.land);
-  const r = rechnen();
-  const nochHier = offeneZiele(x.land).length > 0;
-  sheet.innerHTML = `
-    <div class="halt-kopf">${flaggeSvg(x.land)}
-      <h2>${esc(z.name)}</h2>
-      <p class="unter">${esc(l.name)} · ${x.naechte || D.naechteProHalt} Nächte · ${esc(z.art)}</p>
-    </div>
-    <ul class="infos">${z.infos.map(i => `<li><a href="${mapsLink(i.suche)}" target="_blank" rel="noopener">
-      <span class="i" aria-hidden="true">${ICON[i.typ] || '•'}</span><span>${esc(i.text)}</span></a></li>`).join('')}</ul>
-    <p class="hinweis">Antippen öffnet die Karte. Buchen musst du nichts.</p>
-    ${r.rest < 0 ? `<div class="warnung">Huch, die Kasse ist leer geschaut. Das sind nur Schätzwerte – vielleicht ein Halt weniger oder ein günstigerer Schlafplatz?</div>` : ''}
-    ${r.zuViel ? `<div class="warnung">So viele Fahrten passen in keinen Pass mehr. Vielleicht ein Halt weniger?</div>` : ''}
+function passTippZeigen() {
+  const p = planPass();
+  const wann = WANN.find(w => w.id === st.wann);
+  seiteZeigen(`<div class="seite-innen">
+    <h1>${p ? 'Dein Pass-Tipp' : 'Alles klar!'}</h1>
+    ${p ? `<div class="pass-karte">
+        <span class="pass-preis">ca. ${euro(p.preis)}</span>
+        <span class="pass-name">${esc(D.pass.name)}: ${esc(p.text)}</span>
+        <p>${p.art === 'flex' ? `Du fährst an ${p.tage} Tagen deiner Wahl, dazwischen bleibst du so lange, wie du magst.` : 'Du fährst jeden Tag so viel Zug, wie du willst.'} ${esc(D.pass.zusatz)}, ${esc(D.pass.stand)}.</p>
+        <p>Kaufen musst du ihn erst kurz vor der Reise. Bis dahin plant die App mit dem Preis.</p>
+      </div>
+      <p class="unter">Übrig für Schlafplätze: ca. ${euro(D.budget - p.preis)}${wann ? ` · Reisezeit: ${esc(wann.name)}` : ''}</p>`
+    : `<p class="unter">Sobald du deine ersten Halte planst, sucht die App automatisch den günstigsten Pass aus.</p>`}
     <div class="knoepfe">
-      ${nochHier ? `<button class="btn btn-haupt" data-tun="noch-hier">Noch ein Stopp in ${esc(l.name)}</button>` : ''}
-      <button class="btn ${nochHier ? 'btn-zweit' : 'btn-haupt'}" data-tun="naechstes-land">Weiter ins nächste Land</button>
+      <button class="knopf" data-tun="zur-karte">Zur Karte</button>
+      <button class="knopf knopf-leise" data-tun="plan-aendern">Wann und wie lange ändern</button>
     </div>
-    <div class="klein-reihe">
-      <button class="klein" data-tun="rueckgaengig">Letzten Halt rückgängig</button>
-      <button class="klein" data-tun="beenden">Reise beenden</button>
-    </div>`;
-  laenderFaerben([]);
-  const pts = punkteListe();
-  blick(pts.slice(-2), 190);
+  </div>`);
 }
 
-function endeZeigen(frage = false) {
-  const r = rechnen();
-  const naechte = st.halte.reduce((a, x) => a + (x.naechte || D.naechteProHalt), 0);
-  sheet.innerHTML = `
-    <h2>Deine Reise</h2>
-    <p class="unter">${st.halte.length} Halte · ${naechte} Nächte · ${euro(Math.max(r.rest, 0))} übrig</p>
-    <ul class="route-liste">
-      ${st.halte.map(x => `<li><span><b>${esc(ziel(x).name)}</b><small>${esc(land(x.land).name)} · ${x.naechte || D.naechteProHalt} Nächte</small></span></li>`).join('')}
-      <li class="heim"><span><b>Zurück nach ${esc(D.start.name)}</b><small>Mit dem Interrail-Pass</small></span></li>
-    </ul>
-    <p class="hinweis">Alles bleibt gespeichert. Ändern kannst du es jederzeit.</p>
-    <div class="knoepfe"><button class="btn btn-haupt" data-tun="weiterplanen">Weiterplanen</button></div>
-    ${frage ? `<div class="frage">Wirklich alles löschen und neu anfangen?
-        <div class="knoepfe"><button class="btn btn-zweit" data-tun="neu-nein">Nein</button><button class="btn btn-haupt" data-tun="neu-ja">Ja</button></div></div>`
-      : `<div class="klein-reihe"><button class="klein" data-tun="neu">Ganz neu anfangen</button></div>`}`;
-  laenderFaerben([]);
-  blick(punkteListe(), 200);
-}
-
-/* ---------- Aktionen ---------- */
-async function zielWaehlen(lid, zid) {
-  const von = punkteListe().slice(-1)[0];
-  st.halte.push({ land: lid, ziel: zid, naechte: D.naechteProHalt });
-  st.auswahlLand = null; st.landWahl = false;
-  speichern();
-  sheet.innerHTML = `<h2>Nächster Halt: ${esc(ziel(letzter()).name)}</h2><p class="unter">Tschu-tschu …</p>`;
-  laenderFaerben([]);
-  const z = ziel(letzter());
-  await fahren(von, proj(z.lon, z.lat));
-  kasseZeigen();
-  haltZeigen();
-}
-
-sheet.addEventListener('click', async e => {
+seite.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b || b.disabled || ziehtGerade) return;
-  if (b.dataset.land) { st.auswahlLand = b.dataset.land; speichern(); return zielWahlZeigen(b.dataset.land); }
-  if (b.dataset.ziel) return zielWaehlen(st.auswahlLand, b.dataset.ziel);
+  if (!b) return;
+  if (b.dataset.wann) { st.wann = b.dataset.wann; speichern(); return dauerZeigen(); }
+  if (b.dataset.wochen) { st.wochen = +b.dataset.wochen || 0; speichern(); return passTippZeigen(); }
   switch (b.dataset.tun) {
-    case 'noch-hier': st.auswahlLand = letzter().land; speichern(); return zielWahlZeigen(st.auswahlLand);
-    case 'naechstes-land': st.landWahl = true; speichern(); return landWahlZeigen();
-    case 'halt-zurueck': st.landWahl = false; st.auswahlLand = null; speichern(); return haltZeigen();
-    case 'land-zurueck': st.auswahlLand = null; if (st.halte.length) st.landWahl = true; speichern(); return landWahlZeigen();
-    case 'rueckgaengig': {
-      st.halte.pop(); st.auswahlLand = null; st.landWahl = false; speichern(); kasseZeigen();
-      return zeigen();
-    }
-    case 'beenden': {
-      st.beendet = true; speichern();
-      const pts = punkteListe();
-      endeZeigen();
-      if (pts.length > 1) { await fahren(pts[pts.length - 1], pts[0]); zugPos = pts[0]; zeichnen(); }
-      return;
-    }
-    case 'weiterplanen': st.beendet = false; zugPos = null; speichern(); zeichnen(); return zeigen();
-    case 'neu': return endeZeigen(true);
-    case 'neu-nein': return endeZeigen(false);
-    case 'neu-ja': st = { geschenkGesehen: true, halte: [], beendet: false, auswahlLand: null, landWahl: false }; zugPos = null; speichern(); kasseZeigen(); return zeigen();
+    case 'ticket-weiter':
+      st.ticket = true; speichern();
+      return seite.dataset.ausMenue ? zurKarte() : (st.wie ? (st.plan ? zurKarte() : wannZeigen()) : wieZeigen());
+    case 'wie-weiter': st.wie = true; speichern(); return st.plan ? zurKarte() : wannZeigen();
+    case 'plan-aendern': return wannZeigen();
+    case 'zur-karte': st.plan = true; speichern(); return zurKarte();
   }
 });
 
-$('kasse').addEventListener('click', kasseDetails);
-$('overlay-zu').addEventListener('click', () => { $('overlay').hidden = true; });
-$('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') $('overlay').hidden = true; });
+function start() {
+  if (!st.ticket) return ticketZeigen();
+  if (!st.wie) return wieZeigen();
+  if (!st.plan) return wannZeigen();
+  zurKarte();
+}
+function zurKarte() {
+  seiteZu();
+  kasseZeigen();
+  if (st.beendet) return zeigeEnde(false);
+  if (st.halte.length) return zeigeHalt();
+  return zeigeLaender();
+}
 
-/* ---------- Geschenk-Moment ---------- */
-function stickerStreuen() {
-  const ids = ['CZ', 'PL', 'DK', 'FR', 'NL', 'CH', 'BE', 'AT', 'LU', 'IT', 'SE', 'HU'];
-  const plaetze = [[4, 6], [70, 4], [8, 40], [78, 34], [2, 76], [72, 72], [38, 88], [40, -2], [86, 54], [-4, 58], [24, 20], [60, 22]];
-  $('sticker').innerHTML = ids.map((id, i) => `<svg viewBox="0 0 30 20" preserveAspectRatio="none" style="left:${plaetze[i][0]}%;top:${plaetze[i][1]}%;transform:rotate(${(i * 37 % 30) - 15}deg)">${FLAGGEN[id]}</svg>`).join('');
+/* =========================================================
+   Karte
+   ========================================================= */
+let map, kartenBereit, lokMarker, lokEl;
+let marker = [];
+const markerWeg = () => { marker.forEach(m => m.remove()); marker = []; };
+const LAND_BOX = {};
+
+function karteStarten() {
+  map = new maplibregl.Map({
+    container: 'karte',
+    style: 'https://tiles.openfreemap.org/styles/positron',
+    center: [D.start.lon + 1.5, D.start.lat - .6], zoom: 5.4,
+    attributionControl: { compact: true },
+    dragRotate: false, pitchWithRotate: false, touchPitch: false
+  });
+  map.touchZoomRotate.disableRotation();
+  kartenBereit = new Promise(ok => map.on('load', async () => {
+    einfaerben();
+    ebenenAnlegen();
+    lokSetzen();
+    flaggen().catch(() => {});
+    ok();
+  }));
 }
-function geschenkZeigen(nochmal) {
-  stickerStreuen();
-  $('los').textContent = nochmal ? 'Zurück zur Karte' : 'Los geht’s';
-  $('geschenk').hidden = false;
-  $('los').focus();
+
+function einfaerben() {
+  const f = { wasser: css('--wasser'), land: css('--land'), gruen: css('--gruen'), strasse: css('--strasse'), grenze: css('--grenze') };
+  for (const l of map.getStyle().layers) {
+    const id = l.id;
+    try {
+      if (l.type === 'background') map.setPaintProperty(id, 'background-color', f.land);
+      else if (l.type === 'fill' && /water/.test(id)) map.setPaintProperty(id, 'fill-color', f.wasser);
+      else if (l.type === 'line' && /waterway/.test(id)) map.setPaintProperty(id, 'line-color', f.wasser);
+      else if (l.type === 'fill' && /(park|wood|grass|landcover)/.test(id)) map.setPaintProperty(id, 'fill-color', f.gruen);
+      else if (l.type === 'line' && /(highway|road|motorway|trunk|primary|secondary)/.test(id)) map.setPaintProperty(id, 'line-color', f.strasse);
+      else if (l.type === 'line' && /boundary/.test(id)) map.setPaintProperty(id, 'line-color', f.grenze);
+      else if (l.type === 'symbol' && map.getLayoutProperty(id, 'text-field') && /(place|country|state|water_name|label)/.test(id)) {
+        map.setLayoutProperty(id, 'text-field', ['coalesce', ['get', 'name:de'], ['get', 'name']]);
+      }
+    } catch (e) {}
+  }
 }
-$('los').addEventListener('click', () => {
-  $('geschenk').hidden = true;
-  if (!st.geschenkGesehen) { st.geschenkGesehen = true; speichern(); }
-  zeigen();
+
+function ebenenAnlegen() {
+  const ersteSchrift = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+  // Länder zum Antippen (nur die angebotenen werden eingefärbt)
+  map.addSource('laender', { type: 'geojson', data: GEO });
+  map.addLayer({ id: 'laender-wahl', type: 'fill', source: 'laender', filter: ['in', ['get', 'id'], ['literal', []]],
+    paint: { 'fill-color': css('--sonne'), 'fill-opacity': .28 } }, ersteSchrift);
+  map.addLayer({ id: 'laender-rand', type: 'line', source: 'laender', filter: ['in', ['get', 'id'], ['literal', []]],
+    paint: { 'line-color': css('--akzent'), 'line-width': 2 } }, ersteSchrift);
+  map.on('click', 'laender-wahl', e => {
+    const id = e.features[0] && e.features[0].properties.id;
+    if (ansicht === 'laender' && id && land(id) && land(id).ziele.length) zeigeZiele(id);
+  });
+  map.on('mouseenter', 'laender-wahl', () => { map.getCanvas().style.cursor = 'pointer'; });
+  map.on('mouseleave', 'laender-wahl', () => { map.getCanvas().style.cursor = ''; });
+  // Strecke
+  const leer = { type: 'FeatureCollection', features: [] };
+  map.addSource('route', { type: 'geojson', data: leer });
+  map.addSource('heim', { type: 'geojson', data: leer });
+  map.addLayer({ id: 'route-rand', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 9 } });
+  map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': css('--zweit'), 'line-width': 5 } });
+  map.addLayer({ id: 'heim', type: 'line', source: 'heim', layout: { 'line-cap': 'round' }, paint: { 'line-color': css('--akzent'), 'line-width': 4, 'line-dasharray': [1.5, 2] } });
+  // Kästen der Länder (nur größte Fläche, damit Überseegebiete nicht stören)
+  for (const f of GEO.features) {
+    let best = null, flaeche = -1;
+    for (const poly of f.geometry.coordinates) {
+      const xs = poly[0].map(p => p[0]), ys = poly[0].map(p => p[1]);
+      const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      const a = (b[2] - b[0]) * (b[3] - b[1]);
+      if (a > flaeche) { flaeche = a; best = b; }
+    }
+    LAND_BOX[f.properties.id] = best;
+  }
+}
+
+/* Blasse Flaggen: ein Bild über Europa, jede Flagge einmal pro Land in die Grenzen geschnitten */
+const EU = { w: -25, e: 45, n: 71.5, s: 34 };
+const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+const svgBild = id => new Promise(res => {
+  const img = new Image();
+  img.onload = () => res(img); img.onerror = () => res(null);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="300" height="200" preserveAspectRatio="none">${FLAGGEN[id]}</svg>`);
 });
-$('brief-btn').addEventListener('click', () => geschenkZeigen(true));
+async function flaggen() {
+  const W = 2048, H = Math.round(W * (merc(EU.n) - merc(EU.s)) / ((EU.e - EU.w) * Math.PI / 180));
+  const xy = ([lon, lat]) => [(lon - EU.w) / (EU.e - EU.w) * W, (merc(EU.n) - merc(lat)) / (merc(EU.n) - merc(EU.s)) * H];
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  for (const f of GEO.features) {
+    const id = f.properties.id; if (!FLAGGEN[id]) continue;
+    const img = await svgBild(id); if (!img) continue;
+    let gross = null, flaeche = -1;
+    g.save(); g.beginPath();
+    for (const poly of f.geometry.coordinates) {
+      const pts = poly[0].map(xy);
+      pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+      g.closePath();
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      const a = (b[2] - b[0]) * (b[3] - b[1]);
+      if (a > flaeche) { flaeche = a; gross = b; }
+    }
+    g.clip();
+    g.drawImage(img, gross[0], gross[1], gross[2] - gross[0], gross[3] - gross[1]);
+    g.restore();
+  }
+  map.addSource('flaggen', { type: 'image', url: c.toDataURL('image/png'), coordinates: [[EU.w, EU.n], [EU.e, EU.n], [EU.e, EU.s], [EU.w, EU.s]] });
+  map.addLayer({ id: 'flaggen', type: 'raster', source: 'flaggen',
+    paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 4, .22, 6.5, .14, 8, 0], 'raster-fade-duration': 0 } }, 'laender-wahl');
+}
+
+function lokSetzen() {
+  const halter = document.createElement('div');
+  halter.innerHTML = `<div class="lok"><svg viewBox="0 0 132 62" aria-hidden="true">
+    <g stroke="#14142b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M54 10 L62 2 L70 10 M56 2 H68" fill="none" stroke-width="2.5"/>
+      <rect x="1.5" y="53" width="129" height="6" rx="3" fill="#7f8c8d"/>
+      <circle cx="28" cy="47" r="6" fill="#607d8b"/><circle cx="42" cy="47" r="6" fill="#607d8b"/>
+      <circle cx="88" cy="47" r="6" fill="#607d8b"/><circle cx="102" cy="47" r="6" fill="#607d8b"/>
+      <path d="M8 10 H98 Q105 10 109 15 L126 35 Q129 40 124 44 H8 Q4 44 4 40 V14 Q4 10 8 10 Z" fill="#f4f5f7"/>
+      <path d="M5.5 32 H118 L125 37 Q127 42 123 42.5 H8 Q5.5 42.5 5.5 40 Z" fill="#f44336" stroke="none"/>
+      <path d="M4 32 H70 M78 32 H119" fill="none"/>
+      <path d="M8 10 H98 Q105 10 109 15 L126 35 Q129 40 124 44 H8 Q4 44 4 40 V14 Q4 10 8 10 Z" fill="none"/>
+      <rect x="11" y="15" width="16" height="24" rx="4" fill="#03a9f4"/>
+      <path d="M16 21 H22 M16 27 H22" stroke-width="2.5"/>
+      <rect x="45" y="14" width="25" height="23" rx="5" fill="#03a9f4"/>
+      <rect x="76" y="14" width="20" height="16" rx="4" fill="#03a9f4"/>
+      <path d="M101 15 H107 L119 30 H101 Z" fill="#03a9f4"/>
+      <circle cx="121" cy="38" r="2.2" fill="#ffe14d" stroke-width="1.5"/>
+    </g></svg><img src="bilder/annelie.jpg" alt=""></div>`;
+  lokEl = halter.firstElementChild;
+  lokMarker = new maplibregl.Marker({ element: halter, anchor: 'bottom' }).setLngLat(hierLngLat()).addTo(map);
+}
+
+function streckeZeichnen(zusatz) {
+  if (!map.getSource('route')) return;
+  const coords = [[D.start.lon, D.start.lat], ...st.halte.map(x => { const z = ziel(x); return [z.lon, z.lat]; })];
+  if (zusatz) coords.push(zusatz);
+  const linie = c => ({ type: 'FeatureCollection', features: c.slice(1).map((p, i) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [c[i], p] } })) });
+  map.getSource('route').setData(linie(coords));
+  map.getSource('heim').setData(linie(st.beendet && st.halte.length ? [coords[coords.length - 1], coords[0]] : []));
+}
+let haltPunkte = [];
+function haltPunkteZeichnen() {
+  haltPunkte.forEach(m => m.remove()); haltPunkte = [];
+  const setze = (lnglat, start) => {
+    const el = document.createElement('div'); el.className = 'pin-halt' + (start ? ' start' : '');
+    haltPunkte.push(new maplibregl.Marker({ element: el }).setLngLat(lnglat).addTo(map));
+  };
+  setze([D.start.lon, D.start.lat], true);
+  st.halte.forEach(x => { const z = ziel(x); setze([z.lon, z.lat]); });
+}
+function karteAktualisieren() {
+  if (!lokMarker) return;
+  streckeZeichnen();
+  haltPunkteZeichnen();
+  lokMarker.setLngLat(st.beendet ? [D.start.lon, D.start.lat] : hierLngLat());
+}
+function laenderMarkieren(ids) {
+  const f = ['in', ['get', 'id'], ['literal', ids]];
+  map.setFilter('laender-wahl', f); map.setFilter('laender-rand', f);
+}
+
+/* Kamera: lässt oben Platz für die Kasse und unten für die Fläche */
+function blickAuf(punkte, maxZoom = 9, dauer = 1400) {
+  const sh = $('sheet').offsetHeight || 0;
+  const unten = Math.min(sh, innerHeight * .62) + 20;
+  const b = new maplibregl.LngLatBounds();
+  punkte.forEach(p => b.extend(p));
+  const pad = { top: 140, bottom: unten, left: 50, right: 50 };
+  if (innerHeight - pad.top - pad.bottom < 140) pad.bottom = Math.max(20, innerHeight - pad.top - 140);
+  map.fitBounds(b, { padding: pad, maxZoom, duration: ruhig ? 0 : dauer });
+}
+const boxPunkte = id => { const b = LAND_BOX[id]; return b ? [[b[0], b[1]], [b[2], b[3]]] : []; };
+
+/* Zug fährt von a nach b */
+let faehrt = false;
+async function fahren(von, nach) {
+  faehrt = true;
+  lokEl.classList.toggle('links', nach[0] < von[0]);
+  blickAuf([von, nach], 9, 900);
+  await warte(ruhig ? 0 : 950);
+  await tween(2200, t => {
+    const p = [von[0] + (nach[0] - von[0]) * t, von[1] + (nach[1] - von[1]) * t];
+    lokMarker.setLngLat(p);
+    streckeZeichnen(p);
+  });
+  faehrt = false;
+}
+
+/* =========================================================
+   Bildschirme unten (Sheet)
+   ========================================================= */
+const sheet = $('sheet');
+let ansicht = null, aktLand = null, aktZiel = null, entwurf = null;
+function sheetSetzen(html) { sheet.innerHTML = `<div class="griff"></div>${html}`; sheet.scrollTop = 0; }
+
+function angebotLaender() {
+  if (!st.halte.length) return D.startLaender;
+  const lid = letzter().land;
+  return [lid, ...land(lid).nachbarn.filter(id => id !== 'DE' && land(id))];
+}
+
+async function zeigeLaender() {
+  ansicht = 'laender'; aktLand = null;
+  const erstes = !st.halte.length;
+  const liste = angebotLaender().filter(id => !(st.halte.length && id === letzter().land));
+  const sortiert = liste.slice().sort((a, b) => (land(b).ziele.length > 0) - (land(a).ziele.length > 0));
+  sheetSetzen(`
+    ${erstes ? '' : '<button class="zurueck" data-tun="halt">← zurück zum Halt</button>'}
+    <h2>${erstes ? 'Wohin geht’s zuerst?' : 'Welches Land als Nächstes?'}</h2>
+    <p class="unter">${erstes ? 'Dein Zug wartet in Leipzig. Tipp ein Land an, hier oder auf der Karte.' : 'Diese Länder erreichst du gut mit dem Zug.'}</p>
+    <div class="laender">${sortiert.map(id => {
+      const l = land(id), n = l.ziele.length;
+      return `<button class="land-karte" data-land="${id}" ${n ? '' : 'disabled'}>${flaggeSvg(id)}<b>${esc(l.name)}</b><span>${n ? n + ' Ziele' : 'kommt bald'}</span></button>`;
+    }).join('')}</div>`);
+  await kartenBereit;
+  markerWeg(); karteAktualisieren();
+  const mitInhalt = sortiert.filter(id => land(id).ziele.length);
+  laenderMarkieren(mitInhalt);
+  blickAuf([...sortiert.flatMap(boxPunkte), hierLngLat()], 6.5);
+}
+
+async function zeigeZiele(lid) {
+  ansicht = 'ziele'; aktLand = lid;
+  const l = land(lid), vonHier = hier();
+  const ziele = l.ziele.map(z => ({ z, w: weg(vonHier, z), war: besucht(lid, z.id) }))
+    .sort((a, b) => a.war - b.war || a.w.km - b.w.km);
+  const naechstes = ziele.find(x => !x.war);
+  const zurueck = st.halte.length && letzter().land === lid ? ['halt', 'zurück zum Halt'] : ['laender', 'anderes Land'];
+  sheetSetzen(`
+    <button class="zurueck" data-tun="${zurueck[0]}">← ${zurueck[1]}</button>
+    <h2>Wohin in ${esc(l.name)}?</h2>
+    <p class="unter">Fahrzeit ab ${esc(vonHier.name)}. Tipp ein Ziel an für deinen Mini-Reiseführer.</p>
+    <div class="ziele">${ziele.map(({ z, w, war }) => `<button class="ziel" data-ziel="${z.id}" ${war ? 'disabled style="opacity:.6"' : ''}>
+        <span class="ziel-farbe" style="background:color-mix(in srgb,var(${z.farbe}) 25%,#fff)">${z.icon}</span>
+        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length ? '<span class="marke">am nächsten dran</span>' : ''}</span>
+        ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>`);
+  await kartenBereit;
+  laenderMarkieren([]);
+  markerWeg(); karteAktualisieren();
+  ziele.forEach(({ z, w, war }) => {
+    const el = document.createElement('button');
+    el.className = 'pin' + (war ? ' besucht' : ''); el.type = 'button'; el.setAttribute('aria-label', z.name);
+    el.innerHTML = `<span class="pin-punkt" style="background:var(${z.farbe})">${z.icon}</span><span class="pin-name">${esc(z.name)}${z === vonHier ? '' : `<small>${w.zeit.replace('ca. ', '')}</small>`}</span>`;
+    if (!war) el.onclick = () => zeigeFuehrer(lid, z.id);
+    marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
+  });
+  blickAuf([...boxPunkte(lid), ...l.ziele.map(z => [z.lon, z.lat]), hierLngLat()], 7.5);
+}
+
+async function zeigeFuehrer(lid, zid, nurAnsehen) {
+  ansicht = 'fuehrer'; aktLand = lid; aktZiel = zid;
+  const z = zielVon(lid, zid), w = weg(hier(), z);
+  const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
+  sheetSetzen(`
+    <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : 'Alle Ziele in ' + esc(land(lid).name)}</button>
+    <h2>${esc(z.name)}</h2>
+    <p class="unter">${unterwegs}</p>
+    <p class="einstieg">${esc(z.einstieg)}</p>
+    <div class="tipps">${z.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
+        ${t.foto ? `<img class="tipp-bild hat-gross" src="${foto(t.foto, 160)}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
+        <span class="tipp-text">
+          <span class="tipp-kopf"><span class="tipp-nr" style="background:var(${t.farbe})">${i + 1}</span><strong>${esc(t.titel)}</strong></span>
+          <span>${esc(t.typ)} · ${esc(t.text)}</span>
+          ${t.linie ? `<span class="linie">${t.linie.map(([k, n]) => `<i class="${k}">${esc(n)}</i>`).join('')} ${esc(t.halt)}</span>` : ''}
+        </span>
+        <span class="tipp-mehr">${t.foto ? `<img src="${foto(t.foto, 640)}" alt="${esc(t.titel)}" loading="lazy"><small>Foto: ${esc(t.credit)}, Wikimedia Commons</small>` : ''}
+          <a href="${mapsLink(t.suche || t.titel + ' ' + z.name)}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></span>
+      </div>`).join('')}</div>
+    ${nurAnsehen ? '' : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button></div>`}`);
+  await kartenBereit;
+  markerWeg(); karteAktualisieren();
+  const mitOrt = z.tipps.map((t, i) => ({ t, i })).filter(x => x.t.lat);
+  mitOrt.forEach(({ t, i }) => {
+    const el = document.createElement('button');
+    el.className = 'pin-tipp'; el.type = 'button'; el.textContent = i + 1;
+    el.style.background = `var(${t.farbe})`; el.setAttribute('aria-label', t.titel);
+    el.onclick = () => tippWaehlen(i);
+    marker.push(new maplibregl.Marker({ element: el }).setLngLat([t.lon, t.lat]).addTo(map));
+  });
+  if (mitOrt.length) blickAuf(mitOrt.map(x => [x.t.lon, x.t.lat]), 15, 2200);
+  else blickAuf([[z.lon - .08, z.lat - .05], [z.lon + .08, z.lat + .05]], 12, 2000);
+}
+
+function tippWaehlen(i) {
+  const z = zielVon(aktLand, aktZiel), t = z.tipps[i];
+  let aktivEl = null;
+  sheet.querySelectorAll('.tipp').forEach(b => { const an = +b.dataset.i === i && !b.classList.contains('aktiv'); b.classList.toggle('aktiv', an); if (an) aktivEl = b; });
+  document.querySelectorAll('.pin-tipp').forEach(p => p.classList.toggle('aktiv', p.getAttribute('aria-label') === t.titel && !!aktivEl));
+  if (aktivEl) aktivEl.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' });
+  if (aktivEl && t.lat) {
+    const unten = Math.min(sheet.offsetHeight, innerHeight * .62) + 20;
+    map.easeTo({ center: [t.lon, t.lat], zoom: 15, padding: { top: 140, bottom: Math.min(unten, innerHeight - 220), left: 0, right: 0 }, duration: ruhig ? 0 : 1200 });
+  }
+}
+
+/* Schlafen wählen (neu oder ändern) */
+function zeigeSchlafen(aendern) {
+  ansicht = 'schlafen';
+  const x = aendern ? letzter() : null;
+  const z = aendern ? ziel(x) : zielVon(aktLand, aktZiel);
+  if (aendern) { aktLand = x.land; aktZiel = x.ziel; }
+  entwurf = aendern ? { schlaf: x.schlaf, naechte: x.naechte } : { schlaf: z.schlafen[0].art, naechte: 2 };
+  schlafenMalen(z, aendern);
+}
+function schlafenMalen(z, aendern) {
+  const durch = entwurf.schlaf === 'durch';
+  const opt = z.schlafen.find(s => s.art === entwurf.schlaf);
+  const kosten = durch ? 0 : entwurf.naechte * opt.preis;
+  // Vorschau der Kasse mit diesem Halt
+  const halte = st.halte.slice(0, aendern ? -1 : undefined).concat([{ land: aktLand, ziel: aktZiel, schlaf: entwurf.schlaf, naechte: durch ? 0 : entwurf.naechte }]);
+  const rest = rechnen(halte).rest;
+  sheetSetzen(`
+    <button class="zurueck" data-tun="${aendern ? 'halt' : 'fuehrer'}">← ${aendern ? 'zurück zum Halt' : 'zurück zu ' + esc(z.name)}</button>
+    <h2>Wo schläfst du in ${esc(z.name)}?</h2>
+    <p class="unter">Nur eine Idee, gebucht wird nichts. Du kannst es später ändern.</p>
+    <div class="schlaf-liste">${z.schlafen.map(s => `<button class="schlaf ${entwurf.schlaf === s.art ? 'an' : ''}" data-schlaf="${s.art}">
+        <span class="schlaf-icon">${D.schlafArten[s.art].icon}</span>
+        <span class="schlaf-text"><b>${esc(D.schlafArten[s.art].name)}</b><span>${esc(s.name)}: ${esc(s.text)}</span>${entwurf.schlaf === s.art ? `<a href="${mapsLink(s.suche)}" target="_blank" rel="noopener">In Google Maps ansehen ↗</a>` : ''}</span>
+        <span class="schlaf-preis">ca. ${s.preis} €<small>pro Nacht</small></span></button>`).join('')}
+      <button class="schlaf ${durch ? 'an' : ''}" data-schlaf="durch">
+        <span class="schlaf-icon">${D.schlafArten.durch.icon}</span>
+        <span class="schlaf-text"><b>Nur Durchfahrt</b><span>Kurz anschauen und am selben Tag weiter.</span></span>
+        <span class="schlaf-preis">0 €</span></button>
+    </div>
+    ${durch ? '' : `<div class="naechte"><span><b>Wie viele Nächte?</b><small>ca. ${euro(kosten)} insgesamt</small></span>
+      <span class="zaehler"><button data-naechte="-1" aria-label="Eine Nacht weniger" ${entwurf.naechte <= 1 ? 'disabled' : ''}>−</button><output>${entwurf.naechte}</output><button data-naechte="1" aria-label="Eine Nacht mehr" ${entwurf.naechte >= 14 ? 'disabled' : ''}>+</button></span></div>`}
+    <div class="knoepfe"><button class="knopf" data-tun="${aendern ? 'schlafen-speichern' : 'losfahren'}">${aendern ? 'Speichern' : 'Losfahren 🚆'}</button></div>
+    <p class="hinweis">Danach bleiben in der Kasse ca. ${euro(rest)}</p>`);
+  sheet.dataset.aendern = aendern ? '1' : '';
+}
+
+async function losfahren() {
+  const z = zielVon(aktLand, aktZiel);
+  const von = hierLngLat();
+  st.halte.push({ land: aktLand, ziel: aktZiel, schlaf: entwurf.schlaf, naechte: entwurf.schlaf === 'durch' ? 0 : entwurf.naechte });
+  st.beendet = false;
+  speichern();
+  ansicht = 'fahrt';
+  sheetSetzen(`<h2>Nächster Halt: ${esc(z.name)}</h2><p class="unter">Tschu-tschu …</p>`);
+  markerWeg(); haltPunkteZeichnen();
+  haltPunkte[haltPunkte.length - 1].remove();
+  await fahren(von, [z.lon, z.lat]);
+  karteAktualisieren();
+  kasseZeigen();
+  zeigeHalt();
+}
+
+/* Routen-Check: würde ein Tausch zweier Halte viel Fahrzeit sparen? */
+const gesamtKm = halte => {
+  const pts = [D.start, ...halte.map(ziel), D.start];
+  let s = 0; for (let i = 1; i < pts.length; i++) s += bahnKm(pts[i - 1], pts[i]); return s;
+};
+const routenSchluessel = () => st.halte.map(x => x.ziel).join('>');
+function routenTipp() {
+  if (st.halte.length < 2 || st.routeOk === routenSchluessel()) return null;
+  const basis = gesamtKm(st.halte);
+  let best = null;
+  for (let i = 0; i < st.halte.length - 1; i++) {
+    const neu = st.halte.slice(); [neu[i], neu[i + 1]] = [neu[i + 1], neu[i]];
+    const spart = basis - gesamtKm(neu);
+    if (!best || spart > best.spart) best = { i, spart };
+  }
+  if (!best || best.spart < 60 || best.spart / basis < .08) return null;
+  return { i: best.i, a: ziel(st.halte[best.i]).name, b: ziel(st.halte[best.i + 1]).name, std: zeitText(best.spart / 75).replace('ca. ', '') };
+}
+
+async function zeigeHalt() {
+  ansicht = 'halt';
+  const x = letzter(), z = ziel(x), l = land(x.land), r = rechnen();
+  const nochHier = l.ziele.some(zz => !besucht(x.land, zz.id));
+  const tipp = routenTipp();
+  const schlafText = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} · ${D.schlafArten[x.schlaf].name}` : 'Nur Durchfahrt';
+  const zuLangePlan = st.wochen && r.dauer > st.wochen * 7;
+  sheetSetzen(`
+    <div class="halt-kopf"><span class="ziel-farbe" style="background:color-mix(in srgb,var(${z.farbe}) 30%,#fff)">${z.icon}</span>
+      <span><h2>${esc(z.name)}</h2><p>${esc(l.name)} · ${schlafText}</p></span></div>
+    ${tipp ? `<div class="warnung"><b>Kleiner Routen-Tipp</b>Erst ${esc(tipp.b)}, dann ${esc(tipp.a)} spart dir ca. ${tipp.std} Zugfahrt.
+        <button class="knopf knopf-blau" data-tun="tauschen" data-i="${tipp.i}">Reihenfolge tauschen</button>
+        <button class="knopf knopf-leise" data-tun="route-ok" style="color:var(--leise)">Passt so</button></div>` : ''}
+    ${zuLangePlan ? `<div class="warnung"><b>Länger als geplant</b>Deine Route dauert jetzt ca. ${r.dauer} Tage, geplant waren ${st.wochen * 7}. Ist aber kein Problem, wenn du mehr Zeit hast.</div>` : ''}
+    ${r.rest < 0 ? `<div class="warnung"><b>Die Kasse ist leer geschaut</b>Das sind nur Schätzwerte. Vielleicht eine Nacht weniger oder ein günstigerer Schlafplatz?</div>` : ''}
+    ${r.zuLang ? `<div class="warnung"><b>Sehr lange Reise</b>So lange gilt kein Pass am Stück. Für mehr als einen Monat bräuchtest du einen größeren Pass.</div>` : ''}
+    <div class="knoepfe">
+      ${nochHier ? `<button class="knopf" data-tun="noch-hier">Noch ein Ziel in ${esc(l.name)}</button>` : ''}
+      <button class="knopf ${nochHier ? 'knopf-hell' : ''}" data-tun="naechstes-land">Weiter ins nächste Land</button>
+    </div>
+    <div class="klein-reihe">
+      <button class="klein" data-tun="reisefuehrer">Reiseführer</button>
+      <button class="klein" data-tun="schlafen-aendern">Schlafen ändern</button>
+      <button class="klein" data-tun="rueckgaengig">Halt rückgängig</button>
+      <button class="klein" data-tun="beenden">Reise beenden</button>
+    </div>`);
+  await kartenBereit;
+  laenderMarkieren([]);
+  markerWeg(); karteAktualisieren();
+  const pts = [D.start, ...st.halte.map(ziel)].map(p => [p.lon, p.lat]);
+  blickAuf(pts.slice(-2), 8);
+}
+
+function routenListe() {
+  let vorher = D.start;
+  return st.halte.map((x, i) => {
+    const z = ziel(x), w = weg(vorher, z); vorher = z;
+    const s = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} · ${D.schlafArten[x.schlaf].name}` : 'Durchfahrt';
+    return `<li><span class="nr">${i + 1}</span><span><b>${esc(z.name)}</b><small>${esc(land(x.land).name)} · ${s}</small></span><span class="fahrt">🚆 ${w.zeit}</span></li>`;
+  }).join('') + (st.halte.length ? `<li class="heim"><span class="nr">🏠</span><span><b>Zurück nach ${esc(D.start.name)}</b><small>mit deinem Pass</small></span><span class="fahrt">🚆 ${weg(vorher, D.start).zeit}</span></li>` : '');
+}
+
+async function zeigeEnde(animieren) {
+  ansicht = 'ende';
+  const r = rechnen();
+  sheetSetzen(`
+    <h2>Deine Reise</h2>
+    <p class="unter">${st.halte.length} Halte · ${r.naechte} Nächte · ca. ${r.dauer} Tage · ${euro(Math.max(r.rest, 0))} übrig</p>
+    <ul class="route-liste">${routenListe()}</ul>
+    <div class="warnung"><b>Dein Pass: ${esc(r.pass.text)}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise auf <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">interrail.eu</a></div>
+    <p class="hinweis">Alles bleibt gespeichert. Ändern kannst du es jederzeit.</p>
+    <div class="knoepfe"><button class="knopf" data-tun="weiterplanen">Weiterplanen</button></div>
+    <div class="klein-reihe"><button class="klein" data-tun="neu">Ganz neu planen</button></div>`);
+  await kartenBereit;
+  markerWeg(); laenderMarkieren([]);
+  const pts = [D.start, ...st.halte.map(ziel)].map(p => [p.lon, p.lat]);
+  if (animieren && pts.length > 1) {
+    streckeZeichnen(); haltPunkteZeichnen();
+    await fahren(pts[pts.length - 1], pts[0]);
+  }
+  karteAktualisieren();
+  blickAuf(pts, 8);
+}
+
+/* ---------- Aktionen im Sheet ---------- */
+sheet.addEventListener('click', e => {
+  const tipp = e.target.closest('.tipp');
+  if (tipp && !e.target.closest('a')) return tippWaehlen(+tipp.dataset.i);
+  const b = e.target.closest('button');
+  if (!b || b.disabled || faehrt) return;
+  if (b.dataset.land) return zeigeZiele(b.dataset.land);
+  if (b.dataset.ziel) return zeigeFuehrer(aktLand, b.dataset.ziel);
+  const aendern = !!sheet.dataset.aendern;
+  if (b.dataset.schlaf) { entwurf.schlaf = b.dataset.schlaf; return schlafenMalen(zielVon(aktLand, aktZiel), aendern); }
+  if (b.dataset.naechte) { entwurf.naechte = Math.min(14, Math.max(1, entwurf.naechte + +b.dataset.naechte)); return schlafenMalen(zielVon(aktLand, aktZiel), aendern); }
+  switch (b.dataset.tun) {
+    case 'halt': return zeigeHalt();
+    case 'laender': return zeigeLaender();
+    case 'ziele': return zeigeZiele(aktLand);
+    case 'fuehrer': return zeigeFuehrer(aktLand, aktZiel);
+    case 'schlafen': return zeigeSchlafen(false);
+    case 'losfahren': return losfahren();
+    case 'schlafen-aendern': return zeigeSchlafen(true);
+    case 'schlafen-speichern': {
+      const x = letzter(); x.schlaf = entwurf.schlaf; x.naechte = entwurf.schlaf === 'durch' ? 0 : entwurf.naechte;
+      speichern(); kasseZeigen(); return zeigeHalt();
+    }
+    case 'reisefuehrer': return zeigeFuehrer(letzter().land, letzter().ziel, true);
+    case 'noch-hier': return zeigeZiele(letzter().land);
+    case 'naechstes-land': return zeigeLaender();
+    case 'tauschen': {
+      const i = +b.dataset.i; [st.halte[i], st.halte[i + 1]] = [st.halte[i + 1], st.halte[i]];
+      speichern(); kasseZeigen(); return zeigeHalt();
+    }
+    case 'route-ok': st.routeOk = routenSchluessel(); speichern(); return zeigeHalt();
+    case 'rueckgaengig':
+      st.halte.pop(); speichern(); kasseZeigen();
+      return st.halte.length ? zeigeHalt() : zeigeLaender();
+    case 'beenden': st.beendet = true; speichern(); return zeigeEnde(true);
+    case 'weiterplanen': st.beendet = false; speichern(); karteAktualisieren(); return zeigeHalt();
+    case 'neu': return neuFragen();
+  }
+});
+sheet.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tipp')) { e.preventDefault(); tippWaehlen(+e.target.dataset.i); }
+});
+
+/* ---------- Menü, Rückfragen ---------- */
+function menueZeigen() {
+  dialog(`<h2 id="dialog-titel">Menü</h2>
+    <div class="menue-liste">
+      <button data-tun="m-ticket"><span>🎫</span>Dein Geschenk-Ticket</button>
+      <button data-tun="m-wie"><span>💡</span>So funktioniert’s</button>
+      <button data-tun="m-plan"><span>📅</span>Wann und wie lange</button>
+      ${st.halte.length ? '<button data-tun="m-reise"><span>🗺️</span>Meine Reise im Überblick</button>' : ''}
+      ${st.halte.length ? '<button data-tun="neu" class="gefahr"><span>🔄</span>Neu planen</button>' : ''}
+    </div>
+    <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
+}
+function neuFragen() {
+  dialog(`<h2 id="dialog-titel">Ganz neu planen?</h2>
+    <p>Deine Route wird gelöscht und dein Zug fährt zurück nach Leipzig. Ticket und Reisezeit bleiben.</p>
+    <div class="knoepfe"><button class="knopf knopf-rot" data-tun="neu-ja">Ja, neu planen</button><button class="knopf knopf-leise" data-tun="zu">Nein, behalten</button></div>`);
+}
+$('dialog').addEventListener('click', e => {
+  if (e.target.id === 'dialog') return dialogZu();
+  const b = e.target.closest('button');
+  if (!b) return;
+  switch (b.dataset.tun) {
+    case 'zu': return dialogZu();
+    case 'm-ticket': dialogZu(); return ticketZeigen(true);
+    case 'm-wie': dialogZu(); return wieZeigen(true);
+    case 'm-plan': dialogZu(); return wannZeigen(true);
+    case 'm-reise':
+      return dialog(`<h2 id="dialog-titel">Meine Reise</h2><ul class="route-liste" style="--sheet-leise:var(--leise)">${routenListe()}</ul><button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+    case 'neu': return neuFragen();
+    case 'neu-ja':
+      dialogZu();
+      st.halte = []; st.beendet = false; st.routeOk = ''; speichern();
+      if (lokEl) lokEl.classList.remove('links');
+      kasseZeigen(); karteAktualisieren(); return zeigeLaender();
+  }
+});
+$('menue-knopf').addEventListener('click', menueZeigen);
+$('kasse').addEventListener('click', kasseDetails);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden) dialogZu(); });
 
 /* ---------- Start ---------- */
-Promise.all([fetch('daten/reise.json').then(r => r.json()), fetch('daten/karte.json').then(r => r.json())])
-  .then(([d, k]) => {
-    D = d; K = k;
+Promise.all([fetch('daten/reise.json').then(r => r.json()), fetch('daten/laender.geojson').then(r => r.json())])
+  .then(([daten, geo]) => {
+    D = daten; GEO = geo;
     laden();
-    // Gespeicherte Halte prüfen (falls sich Inhalte geändert haben)
-    st.halte = st.halte.filter(x => land(x.land) && ziel(x));
-    if (st.auswahlLand && !land(st.auswahlLand)) st.auswahlLand = null;
-    karteBauen();
-    kasseZeigen();
-    zeigen();
-    if (!st.geschenkGesehen) geschenkZeigen(false);
-  })
-  .catch(() => { sheet.innerHTML = '<h2>Kurz hakt’s</h2><p class="unter">Die Reise konnte nicht geladen werden. Bitte die Seite neu öffnen.</p>'; });
+    karteStarten();
+    start();
+  }, fehler => {
+    console.error(fehler);
+    document.body.innerHTML = '<p style="padding:24px;font:18px system-ui">Hoppla, die Reise konnte nicht geladen werden. Bitte prüf kurz das Internet und lade die Seite neu.</p>';
+  });
 })();

@@ -1,128 +1,238 @@
-/* Annelies Reise – Retro-Zugticket auf Papier.
-   Farben: Papier, Petrol, Senf, Tomate, Salbei. Schriften: Fraunces, Karla, Caveat. */
+/* Annelies Reise – Sprint 2: Look „A+B“ (Farben Pop, Schrift Outfit, Bahnticket) */
 :root{
   color-scheme:light;
-  --papier:#f4ead2; --karte:#fffaf0; --tinte:#1d2a2c; --leise:#5b6b6a;
-  --petrol:#1f6f78; --senf:#e8b33a; --tomate:#d9483b; --salbei:#8fae8b; --meer:#c9ddd6;
-  --rand:#e2d5b5; --schatten:0 6px 24px rgba(29,42,44,.14);
+  --grund:#f3f5ff; --flaeche:#ffffff; --text:#14142b; --leise:#5c5f80;
+  --akzent:#2f5bff; --zweit:#ff4fa3; --sonne:#c6f432; --lila:#7b5cff;
+  --gruen-dunkel:#2bb673; --sonne-dunkel:#f5a300;
+  --wasser:#d6e0ff; --land:#ffffff; --gruen:#e3f8c4; --strasse:#ffe0ef; --grenze:#b9b2ff;
+  --radius:22px; --schatten:0 8px 24px rgba(20,20,60,.16);
+  --schrift:'Outfit',system-ui,sans-serif;
+  --sheet-bg:#2f5bff; --sheet-text:#ffffff; --sheet-leise:#dbe3ff;
+  --bahnrot:#e3051b;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--papier);color:var(--tinte);font:17px/1.45 Karla,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit}
+body{overflow:hidden;-webkit-tap-highlight-color:transparent;font:17px/1.45 var(--schrift);background:var(--grund);color:var(--text)}
+button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
+h1,h2,h3{text-wrap:balance}
 
-#app{height:100dvh;display:flex;flex-direction:column}
-#karte-wrap{flex:1;min-height:180px;position:relative;background:var(--meer);overflow:hidden}
-#karte{position:absolute;inset:0;width:100%;height:100%;display:block}
-#karte .land{fill:#efe4c8;stroke:var(--karte);stroke-linejoin:round}
-#karte .flagge{transition:fill-opacity .6s}
-#karte .angebot{stroke:var(--petrol);stroke-dasharray:4 4}
-#karte .rest{fill:#e6dcc0;stroke:var(--karte)}
+/* ---------- Knöpfe ---------- */
+.knopf{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:999px;font:700 19px var(--schrift);padding:12px 20px;background:var(--sonne);color:var(--text);text-decoration:none}
+.knopf:active{transform:scale(.98)}
+.knopf-rot{background:var(--bahnrot);color:#fff}
+.knopf-blau{background:var(--akzent);color:#fff}
+.knopf-hell{background:rgba(255,255,255,.16);color:inherit}
+.knopf-leise{background:transparent;color:inherit;opacity:.85;min-height:46px;font-size:16px;font-weight:600}
+.knopf:focus-visible,.wahl:focus-visible,.tipp:focus-visible{outline:3px solid var(--zweit);outline-offset:3px}
+.knoepfe{display:grid;gap:10px;margin-top:6px}
+.klein-reihe{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin-top:6px}
+.klein{background:none;border:0;padding:10px 4px;font-size:15px;font-weight:600;color:var(--sheet-leise);text-decoration:underline;text-underline-offset:3px}
 
-/* Reisekasse */
-.kasse{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-start;
-  background:var(--karte);border:2px solid var(--tinte);border-radius:14px;padding:6px 14px 6px 12px;box-shadow:3px 3px 0 var(--tinte);cursor:pointer}
-.kasse-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--leise);font-weight:700}
-.kasse-betrag{font:800 26px/1.05 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
-.kasse.knapp .kasse-betrag{color:var(--tomate)}
-.kasse-delta{position:absolute;left:100%;top:8px;margin-left:8px;font:700 16px Karla;color:var(--tomate);background:var(--karte);border-radius:10px;padding:2px 8px;opacity:0;white-space:nowrap;pointer-events:none}
-.kasse-delta.plus{color:var(--petrol)}
-.kasse-delta.zeigen{animation:delta 2.2s ease-out}
-@keyframes delta{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
-.brief-btn{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;border:2px solid var(--tinte);background:var(--karte);font-size:22px;box-shadow:3px 3px 0 var(--tinte);cursor:pointer}
+/* ---------- Vollbild-Seiten ---------- */
+.seite{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#eef0f4;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.seite.blau{background:var(--akzent);color:#fff}
+.seite-innen{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:14px}
+.seite h1{margin:8px 0 0;font:800 30px/1.1 var(--schrift)}
+.seite .unter{margin:0;font-size:17px;opacity:.85}
+.seite .knoepfe{margin-top:auto;padding-top:10px}
+.schritt-punkte{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.schritt-punkte i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}
+.schritt-punkte i.an{opacity:1;width:22px;border-radius:4px}
+
+/* So funktioniert's */
+.schritte{display:grid;gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.schritte li{display:flex;gap:14px;align-items:flex-start;background:#fff;color:var(--text);border-radius:18px;padding:14px}
+.schritte .nr{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.schritte b{display:block;font-size:18px}
+.schritte span{font-size:15px;color:var(--leise)}
+.schritte a{color:var(--akzent);font-weight:700}
+
+/* Auswahl-Kacheln (Wann, Wie lange) */
+.wahl-gitter{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wahl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:18px;padding:16px;background:#fff;color:var(--text);min-height:84px}
+.wahl b{font-size:19px}
+.wahl span{font-size:14px;color:var(--leise)}
+.wahl .tag{margin-top:4px;background:var(--sonne);color:var(--text);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.wahl.an{box-shadow:inset 0 0 0 3px var(--sonne)}
+
+/* Pass-Tipp */
+.pass-karte{background:#fff;color:var(--text);border-radius:22px;padding:18px;display:grid;gap:6px}
+.pass-karte .pass-preis{font:800 44px/1 var(--schrift);color:var(--akzent)}
+.pass-karte .pass-name{font-weight:700;font-size:18px}
+.pass-karte p{margin:0;font-size:15px;color:var(--leise)}
+.pass-karte a{color:var(--akzent);font-weight:700}
+
+/* ---------- Bahnticket ---------- */
+.ticket{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,20,40,.12);overflow:hidden;max-width:460px;margin:0 auto}
+.ticket-kopf{background:var(--bahnrot);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 18px}
+.ticket-marke{display:flex;align-items:center;gap:8px;font:800 18px var(--schrift);letter-spacing:-.01em;white-space:nowrap}
+.lb-zeichen{display:inline-grid;place-items:center;width:40px;height:30px;border-radius:15px;background:#fff;color:var(--bahnrot);font:800 17px/1 var(--schrift);letter-spacing:-.04em}
+.ticket-art{margin-left:auto;font-size:12px;font-weight:600;opacity:.9;text-align:right;line-height:1.2;white-space:nowrap}
+.ticket-koerper{padding:16px 18px 6px}
+.ticket-reise{display:flex;gap:14px;align-items:center}
+.ticket-foto{flex:none;width:84px;height:84px;border-radius:14px;object-fit:cover;object-position:50% 22%}
+.ticket-strecke{font-size:14px;color:var(--leise);line-height:1.35}
+.ticket-strecke b{display:block;font:800 21px/1.15 var(--schrift);color:var(--text);margin-bottom:2px}
+.ticket-zeilen{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.ticket-zeilen dt{color:var(--leise)}
+.ticket-zeilen dd{margin:0;font-weight:600}
+.verspaetung{color:var(--bahnrot)}
+.ticket-riss{position:relative;height:28px;margin:6px 0}
+.ticket-riss::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed #d5d8e3}
+.ticket-riss::after,.ticket-riss i{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#eef0f4;transform:translateY(-50%)}
+.ticket-riss::after{right:-13px}.ticket-riss i{left:-13px}
+.ticket-preis{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px}
+.ticket-angebot{display:inline-block;background:var(--bahnrot);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.ticket-preis s{display:block;font-size:13px;color:var(--leise)}
+.ticket-betrag{font:800 46px/1 var(--schrift);letter-spacing:-.02em;color:var(--bahnrot)}
+.ticket-code{flex:none;width:86px;height:86px;border:6px solid #fff;outline:1px solid #e3e5ec;border-radius:6px}
+.ticket-wofuer{margin:10px 18px 0;font-size:15px;font-weight:600}
+.ticket-gruss{display:flex;gap:10px;align-items:center;margin:14px 18px 0;padding:10px 14px 0 4px;background:#f6f7fb;border-radius:12px;font-size:15px;overflow:hidden}
+.ticket-gruss p{margin:0 0 12px;flex:1}
+.ticket-gruss small{display:block;font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.schaffner{flex:none;width:128px;height:160px;display:block;margin-left:-4px;align-self:flex-end}
+.ticket-fuss{padding:16px 18px 18px}
+
+/* ---------- Karte ---------- */
+#karte{position:fixed;inset:0;background:var(--wasser)}
+.oben{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.oben>*{pointer-events:auto}
+.kasse{position:relative;display:flex;align-items:center;gap:10px;background:var(--text);color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:var(--schatten)}
+.kasse-icon{width:38px;height:38px;border-radius:50%;background:var(--sonne);display:grid;place-items:center;font-size:20px}
+.kasse-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.kasse-text small{font-size:12px;color:#c9cbe6;font-weight:600}
+.kasse-text strong{font:800 22px var(--schrift);font-variant-numeric:tabular-nums}
+.kasse.knapp .kasse-icon{background:var(--zweit)}
+.kasse-delta{position:absolute;left:58px;top:100%;margin-top:6px;background:var(--zweit);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:2px 10px;opacity:0;pointer-events:none}
+.kasse-delta.plus{background:var(--gruen-dunkel)}
+.kasse-delta.zeigen{animation:delta 2.2s ease forwards}
+@keyframes delta{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+.menue{width:52px;height:52px;border-radius:50%;border:0;background:var(--text);color:#fff;box-shadow:var(--schatten);font-size:22px;display:grid;place-items:center}
 
 /* Untere Fläche */
-.sheet{flex:none;max-height:62dvh;overflow-y:auto;background:var(--karte);border-top:3px solid var(--tinte);border-radius:22px 22px 0 0;margin-top:-18px;position:relative;z-index:2;
-  padding:20px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(29,42,44,.12)}
-.sheet h2{font:800 27px/1.1 Fraunces,Georgia,serif;margin:0 0 4px;text-wrap:balance}
-.unter{margin:0 0 14px;color:var(--leise);font-size:15px}
-.zurueck{background:none;border:0;padding:6px 0;color:var(--petrol);font-weight:700;font-size:15px;cursor:pointer;margin-bottom:4px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet-bg);color:var(--sheet-text);
+  border-radius:var(--radius) var(--radius) 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.sheet:empty{display:none}
+.griff{width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.25;margin:0 auto 12px}
+.sheet h2{margin:0 0 4px;font:800 26px/1.15 var(--schrift)}
+.sheet .unter{margin:0 0 14px;color:var(--sheet-leise);font-size:15px}
+.zurueck{background:none;border:0;padding:4px 0 8px;font-weight:700;font-size:15px;color:var(--sheet-leise)}
+.hinweis{margin:10px 0 0;font-size:14px;color:var(--sheet-leise);text-align:center}
+.warnung{background:#fff;color:var(--text);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;border-left:6px solid var(--zweit)}
+.warnung b{display:block}
+.warnung .knopf{min-height:46px;font-size:16px;margin-top:8px}
 
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;border-radius:16px;border:2px solid var(--tinte);font:700 18px Karla,sans-serif;cursor:pointer;padding:10px 16px;text-align:center}
-.btn-haupt{background:var(--tomate);color:#fff;box-shadow:3px 3px 0 var(--tinte)}
-.btn-zweit{background:var(--senf);color:var(--tinte);box-shadow:3px 3px 0 var(--tinte)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinte)}
-.btn:focus-visible,.wahl:focus-visible,.klein:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
-.knoepfe{display:grid;gap:12px;margin-top:16px}
-.klein-reihe{display:flex;justify-content:center;gap:18px;margin-top:14px;flex-wrap:wrap}
-.klein{background:none;border:0;color:var(--leise);text-decoration:underline;font-size:15px;padding:8px 4px;cursor:pointer}
+/* Länder-Kacheln */
+.laender{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.land-karte{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:88px;border:0;border-radius:18px;padding:12px;background:#fff;color:var(--text);text-align:left}
+.land-karte svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.land-karte b,.land-karte span{position:relative}
+.land-karte b{font-size:18px}
+.land-karte span{font-size:13px;color:var(--leise);font-weight:600}
+.land-karte:disabled{opacity:.55;cursor:default}
 
-/* Länder-Karussell */
-.karussell{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -4px;padding:4px}
-.karussell::-webkit-scrollbar{display:none}
-.seite{display:grid;grid-template-columns:1fr 1fr;gap:12px;scroll-snap-align:start;padding:0 4px 6px}
-.wahl{position:relative;overflow:hidden;border:2px solid var(--tinte);border-radius:16px;background:var(--karte);text-align:left;cursor:pointer;box-shadow:3px 3px 0 var(--tinte)}
-.wahl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinte)}
-.wahl[disabled]{cursor:default;box-shadow:none;border-style:dashed;border-color:#b9ad90}
-.wahl[disabled] .wahl-name{color:#8a8470}
-.wahl-flagge{position:absolute;inset:0;width:100%;height:100%;opacity:.28}
-.land-karte{min-height:96px;padding:12px}
-.land-karte .wahl-name{position:relative;font:800 21px/1.1 Fraunces,Georgia,serif;display:block}
-.land-karte .wahl-info{position:relative;font-size:14px;color:var(--leise);display:block;margin-top:6px;font-weight:600}
-.punkte{display:flex;justify-content:center;gap:8px;margin-top:8px}
-.punkte i{width:8px;height:8px;border-radius:50%;background:var(--rand)}
-.punkte i.an{background:var(--petrol)}
+/* Ziel-Liste */
+.ziele{display:grid;gap:10px}
+.ziel{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px;background:#fff;color:var(--text)}
+.ziel-farbe{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.ziel-text{flex:1;display:flex;flex-direction:column}
+.ziel-text strong{font-size:18px}
+.ziel-text span{font-size:14px;color:var(--leise)}
+.ziel-text .marke{align-self:flex-start;margin-top:3px;background:var(--sonne);color:var(--text);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+.ziel-weg{flex:none;text-align:right;font-size:13px;color:var(--leise);font-weight:600;line-height:1.25}
+.ziel-weg b{display:block;font-size:16px;color:var(--text)}
 
-/* Ziele */
-.ziele{display:grid;gap:12px}
-.ziel-karte{display:flex;gap:12px;align-items:center;padding:12px 14px;width:100%}
-.ziel-icon{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--papier);border:2px solid var(--tinte)}
-.ziel-text{flex:1}
-.ziel-text b{display:block;font:800 20px/1.15 Fraunces,Georgia,serif}
-.ziel-text span{display:block;font-size:15px;color:var(--leise)}
-.ziel-preis{flex:none;font-size:13px;font-weight:700;color:var(--petrol);text-align:right;line-height:1.2}
+/* Reiseführer */
+.einstieg{margin:0 0 14px;font-size:16px}
+.tipps{display:grid;gap:8px;margin-bottom:16px}
+.tipp{display:flex;flex-wrap:wrap;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:10px 12px;background:#fff;color:var(--text);cursor:pointer}
+.tipp.aktiv{box-shadow:inset 0 0 0 3px var(--zweit)}
+.tipp-bild,.tipp-ersatz{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#e8ebf7}
+.tipp-ersatz{display:grid;place-items:center;font-size:28px}
+.tipp-text{flex:1;display:flex;flex-direction:column}
+.tipp-kopf{display:flex;align-items:center;gap:8px}
+.tipp-kopf strong{font-size:16px}
+.tipp-nr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;color:#fff}
+.tipp-text>span{font-size:14px;color:var(--leise)}
+.linie{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:13px;font-weight:600;color:var(--text)!important}
+.linie i{font-style:normal;display:inline-block;border-radius:6px;padding:1px 7px;color:#fff;font-weight:800;font-size:12px}
+.linie i.tram{background:#d9232e}.linie i.metro-a{background:#1a9e4a}.linie i.metro-b{background:#f5b800;color:#14142b}.linie i.metro-c{background:#d9232e}
+.tipp-mehr{display:none;width:100%}
+.tipp.aktiv .tipp-mehr{display:block}
+.tipp-mehr img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#e8ebf7}
+.tipp-mehr small{display:block;font-size:11px;color:var(--leise);margin-top:4px}
+.tipp-mehr a{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:var(--akzent)}
+.tipp.aktiv .tipp-bild.hat-gross{display:none}
 
-/* Halt */
-.halt-kopf{position:relative;margin:-20px -16px 6px;padding:20px 16px 8px;overflow:hidden;border-radius:22px 22px 0 0}
-.halt-kopf .wahl-flagge{opacity:.22}
-.halt-kopf h2,.halt-kopf p{position:relative}
-.infos{display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
-.infos a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--papier);color:inherit;text-decoration:none;font-size:16px}
-.infos a::after{content:"↗";margin-left:auto;color:var(--petrol);font-weight:700}
-.infos .i{flex:none;font-size:22px;line-height:1.2}
-.hinweis{font-size:14px;color:var(--leise);margin:10px 0 0;text-align:center}
-.warnung{background:#fdebd9;border:2px dashed var(--tomate);border-radius:14px;padding:10px 12px;font-size:15px;margin-top:12px}
+/* Schlafen */
+.schlaf-liste{display:grid;gap:8px;margin-bottom:12px}
+.schlaf{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:12px;background:#fff;color:var(--text)}
+.schlaf.an{box-shadow:inset 0 0 0 3px var(--sonne);background:#fbffe9}
+.schlaf-icon{flex:none;width:46px;height:46px;border-radius:50%;background:#eef1ff;display:grid;place-items:center;font-size:22px}
+.schlaf-text{flex:1;display:flex;flex-direction:column}
+.schlaf-text b{font-size:16px}
+.schlaf-text span{font-size:14px;color:var(--leise)}
+.schlaf-text a{font-size:14px;font-weight:700;color:var(--akzent)}
+.schlaf-preis{flex:none;text-align:right;font-weight:800;font-size:16px}
+.schlaf-preis small{display:block;font-weight:600;font-size:12px;color:var(--leise)}
+.naechte{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.14);border-radius:18px;padding:10px 12px;margin-bottom:12px}
+.naechte b{font-size:17px}
+.naechte small{display:block;font-size:13px;color:var(--sheet-leise);font-weight:600}
+.zaehler{display:flex;align-items:center;gap:10px}
+.zaehler button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--text);font-size:26px;font-weight:700;line-height:1}
+.zaehler button:disabled{opacity:.4}
+.zaehler output{min-width:28px;text-align:center;font:800 24px var(--schrift)}
 
-/* Ende */
-.route-liste{list-style:none;margin:6px 0 0;padding:0;counter-reset:halt}
-.route-liste li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--rand)}
-.route-liste li::before{counter-increment:halt;content:counter(halt);flex:none;width:30px;height:30px;border-radius:50%;background:var(--senf);border:2px solid var(--tinte);display:grid;place-items:center;font-weight:700;font-size:15px}
-.route-liste li.heim::before{content:"⌂";background:var(--papier)}
-.route-liste small{display:block;color:var(--leise)}
-.frage{background:var(--papier);border-radius:14px;padding:12px;margin-top:14px;text-align:center}
-.frage .knoepfe{grid-template-columns:1fr 1fr;margin-top:10px}
+/* Halt / Übersicht */
+.halt-kopf{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.halt-kopf .ziel-farbe{width:56px;height:56px}
+.halt-kopf h2{margin:0}
+.halt-kopf p{margin:0;color:var(--sheet-leise);font-size:15px}
+.route-liste{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:0}
+.route-liste li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.route-liste li:last-child{border-bottom:0}
+.route-liste .nr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sonne);color:var(--text);display:grid;place-items:center;font-weight:800;font-size:14px}
+.route-liste .heim .nr{background:#fff}
+.route-liste span{flex:1;display:flex;flex-direction:column}
+.route-liste small{color:var(--sheet-leise);font-size:13px}
+.route-liste .fahrt{flex:none;font-size:13px;color:var(--sheet-leise);text-align:right}
 
-/* Kassen-Übersicht */
-.overlay{position:fixed;inset:0;background:rgba(29,42,44,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
-.overlay-karte{background:var(--karte);border:3px solid var(--tinte);border-radius:22px;padding:20px 16px 16px;width:100%;max-width:480px;max-height:85dvh;overflow:auto}
-.overlay-karte h2{font:800 25px Fraunces,Georgia,serif;margin:0 0 10px}
+/* Dialog (Menü, Rückfragen, Kasse) */
+.dialog{position:fixed;inset:0;z-index:40;background:rgba(20,20,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.dialog-karte{width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;background:#fff;color:var(--text);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.dialog h2{margin:0 0 12px;font:800 24px var(--schrift)}
+.dialog p{margin:0 0 12px}
+.menue-liste{display:grid;gap:8px;margin-bottom:10px}
+.menue-liste button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px;background:var(--grund);font-weight:700;font-size:17px}
+.menue-liste button span{font-size:22px}
+.menue-liste .gefahr{color:var(--bahnrot)}
+.dialog .knopf-leise{color:var(--leise)}
 .rechnung{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:12px}
-.rechnung td{padding:7px 0;border-bottom:1px dashed var(--rand);vertical-align:top}
-.rechnung td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:12px}
-.rechnung tr.endsumme td{border-bottom:0;font:800 20px Fraunces,Georgia,serif;padding-top:10px}
+.rechnung td{padding:8px 0;border-bottom:1px solid #e6e8f2;vertical-align:top}
+.rechnung td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:10px}
 .rechnung small{display:block;color:var(--leise);font-size:13px}
+.rechnung .endsumme td{border-bottom:0;font-size:20px;font-weight:800}
+.klein-text{font-size:14px;color:var(--leise)}
 
-/* Geschenk-Moment */
-.geschenk{position:fixed;inset:0;z-index:30;background:var(--papier);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
-.sticker-feld{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sticker-feld svg{position:absolute;width:86px;height:58px;opacity:.2;border-radius:6px}
-.ticket{position:relative;width:100%;max-width:400px;background:var(--karte);border:3px solid var(--tinte);border-radius:24px;padding:26px 22px 22px;text-align:center;box-shadow:6px 6px 0 var(--tinte);
-  animation:rein .7s cubic-bezier(.2,.8,.3,1.2) both}
-.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--papier);border:3px solid var(--tinte)}
-.ticket::before{left:-15px;clip-path:inset(0 0 0 50%)}
-.ticket::after{right:-15px;clip-path:inset(0 50% 0 0)}
-@keyframes rein{from{opacity:0;transform:translateY(30px) rotate(-3deg)}to{opacity:1;transform:none}}
-.vorzeile{margin:0;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--petrol)}
-.stempel{width:132px;height:132px;margin:14px auto 6px;border-radius:50%;padding:6px;border:3px dashed var(--tomate);transform:rotate(-6deg)}
-.stempel img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--tinte)}
-.summe{font:800 64px/1 Fraunces,Georgia,serif;margin:8px 0 0;color:var(--tomate)}
-.wofuer{margin:4px 0 14px;font-size:18px;font-weight:600}
-.gruss{font:600 25px/1.2 Caveat,cursive;margin:0 0 20px;padding:12px 6px;border-top:2px dashed var(--rand);border-bottom:2px dashed var(--rand)}
-.unterschrift{display:block;text-align:right;margin-top:4px}
-.unterschrift::before{content:"– "}
+/* Pins auf der Karte */
+.pin{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer}
+.pin-punkt{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--schatten);border:3px solid #fff;font-size:20px}
+.pin-name{background:var(--flaeche);color:var(--text);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;box-shadow:var(--schatten);white-space:nowrap}
+.pin-name small{font-weight:600;color:var(--leise);margin-left:4px}
+.pin.besucht .pin-punkt{opacity:.55}
+.pin-tipp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;border:3px solid #fff;box-shadow:var(--schatten);font-size:15px;padding:0}
+.pin-tipp.aktiv{transform:scale(1.3)}
+.pin-halt{width:18px;height:18px;border-radius:50%;background:var(--sonne);border:3px solid var(--text)}
+.pin-halt.start{background:var(--akzent)}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (min-width:700px){
-  .sheet{width:440px;position:absolute;right:16px;bottom:16px;border:3px solid var(--tinte);border-radius:22px;max-height:calc(100dvh - 120px);margin:0}
-}
+/* Lok */
+.lok{position:relative;width:132px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));transition:transform .3s}
+.lok svg{width:100%;height:100%;display:block}
+.lok img{position:absolute;left:48px;top:16px;width:19px;height:19px;border-radius:5px;object-fit:cover;object-position:50% 30%}
+.lok.links{transform:scaleX(-1)}
+.lok.links img{transform:scaleX(-1)}
+
+.maplibregl-ctrl-attrib{font-size:10px}
+.maplibregl-ctrl-bottom-right{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

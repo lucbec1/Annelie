@@ -1,87 +1,513 @@
 {
-  "start": { "name": "Leipzig", "lat": 51.3455, "lon": 12.3828 },
+  "start": {
+    "name": "Leipzig",
+    "lat": 51.3455,
+    "lon": 12.3828
+  },
   "budget": 500,
-  "naechteProHalt": 2,
   "pass": {
-    "name": "Interrail Global Pass, Jugend, 2. Klasse",
+    "name": "Interrail Global Pass",
+    "zusatz": "Jugend (unter 28), 2. Klasse",
     "stand": "Preise 2026",
+    "kaufen": "https://www.interrail.eu/de/interrail-passes/global-pass",
     "stufen": [
-      { "tage": 4, "preis": 212, "text": "4 Reisetage in 1 Monat" },
-      { "tage": 5, "preis": 239, "text": "5 Reisetage in 1 Monat" },
-      { "tage": 7, "preis": 286, "text": "7 Reisetage in 1 Monat" },
-      { "tage": 10, "preis": 335, "text": "10 Reisetage in 2 Monaten" },
-      { "tage": 15, "preis": 415, "text": "15 Reisetage in 2 Monaten" }
+      {
+        "art": "flex",
+        "tage": 4,
+        "monate": 1,
+        "preis": 212,
+        "text": "4 Reisetage in 1 Monat"
+      },
+      {
+        "art": "flex",
+        "tage": 5,
+        "monate": 1,
+        "preis": 239,
+        "text": "5 Reisetage in 1 Monat"
+      },
+      {
+        "art": "flex",
+        "tage": 7,
+        "monate": 1,
+        "preis": 286,
+        "text": "7 Reisetage in 1 Monat"
+      },
+      {
+        "art": "flex",
+        "tage": 10,
+        "monate": 2,
+        "preis": 335,
+        "text": "10 Reisetage in 2 Monaten"
+      },
+      {
+        "art": "flex",
+        "tage": 15,
+        "monate": 2,
+        "preis": 415,
+        "text": "15 Reisetage in 2 Monaten"
+      },
+      {
+        "art": "durch",
+        "dauer": 15,
+        "preis": 357,
+        "text": "15 Tage am Stück"
+      },
+      {
+        "art": "durch",
+        "dauer": 22,
+        "preis": 440,
+        "text": "22 Tage am Stück"
+      },
+      {
+        "art": "durch",
+        "dauer": 31,
+        "preis": 522,
+        "text": "1 Monat am Stück"
+      }
     ]
   },
-  "startLaender": ["CZ", "PL", "AT", "DK", "NL", "BE", "LU", "FR", "CH"],
+  "schlafArten": {
+    "hostel": {
+      "name": "Hostel",
+      "icon": "🛏️"
+    },
+    "pension": {
+      "name": "Pension / Airbnb",
+      "icon": "🏡"
+    },
+    "camping": {
+      "name": "Camping",
+      "icon": "⛺"
+    },
+    "durch": {
+      "name": "Nur Durchfahrt",
+      "icon": "🚆"
+    }
+  },
+  "startLaender": [
+    "CZ",
+    "PL",
+    "AT",
+    "DK",
+    "NL",
+    "BE",
+    "LU",
+    "FR",
+    "CH"
+  ],
   "laender": {
     "CZ": {
       "name": "Tschechien",
-      "nachbarn": ["PL", "AT", "SK", "DE"],
+      "nachbarn": [
+        "PL",
+        "AT",
+        "SK",
+        "DE"
+      ],
       "ziele": [
         {
           "id": "prag",
           "name": "Prag",
           "art": "Stadt & Musik",
-          "lat": 50.0875, "lon": 14.4214,
-          "teaser": "Goldene Stadt mit Indie-Konzerten",
-          "preisNacht": 22,
-          "infos": [
-            { "typ": "kultur", "text": "DOX – Zentrum für moderne Kunst, abends Konzert im Lucerna Music Bar", "suche": "DOX Centre for Contemporary Art Prague" },
-            { "typ": "vegan", "text": "Vegan's Prague: tschechische Klassiker, komplett vegan, nahe der Burg", "suche": "Vegan's Prague restaurant" },
-            { "typ": "schlafen", "text": "Sir Toby's Hostel in Holešovice, mit Frauen-Schlafsaal", "suche": "Sir Toby's Hostel Prague" }
-          ]
-        },
-        {
-          "id": "brno",
-          "name": "Brno",
-          "art": "Stadt & Bars",
-          "lat": 49.1951, "lon": 16.6068,
-          "teaser": "Studentisch, entspannt, voller Kneipen",
-          "preisNacht": 18,
-          "infos": [
-            { "typ": "kultur", "text": "Kabinet Múz: Galerie, Konzerte und Bar unter einem Dach", "suche": "Kabinet Múz Brno" },
-            { "typ": "vegan", "text": "Die Küche im Kabinet Múz – komplett vegan", "suche": "Die Küche Kabinet Múz Brno" },
-            { "typ": "schlafen", "text": "Hostel Fléda, gleich beim bekannten Musikclub Fléda", "suche": "Hostel Fléda Brno" }
+          "icon": "🎸",
+          "farbe": "--akzent",
+          "lat": 50.0875,
+          "lon": 14.4214,
+          "einstieg": "Prag ist mehr als die Karlsbrücke: Abseits der Touristenpfade gibt es moderne Kunst, kleine Konzertkeller und erstaunlich viel vegane Küche. Am schönsten ist es in Holešovice und Vinohrady.",
+          "tipps": [
+            {
+              "titel": "DOX",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "lat": 50.1066,
+              "lon": 14.4486,
+              "text": "Moderne Kunst in einer alten Fabrik, oben drauf ein riesiges Luftschiff aus Holz.",
+              "linie": [
+                [
+                  "tram",
+                  "6"
+                ],
+                [
+                  "tram",
+                  "12"
+                ]
+              ],
+              "halt": "Ortenovo náměstí",
+              "foto": "DOX ul. Osadní 1.jpg",
+              "credit": "VitVit, CC BY-SA 4.0",
+              "suche": "DOX Centre for Contemporary Art Prague"
+            },
+            {
+              "titel": "Lucerna Music Bar",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "lat": 50.0814,
+              "lon": 14.4254,
+              "text": "Konzertkeller in einer Jugendstil-Passage. Oben hängt David Černýs Pferd kopfüber.",
+              "linie": [
+                [
+                  "metro-a",
+                  "A"
+                ],
+                [
+                  "metro-b",
+                  "B"
+                ]
+              ],
+              "halt": "Můstek",
+              "foto": "Praha - Pasáž Lucerna Kůň.jpg",
+              "credit": "Fred Romero, CC BY 2.0",
+              "suche": "Lucerna Music Bar Praha"
+            },
+            {
+              "titel": "Café V lese",
+              "typ": "Bar & Konzerte",
+              "icon": "🍹",
+              "farbe": "--zweit",
+              "lat": 50.0703,
+              "lon": 14.4494,
+              "text": "Kleine Bar mit Indie-Konzerten im Keller, mitten in der Krymská, der Ausgehstraße von Vršovice.",
+              "linie": [
+                [
+                  "tram",
+                  "4"
+                ],
+                [
+                  "tram",
+                  "22"
+                ]
+              ],
+              "halt": "Krymská",
+              "foto": null,
+              "credit": "",
+              "suche": "Café V lese Krymská 12 Praha"
+            },
+            {
+              "titel": "Letná-Park",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "lat": 50.096,
+              "lon": 14.417,
+              "text": "Grüner Hügel mit dem schönsten Blick über alle Brücken.",
+              "linie": [
+                [
+                  "tram",
+                  "17"
+                ]
+              ],
+              "halt": "Čechův most, dann Treppe hoch",
+              "foto": "View from Letna park.jpg",
+              "credit": "Stavros Argyropoulos, CC BY-SA 2.0",
+              "suche": "Letenské sady Praha"
+            },
+            {
+              "titel": "Vegan's Prague",
+              "typ": "Vegan essen",
+              "icon": "🥟",
+              "farbe": "--zweit",
+              "lat": 50.0884,
+              "lon": 14.402,
+              "text": "Tschechische Klassiker wie Gulasch und Knödel, komplett vegan, mit Dachterrasse und Blick auf die Burg. Nur Kartenzahlung.",
+              "linie": [
+                [
+                  "tram",
+                  "22"
+                ]
+              ],
+              "halt": "Malostranské náměstí",
+              "foto": "Prague Praha 2014 Holmstad Nerudova Street with cars.jpg",
+              "credit": "Øyvind Holmstad, CC BY-SA 3.0",
+              "suche": "Vegan's Prague Nerudova 36"
+            },
+            {
+              "titel": "Café Neustadt",
+              "typ": "Café",
+              "icon": "☕",
+              "farbe": "--sonne-dunkel",
+              "lat": 50.0784,
+              "lon": 14.4196,
+              "text": "Café im Neustädter Rathaus mit Hof zum Draußensitzen.",
+              "linie": [
+                [
+                  "metro-b",
+                  "B"
+                ]
+              ],
+              "halt": "Karlovo náměstí",
+              "foto": "Prag Neustädter Rathaus Brunnen 201610.jpg",
+              "credit": "Matthias Nonnenmacher, CC BY-SA 4.0",
+              "suche": "Café Neustadt Karlovo náměstí Praha"
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Sir Toby's Hostel",
+              "text": "Gemütlich, mit Garten und Frauen-Schlafsaal, in Holešovice nahe DOX.",
+              "preis": 22,
+              "suche": "Sir Toby's Hostel Dělnická 24 Praha"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Vinohrady",
+              "text": "Ruhiges Viertel mit Cafés, gut angebunden.",
+              "preis": 45,
+              "suche": "Pension Vinohrady Praha"
+            },
+            {
+              "art": "camping",
+              "name": "Camping in Troja",
+              "text": "Zelten im Grünen an der Moldau, ca. 25 Min. ins Zentrum. Eher im Sommer.",
+              "preis": 15,
+              "suche": "Camping Troja Praha"
+            }
           ]
         },
         {
           "id": "boehmische-schweiz",
           "name": "Böhmische Schweiz",
-          "art": "Natur",
-          "lat": 50.8747, "lon": 14.2440,
-          "teaser": "Felsen, Schluchten und Wald",
-          "preisNacht": 28,
-          "infos": [
-            { "typ": "natur", "text": "Wanderung zum Prebischtor, der größten Felsbrücke Europas", "suche": "Pravčická brána" },
-            { "typ": "vegan", "text": "Picknick aus Děčín mitnehmen – in den Dörfern gibt es kaum Veganes", "suche": "Supermarkt Děčín hlavní nádraží" },
-            { "typ": "schlafen", "text": "Hostel Děčín, direkt am Bahnhof", "suche": "Hostel Děčín" }
+          "art": "Natur & Felsen",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 50.8747,
+          "lon": 14.244,
+          "einstieg": "Sandsteinfelsen, enge Schluchten und viel Wald, nur eine Zugstunde hinter Dresden. Perfekt für ein paar ruhige Tage zum Wandern.",
+          "tipps": [
+            {
+              "titel": "Prebischtor",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--zweit",
+              "text": "Wanderung zur größten Felsbrücke Europas.",
+              "suche": "Pravčická brána"
+            },
+            {
+              "titel": "Picknick einpacken",
+              "typ": "Vegan essen",
+              "icon": "🥪",
+              "farbe": "--sonne-dunkel",
+              "text": "In den Dörfern gibt es kaum Veganes, also in Děčín im Supermarkt einkaufen.",
+              "suche": "Supermarkt Děčín"
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Děčín",
+              "text": "Günstig und nah am Bahnhof, guter Startpunkt.",
+              "preis": 20,
+              "suche": "Hostel Děčín"
+            },
+            {
+              "art": "pension",
+              "name": "Pension in Hřensko",
+              "text": "Kleines Dorf direkt am Wanderweg.",
+              "preis": 40,
+              "suche": "Pension Hřensko"
+            },
+            {
+              "art": "camping",
+              "name": "Kemp Mezní Louka",
+              "text": "Zeltplatz mitten im Nationalpark.",
+              "preis": 12,
+              "suche": "Kemp Mezní Louka"
+            }
+          ]
+        },
+        {
+          "id": "brno",
+          "name": "Brno",
+          "art": "Studentenstadt & Bars",
+          "icon": "🍹",
+          "farbe": "--lila",
+          "lat": 49.1951,
+          "lon": 16.6068,
+          "einstieg": "Tschechiens zweitgrößte Stadt ist jung, entspannt und voller kleiner Bars. Weniger Touristen als Prag, dafür viel Kultur.",
+          "tipps": [
+            {
+              "titel": "Kabinet Múz",
+              "typ": "Kultur & Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Galerie, Konzerte und Bar unter einem Dach.",
+              "suche": "Kabinet Múz Brno"
+            },
+            {
+              "titel": "Villa Tugendhat",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Berühmtes modernes Haus (UNESCO-Welterbe), Führung vorher reservieren.",
+              "suche": "Villa Tugendhat Brno"
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Mehrere kleine Hostels rund um den Hauptbahnhof.",
+              "preis": 18,
+              "suche": "Hostel Brno centrum"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Brno",
+              "text": "Privatzimmer sind hier günstig.",
+              "preis": 35,
+              "suche": "Pension Brno centrum"
+            }
           ]
         },
         {
           "id": "krumlov",
           "name": "Český Krumlov",
-          "art": "Kleinstadt & Kunst",
-          "lat": 48.8127, "lon": 14.3175,
-          "teaser": "Märchen-Altstadt an der Moldau",
-          "preisNacht": 22,
-          "infos": [
-            { "typ": "kultur", "text": "Egon Schiele Art Centrum und die Altstadt (UNESCO-Welterbe)", "suche": "Egon Schiele Art Centrum Český Krumlov" },
-            { "typ": "vegan", "text": "Laibon: viele vegane Gerichte, Terrasse direkt am Fluss", "suche": "Laibon Český Krumlov" },
-            { "typ": "schlafen", "text": "Hostel Krumlov House, mitten in der Altstadt", "suche": "Hostel Krumlov House" }
+          "art": "Altstadt & Kunst",
+          "icon": "🎨",
+          "farbe": "--sonne-dunkel",
+          "lat": 48.8127,
+          "lon": 14.3175,
+          "einstieg": "Eine Märchen-Altstadt in einer Moldauschleife, mit Schloss und viel Kunst. Am schönsten früh morgens, bevor die Tagesgäste kommen.",
+          "tipps": [
+            {
+              "titel": "Egon Schiele Art Centrum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunst von Schiele und wechselnde moderne Ausstellungen.",
+              "suche": "Egon Schiele Art Centrum Český Krumlov"
+            },
+            {
+              "titel": "Laibon",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Viele vegane Gerichte, Terrasse direkt am Fluss.",
+              "suche": "Laibon Český Krumlov"
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Krumlov House",
+              "text": "Kleines Hostel mitten in der Altstadt.",
+              "preis": 22,
+              "suche": "Hostel Krumlov House"
+            },
+            {
+              "art": "pension",
+              "name": "Pension in der Altstadt",
+              "text": "Viele kleine Pensionen, außerhalb der Saison günstig.",
+              "preis": 40,
+              "suche": "Pension Český Krumlov"
+            },
+            {
+              "art": "camping",
+              "name": "Kemp Nové Spolí",
+              "text": "Zeltplatz an der Moldau, 15 Min. zu Fuß zur Altstadt.",
+              "preis": 12,
+              "suche": "Kemp Nové Spolí Český Krumlov"
+            }
           ]
         }
       ]
     },
-    "PL": { "name": "Polen", "nachbarn": ["CZ", "DE", "SK", "LT"], "ziele": [] },
-    "AT": { "name": "Österreich", "nachbarn": ["CZ", "DE", "CH", "IT", "SI", "HU", "SK"], "ziele": [] },
-    "DK": { "name": "Dänemark", "nachbarn": ["DE", "SE"], "ziele": [] },
-    "NL": { "name": "Niederlande", "nachbarn": ["BE", "DE"], "ziele": [] },
-    "BE": { "name": "Belgien", "nachbarn": ["NL", "LU", "FR", "DE"], "ziele": [] },
-    "LU": { "name": "Luxemburg", "nachbarn": ["BE", "FR", "DE"], "ziele": [] },
-    "FR": { "name": "Frankreich", "nachbarn": ["BE", "LU", "CH", "DE", "ES", "IT"], "ziele": [] },
-    "CH": { "name": "Schweiz", "nachbarn": ["FR", "AT", "IT", "DE"], "ziele": [] },
-    "SK": { "name": "Slowakei", "nachbarn": ["CZ", "PL", "AT", "HU"], "ziele": [] },
-    "DE": { "name": "Deutschland", "nachbarn": [], "ziele": [] }
+    "PL": {
+      "name": "Polen",
+      "nachbarn": [
+        "CZ",
+        "DE",
+        "SK",
+        "LT"
+      ],
+      "ziele": []
+    },
+    "AT": {
+      "name": "Österreich",
+      "nachbarn": [
+        "CZ",
+        "DE",
+        "CH",
+        "IT",
+        "SI",
+        "HU",
+        "SK"
+      ],
+      "ziele": []
+    },
+    "DK": {
+      "name": "Dänemark",
+      "nachbarn": [
+        "DE",
+        "SE"
+      ],
+      "ziele": []
+    },
+    "NL": {
+      "name": "Niederlande",
+      "nachbarn": [
+        "BE",
+        "DE"
+      ],
+      "ziele": []
+    },
+    "BE": {
+      "name": "Belgien",
+      "nachbarn": [
+        "NL",
+        "LU",
+        "FR",
+        "DE"
+      ],
+      "ziele": []
+    },
+    "LU": {
+      "name": "Luxemburg",
+      "nachbarn": [
+        "BE",
+        "FR",
+        "DE"
+      ],
+      "ziele": []
+    },
+    "FR": {
+      "name": "Frankreich",
+      "nachbarn": [
+        "BE",
+        "LU",
+        "CH",
+        "DE",
+        "ES",
+        "IT"
+      ],
+      "ziele": []
+    },
+    "CH": {
+      "name": "Schweiz",
+      "nachbarn": [
+        "FR",
+        "AT",
+        "IT",
+        "DE"
+      ],
+      "ziele": []
+    },
+    "SK": {
+      "name": "Slowakei",
+      "nachbarn": [
+        "CZ",
+        "PL",
+        "AT",
+        "HU"
+      ],
+      "ziele": []
+    },
+    "DE": {
+      "name": "Deutschland",
+      "nachbarn": [],
+      "ziele": []
+    }
   }
 }
