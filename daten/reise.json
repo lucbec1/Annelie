@@ -1629,7 +1629,358 @@
         "DE",
         "SE"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "kopenhagen",
+          "name": "Kopenhagen",
+          "art": "Stadt & Design",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 55.6761,
+          "lon": 12.5683,
+          "einstieg": "Kopenhagen fährt Rad, sitzt am Wasser und hat mehr vegane Restaurants als jede andere Stadt im Norden. Teuer, aber man kann vieles einfach draußen genießen.",
+          "anreise": "Mit dem Zug über Hamburg (ca. 7–8 Std. ab Leipzig). Im Pass enthalten, eine Platzreservierung ist nicht Pflicht. S-Bahn-Züge (S-tog) in Kopenhagen gehen mit dem Pass, die Metro kostet extra.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Danhostel Copenhagen City",
+              "text": "Großes, helles Hostel direkt am Wasser, mit Frauen-Schlafsälen. Zu Fuß zum Hauptbahnhof.",
+              "preis": 38,
+              "suche": "Danhostel Copenhagen City H.C. Andersens Boulevard 50"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Nørrebro",
+              "text": "Buntes, junges Viertel mit vielen Cafés und Second-Hand-Läden.",
+              "preis": 75,
+              "suche": "Apartment Nørrebro Copenhagen"
+            }
+          ],
+          "foto": "2018 - Nyhavn on sunset.jpg",
+          "credit": "Moahim, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Souls",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Lokal mit Bowls, Burgern und süßem Frühstück. Gemütlich, gut für einen langen Mittag.",
+              "adresse": "Melchiors Plads 3, 2100 København",
+              "halt": "S-Bahn bis Nordhavn, dann ca. 10 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Souls vegan Østerbro Copenhagen",
+              "lat": 55.70344,
+              "lon": 12.58521
+            },
+            {
+              "titel": "Vega",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Legendäres Konzerthaus in einem alten Gewerkschaftshaus von 1956. Hier spielen Indie- und Postpunk-Bands auf Europatour.",
+              "adresse": "Enghavevej 40, 1674 København",
+              "halt": "S-Bahn bis Dybbølsbro, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Vega Copenhagen Enghavevej 40",
+              "lat": 55.668,
+              "lon": 12.54425
+            },
+            {
+              "titel": "Statens Museum for Kunst",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Dänemarks große Kunstsammlung, von alten Meistern bis zu moderner Kunst. Die Sammlung kostet keinen Eintritt.",
+              "adresse": "Sølvgade 48, 1307 København",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof Nørreport",
+              "foto": null,
+              "credit": "",
+              "suche": "Statens Museum for Kunst",
+              "lat": 55.68852,
+              "lon": 12.57839
+            },
+            {
+              "titel": "Christiania & Superkilen",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Erst durch die alternative Freistadt Christiania (dort bitte keine Fotos von Leuten), dann in Nørrebro zum bunten Park Superkilen mit Dingen aus über 60 Ländern.",
+              "adresse": "Prinsessegade, 1422 København",
+              "halt": "Metro bis Christianshavn, ca. 5 Min. zu Fuß",
+              "foto": "Christiania in.jpg",
+              "credit": "Neptuul, CC BY-SA 4.0",
+              "suche": "Christiania Copenhagen",
+              "lat": 55.67301,
+              "lon": 12.59531
+            },
+            {
+              "titel": "Louisiana Museum",
+              "typ": "Kunst am Meer",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Eines der schönsten Museen der Welt: moderne Kunst, Skulpturen im Garten und Blick aufs Meer Richtung Schweden. Ein halber Tag lohnt sich.",
+              "adresse": "Gl. Strandvej 13, 3050 Humlebæk",
+              "halt": "Regionalzug bis Humlebæk (im Pass), ca. 10 Min. zu Fuß",
+              "foto": "Louisiana, Humlebæk, ca 2006.jpg",
+              "credit": "Björn Reilund, CC BY-SA 4.0",
+              "suche": "Louisiana Museum of Modern Art",
+              "lat": 55.96918,
+              "lon": 12.5423
+            },
+            {
+              "titel": "Assistens Kirkegård",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Alter Friedhof mitten in Nørrebro, der als Park genutzt wird. Ruhig, grün, hier liegt auch Hans Christian Andersen.",
+              "adresse": "Kapelvej 2, 2200 København",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof Nørreport",
+              "foto": null,
+              "credit": "",
+              "suche": "Assistens Kirkegård",
+              "lat": 55.6894,
+              "lon": 12.55298
+            }
+          ]
+        },
+        {
+          "id": "aarhus",
+          "name": "Aarhus",
+          "art": "Studentenstadt & Kunst",
+          "icon": "🎨",
+          "farbe": "--lila",
+          "lat": 56.1567,
+          "lon": 10.2108,
+          "einstieg": "Aarhus ist Dänemarks zweitgrößte Stadt und voller Studierender. Kurze Wege, ein Regenbogen über dem Kunstmuseum und ein gemütliches Altstadtviertel.",
+          "anreise": "Mit dem Zug über Hamburg und Fredericia (ca. 8 Std. ab Leipzig). Im Pass enthalten, Reservierung nicht Pflicht.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Danhostel Aarhus",
+              "text": "Ruhiges Hostel in einem alten Tanzpavillon am Waldrand, mit Bus ins Zentrum.",
+              "preis": 32,
+              "suche": "Danhostel Aarhus Marienlundsvej 10"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Latinerkvarteret",
+              "text": "Kleine Gassen, Cafés und Läden direkt in der Altstadt.",
+              "preis": 65,
+              "suche": "Apartment Latinerkvarteret Aarhus"
+            }
+          ],
+          "foto": "Your rainbow panorama på taget af ARoS Aarhus Kunstmuseum.jpg",
+          "credit": "Ssjensby, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Plant Food",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Lokal im Lateinischen Viertel. Burger, Bowls und Pasta aus Bio-Zutaten, das Menü wechselt mit der Saison.",
+              "adresse": "Graven 16H, 8000 Aarhus",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Plant Food Aarhus Graven",
+              "lat": 56.15873,
+              "lon": 10.2106
+            },
+            {
+              "titel": "Café Mellemfolk",
+              "typ": "Café & Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Ganz veganes Café mit Getränken mit politischer Botschaft. Der Gewinn geht an Projekte im Globalen Süden.",
+              "adresse": "Mejlgade 53, 8000 Aarhus",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Café Mellemfolk Aarhus",
+              "lat": 56.15994,
+              "lon": 10.21287
+            },
+            {
+              "titel": "ARoS Kunstmuseum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Großes Kunstmuseum mit einem begehbaren Regenbogen auf dem Dach. Von dort sieht man die ganze Stadt in allen Farben.",
+              "adresse": "Aros Allé 2, 8000 Aarhus",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "ARoS Aarhus Kunstmuseum",
+              "lat": 56.15391,
+              "lon": 10.19962
+            },
+            {
+              "titel": "Godsbanen",
+              "typ": "Kultur & Café",
+              "icon": "🎭",
+              "farbe": "--sonne-dunkel",
+              "text": "Alter Güterbahnhof, heute Kulturzentrum mit Werkstätten, Theater und Café. Drumherum das bunte Viertel Aarhus Ø und Bauwagen-Projekte.",
+              "adresse": "Skovgaardsgade 3, 8000 Aarhus",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Godsbanen Aarhus",
+              "lat": 56.15422,
+              "lon": 10.19468
+            },
+            {
+              "titel": "Den Gamle By",
+              "typ": "Freilichtmuseum",
+              "icon": "🏘️",
+              "farbe": "--akzent",
+              "text": "Eine ganze alte Stadt zum Durchlaufen, mit Läden aus den 1970ern. Im Winter gemütlich, im Dezember mit Weihnachtsmarkt.",
+              "adresse": "Viborgvej 2, 8000 Aarhus",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "Den Gamle By, Aarhus, Denmark 28.jpg",
+              "credit": "Simon Burchell, CC BY-SA 4.0",
+              "suche": "Den Gamle By Aarhus",
+              "lat": 56.15796,
+              "lon": 10.19353
+            },
+            {
+              "titel": "Riis Skov",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Buchenwald direkt an der Bucht, nur 20 Minuten vom Zentrum. Schön für einen Spaziergang am Wasser.",
+              "adresse": "Riis Skov, 8000 Aarhus",
+              "halt": "Ca. 30 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Riis Skov Aarhus",
+              "lat": 56.17205,
+              "lon": 10.2225
+            }
+          ]
+        },
+        {
+          "id": "roskilde",
+          "name": "Roskilde",
+          "art": "Musik & Wikinger",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 55.6415,
+          "lon": 12.0803,
+          "einstieg": "Roskilde ist klein, nur 25 Minuten von Kopenhagen, und hat ein Rockmuseum, Wikingerschiffe und einen Fjord. Gut als ruhigere Alternative zur Hauptstadt.",
+          "anreise": "Mit dem Zug über Hamburg, Roskilde liegt direkt an der Strecke nach Kopenhagen. Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Danhostel Roskilde",
+              "text": "Modernes Hostel direkt am Fjord neben dem Wikingerschiff-Museum.",
+              "preis": 32,
+              "suche": "Danhostel Roskilde Vindeboder 7"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Altstadt",
+              "text": "Klein und ruhig, alles zu Fuß erreichbar.",
+              "preis": 60,
+              "suche": "Apartment Roskilde centrum"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Fjord",
+              "text": "Zelten am Wasser außerhalb der Stadt. Nur im Sommer.",
+              "preis": 18,
+              "suche": "Camping Roskilde fjord"
+            }
+          ],
+          "foto": "Facade Roskilde cathedral Denmark.jpg",
+          "credit": "Jebulon, CC0",
+          "tipps": [
+            {
+              "titel": "Rockmuseet (Ragnarock)",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Dänemarks Museum für Pop, Rock und Jugendkultur hinter einer goldenen Fassade. Man kann selbst Instrumente ausprobieren. Montags zu.",
+              "adresse": "Rabalderstræde 16, 4000 Roskilde",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "Ragnarock (Roskilde) 01.jpg",
+              "credit": "Marek Kubica, CC BY-SA 2.0",
+              "suche": "Ragnarock Rockmuseet Roskilde",
+              "lat": 55.62809,
+              "lon": 12.08301
+            },
+            {
+              "titel": "Café Satchmo",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Gemütliches Café im Zentrum mit vielen veganen Gerichten: Brunch, Suppe, Toast und Kuchen, Hafermilch zum Kaffee. Nicht alles ist vegan, also kurz nachfragen.",
+              "adresse": "Roskilde",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Café Satchmo Roskilde"
+            },
+            {
+              "titel": "Gimle",
+              "typ": "Café & Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Kleiner Konzertclub mit Café. Es gibt immer vegetarische und vegane Gerichte, oft kleine Konzerte und Lesungen.",
+              "adresse": "Helligkorsvej, 4000 Roskilde",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Gimle Roskilde Helligkorsvej",
+              "lat": 55.64003,
+              "lon": 12.07122
+            },
+            {
+              "titel": "Wikingerschiff-Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Fünf echte Wikingerschiffe aus dem Fjord in einer großen Halle mit Glasfront zum Wasser. Im Sommer kann man selbst mitsegeln.",
+              "adresse": "Vindeboder 12, 4000 Roskilde",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "View of Viking Ship Museum from Roskilde Fjord.jpg",
+              "credit": "Jami430, CC BY-SA 4.0",
+              "suche": "Vikingeskibsmuseet Roskilde",
+              "lat": 55.64964,
+              "lon": 12.07809
+            },
+            {
+              "titel": "Dom zu Roskilde",
+              "typ": "Architektur",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Riesige Backstein-Kathedrale (UNESCO), in der fast alle dänischen Könige liegen. Innen überraschend bunt.",
+              "adresse": "Domkirkepladsen 3, 4000 Roskilde",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Roskilde Domkirke",
+              "lat": 55.64246,
+              "lon": 12.08006
+            },
+            {
+              "titel": "Musicon",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Ehemalige Betonfabrik, heute Viertel für Musik und Kreative. Skatepark, Graffiti und die Rock-Schule direkt am Rockmuseum.",
+              "adresse": "Rabalderstræde, 4000 Roskilde",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Musicon Roskilde",
+              "lat": 55.62802,
+              "lon": 12.0847
+            }
+          ]
+        }
+      ]
     },
     "NL": {
       "name": "Niederlande",
@@ -1637,7 +1988,468 @@
         "BE",
         "DE"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "amsterdam",
+          "name": "Amsterdam",
+          "art": "Stadt & Museen",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 52.373,
+          "lon": 4.8924,
+          "einstieg": "Grachten, Fahrräder und Museen, für die man eigentlich eine Woche bräuchte. Wer früh aufsteht oder ins Viertel Noord fährt, entgeht den Touristenmassen.",
+          "anreise": "Mit dem Zug über Hannover und Osnabrück (ca. 6–7 Std. ab Leipzig). Im Pass enthalten. Die kostenlose Fähre hinter dem Hauptbahnhof bringt dich nach Noord.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "ClinkNOORD",
+              "text": "Großes Hostel in einem alten Labor in Noord, mit Frauen-Schlafsälen. Fähre zum Hauptbahnhof gratis.",
+              "preis": 42,
+              "suche": "ClinkNOORD Badhuiskade 3 Amsterdam"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in De Pijp",
+              "text": "Lebendiges Viertel mit Markt und vielen Cafés, etwas ruhiger als die Innenstadt.",
+              "preis": 95,
+              "suche": "Apartment De Pijp Amsterdam"
+            }
+          ],
+          "foto": "Canal houses on the Herengracht at dusk.jpg",
+          "credit": "Z3lvs, CC0",
+          "tipps": [
+            {
+              "titel": "Meatless District",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant in Oud-West. Von Frühstück bis Abendessen, mit Klassikern wie Bitterballen in vegan.",
+              "adresse": "Bilderdijkstraat 65, 1053 KM Amsterdam",
+              "halt": "Tram bis Bilderdijkstraat",
+              "foto": null,
+              "credit": "",
+              "suche": "Meatless District Amsterdam",
+              "lat": 52.37006,
+              "lon": 4.87072
+            },
+            {
+              "titel": "Paradiso",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzerte in einer alten Kirche mit bunten Fenstern. Seit 1968 einer der bekanntesten Musikclubs Europas.",
+              "adresse": "Weteringschans 6, 1017 SG Amsterdam",
+              "halt": "Tram bis Leidseplein",
+              "foto": "Paradiso, Amsterdam 7239.jpg",
+              "credit": "C messier, CC BY-SA 4.0",
+              "suche": "Paradiso Amsterdam",
+              "lat": 52.36216,
+              "lon": 4.88378
+            },
+            {
+              "titel": "Stedelijk Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst und Design, von Mondrian bis heute, in einem Bau, der aussieht wie eine Badewanne.",
+              "adresse": "Museumplein 10, 1071 DJ Amsterdam",
+              "halt": "Tram bis Van Baerlestraat",
+              "foto": "Stedelijk Museum Amsterdam 7173 HDR.jpg",
+              "credit": "C messier, CC BY-SA 4.0",
+              "suche": "Stedelijk Museum Amsterdam",
+              "lat": 52.3579,
+              "lon": 4.87986
+            },
+            {
+              "titel": "NDSM-Werft",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Alte Schiffswerft in Noord mit Street Art, Ateliers und Cafés in Containern. Am ersten Wochenende im Monat Flohmarkt.",
+              "adresse": "NDSM-Plein, 1033 Amsterdam",
+              "halt": "Fähre ab Hauptbahnhof bis NDSM (gratis)",
+              "foto": null,
+              "credit": "",
+              "suche": "NDSM Werf Amsterdam",
+              "lat": 52.40067,
+              "lon": 4.89429
+            },
+            {
+              "titel": "Vondelpark",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Der grüne Treffpunkt der Stadt. Morgens joggen, mittags picknicken, abends auf der Wiese sitzen.",
+              "adresse": "Vondelpark, Amsterdam",
+              "halt": "Tram bis Leidseplein, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Vondelpark Amsterdam",
+              "lat": 52.3572,
+              "lon": 4.86412
+            },
+            {
+              "titel": "Anne Frank Haus",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Das Versteck hinter dem Bücherregal. Sehr bewegend. Tickets gibt es nur online, am besten ein paar Tage vorher.",
+              "adresse": "Westermarkt 20, 1016 GV Amsterdam",
+              "halt": "Tram bis Westermarkt",
+              "foto": null,
+              "credit": "",
+              "suche": "Anne Frank Huis",
+              "lat": 52.37494,
+              "lon": 4.88432
+            }
+          ]
+        },
+        {
+          "id": "utrecht",
+          "name": "Utrecht",
+          "art": "Studentenstadt & Grachten",
+          "icon": "🍹",
+          "farbe": "--lila",
+          "lat": 52.0907,
+          "lon": 5.1214,
+          "einstieg": "Utrecht ist wie Amsterdam in klein und entspannter. Die Grachten haben unten Werftkeller, in denen Cafés direkt am Wasser sitzen.",
+          "anreise": "Mit dem Zug über Frankfurt oder Hannover (ca. 6–7 Std. ab Leipzig). Im Pass enthalten. Nach Amsterdam sind es nur 30 Minuten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Strowis Hostel",
+              "text": "Kleines, gemütliches Hostel in einem Haus aus dem 17. Jahrhundert mitten in der Altstadt.",
+              "preis": 32,
+              "suche": "Strowis Hostel Boothstraat 8 Utrecht"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Lombok",
+              "text": "Buntes Viertel mit kleinen Läden aus aller Welt, ruhig und nah am Bahnhof.",
+              "preis": 80,
+              "suche": "Apartment Lombok Utrecht"
+            }
+          ],
+          "foto": "View of Oudegracht from Vollersbrug, Utrecht 2024-11-28.jpg",
+          "credit": "Andy Li, CC0",
+          "tipps": [
+            {
+              "titel": "VanPlanten",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant voller Flohmarktmöbel. Das Menü wechselt jeden Monat, der Gewinn geht an Tier- und Umweltschutz.",
+              "adresse": "Surinamestraat 5, 3531 KH Utrecht",
+              "halt": "Ca. 15 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "VanPlanten Utrecht",
+              "lat": 52.09399,
+              "lon": 5.09003
+            },
+            {
+              "titel": "TivoliVredenburg",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Riesiges Musikhaus mit fünf Sälen übereinander, von Indie bis Klassik. Fast jeden Abend ist etwas los.",
+              "adresse": "Vredenburgkade 11, 3511 WC Utrecht",
+              "halt": "Ca. 5 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "TivoliVredenburg Utrecht",
+              "lat": 52.09245,
+              "lon": 5.11277
+            },
+            {
+              "titel": "Domturm",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Der höchste Kirchturm der Niederlande. 465 Stufen, oben sieht man bei klarem Wetter bis Amsterdam. Nur mit Führung.",
+              "adresse": "Domplein 9, 3512 JC Utrecht",
+              "halt": "Ca. 15 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "DomTorenUtrechtNederland.jpg",
+              "credit": "Massimo Catarinella, CC BY 3.0",
+              "suche": "Domtoren Utrecht",
+              "lat": 52.09093,
+              "lon": 5.12105
+            },
+            {
+              "titel": "Oudegracht",
+              "typ": "Café & Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Die Werftkeller unten an der Gracht sind heute Cafés und Bars. Abends draußen am Wasser sitzen ist typisch Utrecht.",
+              "adresse": "Oudegracht, Utrecht",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Oudegracht werfkelders Utrecht",
+              "lat": 52.08982,
+              "lon": 5.12077
+            },
+            {
+              "titel": "Centraal Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunst, Mode und Design, dazu das Atelier von Miffy-Zeichner Dick Bruna. Gegenüber das berühmte Rietveld-Schröder-Haus.",
+              "adresse": "Agnietenstraat 1, 3512 XA Utrecht",
+              "halt": "Ca. 20 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Centraal Museum Utrecht",
+              "lat": 52.08361,
+              "lon": 5.12566
+            },
+            {
+              "titel": "Griftpark",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Grüner Stadtpark mit Wiesen und Teichen im Norden der Altstadt. Gut zum Durchatmen zwischen zwei Museen.",
+              "adresse": "Griftpark, Utrecht",
+              "halt": "Ca. 20 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Griftpark Utrecht",
+              "lat": 52.1009,
+              "lon": 5.12649
+            }
+          ]
+        },
+        {
+          "id": "rotterdam",
+          "name": "Rotterdam",
+          "art": "Architektur & Kunst",
+          "icon": "🎨",
+          "farbe": "--sonne-dunkel",
+          "lat": 51.9244,
+          "lon": 4.4777,
+          "einstieg": "Rotterdam sieht aus wie keine andere Stadt in Europa: Würfelhäuser, eine Markthalle mit bemalter Decke und ein Museum aus Spiegeln.",
+          "anreise": "Mit dem Zug über Utrecht oder Amsterdam (ca. 7 Std. ab Leipzig). Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Stayokay Rotterdam",
+              "text": "Hostel in den gelben Würfelhäusern, mit Frauen-Schlafsälen. Allein die Lage ist ein Erlebnis.",
+              "preis": 30,
+              "suche": "Stayokay Rotterdam Kubuswoning Overblaak 85"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Kralingen",
+              "text": "Grünes Viertel am See, ruhig und mit der Metro schnell im Zentrum.",
+              "preis": 75,
+              "suche": "Apartment Kralingen Rotterdam"
+            }
+          ],
+          "foto": "Cube houses (DSC 3076).jpg",
+          "credit": "Trougnouf (Benoit Brummer), CC BY 4.0",
+          "tipps": [
+            {
+              "titel": "Happy Food and Health",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes und glutenfreies Restaurant mit Café und Bäckerei auf der Halbinsel Katendrecht, mit Blick auf den Hafen. Gut zum Mittag oder für Kuchen.",
+              "adresse": "Maashavenweg 31, Rotterdam",
+              "halt": "Metro bis Rijnhaven, ca. 10 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Happy Food and Health Rotterdam Maashavenweg",
+              "lat": 51.90157,
+              "lon": 4.49336
+            },
+            {
+              "titel": "Depot Boijmans",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Ein runder Spiegelbau, in dem man in das Kunstlager eines Museums schauen kann. Oben ein Dachgarten mit Blick.",
+              "adresse": "Museumpark 24, 3015 CX Rotterdam",
+              "halt": "Tram bis Museumpark",
+              "foto": "Boijmans Depot, Rotterdam.jpg",
+              "credit": "acediscovery, CC BY 4.0",
+              "suche": "Depot Boijmans Van Beuningen",
+              "lat": 51.91395,
+              "lon": 4.47113
+            },
+            {
+              "titel": "Kunsthal",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Wechselnde Ausstellungen von Fotografie bis Popkultur, oft mit einem Musik-Thema.",
+              "adresse": "Westzeedijk 341, 3015 AA Rotterdam",
+              "halt": "Tram bis Kievitslaan",
+              "foto": null,
+              "credit": "",
+              "suche": "Kunsthal Rotterdam",
+              "lat": 51.91067,
+              "lon": 4.47339
+            },
+            {
+              "titel": "Markthal & Würfelhäuser",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Markthalle unter einem riesigen bunten Deckengemälde, direkt daneben die kippenden Würfelhäuser.",
+              "adresse": "Dominee Jan Scharpstraat 298, Rotterdam",
+              "halt": "Metro bis Blaak",
+              "foto": "Interior of Markthal (Rotterdam).jpg",
+              "credit": "Thomas Dahlstrøm Nielsen, CC BY 4.0",
+              "suche": "Markthal Rotterdam",
+              "lat": 51.91977,
+              "lon": 4.48626
+            },
+            {
+              "titel": "Witte de Withstraat",
+              "typ": "Café & Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Die Kunst- und Kneipenstraße der Stadt. Galerien, kleine Bars und Leute auf den Terrassen.",
+              "adresse": "Witte de Withstraat, Rotterdam",
+              "halt": "Tram bis Museumpark, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Witte de Withstraat Rotterdam",
+              "lat": 51.91552,
+              "lon": 4.47678
+            },
+            {
+              "titel": "Kralingse Plas",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "See mit Wald und Wiesen am Stadtrand. Einmal herum sind es etwa 5 km, schön zum Laufen oder Radfahren.",
+              "adresse": "Kralingse Plas, Rotterdam",
+              "halt": "Metro bis Voorschoterlaan, ca. 10 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Kralingse Plas",
+              "lat": 51.93471,
+              "lon": 4.51511
+            }
+          ]
+        },
+        {
+          "id": "groningen",
+          "name": "Groningen",
+          "art": "Studentenstadt & Musik",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 53.2194,
+          "lon": 6.5665,
+          "einstieg": "Jeder vierte Mensch in Groningen studiert. Die Innenstadt ist fast autofrei, und mit dem Vera gibt es einen der besten kleinen Musikclubs Europas.",
+          "anreise": "Mit dem Zug über Bremen und Leer (ca. 7 Std. ab Leipzig). Im Pass enthalten, auch der Regionalzug ab Leer.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Simplon Jongerenhotel",
+              "text": "Hostel direkt neben dem Konzertclub Simplon, mit Frauen-Schlafsaal. Ca. 15 Min. zu Fuß vom Bahnhof.",
+              "preis": 30,
+              "suche": "Simplon Jongerenhotel Boterdiep 73 Groningen"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer am Noorderplantsoen",
+              "text": "Ruhiges Viertel am schönsten Park der Stadt.",
+              "preis": 70,
+              "suche": "Apartment Noorderplantsoen Groningen"
+            }
+          ],
+          "foto": "20100523 Grote Markt en Martinitoren Groningen NL.jpg",
+          "credit": "Wutsje, CC BY-SA 3.0",
+          "tipps": [
+            {
+              "titel": "De Herbivoor",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Bio-Restaurant. Das Menü wechselt täglich, der Herbivoor-Burger ist immer dabei.",
+              "adresse": "Gedempte Zuiderdiep 53, 9711 HB Groningen",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "De Herbivoor Groningen",
+              "lat": 53.21489,
+              "lon": 6.56705
+            },
+            {
+              "titel": "Vera",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner, legendärer Club, in dem viele Bands spielten, bevor sie berühmt wurden. Postpunk und Indie, die Wände voller Konzertplakate.",
+              "adresse": "Oosterstraat 44, 9711 NV Groningen",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Vera Groningen Oosterstraat",
+              "lat": 53.21705,
+              "lon": 6.57009
+            },
+            {
+              "titel": "Groninger Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Ein knallbuntes Museum mitten im Kanal, gegenüber vom Bahnhof. Kunst, Design und Mode.",
+              "adresse": "Museumeiland 1, 9711 ME Groningen",
+              "halt": "Gegenüber vom Bahnhof",
+              "foto": "Groninger Museum 1287.jpg",
+              "credit": "C messier, CC BY-SA 4.0",
+              "suche": "Groninger Museum",
+              "lat": 53.21228,
+              "lon": 6.56603
+            },
+            {
+              "titel": "Noorderplantsoen",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Geschwungener Park auf der alten Stadtmauer. Im Sommer sitzt hier die halbe Uni im Gras.",
+              "adresse": "Noorderplantsoen, Groningen",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Noorderplantsoen Groningen",
+              "lat": 53.22351,
+              "lon": 6.55476
+            },
+            {
+              "titel": "Martinitoren",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Der alte Kirchturm am Marktplatz. Oben sieht man über die flache Landschaft bis zum Wattenmeer.",
+              "adresse": "Martinikerkhof 1, Groningen",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Groningen (stad), Martinitoren in Groningen. 13-06-2022. (actm.).jpg",
+              "credit": "Agnes Monkelbaan, CC BY-SA 4.0",
+              "suche": "Martinitoren Groningen",
+              "lat": 53.21938,
+              "lon": 6.56821
+            },
+            {
+              "titel": "Folkingestraat",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Schmale Straße mit kleinen Läden, Plattenläden und Cafés, früher das jüdische Viertel. Mit Synagoge.",
+              "adresse": "Folkingestraat, Groningen",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Folkingestraat Groningen",
+              "lat": 53.21516,
+              "lon": 6.56509
+            }
+          ]
+        }
+      ]
     },
     "BE": {
       "name": "Belgien",
@@ -1647,7 +2459,464 @@
         "FR",
         "DE"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "bruessel",
+          "name": "Brüssel",
+          "art": "Stadt & Comics",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 50.8467,
+          "lon": 4.3525,
+          "einstieg": "Brüssel ist chaotisch, mehrsprachig und voller Überraschungen: Comic-Wände an Hauswänden, Jugendstil, Flohmarkt und Surrealismus.",
+          "anreise": "Mit dem Zug über Frankfurt oder Köln (ca. 7 Std. ab Leipzig). Der ICE ab Köln ist im Pass enthalten, Reservierung freiwillig. Der rote Eurostar (früher Thalys) kostet eine Reservierung extra.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Sleep Well Youth Hostel",
+              "text": "Großes, junges Hostel im Zentrum, mit Frauen-Schlafsälen.",
+              "preis": 30,
+              "suche": "Sleep Well Youth Hostel Rue du Damier 23 Brussels"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Saint-Gilles",
+              "text": "Jugendstil-Häuser, Cafés und ein entspannter Markt.",
+              "preis": 70,
+              "suche": "Apartment Saint-Gilles Bruxelles"
+            }
+          ],
+          "foto": "Grand Place 1-7 during civil twilight, Brussels (DSCF1982).jpg",
+          "credit": "Trougnouf (Benoit Brummer), CC BY 4.0",
+          "tipps": [
+            {
+              "titel": "Mo Mo",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes tibetisches Lokal mit gedämpften und gebratenen Teigtaschen. Günstig und herzlich.",
+              "adresse": "Avenue des Villas 7, 1060 Saint-Gilles",
+              "halt": "Tram bis Barrière",
+              "foto": null,
+              "credit": "",
+              "suche": "Mo Mo vegan Saint-Gilles Bruxelles",
+              "lat": 50.8251,
+              "lon": 4.34325
+            },
+            {
+              "titel": "Ancienne Belgique",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kult-Konzerthaus mitten in der Altstadt, hier spielen fast alle Indie-Bands auf Tour. Die AB ist bekannt für ihren guten Klang.",
+              "adresse": "Boulevard Anspach 110, 1000 Bruxelles",
+              "halt": "Metro bis Bourse",
+              "foto": null,
+              "credit": "",
+              "suche": "Ancienne Belgique Brussels",
+              "lat": 50.84725,
+              "lon": 4.34876
+            },
+            {
+              "titel": "Magritte Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Über 200 Werke des Surrealisten René Magritte. Schräg, witzig und ein bisschen unheimlich.",
+              "adresse": "Place Royale 1, 1000 Bruxelles",
+              "halt": "Metro bis Gare Centrale, ca. 10 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Musée Magritte Museum",
+              "lat": 50.84238,
+              "lon": 4.35888
+            },
+            {
+              "titel": "Comic-Wände",
+              "typ": "Stadtspiel",
+              "icon": "💬",
+              "farbe": "--sonne-dunkel",
+              "text": "Über 50 riesige Comic-Bilder an Hauswänden. Am besten einfach durch die Altstadt laufen und suchen.",
+              "adresse": "Rue de l'Étuve, 1000 Bruxelles",
+              "halt": "Überall in der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Parcours BD Bruxelles"
+            },
+            {
+              "titel": "Marollen & Flohmarkt",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Altes Arbeiterviertel mit Trödelläden. Auf dem Place du Jeu de Balle ist jeden Morgen Flohmarkt.",
+              "adresse": "Place du Jeu de Balle, 1000 Bruxelles",
+              "halt": "Metro bis Porte de Hal, ca. 10 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Place du Jeu de Balle",
+              "lat": 50.83743,
+              "lon": 4.34577
+            },
+            {
+              "titel": "Bois de la Cambre",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Großer Park mit See und Insel am Rand des Sonienwaldes. Am Wochenende sind die Wege autofrei.",
+              "adresse": "Bois de la Cambre, 1000 Bruxelles",
+              "halt": "Tram bis Legrand",
+              "foto": null,
+              "credit": "",
+              "suche": "Bois de la Cambre",
+              "lat": 50.81223,
+              "lon": 4.36822
+            }
+          ]
+        },
+        {
+          "id": "gent",
+          "name": "Gent",
+          "art": "Studentenstadt & Mittelalter",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 51.0543,
+          "lon": 3.7174,
+          "einstieg": "Gent ist die heimliche Lieblingsstadt vieler Belgien-Reisender: mittelalterliche Türme, junge Leute und so viel veganes Essen wie kaum irgendwo.",
+          "anreise": "Mit dem Zug über Brüssel (ca. 8 Std. ab Leipzig). Im Pass enthalten. Gent-Sint-Pieters liegt etwas außerhalb, die Tram fährt ins Zentrum.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Uppelink",
+              "text": "Hostel in einem alten Haus direkt am Wasser, mit Blick auf die Türme der Altstadt.",
+              "preis": 30,
+              "suche": "Hostel Uppelink Sint-Michielsplein 21 Gent"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Patershol",
+              "text": "Altes Viertel mit kleinen Gassen hinter der Burg.",
+              "preis": 75,
+              "suche": "Apartment Patershol Gent"
+            }
+          ],
+          "foto": "Graslei Ghent.jpg",
+          "credit": "Martinvl, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Le Botaniste",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Bio-Restaurant in einer alten Apotheke. Bowls, Suppen und Naturwein, alles zu fairen Preisen.",
+              "adresse": "Hoornstraat 13, 9000 Gent",
+              "halt": "Tram bis Korenmarkt, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Le Botaniste Gent Hoornstraat",
+              "lat": 51.05211,
+              "lon": 3.72114
+            },
+            {
+              "titel": "Viernulvier (Vooruit)",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Altes Arbeiter-Kulturhaus von 1914, heute Konzerte, Theater und ein großes Café. Ein Wohnzimmer für ganz Gent.",
+              "adresse": "Sint-Pietersnieuwstraat 23, 9000 Gent",
+              "halt": "Tram bis Verlorenkost",
+              "foto": null,
+              "credit": "",
+              "suche": "Viernulvier Vooruit Gent",
+              "lat": 51.04758,
+              "lon": 3.72795
+            },
+            {
+              "titel": "Werregarenstraatje",
+              "typ": "Street Art",
+              "icon": "🎨",
+              "farbe": "--sonne-dunkel",
+              "text": "Eine kleine Gasse, in der Graffiti ausdrücklich erlaubt ist. Jede Woche sieht sie anders aus.",
+              "adresse": "Werregarenstraat, 9000 Gent",
+              "halt": "Tram bis Korenmarkt, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Werregarenstraatje Gent",
+              "lat": 51.05542,
+              "lon": 3.72463
+            },
+            {
+              "titel": "S.M.A.K.",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum für zeitgenössische Kunst im Citadelpark. Mutige, manchmal verrückte Ausstellungen.",
+              "adresse": "Jan Hoetplein 1, 9000 Gent",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof Gent-Sint-Pieters",
+              "foto": null,
+              "credit": "",
+              "suche": "SMAK Gent",
+              "lat": 51.03826,
+              "lon": 3.72278
+            },
+            {
+              "titel": "Graslei & Korenlei",
+              "typ": "Café & Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Die schönste Uferpromenade der Stadt. Abends sitzen hier alle mit einem Getränk an der Kaimauer.",
+              "adresse": "Graslei, 9000 Gent",
+              "halt": "Tram bis Korenmarkt",
+              "foto": null,
+              "credit": "",
+              "suche": "Graslei Gent",
+              "lat": 51.05481,
+              "lon": 3.72077
+            },
+            {
+              "titel": "Burg Gravensteen",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Echte Ritterburg mitten in der Stadt. Der Audioguide wurde von einem Komiker gesprochen und ist erstaunlich lustig.",
+              "adresse": "Sint-Veerleplein 11, 9000 Gent",
+              "halt": "Tram bis Gravensteen",
+              "foto": "Gravensteen Gent 30-06-2019 15-22-13.jpg",
+              "credit": "Paul Hermans, CC BY-SA 4.0",
+              "suche": "Gravensteen Gent",
+              "lat": 51.05718,
+              "lon": 3.72077
+            }
+          ]
+        },
+        {
+          "id": "antwerpen",
+          "name": "Antwerpen",
+          "art": "Mode & Kunst",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 51.2194,
+          "lon": 4.4025,
+          "einstieg": "Antwerpen hat den schönsten Bahnhof Europas, eine berühmte Modeschule und einen Hafen mit Museumsturm. Stilvoll, aber nicht steif.",
+          "anreise": "Mit dem Zug über Brüssel oder Köln (ca. 7–8 Std. ab Leipzig). Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Pulcinella",
+              "text": "Modernes Hostel im Zentrum, nahe am Modeviertel, mit Frauen-Schlafsälen.",
+              "preis": 30,
+              "suche": "Jeugdherberg Pulcinella Bogaardeplein 1 Antwerpen"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Zurenborg",
+              "text": "Ruhiges Viertel mit verspielten Jugendstil-Häusern und einem gemütlichen Platz.",
+              "preis": 70,
+              "suche": "Apartment Zurenborg Antwerpen"
+            }
+          ],
+          "foto": "Antwerpen - Station Antwerpen-Centraal (7).jpg",
+          "credit": "Fred Romero, CC BY 2.0",
+          "tipps": [
+            {
+              "titel": "HUMM",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Bio-Lokal mit orientalischer Küche und Hummus am Dageraadplaats. Gut zum Frühstück und Mittag.",
+              "adresse": "Dageraadplaats 33, 2018 Antwerpen",
+              "halt": "Tram bis Dageraadplaats",
+              "foto": null,
+              "credit": "",
+              "suche": "HUMM Antwerpen Dageraadplaats",
+              "lat": 51.20663,
+              "lon": 4.43002
+            },
+            {
+              "titel": "Bahnhof Antwerpen-Centraal",
+              "typ": "Architektur",
+              "icon": "🚉",
+              "farbe": "--akzent",
+              "text": "Ein Bahnhof wie ein Palast, mit Kuppel aus Glas und Marmor. Du kommst sowieso hier an, also einmal kurz stehen bleiben.",
+              "adresse": "Koningin Astridplein 27, 2018 Antwerpen",
+              "halt": "Direkt am Bahnhof",
+              "foto": "Antwerp, BE (DSC 0192) Antwerpen-Centraal railway station main hall ceiling.jpg",
+              "credit": "Trougnouf, CC BY 4.0",
+              "suche": "Antwerpen-Centraal station",
+              "lat": 51.21527,
+              "lon": 4.42058
+            },
+            {
+              "titel": "MAS",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museumsturm am Hafen. Selbst wenn man die Ausstellung auslässt: Die Rolltreppen nach oben und die Dachterrasse sind kostenlos.",
+              "adresse": "Hanzestedenplaats 1, 2000 Antwerpen",
+              "halt": "Tram bis Rijnkaai",
+              "foto": "MAS Antwerpen facade 1.jpg",
+              "credit": "Till Niermann, CC BY-SA 3.0",
+              "suche": "MAS Museum aan de Stroom",
+              "lat": 51.22894,
+              "lon": 4.40473
+            },
+            {
+              "titel": "MoMu Modemuseum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Ausstellungen der Antwerpener Modeszene, die mit den „Antwerp Six“ weltberühmt wurde.",
+              "adresse": "Nationalestraat 28, 2000 Antwerpen",
+              "halt": "Tram bis Nationalestraat",
+              "foto": null,
+              "credit": "",
+              "suche": "MoMu Antwerpen",
+              "lat": 51.2173,
+              "lon": 4.3996
+            },
+            {
+              "titel": "Zurenborg",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Straßen voller Jugendstil-Häuser mit Türmchen und bunten Fliesen. Am schönsten in der Cogels-Osylei.",
+              "adresse": "Cogels-Osylei, 2600 Antwerpen",
+              "halt": "Tram bis Draakplaats",
+              "foto": null,
+              "credit": "",
+              "suche": "Cogels-Osylei Antwerpen",
+              "lat": 51.20457,
+              "lon": 4.43316
+            },
+            {
+              "titel": "Museum Plantin-Moretus",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Die älteste Druckerei der Welt (UNESCO) mit Druckerpressen, alten Büchern und einem stillen Innenhof.",
+              "adresse": "Vrijdagmarkt 22, 2000 Antwerpen",
+              "halt": "Tram bis Groenplaats, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Museum Plantin-Moretus",
+              "lat": 51.2185,
+              "lon": 4.39816
+            }
+          ]
+        },
+        {
+          "id": "dinant",
+          "name": "Dinant & Maastal",
+          "art": "Natur & Musik",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 50.2611,
+          "lon": 4.9119,
+          "einstieg": "Dinant klebt zwischen Felsen und dem Fluss Maas. Hier wurde Adolphe Sax geboren, der Erfinder des Saxofons. Drumherum Wälder und Felsen der Ardennen.",
+          "anreise": "Mit dem Zug über Brüssel und Namur (ca. 9 Std. ab Leipzig). Ab Namur Regionalzug ins Maastal, im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Gästezimmer an der Maas",
+              "text": "Kleine Pensionen mit Blick auf Fluss und Felsen.",
+              "preis": 65,
+              "suche": "Chambre d'hôtes Dinant"
+            },
+            {
+              "art": "camping",
+              "name": "Camping an der Maas",
+              "text": "Zeltplätze am Fluss Richtung Anseremme. Nur April bis Oktober.",
+              "preis": 18,
+              "suche": "Camping Anseremme Dinant"
+            }
+          ],
+          "foto": "Dinant Citadelle Collegiate Notre-Dame Meuse.jpg",
+          "credit": "Mjjmartinlux, CC BY-SA 3.0",
+          "tipps": [
+            {
+              "titel": "Picknick an der Maas",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein komplett veganes Lokal gibt es in Dinant nicht. Am besten im Supermarkt in der Rue Grande einkaufen und am Ufer picknicken.",
+              "adresse": "Rue Grande, 5500 Dinant",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "supermarché Dinant"
+            },
+            {
+              "titel": "Maison de Monsieur Sax",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleines, kostenloses Museum im Geburtshaus von Adolphe Sax. Vor der Tür sitzt er als Bronzefigur auf einer Bank.",
+              "adresse": "Rue Adolphe Sax 37, 5500 Dinant",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Maison de Monsieur Sax Dinant",
+              "lat": 50.26178,
+              "lon": 4.91116
+            },
+            {
+              "titel": "Zitadelle",
+              "typ": "Ausblick",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Festung hoch über der Stadt, mit Seilbahn oder über 408 Stufen. Oben der beste Blick ins Maastal. Im Winter teils nur am Wochenende offen.",
+              "adresse": "Place Reine Astrid 3, 5500 Dinant",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "0 Dinant - La citadelle (1).JPG",
+              "credit": "Jean-Pol Grandmont, CC BY-SA 3.0",
+              "suche": "Citadelle de Dinant",
+              "lat": 50.26096,
+              "lon": 4.91287
+            },
+            {
+              "titel": "Rocher Bayard",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ein einzelner, riesiger Felszahn direkt an der Straße. Der Sage nach hat ihn ein Zauberpferd gespalten.",
+              "adresse": "Rocher Bayard, 5500 Dinant",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "Forested hill with Rocher Bayard and other formations, Dinant, 2025.jpg",
+              "credit": "DimiTalen, CC0",
+              "suche": "Rocher Bayard Dinant",
+              "lat": 50.24463,
+              "lon": 4.92112
+            },
+            {
+              "titel": "Kajak auf der Lesse",
+              "typ": "Natur & Wasser",
+              "icon": "🛶",
+              "farbe": "--zweit",
+              "text": "Mit dem Kajak durch das stille Tal der Lesse zurück nach Anseremme. Nur April bis Oktober, kostet extra.",
+              "adresse": "Anseremme, 5500 Dinant",
+              "halt": "Regionalzug bis Anseremme (im Pass)",
+              "foto": null,
+              "credit": "",
+              "suche": "kayak Lesse Anseremme",
+              "lat": 50.23791,
+              "lon": 4.90792
+            },
+            {
+              "titel": "Abtei Leffe & Uferweg",
+              "typ": "Spaziergang",
+              "icon": "🚶",
+              "farbe": "--gruen-dunkel",
+              "text": "Am Ufer entlang zur alten Abtei Leffe am Stadtrand. Ruhig, mit Blick auf die Felsen.",
+              "adresse": "Place de l'Abbaye 1, 5500 Dinant",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Abbaye de Leffe Dinant",
+              "lat": 50.26895,
+              "lon": 4.90694
+            }
+          ]
+        }
+      ]
     },
     "LU": {
       "name": "Luxemburg",
@@ -1656,7 +2925,232 @@
         "FR",
         "DE"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "luxemburg-stadt",
+          "name": "Luxemburg (Stadt)",
+          "art": "Stadt & Schluchten",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 49.6116,
+          "lon": 6.1319,
+          "einstieg": "Eine Hauptstadt auf Felsen, durch die ein Fluss eine grüne Schlucht geschnitten hat. Unten das Viertel Grund, oben Museen und Kasematten. Bus und Bahn sind in ganz Luxemburg kostenlos.",
+          "anreise": "Mit dem Zug über Frankfurt, Koblenz und Trier (ca. 7–8 Std. ab Leipzig). Im Pass enthalten. In Luxemburg selbst sind Busse und Bahnen für alle gratis.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Luxemburg",
+              "text": "Moderne Jugendherberge unten im Tal, mit Blick auf die Festungsmauern und Frauen-Schlafsälen.",
+              "preis": 36,
+              "suche": "Youth Hostel Luxembourg City Rue du Fort Olisy 2"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Viertel Grund",
+              "text": "Unten am Fluss, ruhig und mit dem Aufzug schnell in der Oberstadt.",
+              "preis": 90,
+              "suche": "Apartment Grund Luxembourg"
+            }
+          ],
+          "foto": "Luxembourg City - Grund from Corniche.jpg",
+          "credit": "Cayambe, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Beet & Seed",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant am Knuedler-Platz, unten im Haus das vegane Café Seed mit Kuchen und Säften.",
+              "adresse": "Place Guillaume II, 1648 Luxembourg",
+              "halt": "Bus bis Hamilius, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Beet vegan Luxembourg Place Guillaume II",
+              "lat": 49.61062,
+              "lon": 6.13089
+            },
+            {
+              "titel": "Kasematten am Bock",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Kilometerlange Gänge im Felsen unter der alten Festung, mit Fensterlöchern hoch über der Schlucht. Nur von Frühling bis Herbst offen.",
+              "adresse": "Montée de Clausen 10, 1343 Luxembourg",
+              "halt": "Bus bis Hamilius, ca. 15 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Casemates du Bock",
+              "lat": 49.61201,
+              "lon": 6.13845
+            },
+            {
+              "titel": "Chemin de la Corniche",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "„Der schönste Balkon Europas“: Spazierweg an der Festungsmauer mit Blick hinunter ins grüne Tal.",
+              "adresse": "Chemin de la Corniche, Luxembourg",
+              "halt": "Ca. 10 Min. zu Fuß vom Knuedler",
+              "foto": "Luxembourg City - Grund from Corniche.jpg",
+              "credit": "Cayambe, CC BY-SA 4.0",
+              "suche": "Chemin de la Corniche Luxembourg",
+              "lat": 49.61141,
+              "lon": 6.1355
+            },
+            {
+              "titel": "Mudam",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum für moderne Kunst in einem Glasbau von I. M. Pei, direkt an einer alten Festung.",
+              "adresse": "Park Dräi Eechelen 3, 1499 Luxembourg",
+              "halt": "Tram bis Rout Bréck – Pafendall, ca. 5 Min. zu Fuß",
+              "foto": "Mudam by IM Pei Luxembourg City Luxembourg.jpg",
+              "credit": "amanderson2, CC BY 2.0",
+              "suche": "Mudam Luxembourg",
+              "lat": 49.61686,
+              "lon": 6.14028
+            },
+            {
+              "titel": "Rotondes",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Zwei alte runde Lokschuppen am Bahnhof, heute Konzerte, Kunst und ein Café mit großem Biergarten.",
+              "adresse": "Place des Rotondes, 2448 Luxembourg",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Rotondes Luxembourg",
+              "lat": 49.60127,
+              "lon": 6.13659
+            },
+            {
+              "titel": "Grund",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Altes Viertel unten am Fluss Alzette, mit Kneipen in Steinhäusern. Mit dem Aufzug von oben herunterfahren.",
+              "adresse": "Rue Münster, 2160 Luxembourg",
+              "halt": "Aufzug Plateau du Saint-Esprit",
+              "foto": null,
+              "credit": "",
+              "suche": "Grund Luxembourg",
+              "lat": 49.60964,
+              "lon": 6.13576
+            }
+          ]
+        },
+        {
+          "id": "clervaux",
+          "name": "Clervaux",
+          "art": "Natur & Fotografie",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 50.0547,
+          "lon": 6.0283,
+          "einstieg": "Ein kleines Städtchen im Tal der Ardennen mit einem weißen Schloss. Drin hängt eine der berühmtesten Fotoausstellungen der Welt, draußen warten Wanderwege.",
+          "anreise": "Mit dem Zug über Luxemburg-Stadt, dann ca. 1 Std. Regionalzug Richtung Norden. Im Pass enthalten und in Luxemburg sowieso gratis.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Gästezimmer im Ort",
+              "text": "Kleine Pensionen im Tal, alles zu Fuß erreichbar.",
+              "preis": 75,
+              "suche": "Chambres d'hôtes Clervaux"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Clervaux",
+              "text": "Zeltplatz direkt am Fluss, wenige Minuten vom Bahnhof. Nur im Sommerhalbjahr.",
+              "preis": 20,
+              "suche": "Camping Clervaux"
+            }
+          ],
+          "foto": "Luxembourg-Clervaux-Castle from Abbey-01ESD.jpg",
+          "credit": "Rikki Mitterer, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "The Family of Man",
+              "typ": "Fotografie",
+              "icon": "📷",
+              "farbe": "--akzent",
+              "text": "503 Fotos aus 68 Ländern über das Leben der Menschen, zusammengestellt 1955 für das MoMA in New York. UNESCO-Weltdokumentenerbe. Mi–So 12–18 Uhr, im Winter bis etwa März geschlossen.",
+              "adresse": "Montée du Château, 9712 Clervaux",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "The Family of Man Clervaux",
+              "lat": 50.05422,
+              "lon": 6.031
+            },
+            {
+              "titel": "Picknick im Tal",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegane Lokale gibt es hier nicht. Am besten in Luxemburg-Stadt bei Beet etwas mitnehmen oder im Ort einkaufen und am Fluss picknicken.",
+              "adresse": "Grand-Rue, 9710 Clervaux",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "supermarché Clervaux"
+            },
+            {
+              "titel": "Escapardenne-Wanderweg",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ausgezeichneter Fernwanderweg durch Wälder und Täler. Ein schönes Stück führt von Clervaux aus in die Hügel. Gutes Schuhwerk mitnehmen.",
+              "adresse": "Clervaux",
+              "halt": "Start im Ort",
+              "foto": null,
+              "credit": "",
+              "suche": "Escapardenne Eislek Trail Clervaux"
+            },
+            {
+              "titel": "Abtei Clervaux",
+              "typ": "Stille",
+              "icon": "⛪",
+              "farbe": "--zweit",
+              "text": "Benediktinerabtei auf dem Hügel über dem Ort. Kurzer, steiler Weg, oben Ruhe und Blick aufs Schloss.",
+              "adresse": "Abbaye Saint-Maurice, 9737 Clervaux",
+              "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "Abbaye de Clervaux 01.jpg",
+              "credit": "MMFE, CC BY-SA 3.0",
+              "suche": "Abbaye Saint-Maurice Clervaux",
+              "lat": 50.05717,
+              "lon": 6.02208
+            },
+            {
+              "titel": "Clervaux – Stadt der Bilder",
+              "typ": "Foto-Spaziergang",
+              "icon": "🖼️",
+              "farbe": "--sonne-dunkel",
+              "text": "Im ganzen Ort hängen draußen große Fotoausstellungen, an Mauern, in Gärten und Treppen. Kostenlos und jederzeit.",
+              "adresse": "Grand-Rue, 9710 Clervaux",
+              "halt": "Überall im Ort",
+              "foto": null,
+              "credit": "",
+              "suche": "Clervaux cité de l'image"
+            },
+            {
+              "titel": "Schloss Clervaux",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Das weiße Schloss über dem Ort. Außer Family of Man gibt es Modelle aller Luxemburger Burgen.",
+              "adresse": "Montée du Château, 9712 Clervaux",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Luxembourg-Clervaux-Castle-01ESD.jpg",
+              "credit": "Rikki Mitterer, CC BY-SA 4.0",
+              "suche": "Château de Clervaux",
+              "lat": 50.05422,
+              "lon": 6.031
+            }
+          ]
+        }
+      ]
     },
     "FR": {
       "name": "Frankreich",
