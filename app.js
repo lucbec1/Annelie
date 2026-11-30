@@ -454,6 +454,8 @@ function blickAuf(punkte, maxZoom = 9, dauer = 1400) {
   punkte.forEach(p => b.extend(p));
   const pad = { top: 140, bottom: unten, left: 80, right: 80 };
   if (innerHeight - pad.top - pad.bottom < 140) pad.bottom = Math.max(20, innerHeight - pad.top - 140);
+  map.stop();
+  map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // alten Rand vom Tipp-Zoom vergessen
   map.fitBounds(b, { padding: pad, maxZoom, duration: ruhig ? 0 : dauer });
 }
 const boxPunkte = id => { const b = LAND_BOX[id]; return b ? [[b[0], b[1]], [b[2], b[3]]] : []; };
@@ -576,7 +578,8 @@ function tippWaehlen(i) {
   if (aktivEl) aktivEl.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' });
   if (aktivEl && t.lat) {
     const unten = Math.min(sheet.offsetHeight, innerHeight * .62) + 20;
-    map.easeTo({ center: [t.lon, t.lat], zoom: 15, padding: { top: 140, bottom: Math.min(unten, innerHeight - 220), left: 0, right: 0 }, duration: ruhig ? 0 : 1200 });
+    const frei = innerHeight - Math.min(unten, innerHeight - 220);
+    map.easeTo({ center: [t.lon, t.lat], zoom: 15, offset: [0, (140 + frei) / 2 - innerHeight / 2], duration: ruhig ? 0 : 1200 });
   }
 }
 
