@@ -1,4 +1,4 @@
-/* Annelies Reise – Sprint 3
+/* Annelies Reise – Sprint 3 (Reiseart, Musik, Packliste)
    Ablauf: Ticket → So funktioniert's → Wann? → Wie lange? → Pass-Tipp → Karte:
    Land → Ziele (Pins) → Reiseführer → Schlafen → Zug fährt → Halt → weiter.
    Inhalte: daten/reise.json. Gespeichert wird nur im Browser (kein Konto). */
@@ -41,7 +41,7 @@ const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRa
 
 /* ---------- Zustand ---------- */
 let D, GEO; // Inhalte, Ländergrenzen
-const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null });
+const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [] });
 let st = LEER();
 function laden() {
   try {
@@ -72,14 +72,21 @@ function luftKm(a, b) {
   return 6371 * 2 * Math.asin(Math.sqrt(s));
 }
 const bahnKm = (a, b) => luftKm(a, b) * 1.3; // Gleise fahren Umwege
-const bahnStd = km => km / 75 + .3;            // ca. 75 km/h im Schnitt inkl. Umstieg
+// Fahrzeit: ab/bis Leipzig die echte Zeit aus den Daten (Feld „std“),
+// sonst Schätzung aus der Luftlinie, abgeglichen mit echten Fahrplänen (2026)
+const schaetzStd = luft => .018 * Math.pow(Math.max(luft, 5), .961);
+function bahnStd(a, b) {
+  if (a === D.start && b.std) return b.std;
+  if (b === D.start && a.std) return a.std;
+  return schaetzStd(luftKm(a, b));
+}
 function zeitText(std) {
   const halbe = Math.max(1, Math.round(std * 2));
   const ganz = Math.floor(halbe / 2);
   return 'ca. ' + (ganz ? ganz : '') + (halbe % 2 ? '½' : '') + ' Std';
 }
 const kmText = km => 'ca. ' + (Math.round(km / 10) * 10) + ' km';
-const weg = (a, b) => { const km = bahnKm(a, b); return { km, std: bahnStd(km), zeit: zeitText(bahnStd(km)), kmText: kmText(km) }; };
+const weg = (a, b) => { const km = bahnKm(a, b), std = bahnStd(a, b); return { km, std, zeit: zeitText(std), kmText: kmText(km) }; };
 
 /* ---------- Interrail-Pass und Reisekasse ---------- */
 function passFuer(reiseTage, dauerTage) {
@@ -536,7 +543,7 @@ function ueberrasch(laenderIds, ohne) {
 const wuerfelKnopf = ids => `<button class="knopf knopf-wuerfel" data-tun="wuerfeln" data-ids="${ids.join(',')}">🎲 Überrasch mich</button>`;
 
 async function zeigeLaender() {
-  ansicht = 'laender'; aktLand = null;
+  ansicht = 'laender'; aktLand = null; artQuelle = null;
   const erstes = !st.halte.length;
   const liste = angebotLaender().filter(id => !(st.halte.length && id === letzter().land));
   const nah = Object.fromEntries(liste.map(id => [id, naechstesZiel(id)]));
@@ -549,7 +556,9 @@ async function zeigeLaender() {
       const l = land(id), n = l.ziele.length;
       return `<button class="land-karte" data-land="${id}" ${nah[id] ? '' : 'disabled'}>${flaggeSvg(id)}<b>${esc(l.name)}</b><span>${nah[id] ? n + ' Ziele' + (erstes ? '' : ' · ab ' + nah[id].zeit.replace('ca. ', '')) : n ? 'alle besucht' : 'kommt bald'}</span></button>`;
     }).join('')}</div>
-    ${sortiert.some(id => nah[id]) ? `<p class="oder">Keine Lust zu entscheiden?</p>${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}`);
+    ${sortiert.some(id => nah[id]) ? `<p class="oder">Oder sag, worauf du Lust hast:</p>
+    <div class="reisearten">${D.reisearten.map(a => `<button class="reiseart" data-art="${a.id}"><span aria-hidden="true">${a.icon}</span>${esc(a.name)}</button>`).join('')}</div>
+    ${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
   const mitInhalt = sortiert.filter(id => land(id).ziele.length);
@@ -558,7 +567,7 @@ async function zeigeLaender() {
 }
 
 async function zeigeZiele(lid) {
-  ansicht = 'ziele'; aktLand = lid;
+  ansicht = 'ziele'; aktLand = lid; artQuelle = null;
   const l = land(lid), vonHier = hier();
   const ziele = l.ziele.map(z => ({ z, w: weg(vonHier, z), war: besucht(lid, z.id), um: umwegKm(z) }))
     .sort((a, b) => a.war - b.war || a.um - b.um);
@@ -586,19 +595,55 @@ async function zeigeZiele(lid) {
   blickAuf([...boxPunkte(lid), ...l.ziele.map(z => [z.lon, z.lat]), hierLngLat()], 7.5);
 }
 
+/* Reiseart: passende Ziele in der Nähe, über alle naheliegenden Länder */
+let artQuelle = null;
+async function zeigeArt(art) {
+  ansicht = 'art'; artQuelle = art; aktLand = null;
+  const a = D.reisearten.find(x => x.id === art), vonHier = hier();
+  const liste = angebotLaender().flatMap(lid => land(lid).ziele
+      .filter(z => (z.arten || []).includes(art) && !besucht(lid, z.id))
+      .map(z => ({ lid, z, w: weg(vonHier, z), um: umwegKm(z) })))
+    .sort((x, y) => st.halte.length ? x.um - y.um : x.w.std - y.w.std)
+    .slice(0, 8);
+  sheetSetzen(`
+    <button class="zurueck" data-tun="laender">← alle Länder</button>
+    <h2>${a.icon} ${esc(a.lang)}</h2>
+    <p class="unter">${liste.length ? `Ziele in deiner Nähe, ${st.halte.length ? 'die gut auf deinen Weg passen' : 'die schnellsten zuerst'}.` : 'Hier in der Nähe gibt es dafür gerade nichts Neues. Schau mal bei den Ländern.'}</p>
+    <div class="ziele">${liste.map(({ lid, z, w }) => `<button class="ziel" data-zl="${lid}:${z.id}">
+        ${zielBild(z)}
+        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${esc(land(lid).name)} · ${esc(z.art)}</span></span>
+        <span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span></button>`).join('')}</div>
+    ${liste.length ? `<button class="knopf knopf-wuerfel" data-tun="art-wuerfeln">🎲 Überrasch mich</button>` : ''}`);
+  sheet.dataset.liste = liste.map(x => x.lid + ':' + x.z.id).join(',');
+  await kartenBereit;
+  laenderMarkieren([]);
+  markerWeg(); karteAktualisieren();
+  liste.forEach(({ lid, z, w }) => {
+    const el = document.createElement('button');
+    el.className = 'pin'; el.type = 'button'; el.setAttribute('aria-label', z.name);
+    el.innerHTML = `<span class="pin-punkt" style="background:var(${z.farbe})"></span><span class="pin-name">${esc(z.name)}<small>${w.zeit.replace('ca. ', '')}</small></span>`;
+    el.onclick = () => zeigeFuehrer(lid, z.id);
+    marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
+  });
+  if (liste.length) blickAuf([...liste.map(x => [x.z.lon, x.z.lat]), hierLngLat()], 7.5);
+}
+const youtube = m => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(m.von + ' ' + m.song);
+
 async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
   ansicht = 'fuehrer'; aktLand = lid; aktZiel = zid;
   if (!gewuerfelt) wuerfelQuelle = null;
   const z = zielVon(lid, zid), w = weg(hier(), z);
   const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
   sheetSetzen(`
-    <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : 'Alle Ziele in ' + esc(land(lid).name)}</button>
+    <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : artQuelle ? 'art' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : artQuelle ? 'Alle Ziele: ' + esc(D.reisearten.find(a => a.id === artQuelle).lang) : 'Alle Ziele in ' + esc(land(lid).name)}</button>
     ${z.foto ? `<figure class="ziel-titelbild"><img src="${foto(z.foto, 800)}" alt="${esc(z.name)}"><figcaption>Foto: ${esc(z.credit)}, Wikimedia Commons</figcaption></figure>` : ''}
     ${gewuerfelt ? `<p class="gewuerfelt">🎲 Wie wär’s mit ${esc(land(lid).name)}?</p>` : ''}
     <h2>${esc(z.name)}</h2>
     <p class="unter">${unterwegs}</p>
     <p class="einstieg">${esc(z.einstieg)}</p>
     ${z.anreise ? `<div class="anreise"><b>So kommst du hin</b>${esc(z.anreise)}</div>` : ''}
+    ${z.musik ? `<a class="musik" href="${youtube(z.musik)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
+      <span class="musik-text"><b>Dein Soundtrack</b><strong>${esc(z.musik.song)}</strong> · ${esc(z.musik.von)}<small>${esc(z.musik.text)}</small></span><span class="musik-los" aria-label="Anhören">▶</span></a>` : ''}
     <div class="tipps">${z.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
         ${t.foto ? `<img class="tipp-bild hat-gross" src="${foto(t.foto, 160)}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
         <span class="tipp-text">
@@ -682,7 +727,7 @@ async function losfahren() {
   st.halte = besteRoute(angehaengt);
   const spart = gesamtKm(angehaengt) - gesamtKm(st.halte);
   st.hinweis = spart >= 40 ? { ziel: neu.ziel, std: zeitText(spart / 75).replace('ca. ', '') } : null;
-  st.beendet = false;
+  st.beendet = false; artQuelle = null;
   speichern();
   ansicht = 'fahrt';
   sheetSetzen(`<h2>Nächster Halt: ${esc(z.name)}</h2><p class="unter">Tschu-tschu …</p>`);
@@ -771,7 +816,7 @@ async function zeigeEnde(animieren) {
     <ul class="route-liste">${routenListe()}</ul>
     <div class="warnung"><b>Dein Pass: ${esc(r.pass.text)}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise auf <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">interrail.eu</a></div>
     <p class="hinweis">Alles bleibt gespeichert. Ändern kannst du es jederzeit.</p>
-    <div class="knoepfe"><button class="knopf" data-tun="weiterplanen">Weiterplanen</button></div>
+    <div class="knoepfe"><button class="knopf" data-tun="packliste">🎒 Zur Packliste</button><button class="knopf knopf-hell" data-tun="weiterplanen">Weiterplanen</button></div>
     <div class="klein-reihe"><button class="klein" data-tun="neu">Ganz neu planen</button></div>`);
   await kartenBereit;
   markerWeg(); laenderMarkieren([]);
@@ -792,6 +837,8 @@ sheet.addEventListener('click', e => {
   if (!b || b.disabled || faehrt) return;
   if (b.dataset.land) return zeigeZiele(b.dataset.land);
   if (b.dataset.ziel) return zeigeFuehrer(aktLand, b.dataset.ziel);
+  if (b.dataset.art) return zeigeArt(b.dataset.art);
+  if (b.dataset.zl) { const [l, z] = b.dataset.zl.split(':'); return zeigeFuehrer(l, z); }
   const aendern = !!sheet.dataset.aendern;
   if (b.dataset.schlaf) { entwurf.schlaf = b.dataset.schlaf; return schlafenMalen(zielVon(aktLand, aktZiel), aendern); }
   if (b.dataset.naechte) { entwurf.naechte = Math.min(14, Math.max(1, entwurf.naechte + +b.dataset.naechte)); return schlafenMalen(zielVon(aktLand, aktZiel), aendern); }
@@ -799,6 +846,12 @@ sheet.addEventListener('click', e => {
     case 'halt': return zeigeHalt();
     case 'laender': return zeigeLaender();
     case 'ziele': return zeigeZiele(aktLand);
+    case 'art': return zeigeArt(artQuelle);
+    case 'art-wuerfeln': {
+      const l = sheet.dataset.liste.split(','), k = l[Math.floor(Math.random() * l.length)].split(':');
+      return zeigeFuehrer(k[0], k[1]);
+    }
+    case 'packliste': return packlisteZeigen();
     case 'fuehrer': return zeigeFuehrer(aktLand, aktZiel);
     case 'schlafen': return zeigeSchlafen(false);
     case 'losfahren': return losfahren();
@@ -833,9 +886,20 @@ function menueZeigen() {
       ${gleis(2, 'm-wie', 'So funktioniert’s', 'Pass, Schlafplätze, losfahren')}
       ${gleis(3, 'm-plan', 'Wann und wie lange', 'Reisezeit ändern')}
       ${st.halte.length ? gleis(4, 'm-reise', 'Meine Reise', 'Alle Halte im Überblick') : ''}
+      ${gleis(5, 'packliste', 'Packliste', packStand())}
     </div>
     ${st.halte.length ? '<button class="neu-link" data-tun="neu">Ganz neu planen</button>' : ''}
     <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
+}
+const packAlle = () => D.packliste.flatMap(g => g.dinge.map(x => x[0]));
+const packStand = () => { const n = packAlle().length, k = packAlle().filter(id => st.pack.includes(id)).length; return k ? `${k} von ${n} eingepackt` : 'Zum Abhaken'; };
+function packlisteZeigen() {
+  const alle = packAlle(), fertig = alle.every(id => st.pack.includes(id));
+  dialog(`<h2 id="dialog-titel">Packliste</h2>
+    <p class="pack-stand">${fertig ? 'Alles eingepackt. Gute Reise! 🚆' : packStand()}</p>
+    ${D.packliste.map(g => `<h3 class="pack-gruppe">${esc(g.gruppe)}</h3><div class="pack-liste">${g.dinge.map(([id, text]) =>
+      `<button class="pack ${st.pack.includes(id) ? 'an' : ''}" data-pack="${id}" aria-pressed="${st.pack.includes(id)}"><span class="pack-haken" aria-hidden="true"></span>${esc(text)}</button>`).join('')}</div>`).join('')}
+    <button class="knopf knopf-blau" data-tun="zu">Fertig</button>`);
 }
 function neuFragen() {
   dialog(`<h2 id="dialog-titel">Ganz neu planen?</h2>
@@ -846,8 +910,18 @@ $('dialog').addEventListener('click', e => {
   if (e.target.id === 'dialog') return dialogZu();
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.pack) {
+    const id = b.dataset.pack, an = !st.pack.includes(id);
+    st.pack = an ? st.pack.concat([id]) : st.pack.filter(x => x !== id);
+    speichern();
+    b.classList.toggle('an', an); b.setAttribute('aria-pressed', an);
+    const alle = packAlle();
+    dialogInhaltStand(alle.every(x => st.pack.includes(x)) ? 'Alles eingepackt. Gute Reise! 🚆' : packStand());
+    return;
+  }
   switch (b.dataset.tun) {
     case 'zu': return dialogZu();
+    case 'packliste': return packlisteZeigen();
     case 'm-ticket': dialogZu(); return ticketZeigen(true);
     case 'm-wie': dialogZu(); return wieZeigen(true);
     case 'm-plan': dialogZu(); return wannZeigen(true);
@@ -861,6 +935,7 @@ $('dialog').addEventListener('click', e => {
       kasseZeigen(); karteAktualisieren(); return zeigeLaender();
   }
 });
+const dialogInhaltStand = t => { const el = $('dialog-inhalt').querySelector('.pack-stand'); if (el) el.textContent = t; };
 $('menue-knopf').addEventListener('click', menueZeigen);
 $('kasse').addEventListener('click', kasseDetails);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden) dialogZu(); });

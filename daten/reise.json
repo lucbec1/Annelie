@@ -267,7 +267,16 @@
             }
           ],
           "foto": "Prague 07-2016 view from Lesser Town Tower of Charles Bridge img5.jpg",
-          "credit": "A.Savin, Free Art License"
+          "credit": "A.Savin, Free Art License",
+          "std": 3.6,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Magické noci",
+            "von": "The Plastic People of the Universe",
+            "text": "Prager Underground-Band, die im Kommunismus verboten war. Im Song heißt es: „Wir leben in Prag“."
+          }
         },
         {
           "id": "boehmische-schweiz",
@@ -387,7 +396,16 @@
             }
           ],
           "foto": "Pravcicka brana 001.jpg",
-          "credit": "Olaf1541, CC BY-SA 3.0"
+          "credit": "Olaf1541, CC BY-SA 3.0",
+          "std": 2.6,
+          "arten": [
+            "berge"
+          ],
+          "musik": {
+            "song": "There Is a Light That Never Goes Out",
+            "von": "The Smiths",
+            "text": "Für die Fahrt durchs Elbtal, am besten mit Fensterplatz."
+          }
         },
         {
           "id": "brno",
@@ -502,7 +520,16 @@
             }
           ],
           "foto": "Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg",
-          "credit": "Harold, CC BY-SA 3.0"
+          "credit": "Harold, CC BY-SA 3.0",
+          "std": 6.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Sinfonietta (Fanfare)",
+            "von": "Leoš Janáček",
+            "text": "Janáček hat in Brno gelebt und komponiert. Laut, festlich, kurz."
+          }
         },
         {
           "id": "krumlov",
@@ -624,7 +651,16 @@
             }
           ],
           "foto": "Cesky Krumlov - panorama.jpg",
-          "credit": "Jerzy Strzelecki, CC BY-SA 3.0"
+          "credit": "Jerzy Strzelecki, CC BY-SA 3.0",
+          "std": 7.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Die Moldau",
+            "von": "Bedřich Smetana",
+            "text": "Die Moldau macht in Krumlov eine Schleife mitten durch die Altstadt."
+          }
         }
       ]
     },
@@ -646,7 +682,7 @@
           "lat": 51.11,
           "lon": 17.032,
           "einstieg": "Breslau (Wrocław) ist jung, bunt und voller Brücken. Überall stehen kleine Bronze-Zwerge herum, und die Kneipen im alten jüdischen Viertel sind gemütlicher als jede Partymeile.",
-          "anreise": "Mit dem Zug über Dresden und Görlitz. Im Pass enthalten. Achtung: Der „Kulturzug“ ab Berlin gilt nicht mit dem Pass.",
+          "anreise": "Seit Dezember 2025 fährt zweimal am Tag ein direkter Eurocity Leipzig–Breslau (ca. 3½ Std.), sonst über Dresden und Görlitz. Im Pass enthalten; für den Eurocity kann in Polen eine Platzreservierung nötig sein (ein paar Euro). Achtung: Der „Kulturzug“ ab Berlin gilt nicht mit dem Pass.",
           "schlafen": [
             {
               "art": "hostel",
@@ -753,7 +789,17 @@
               "credit": "",
               "suche": "Krasnale Wrocław"
             }
-          ]
+          ],
+          "std": 3.6,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Strzeż się tych miejsc",
+            "von": "Klaus Mitffoch",
+            "text": "Post-Punk aus Breslau, frühe 80er. Klingt ein bisschen nach Gang of Four."
+          }
         },
         {
           "id": "krakau",
@@ -764,7 +810,7 @@
           "lat": 50.0614,
           "lon": 19.9372,
           "einstieg": "Krakau hat eine wunderschöne Altstadt, aber das Herz schlägt in Kazimierz, dem alten jüdischen Viertel: Kerzenlicht-Bars, Konzertkeller und kleine Cafés.",
-          "anreise": "Mit dem Intercity über Breslau. In polnischen Fernzügen brauchst du eine Platzreservierung, die kostet ein paar Euro extra.",
+          "anreise": "Mit dem direkten Eurocity ab Leipzig über Breslau (ca. 7 Std., zweimal am Tag) oder mit Umstieg in Breslau. In polnischen Fernzügen brauchst du eine Platzreservierung, die kostet ein paar Euro extra.",
           "schlafen": [
             {
               "art": "hostel",
@@ -875,7 +921,16 @@
               "credit": "",
               "suche": "Kopiec Krakusa"
             }
-          ]
+          ],
+          "std": 7.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Atmosphere",
+            "von": "Joy Division",
+            "text": "Für einen grauen Morgen an der Weichsel."
+          }
         },
         {
           "id": "danzig",
@@ -997,7 +1052,17 @@
               "credit": "",
               "suche": "Park Oliwski Gdańsk"
             }
-          ]
+          ],
+          "std": 7.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Big",
+            "von": "Fontaines D.C.",
+            "text": "Kurz und laut, gute Laune für die lange Fahrt an die Ostsee."
+          }
         },
         {
           "id": "riesengebirge",
@@ -1117,7 +1182,16 @@
               "credit": "",
               "suche": "Biedronka Szklarska Poręba"
             }
-          ]
+          ],
+          "std": 6.0,
+          "arten": [
+            "berge"
+          ],
+          "musik": {
+            "song": "Where Did You Sleep Last Night",
+            "von": "Nirvana",
+            "text": "„In the pines“: passt zum Wald auf dem Weg nach oben. Unplugged-Version."
+          }
         }
       ]
     },
@@ -1253,7 +1327,17 @@
               "credit": "",
               "suche": "Mirabellgarten"
             }
-          ]
+          ],
+          "std": 5.0,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Lacrimosa (Requiem)",
+            "von": "Wolfgang Amadeus Mozart",
+            "text": "Mozart ist in Salzburg geboren. Das Requiem ist sein dunkelstes Stück."
+          }
         },
         {
           "id": "linz",
@@ -1381,7 +1465,16 @@
               "credit": "",
               "suche": "Schadzi Café Linz"
             }
-          ]
+          ],
+          "std": 6.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Station to Station",
+            "von": "David Bowie",
+            "text": "Fängt mit Zuggeräuschen an. Der Soundtrack für jede lange Fahrt."
+          }
         },
         {
           "id": "graz",
@@ -1503,7 +1596,16 @@
               "credit": "",
               "suche": "Murinsel Graz"
             }
-          ]
+          ],
+          "std": 9.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Just Like Heaven",
+            "von": "The Cure",
+            "text": "Leicht und bunt, wie die Dächer von Graz vom Schlossberg aus."
+          }
         },
         {
           "id": "salzkammergut",
@@ -1619,7 +1721,17 @@
               "credit": "",
               "suche": "Café Derbl Hallstatt"
             }
-          ]
+          ],
+          "std": 8.0,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Please, Please, Please, Let Me Get What I Want",
+            "von": "The Smiths",
+            "text": "Unter zwei Minuten, genau richtig für den Blick über den See."
+          }
         }
       ]
     },
@@ -1743,7 +1855,17 @@
               "lat": 55.6894,
               "lon": 12.55298
             }
-          ]
+          ],
+          "std": 7.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "The Lord's Favorite",
+            "von": "Iceage",
+            "text": "Post-Punk aus Kopenhagen, rau und charmant."
+          }
         },
         {
           "id": "aarhus",
@@ -1858,7 +1980,17 @@
               "lat": 56.17205,
               "lon": 10.2225
             }
-          ]
+          ],
+          "std": 8.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Comforting Sounds",
+            "von": "Mew",
+            "text": "Dänische Indie-Band, groß und verträumt. Für den Abend am Wasser."
+          }
         },
         {
           "id": "roskilde",
@@ -1978,7 +2110,17 @@
               "lat": 55.62802,
               "lon": 12.0847
             }
-          ]
+          ],
+          "std": 7.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Lithium",
+            "von": "Nirvana",
+            "text": "Nirvana haben 1992 beim Roskilde Festival gespielt, am Abend, als Dänemark Europameister wurde."
+          }
         }
       ]
     },
@@ -2102,7 +2244,17 @@
               "lat": 52.37494,
               "lon": 4.88432
             }
-          ]
+          ],
+          "std": 6.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Smells Like Teen Spirit (Live at the Paradiso)",
+            "von": "Nirvana",
+            "text": "Aufgenommen 1991 im Paradiso, genau dem Club aus deinem Reiseführer."
+          }
         },
         {
           "id": "utrecht",
@@ -2217,7 +2369,16 @@
               "lat": 52.1009,
               "lon": 5.12649
             }
-          ]
+          ],
+          "std": 6.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Jackie Down the Line",
+            "von": "Fontaines D.C.",
+            "text": "Zum Radeln an den Grachten entlang."
+          }
         },
         {
           "id": "rotterdam",
@@ -2332,7 +2493,17 @@
               "lat": 51.93471,
               "lon": 4.51511
             }
-          ]
+          ],
+          "std": 7.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Concrete",
+            "von": "Shame",
+            "text": "Rotterdam ist Beton-Architektur, Shame liefern den passenden Post-Punk."
+          }
         },
         {
           "id": "groningen",
@@ -2447,7 +2618,16 @@
               "lat": 53.21516,
               "lon": 6.56509
             }
-          ]
+          ],
+          "std": 7.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "This Charming Man",
+            "von": "The Smiths",
+            "text": "Studentenstadt, Fahrräder, gute Laune."
+          }
         }
       ]
     },
@@ -2571,7 +2751,16 @@
               "lat": 50.81223,
               "lon": 4.36822
             }
-          ]
+          ],
+          "std": 7.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Bruxelles",
+            "von": "Jacques Brel",
+            "text": "Der berühmteste Sänger Belgiens singt über seine Stadt."
+          }
         },
         {
           "id": "gent",
@@ -2686,7 +2875,17 @@
               "lat": 51.05718,
               "lon": 3.72077
             }
-          ]
+          ],
+          "std": 8.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "NY Excuse",
+            "von": "Soulwax",
+            "text": "Soulwax kommen aus Gent. Zum Tanzen in der Küche des Hostels."
+          }
         },
         {
           "id": "antwerpen",
@@ -2801,7 +3000,16 @@
               "lat": 51.2185,
               "lon": 4.39816
             }
-          ]
+          ],
+          "std": 7.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Suds & Soda",
+            "von": "dEUS",
+            "text": "Die bekannteste Indie-Band aus Antwerpen."
+          }
         },
         {
           "id": "dinant",
@@ -2914,7 +3122,17 @@
               "lat": 50.26895,
               "lon": 4.90694
             }
-          ]
+          ],
+          "std": 9.0,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Subterraneans",
+            "von": "David Bowie",
+            "text": "Bowie spielt hier selbst Saxofon. Das Saxofon wurde in Dinant erfunden."
+          }
         }
       ]
     },
@@ -3039,7 +3257,16 @@
               "lat": 49.60964,
               "lon": 6.13576
             }
-          ]
+          ],
+          "std": 7.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Starburster",
+            "von": "Fontaines D.C.",
+            "text": "Viel Energie für die vielen Treppen zwischen Ober- und Unterstadt."
+          }
         },
         {
           "id": "clervaux",
@@ -3148,7 +3375,16 @@
               "lat": 50.05422,
               "lon": 6.031
             }
-          ]
+          ],
+          "std": 8.5,
+          "arten": [
+            "berge"
+          ],
+          "musik": {
+            "song": "Heroes",
+            "von": "David Bowie",
+            "text": "Passt zu „The Family of Man“: Menschen aus aller Welt in einer Ausstellung."
+          }
         }
       ]
     },
@@ -3276,7 +3512,16 @@
               "lat": 48.86113,
               "lon": 2.39401
             }
-          ]
+          ],
+          "std": 8.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Cherchez le garçon",
+            "von": "Taxi Girl",
+            "text": "Pariser New Wave von 1980."
+          }
         },
         {
           "id": "strassburg",
@@ -3391,7 +3636,16 @@
               "lat": 48.59173,
               "lon": 7.77448
             }
-          ]
+          ],
+          "std": 6.7,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Mere Mortal",
+            "von": "DEADLETTER",
+            "text": "Für die Fahrt über den Rhein nach Frankreich."
+          }
         },
         {
           "id": "lyon",
@@ -3506,7 +3760,16 @@
               "lat": 45.77858,
               "lon": 4.8521
             }
-          ]
+          ],
+          "std": 10.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Grace",
+            "von": "IDLES",
+            "text": "Ruhiger als sonst bei IDLES, für den Abend auf den Hügeln über der Stadt."
+          }
         },
         {
           "id": "annecy",
@@ -3626,7 +3889,17 @@
               "lat": 45.89294,
               "lon": 6.13558
             }
-          ]
+          ],
+          "std": 11.0,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Ask",
+            "von": "The Smiths",
+            "text": "Sonnig und leicht, für einen Tag am See."
+          }
         }
       ]
     },
@@ -3750,7 +4023,17 @@
               "lat": 47.56344,
               "lon": 7.59009
             }
-          ]
+          ],
+          "std": 6.7,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Sound and Vision",
+            "von": "David Bowie",
+            "text": "Für die Kunststadt: Bowie hat in seinen Berliner Jahren auch gemalt."
+          }
         },
         {
           "id": "zuerich",
@@ -3865,7 +4148,17 @@
               "lat": 47.3853,
               "lon": 8.51914
             }
-          ]
+          ],
+          "std": 7.7,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Hedi's Head",
+            "von": "Kleenex",
+            "text": "Feministische Punkband aus Zürich, Ende der 70er. In Zürich wurde auch Dada erfunden."
+          }
         },
         {
           "id": "luzern",
@@ -3987,7 +4280,17 @@
               "lat": 47.04465,
               "lon": 8.31123
             }
-          ]
+          ],
+          "std": 8.0,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Siegfried-Idyll",
+            "von": "Richard Wagner",
+            "text": "Wagner hat es in Luzern komponiert, im Haus, das heute sein Museum ist."
+          }
         },
         {
           "id": "lausanne",
@@ -4109,7 +4412,18 @@
               "lat": 46.52238,
               "lon": 6.61925
             }
-          ]
+          ],
+          "std": 9.0,
+          "arten": [
+            "stadt",
+            "wasser",
+            "berge"
+          ],
+          "musik": {
+            "song": "Favourite",
+            "von": "Fontaines D.C.",
+            "text": "Für den Spaziergang durch die Weinberge von Lavaux."
+          }
         }
       ]
     },
@@ -4128,5 +4442,127 @@
       "nachbarn": [],
       "ziele": []
     }
-  }
+  },
+  "reisearten": [
+    {
+      "id": "stadt",
+      "name": "Städte",
+      "lang": "Städtetrip",
+      "icon": "🏙️"
+    },
+    {
+      "id": "berge",
+      "name": "Berge",
+      "lang": "Wandern in den Bergen",
+      "icon": "⛰️"
+    },
+    {
+      "id": "wasser",
+      "name": "Am Wasser",
+      "lang": "Am Wasser",
+      "icon": "🌊"
+    }
+  ],
+  "packliste": [
+    {
+      "gruppe": "Papiere und Geld",
+      "dinge": [
+        [
+          "ausweis",
+          "Personalausweis"
+        ],
+        [
+          "pass",
+          "Interrail-Pass in der App „Rail Planner“"
+        ],
+        [
+          "karte",
+          "Krankenkassenkarte (gilt in der EU und der Schweiz)"
+        ],
+        [
+          "geld",
+          "Bankkarte und etwas Bargeld"
+        ],
+        [
+          "studi",
+          "Studierendenausweis (oft günstiger ins Museum)"
+        ]
+      ]
+    },
+    {
+      "gruppe": "Technik",
+      "dinge": [
+        [
+          "handy",
+          "Handy und Ladekabel"
+        ],
+        [
+          "powerbank",
+          "Powerbank"
+        ],
+        [
+          "kopfhoerer",
+          "Kopfhörer"
+        ],
+        [
+          "adapter",
+          "Reiseadapter für die Schweiz (flache Stecker passen auch so)"
+        ]
+      ]
+    },
+    {
+      "gruppe": "Fürs Hostel",
+      "dinge": [
+        [
+          "schloss",
+          "Kleines Schloss für den Spind"
+        ],
+        [
+          "handtuch",
+          "Schnell trocknendes Handtuch"
+        ],
+        [
+          "ohren",
+          "Ohrstöpsel und Schlafmaske"
+        ],
+        [
+          "latschen",
+          "Badelatschen"
+        ]
+      ]
+    },
+    {
+      "gruppe": "Unterwegs",
+      "dinge": [
+        [
+          "flasche",
+          "Trinkflasche"
+        ],
+        [
+          "snacks",
+          "Vegane Snacks für lange Fahrten"
+        ],
+        [
+          "beutel",
+          "Stoffbeutel"
+        ],
+        [
+          "regen",
+          "Regenjacke"
+        ],
+        [
+          "schuhe",
+          "Bequeme Schuhe zum Laufen und Wandern"
+        ],
+        [
+          "warm",
+          "Warmer Pulli (im Frühjahr wird es abends kalt)"
+        ],
+        [
+          "apotheke",
+          "Kleine Reiseapotheke"
+        ]
+      ]
+    }
+  ]
 }
