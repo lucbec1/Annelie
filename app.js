@@ -495,9 +495,17 @@ function sheetSetzen(html) { sheet.innerHTML = `<div class="griff"></div>${html}
 function angebotLaender() {
   if (!st.halte.length) return D.startLaender;
   const lid = letzter().land, l = land(lid);
-  // Nachbarn direkt; grenzt das Land an Deutschland, geht es auch „über Deutschland“ in jedes Startland
-  const ids = [lid, ...l.nachbarn, ...(l.nachbarn.includes('DE') ? D.startLaender : [])];
-  return [...new Set(ids)].filter(id => id !== 'DE' && land(id));
+  const nah = id => { const z = naechstesZiel(id); return z ? z.km : Infinity; };
+  // 1. das Land selbst und die direkten Nachbarn
+  const ids = [lid, ...l.nachbarn.filter(id => id !== 'DE' && land(id))];
+  // 2. „über Deutschland“ nur, was wirklich in der Nähe liegt (bis ca. 8 Std Zug)
+  const weitere = Object.keys(D.laender).filter(id => !ids.includes(id) && id !== 'DE' && land(id).ziele.length)
+    .sort((a, b) => nah(a) - nah(b));
+  weitere.filter(id => nah(id) <= 600).forEach(id => ids.push(id));
+  // 3. damit es nie in eine Sackgasse geht: mindestens zwei andere Länder mit Zielen
+  const mitZielen = () => ids.filter(id => id !== lid && naechstesZiel(id)).length;
+  for (const id of weitere) { if (mitZielen() >= 2) break; if (!ids.includes(id)) ids.push(id); }
+  return ids;
 }
 // kürzeste Fahrzeit von hier zu einem Ziel des Landes (für die Sortierung der Länder)
 const naechstesZiel = lid => land(lid).ziele.filter(z => !besucht(lid, z.id))
