@@ -298,6 +298,7 @@ function karteStarten() {
   map.touchZoomRotate.disableRotation();
   kartenBereit = new Promise(ok => map.on('load', async () => {
     einfaerben();
+    document.querySelectorAll('.maplibregl-compact-show').forEach(e => e.classList.remove('maplibregl-compact-show')); // Kartennachweis klein
     ebenenAnlegen();
     lokSetzen();
     flaggen().catch(() => {});
@@ -451,7 +452,7 @@ function blickAuf(punkte, maxZoom = 9, dauer = 1400) {
   const unten = Math.min(sh, innerHeight * .62) + 20;
   const b = new maplibregl.LngLatBounds();
   punkte.forEach(p => b.extend(p));
-  const pad = { top: 140, bottom: unten, left: 50, right: 50 };
+  const pad = { top: 140, bottom: unten, left: 80, right: 80 };
   if (innerHeight - pad.top - pad.bottom < 140) pad.bottom = Math.max(20, innerHeight - pad.top - 140);
   map.fitBounds(b, { padding: pad, maxZoom, duration: ruhig ? 0 : dauer });
 }
