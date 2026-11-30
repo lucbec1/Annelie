@@ -250,3 +250,4 @@ h1,h2,h3{text-wrap:balance}
 .pin.blass{opacity:.6}
 .pin.blass .pin-punkt{width:12px;height:12px;background:#9aa3b2;border-width:2px}
 .pin.blass .pin-name{font-size:11px;font-weight:600;padding:2px 8px;box-shadow:none}
+.warnung.info{border-left-color:var(--gruen-dunkel)}

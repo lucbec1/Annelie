@@ -41,7 +41,7 @@ const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRa
 
 /* ---------- Zustand ---------- */
 let D, GEO; // Inhalte, Ländergrenzen
-const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, routeOk: '' });
+const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null });
 let st = LEER();
 function laden() {
   try {
@@ -50,13 +50,16 @@ function laden() {
   } catch (e) {}
   // nur Halte behalten, die es in den Inhalten noch gibt
   st.halte = st.halte.filter(x => land(x.land) && land(x.land).ziele.some(z => z.id === x.ziel));
+  st.halte.forEach((x, i) => { if (!x.nr) x.nr = i + 1; }); // ältere Speicherstände: Reihenfolge des Hinzufügens
+  delete st.routeOk;
 }
 const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch (e) {} };
 
 const land = id => D.laender[id];
 const zielVon = (lid, zid) => land(lid).ziele.find(z => z.id === zid);
 const ziel = x => zielVon(x.land, x.ziel);
-const letzter = () => st.halte[st.halte.length - 1];
+// „Dein Halt“ ist immer das zuletzt gewählte Ziel; die Route selbst ist nach Fahrzeit sortiert
+const letzter = () => st.halte.reduce((a, x) => !a || x.nr > a.nr ? x : a, null);
 const besucht = (lid, zid) => st.halte.some(x => x.land === lid && x.ziel === zid);
 const hier = () => st.halte.length ? ziel(letzter()) : D.start;
 const hierLngLat = () => [hier().lon, hier().lat];
@@ -420,13 +423,17 @@ function lokSetzen() {
   lokMarker = new maplibregl.Marker({ element: halter, anchor: 'bottom' }).setLngLat(hierLngLat()).addTo(map);
 }
 
-function streckeZeichnen(zusatz) {
+function streckeZeichnen(zug) { // zug: { von, p, ohne } = Fahrstück während der Animation
   if (!map.getSource('route')) return;
-  const coords = [[D.start.lon, D.start.lat], ...st.halte.map(x => { const z = ziel(x); return [z.lon, z.lat]; })];
-  if (zusatz) coords.push(zusatz);
-  const linie = c => ({ type: 'FeatureCollection', features: c.slice(1).map((p, i) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [c[i], p] } })) });
-  map.getSource('route').setData(linie(coords));
-  map.getSource('heim').setData(linie(st.beendet && st.halte.length ? [coords[coords.length - 1], coords[0]] : []));
+  const halte = st.halte.filter(x => !zug || x !== zug.ohne);
+  const coords = [[D.start.lon, D.start.lat], ...halte.map(x => { const z = ziel(x); return [z.lon, z.lat]; })];
+  const linie = c => c.slice(1).map((p, i) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [c[i], p] } }));
+  const fc = f => ({ type: 'FeatureCollection', features: f });
+  const route = linie(coords);
+  if (zug && !st.beendet) route.push(...linie([zug.von, zug.p]));
+  map.getSource('route').setData(fc(route));
+  const heim = st.beendet && halte.length ? (zug ? [zug.von, zug.p] : [coords[coords.length - 1], coords[0]]) : [];
+  map.getSource('heim').setData(fc(linie(heim)));
 }
 let haltPunkte = [];
 function haltPunkteZeichnen() {
@@ -465,7 +472,7 @@ const boxPunkte = id => { const b = LAND_BOX[id]; return b ? [[b[0], b[1]], [b[2
 
 /* Zug fährt von a nach b */
 let faehrt = false;
-async function fahren(von, nach) {
+async function fahren(von, nach, ohne) {
   faehrt = true;
   lokEl.classList.toggle('links', nach[0] < von[0]);
   blickAuf([von, nach], 9, 900);
@@ -473,7 +480,7 @@ async function fahren(von, nach) {
   await tween(2200, t => {
     const p = [von[0] + (nach[0] - von[0]) * t, von[1] + (nach[1] - von[1]) * t];
     lokMarker.setLngLat(p);
-    streckeZeichnen(p);
+    streckeZeichnen({ von, p, ohne });
   });
   faehrt = false;
 }
@@ -498,14 +505,13 @@ const naechstesZiel = lid => land(lid).ziele.filter(z => !besucht(lid, z.id))
 
 /* Überrasch mich: ein passendes Ziel auswürfeln (nah genug, noch nicht besucht, passt in die Kasse) */
 function wuerfeln(laenderIds, ohne) {
-  const vonHier = hier();
   const kandidaten = laenderIds.flatMap(lid => land(lid).ziele
     .filter(z => !besucht(lid, z.id) && z.id !== ohne)
     .map(z => {
-      const w = weg(vonHier, z);
+      const um = umwegKm(z) / 75; // Umweg in Stunden, wenn das Ziel gut einsortiert wird
       const probe = st.halte.concat([{ land: lid, ziel: z.id, schlaf: z.schlafen[0].art, naechte: 2 }]);
       const passt = rechnen(probe).rest >= 0;
-      const gewicht = (w.std <= 6 ? 3 : w.std <= 9 ? 1 : .2) * (passt ? 3 : 1);
+      const gewicht = (um <= 3 ? 3 : um <= 6 ? 1 : .2) * (passt ? 3 : 1);
       return { lid, z, gewicht };
     }));
   if (!kandidaten.length) return null;
@@ -546,8 +552,8 @@ async function zeigeLaender() {
 async function zeigeZiele(lid) {
   ansicht = 'ziele'; aktLand = lid;
   const l = land(lid), vonHier = hier();
-  const ziele = l.ziele.map(z => ({ z, w: weg(vonHier, z), war: besucht(lid, z.id) }))
-    .sort((a, b) => a.war - b.war || a.w.km - b.w.km);
+  const ziele = l.ziele.map(z => ({ z, w: weg(vonHier, z), war: besucht(lid, z.id), um: umwegKm(z) }))
+    .sort((a, b) => a.war - b.war || a.um - b.um);
   const naechstes = ziele.find(x => !x.war);
   const zurueck = st.halte.length && letzter().land === lid ? ['halt', 'zurück zum Halt'] : ['laender', 'anderes Land'];
   sheetSetzen(`
@@ -556,7 +562,7 @@ async function zeigeZiele(lid) {
     <p class="unter">Fahrzeit ab ${esc(vonHier.name)}. Tipp ein Ziel an für deinen Mini-Reiseführer.</p>
     <div class="ziele">${ziele.map(({ z, w, war }) => `<button class="ziel" data-ziel="${z.id}" ${war ? 'disabled style="opacity:.6"' : ''}>
         ${zielBild(z)}
-        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length ? '<span class="marke">am nächsten dran</span>' : ''}</span>
+        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length && naechstes.um < 200 ? '<span class="marke">liegt gut auf dem Weg</span>' : ''}</span>
         ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>
     ${naechstes ? wuerfelKnopf([lid]) : ''}`);
   await kartenBereit;
@@ -569,15 +575,6 @@ async function zeigeZiele(lid) {
     if (!war) el.onclick = () => zeigeFuehrer(lid, z.id);
     marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
   });
-  // Ziele der Nachbarländer blass dazu, damit man vorausplanen kann
-  l.nachbarn.filter(id => land(id) && id !== 'DE').forEach(nid => land(nid).ziele.forEach(z => {
-    if (besucht(nid, z.id)) return;
-    const el = document.createElement('button');
-    el.className = 'pin blass'; el.type = 'button'; el.setAttribute('aria-label', z.name + ', ' + land(nid).name);
-    el.innerHTML = `<span class="pin-punkt"></span><span class="pin-name">${esc(z.name)}</span>`;
-    el.onclick = () => zeigeFuehrer(nid, z.id);
-    marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
-  }));
   blickAuf([...boxPunkte(lid), ...l.ziele.map(z => [z.lon, z.lat]), hierLngLat()], 7.5);
 }
 
@@ -671,51 +668,62 @@ function schlafenMalen(z, aendern) {
 async function losfahren() {
   const z = zielVon(aktLand, aktZiel);
   const von = hierLngLat();
-  st.halte.push({ land: aktLand, ziel: aktZiel, schlaf: entwurf.schlaf, naechte: entwurf.schlaf === 'durch' ? 0 : entwurf.naechte });
+  const neu = { land: aktLand, ziel: aktZiel, schlaf: entwurf.schlaf, naechte: entwurf.schlaf === 'durch' ? 0 : entwurf.naechte, nr: Math.max(0, ...st.halte.map(x => x.nr)) + 1 };
+  const angehaengt = st.halte.concat([neu]);
+  st.halte = besteRoute(angehaengt);
+  const spart = gesamtKm(angehaengt) - gesamtKm(st.halte);
+  st.hinweis = spart >= 40 ? { ziel: neu.ziel, std: zeitText(spart / 75).replace('ca. ', '') } : null;
   st.beendet = false;
   speichern();
   ansicht = 'fahrt';
   sheetSetzen(`<h2>Nächster Halt: ${esc(z.name)}</h2><p class="unter">Tschu-tschu …</p>`);
   markerWeg(); haltPunkteZeichnen();
-  haltPunkte[haltPunkte.length - 1].remove();
-  await fahren(von, [z.lon, z.lat]);
+  haltPunkte[st.halte.indexOf(neu) + 1].remove();
+  streckeZeichnen({ von, p: von, ohne: neu });
+  await fahren(von, [z.lon, z.lat], neu);
   karteAktualisieren();
   kasseZeigen();
   zeigeHalt();
 }
 
-/* Routen-Check: würde ein Tausch zweier Halte viel Fahrzeit sparen? */
+/* Routen-Logik: alle Halte werden zur kürzesten Rundreise ab Leipzig und zurück sortiert */
 const gesamtKm = halte => {
   const pts = [D.start, ...halte.map(ziel), D.start];
   let s = 0; for (let i = 1; i < pts.length; i++) s += bahnKm(pts[i - 1], pts[i]); return s;
 };
-const routenSchluessel = () => st.halte.map(x => x.ziel).join('>');
-function routenTipp() {
-  if (st.halte.length < 2 || st.routeOk === routenSchluessel()) return null;
-  const basis = gesamtKm(st.halte);
-  let best = null;
-  for (let i = 0; i < st.halte.length - 1; i++) {
-    const neu = st.halte.slice(); [neu[i], neu[i + 1]] = [neu[i + 1], neu[i]];
-    const spart = basis - gesamtKm(neu);
-    if (!best || spart > best.spart) best = { i, spart };
+function besteRoute(halte) {
+  let best = halte.slice(), bestKm = gesamtKm(best), besser = true;
+  const probe = r => { const km = gesamtKm(r); if (km < bestKm - 1) { best = r; bestKm = km; besser = true; } };
+  while (besser) {
+    besser = false;
+    for (let i = 0; i < best.length; i++) for (let j = 0; j < best.length; j++) {
+      if (i === j) continue;
+      const r = best.slice(); const [x] = r.splice(i, 1); r.splice(j, 0, x); probe(r);       // einen Halt verschieben
+      if (i < j) probe([...best.slice(0, i), ...best.slice(i, j + 1).reverse(), ...best.slice(j + 1)]); // Stück umdrehen
+    }
   }
-  if (!best || best.spart < 60 || best.spart / basis < .08) return null;
-  return { i: best.i, a: ziel(st.halte[best.i]).name, b: ziel(st.halte[best.i + 1]).name, std: zeitText(best.spart / 75).replace('ca. ', '') };
+  return best;
+}
+// Umweg, wenn ein Ziel an der besten Stelle in die Route kommt
+function umwegKm(z) {
+  const pts = [D.start, ...st.halte.map(ziel), D.start];
+  let min = Infinity;
+  for (let i = 1; i < pts.length; i++) min = Math.min(min, bahnKm(pts[i - 1], z) + bahnKm(z, pts[i]) - bahnKm(pts[i - 1], pts[i]));
+  return min;
 }
 
 async function zeigeHalt() {
   ansicht = 'halt';
   const x = letzter(), z = ziel(x), l = land(x.land), r = rechnen();
   const nochHier = l.ziele.some(zz => !besucht(x.land, zz.id));
-  const tipp = routenTipp();
+  const pos = st.halte.indexOf(x) + 1;
+  const h = st.hinweis && st.hinweis.ziel === x.ziel ? st.hinweis : null;
   const schlafText = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} · ${D.schlafArten[x.schlaf].name}` : 'Nur Durchfahrt';
   const zuLangePlan = st.wochen && r.dauer > st.wochen * 7;
   sheetSetzen(`
     <div class="halt-kopf">${zielBild(z)}
-      <span><h2>${esc(z.name)}</h2><p>${esc(l.name)} · ${schlafText}</p></span></div>
-    ${tipp ? `<div class="warnung"><b>Kleiner Routen-Tipp</b>Erst ${esc(tipp.b)}, dann ${esc(tipp.a)} spart dir ca. ${tipp.std} Zugfahrt.
-        <button class="knopf knopf-blau" data-tun="tauschen" data-i="${tipp.i}">Reihenfolge tauschen</button>
-        <button class="knopf knopf-leise" data-tun="route-ok" style="color:var(--leise)">Passt so</button></div>` : ''}
+      <span><h2>${esc(z.name)}</h2><p>${esc(l.name)} · ${schlafText}${st.halte.length > 1 ? ` · Halt ${pos} von ${st.halte.length}` : ''}</p></span></div>
+    ${h ? `<div class="warnung info"><b>Ich habe deine Route sortiert</b>${[D.start, ...st.halte.map(ziel), D.start].map(p => esc(p.name)).join(' → ')}<br>So sparst du ca. ${h.std} Zugfahrt, ohne Zickzack.</div>` : ''}
     ${zuLangePlan ? `<div class="warnung"><b>Länger als geplant</b>Deine Route dauert jetzt ca. ${r.dauer} Tage, geplant waren ${st.wochen * 7}. Ist aber kein Problem, wenn du mehr Zeit hast.</div>` : ''}
     ${r.rest < 0 ? `<div class="warnung"><b>Die Kasse ist leer geschaut</b>Das sind nur Schätzwerte. Vielleicht eine Nacht weniger oder ein günstigerer Schlafplatz?</div>` : ''}
     ${r.zuLang ? `<div class="warnung"><b>Sehr lange Reise</b>So lange gilt kein Pass am Stück. Für mehr als einen Monat bräuchtest du einen größeren Pass.</div>` : ''}
@@ -732,8 +740,8 @@ async function zeigeHalt() {
   await kartenBereit;
   laenderMarkieren([]);
   markerWeg(); karteAktualisieren();
-  const pts = [D.start, ...st.halte.map(ziel)].map(p => [p.lon, p.lat]);
-  blickAuf(pts.slice(-2), 8);
+  const pts = [D.start, ...st.halte.map(ziel), D.start].map(p => [p.lon, p.lat]);
+  blickAuf(pts.slice(pos - 1, pos + 2), 8); // Halt mit Vorgänger und Nachfolger
 }
 
 function routenListe() {
@@ -793,13 +801,8 @@ sheet.addEventListener('click', e => {
     case 'reisefuehrer': return zeigeFuehrer(letzter().land, letzter().ziel, true);
     case 'noch-hier': return zeigeZiele(letzter().land);
     case 'naechstes-land': return zeigeLaender();
-    case 'tauschen': {
-      const i = +b.dataset.i; [st.halte[i], st.halte[i + 1]] = [st.halte[i + 1], st.halte[i]];
-      speichern(); kasseZeigen(); return zeigeHalt();
-    }
-    case 'route-ok': st.routeOk = routenSchluessel(); speichern(); return zeigeHalt();
     case 'rueckgaengig':
-      st.halte.pop(); speichern(); kasseZeigen();
+      st.halte = besteRoute(st.halte.filter(x => x !== letzter())); st.hinweis = null; speichern(); kasseZeigen();
       return st.halte.length ? zeigeHalt() : zeigeLaender();
     case 'beenden': st.beendet = true; speichern(); return zeigeEnde(true);
     case 'weiterplanen': st.beendet = false; speichern(); karteAktualisieren(); return zeigeHalt();
@@ -843,7 +846,7 @@ $('dialog').addEventListener('click', e => {
     case 'neu': return neuFragen();
     case 'neu-ja':
       dialogZu();
-      st.halte = []; st.beendet = false; st.routeOk = ''; speichern();
+      st.halte = []; st.beendet = false; st.hinweis = null; speichern();
       if (lokEl) lokEl.classList.remove('links');
       kasseZeigen(); karteAktualisieren(); return zeigeLaender();
   }
