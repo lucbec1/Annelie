@@ -590,6 +590,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
     <h2>${esc(z.name)}</h2>
     <p class="unter">${unterwegs}</p>
     <p class="einstieg">${esc(z.einstieg)}</p>
+    ${z.anreise ? `<div class="anreise"><b>So kommst du hin</b>${esc(z.anreise)}</div>` : ''}
     <div class="tipps">${z.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
         ${t.foto ? `<img class="tipp-bild hat-gross" src="${foto(t.foto, 160)}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
         <span class="tipp-text">
@@ -817,14 +818,15 @@ sheet.addEventListener('keydown', e => {
 
 /* ---------- Menü, Rückfragen ---------- */
 function menueZeigen() {
-  dialog(`<h2 id="dialog-titel">Menü</h2>
+  const gleis = (nr, tun, titel, unter) => `<button data-tun="${tun}"><span class="gleis">${nr}</span><span class="gleis-text"><b>${titel}</b><small>${unter}</small></span></button>`;
+  dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Fahrplan</h2><span>LB Lucas Bummelzug</span></div>
     <div class="menue-liste">
-      <button data-tun="m-ticket"><span>🎫</span>Dein Geschenk-Ticket</button>
-      <button data-tun="m-wie"><span>💡</span>So funktioniert’s</button>
-      <button data-tun="m-plan"><span>📅</span>Wann und wie lange</button>
-      ${st.halte.length ? '<button data-tun="m-reise"><span>🗺️</span>Meine Reise im Überblick</button>' : ''}
-      ${st.halte.length ? '<button data-tun="neu" class="gefahr"><span>🔄</span>Neu planen</button>' : ''}
+      ${gleis(1, 'm-ticket', 'Dein Geschenk', 'Das Ticket von Luca')}
+      ${gleis(2, 'm-wie', 'So funktioniert’s', 'Pass, Schlafplätze, losfahren')}
+      ${gleis(3, 'm-plan', 'Wann und wie lange', 'Reisezeit ändern')}
+      ${st.halte.length ? gleis(4, 'm-reise', 'Meine Reise', 'Alle Halte im Überblick') : ''}
     </div>
+    ${st.halte.length ? '<button class="neu-link" data-tun="neu">Ganz neu planen</button>' : ''}
     <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
 }
 function neuFragen() {

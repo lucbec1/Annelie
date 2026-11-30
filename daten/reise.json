@@ -114,6 +114,7 @@
           "lat": 50.0875,
           "lon": 14.4214,
           "einstieg": "Prag ist mehr als die Karlsbrücke: Abseits der Touristenpfade gibt es moderne Kunst, kleine Konzertkeller und erstaunlich viel vegane Küche. Am schönsten ist es in Holešovice und Vinohrady.",
+          "anreise": "Mit dem Eurocity ab Dresden, von Leipzig einmal umsteigen. Im Pass enthalten.",
           "tipps": [
             {
               "titel": "DOX",
@@ -277,6 +278,7 @@
           "lat": 50.8747,
           "lon": 14.244,
           "einstieg": "Sandsteinfelsen, enge Schluchten und viel Wald, nur eine Zugstunde hinter Dresden. Perfekt für ein paar ruhige Tage zum Wandern.",
+          "anreise": "Mit dem Eurocity bis Děčín (Halt zwischen Dresden und Prag), dort wohnen. Nach Hřensko geht es mit dem Bus, der kostet ein paar Euro extra.",
           "tipps": [
             {
               "titel": "Prebischtor",
@@ -396,6 +398,7 @@
           "lat": 49.1951,
           "lon": 16.6068,
           "einstieg": "Tschechiens zweitgrößte Stadt ist jung, entspannt und voller kleiner Bars. Weniger Touristen als Prag, dafür viel Kultur.",
+          "anreise": "Mit dem Fernzug über Prag. Im Pass enthalten.",
           "tipps": [
             {
               "titel": "Villa Tugendhat",
@@ -510,6 +513,7 @@
           "lat": 48.8127,
           "lon": 14.3175,
           "einstieg": "Eine Märchen-Altstadt in einer Moldauschleife, mit Schloss und viel Kunst. Am schönsten früh morgens, bevor die Tagesgäste kommen.",
+          "anreise": "Mit dem Fernzug bis České Budějovice, dann ca. 1 Std. mit dem Regionalzug durchs Moldautal. Beides im Pass enthalten.",
           "tipps": [
             {
               "titel": "Egon Schiele Art Centrum",
@@ -642,6 +646,7 @@
           "lat": 51.11,
           "lon": 17.032,
           "einstieg": "Breslau (Wrocław) ist jung, bunt und voller Brücken. Überall stehen kleine Bronze-Zwerge herum, und die Kneipen im alten jüdischen Viertel sind gemütlicher als jede Partymeile.",
+          "anreise": "Mit dem Zug über Dresden und Görlitz. Im Pass enthalten. Achtung: Der „Kulturzug“ ab Berlin gilt nicht mit dem Pass.",
           "schlafen": [
             {
               "art": "hostel",
@@ -759,6 +764,7 @@
           "lat": 50.0614,
           "lon": 19.9372,
           "einstieg": "Krakau hat eine wunderschöne Altstadt, aber das Herz schlägt in Kazimierz, dem alten jüdischen Viertel: Kerzenlicht-Bars, Konzertkeller und kleine Cafés.",
+          "anreise": "Mit dem Intercity über Breslau. In polnischen Fernzügen brauchst du eine Platzreservierung, die kostet ein paar Euro extra.",
           "schlafen": [
             {
               "art": "hostel",
@@ -880,6 +886,7 @@
           "lat": 54.352,
           "lon": 18.6466,
           "einstieg": "Bunte Giebelhäuser am Wasser und eine Werft, in der Geschichte geschrieben wurde: Hier begann die Gewerkschaft Solidarność. Heute sind in den alten Hallen Clubs und Cafés.",
+          "anreise": "Mit dem Intercity über Berlin oder Posen. In polnischen Fernzügen brauchst du eine Platzreservierung, die kostet ein paar Euro extra.",
           "schlafen": [
             {
               "art": "hostel",
@@ -1001,6 +1008,7 @@
           "lat": 50.827,
           "lon": 15.522,
           "einstieg": "Szklarska Poręba liegt im Wald am Fuß des Riesengebirges. Der Zug fährt bis ins Dorf, und von dort geht es zu Wasserfällen, Felsen und Kammwegen.",
+          "anreise": "Mit dem Regionalzug (Koleje Dolnośląskie) ab Breslau oder Jelenia Góra bis Szklarska Poręba Górna. Im Pass enthalten, keine Reservierung nötig.",
           "schlafen": [
             {
               "art": "hostel",
@@ -1134,6 +1142,7 @@
           "lat": 47.8,
           "lon": 13.044,
           "einstieg": "Barocke Altstadt zwischen zwei Stadtbergen, dahinter schon die Alpen. Wer den Mozart-Rummel meidet, findet moderne Kunst, Konzerte und stille Wege mit Blick über die Dächer.",
+          "anreise": "Mit dem Fernzug über München. Im Pass enthalten.",
           "schlafen": [
             {
               "art": "hostel",
@@ -1255,6 +1264,7 @@
           "lat": 48.3069,
           "lon": 14.2858,
           "einstieg": "Linz ist die Stadt der Medienkunst: Abends leuchten die Museen an der Donau in bunten Farben. Entspannt, nicht überlaufen und mit erstaunlich viel Kultur.",
+          "anreise": "Mit dem Fernzug über Nürnberg und Passau oder von Prag über České Budějovice. Im Pass enthalten.",
           "schlafen": [
             {
               "art": "hostel",
@@ -1382,6 +1392,7 @@
           "lat": 47.0707,
           "lon": 15.4395,
           "einstieg": "Graz ist eine Studentenstadt mit südlichem Flair: rote Dächer, ein Uhrturm auf dem Berg und am anderen Murufer das junge Viertel Lend mit Bars und Ateliers.",
+          "anreise": "Mit dem Fernzug über Salzburg oder Linz. Im Pass enthalten.",
           "schlafen": [
             {
               "art": "hostel",
@@ -1503,6 +1514,7 @@
           "lat": 47.5622,
           "lon": 13.6493,
           "einstieg": "Ein Dorf zwischen steilen Bergen und einem dunklen See, dazu Höhlen und Gipfel. Am Tag sehr voll, morgens und abends wunderschön still. Übernachten am besten im ruhigeren Obertraun.",
+          "anreise": "Mit dem Regionalzug der Salzkammergutbahn ab Attnang-Puchheim (bei Linz/Salzburg) bis Hallstatt oder Obertraun. Im Pass enthalten. Das kleine Schiff über den See kostet ein paar Euro extra.",
           "schlafen": [
             {
               "art": "hostel",

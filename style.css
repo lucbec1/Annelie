@@ -108,7 +108,9 @@ h1,h2,h3{text-wrap:balance}
 .kasse-delta.plus{background:var(--gruen-dunkel)}
 .kasse-delta.zeigen{animation:delta 2.2s ease forwards}
 @keyframes delta{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
-.menue{width:52px;height:52px;border-radius:50%;border:0;background:var(--text);color:#fff;box-shadow:var(--schatten);font-size:22px;display:grid;place-items:center}
+.menue{position:relative;overflow:hidden;height:54px;border:0;border-radius:14px;background:#fff;color:var(--text);box-shadow:var(--schatten);font:800 16px var(--schrift);letter-spacing:.01em;padding:0 16px 0 22px}
+.menue-band{position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--bahnrot)}
+.menue:active{transform:scale(.97)}
 
 /* Untere Fläche */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet-bg);color:var(--sheet-text);
@@ -203,10 +205,17 @@ h1,h2,h3{text-wrap:balance}
 .dialog-karte{width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;background:#fff;color:var(--text);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
 .dialog h2{margin:0 0 12px;font:800 24px var(--schrift)}
 .dialog p{margin:0 0 12px}
-.menue-liste{display:grid;gap:8px;margin-bottom:10px}
-.menue-liste button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px;background:var(--grund);font-weight:700;font-size:17px}
-.menue-liste button span{font-size:22px}
-.menue-liste .gefahr{color:var(--bahnrot)}
+.tafel-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:3px solid var(--bahnrot);padding-bottom:8px;margin-bottom:12px}
+.tafel-kopf h2{margin:0}
+.tafel-kopf span{font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.06em}
+.menue-liste{display:grid;margin-bottom:6px}
+.menue-liste button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid #e7e7f0;background:none;padding:12px 2px;color:var(--text)}
+.menue-liste button:last-child{border-bottom:0}
+.gleis{flex:none;width:44px;height:44px;border-radius:8px;background:var(--akzent);color:#fff;display:grid;place-items:center;font:800 22px var(--schrift)}
+.gleis-text{display:flex;flex-direction:column;line-height:1.2}
+.gleis-text b{font-size:18px}
+.gleis-text small{font-size:14px;color:var(--leise);font-weight:500}
+.neu-link{display:block;margin:6px auto 4px;border:0;background:none;color:var(--bahnrot);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:8px}
 .dialog .knopf-leise{color:var(--leise)}
 .rechnung{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:12px}
 .rechnung td{padding:8px 0;border-bottom:1px solid #e6e8f2;vertical-align:top}
@@ -251,3 +260,5 @@ h1,h2,h3{text-wrap:balance}
 .pin.blass .pin-punkt{width:12px;height:12px;background:#9aa3b2;border-width:2px}
 .pin.blass .pin-name{font-size:11px;font-weight:600;padding:2px 8px;box-shadow:none}
 .warnung.info{border-left-color:var(--gruen-dunkel)}
+.anreise{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+.anreise b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-bottom:2px}
