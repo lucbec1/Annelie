@@ -223,5 +223,7 @@ body{background:var(--grund);color:var(--text);font-family:var(--fliess)}
 .lb-zeichen{display:inline-grid;place-items:center;width:40px;height:30px;border-radius:15px;background:#fff;color:var(--bahnrot);font:800 17px/1 var(--titel);letter-spacing:-.04em}
 .ticket-gruss{display:flex;gap:10px;align-items:flex-end;padding:10px 12px 0 6px;overflow:hidden}
 .ticket-gruss p{margin:0 0 12px;flex:1}
-.schaffner{flex:none;width:96px;height:120px;display:block}
+.schaffner{flex:none;width:128px;height:160px;display:block;margin-left:-4px}
 .ticket-marke{white-space:nowrap;font-size:18px}.ticket-art{white-space:nowrap;font-size:12px}
+.ticket-gruss{align-items:center;padding:10px 14px 0 4px}.ticket-gruss .schaffner{align-self:flex-end}
+.verspaetung{color:var(--bahnrot)}
