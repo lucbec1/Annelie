@@ -22,7 +22,8 @@ const FLAGGEN = {
 };
 
 /* ---------- Entwurf wählen ---------- */
-const stil = new URLSearchParams(location.search).get('stil') === 'b' ? 'b' : 'a';
+const stilWunsch = new URLSearchParams(location.search).get('stil');
+const stil = ['a', 'b', 'c'].includes(stilWunsch) ? stilWunsch : 'c';
 document.body.classList.add('stil-' + stil);
 document.querySelectorAll('.entwurf-schild a').forEach(a => a.classList.toggle('an', a.dataset.stil === stil));
 const $ = id => document.getElementById(id);
@@ -36,15 +37,22 @@ const ZIELE = [
   { id: 'brno', name: 'Brno', art: 'Studentenstadt & Bars', icon: '🍹', farbe: '--lila', lon: 16.6068, lat: 49.1951, zeit: 'ca. 6 Std', km: 'ca. 450 km' },
   { id: 'ck', name: 'Český Krumlov', art: 'Altstadt & Kunst', icon: '🎨', farbe: '--sonne', lon: 14.3175, lat: 48.8127, zeit: 'ca. 6½ Std', km: 'ca. 400 km' }
 ];
+const FOTO = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=640';
 const PRAG = {
   einstieg: 'Prag ist mehr als die Karlsbrücke: Abseits der Touristenpfade gibt es moderne Kunst, kleine Konzertkeller und erstaunlich viel vegane Küche. Am schönsten ist es in Holešovice und Vinohrady.',
   tipps: [
-    { titel: 'DOX', text: 'Moderne Kunst in einer alten Fabrik, mit riesigem Luftschiff aus Holz.', typ: 'Museum', farbe: '--akzent', lon: 14.4486, lat: 50.1066 },
-    { titel: 'Lucerna Music Bar', text: 'Kleiner Konzertsaal mitten in der Stadt, freitags 80er-Party.', typ: 'Musik', farbe: '--lila', lon: 14.4254, lat: 50.0814 },
-    { titel: 'Letná-Park', text: 'Grüner Hügel mit dem schönsten Blick über alle Brücken.', typ: 'Natur', farbe: '--zweit', lon: 14.4170, lat: 50.0960 },
-    { titel: "Vegan's Prague", text: 'Tschechische Klassiker, komplett vegan, unterhalb der Burg.', typ: 'Vegan essen', farbe: '--zweit', lon: 14.4031, lat: 50.0874 },
-    { titel: 'Café Neustadt', text: 'Café im Neustädter Rathaus mit Hof zum Draußensitzen.', typ: 'Café', farbe: '--sonne', lon: 14.4196, lat: 50.0784 },
-    { titel: "Sir Toby's Hostel", text: 'Gemütliches Hostel in Holešovice, mit Frauen-Schlafsaal.', typ: 'Schlafen', farbe: '--akzent', lon: 14.4437, lat: 50.1023 }
+    { titel: 'DOX', text: 'Moderne Kunst in einer alten Fabrik, oben drauf ein riesiges Luftschiff aus Holz.', typ: 'Museum', icon: '🎨', farbe: '--akzent', lon: 14.4486, lat: 50.1066,
+      linie: [['tram', '6'], ['tram', '12']], halt: 'Ortenovo náměstí', foto: FOTO('DOX ul. Osadní 1.jpg'), credit: 'VitVit, CC BY-SA 4.0' },
+    { titel: 'Lucerna Music Bar', text: 'Konzertkeller in einer Jugendstil-Passage. Oben hängt David Černýs Pferd kopfüber.', typ: 'Musik', icon: '🎸', farbe: '--lila', lon: 14.4254, lat: 50.0814,
+      linie: [['metro-a', 'A'], ['metro-b', 'B']], halt: 'Můstek', foto: FOTO('Praha - Pasáž Lucerna Kůň.jpg'), credit: 'Fred Romero, CC BY 2.0' },
+    { titel: 'Letná-Park', text: 'Grüner Hügel mit dem schönsten Blick über alle Brücken.', typ: 'Natur', icon: '🌳', farbe: '--zweit', lon: 14.4170, lat: 50.0960,
+      linie: [['tram', '12'], ['tram', '17']], halt: 'Čechův most, dann Treppe hoch', foto: FOTO('View from Letna park.jpg'), credit: 'Stavros Argyropoulos, CC BY-SA 2.0' },
+    { titel: "Vegan's Prague", text: 'Tschechische Klassiker, komplett vegan, mit Blick auf die Burg.', typ: 'Vegan essen', icon: '🥟', farbe: '--zweit', lon: 14.4031, lat: 50.0874,
+      linie: [['tram', 'Tram']], halt: 'Malostranské náměstí', foto: FOTO('Prague Praha 2014 Holmstad Nerudova Street with cars.jpg'), credit: 'Øyvind Holmstad, CC BY-SA 3.0' },
+    { titel: 'Café Neustadt', text: 'Café im Neustädter Rathaus mit Hof zum Draußensitzen.', typ: 'Café', icon: '☕', farbe: '--sonne', lon: 14.4196, lat: 50.0784,
+      linie: [['metro-b', 'B']], halt: 'Karlovo náměstí', foto: FOTO('Prag Neustädter Rathaus Brunnen 201610.jpg'), credit: 'Matthias Nonnenmacher, CC BY-SA 4.0' },
+    { titel: "Sir Toby's Hostel", text: 'Gemütliches Hostel in Holešovice, mit Frauen-Schlafsaal.', typ: 'Schlafen', icon: '🛏️', farbe: '--akzent', lon: 14.4437, lat: 50.1023,
+      linie: [['tram', 'Tram']], halt: 'Dělnická', foto: null, credit: '' }
   ]
 };
 const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q + ' Prag');
@@ -124,8 +132,28 @@ async function flaggen() {
 
 function lokSetzen() {
   const el = document.createElement('div');
-  el.className = 'lok-wrap';
-  el.innerHTML = `<svg class="lok" viewBox="0 0 96 70" aria-hidden="true">
+  if (stil === 'c') {
+    el.className = 'lok-neu';
+    el.innerHTML = `<svg viewBox="0 0 132 62" aria-hidden="true">
+      <g stroke="#14142b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M54 10 L62 2 L70 10 M56 2 H68" fill="none" stroke-width="2.5"/>
+        <rect x="1.5" y="53" width="129" height="6" rx="3" fill="#7f8c8d"/>
+        <circle cx="28" cy="47" r="6" fill="#607d8b"/><circle cx="42" cy="47" r="6" fill="#607d8b"/>
+        <circle cx="88" cy="47" r="6" fill="#607d8b"/><circle cx="102" cy="47" r="6" fill="#607d8b"/>
+        <path d="M8 10 H98 Q105 10 109 15 L126 35 Q129 40 124 44 H8 Q4 44 4 40 V14 Q4 10 8 10 Z" fill="#f4f5f7"/>
+        <path d="M5.5 32 H118 L125 37 Q127 42 123 42.5 H8 Q5.5 42.5 5.5 40 Z" fill="#f44336" stroke="none"/>
+        <path d="M4 32 H70 M78 32 H119" fill="none"/>
+        <path d="M8 10 H98 Q105 10 109 15 L126 35 Q129 40 124 44 H8 Q4 44 4 40 V14 Q4 10 8 10 Z" fill="none"/>
+        <rect x="11" y="15" width="16" height="24" rx="4" fill="#03a9f4"/>
+        <path d="M16 21 H22 M16 27 H22" stroke-width="2.5"/>
+        <rect x="45" y="14" width="25" height="23" rx="5" fill="#03a9f4"/>
+        <rect x="76" y="14" width="20" height="16" rx="4" fill="#03a9f4"/>
+        <path d="M101 15 H107 L119 30 H101 Z" fill="#03a9f4"/>
+        <circle cx="121" cy="38" r="2.2" fill="#ffe14d" stroke-width="1.5"/>
+      </g></svg><img src="../bilder/annelie.jpg" alt="">`;
+  } else {
+    el.className = 'lok-wrap';
+    el.innerHTML = `<svg class="lok" viewBox="0 0 96 70" aria-hidden="true">
       <rect x="6" y="14" width="62" height="38" rx="12" fill="${css('--akzent')}"/>
       <rect x="62" y="26" width="26" height="26" rx="8" fill="${css('--sonne')}"/>
       <rect x="14" y="2" width="12" height="16" rx="4" fill="${css('--text')}"/>
@@ -135,6 +163,7 @@ function lokSetzen() {
       <circle cx="76" cy="58" r="7" fill="${css('--text')}"/>
       <circle cx="35" cy="25" r="14" fill="#fff"/>
     </svg><img class="lok-gesicht" src="../bilder/annelie.jpg" alt="">`;
+  }
   marker.lok = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(LEIPZIG).addTo(map);
 }
 
@@ -177,12 +206,19 @@ function zeigePrag() {
     <h2>Prag</h2>
     <p class="unter">🚆 ca. 3½ Std ab Leipzig · ca. 250 km</p>
     <p class="einstieg">${PRAG.einstieg}</p>
-    <div class="tipps">${PRAG.tipps.map((t, i) => `<button class="tipp" type="button" data-i="${i}">
-        <span class="tipp-nr" style="background:var(${t.farbe})">${i + 1}</span>
-        <span class="tipp-text"><strong>${t.titel}</strong><span>${t.typ} · ${t.text}</span></span></button>`).join('')}</div>
+    <div class="tipps">${PRAG.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
+        ${t.foto ? `<img class="tipp-bild" src="${t.foto.replace('width=640', 'width=160')}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
+        <span class="tipp-text">
+          <span class="tipp-kopf"><span class="tipp-nr" style="background:var(${t.farbe})">${i + 1}</span><strong>${t.titel}</strong></span>
+          <span>${t.typ} · ${t.text}</span>
+          <span class="linie">${t.linie.map(([k, n]) => `<i class="${k}">${n}</i>`).join('')} ${t.halt}</span>
+        </span>
+        <span class="tipp-mehr">${t.foto ? `<img src="${t.foto}" alt="${t.titel}" loading="lazy"><small>Foto: ${t.credit}, Wikimedia Commons</small>` : ''}
+          <a href="${maps(t.titel)}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></span>
+      </div>`).join('')}</div>
     <button class="knopf knopf-haupt" type="button">Hierhin fahren 🚆</button>`;
   $('sheet').querySelector('.zurueck').onclick = zeigeLand;
-  $('sheet').querySelectorAll('.tipp').forEach(b => b.onclick = () => tippWaehlen(+b.dataset.i));
+  $('sheet').querySelectorAll('.tipp').forEach(b => b.onclick = e => { if (!e.target.closest('a')) tippWaehlen(+b.dataset.i); });
   const h = $('sheet').offsetHeight;
   map.fitBounds([[14.395, 50.074], [14.455, 50.11]], { padding: { top: 120, bottom: Math.min(h, innerHeight * .56) + 20, left: 30, right: 30 }, duration: 2200 });
 }
@@ -191,12 +227,23 @@ function tippWaehlen(i) {
   const t = PRAG.tipps[i];
   document.querySelectorAll('.tipp').forEach(b => b.classList.toggle('aktiv', +b.dataset.i === i));
   document.querySelectorAll('.pin-tipp').forEach((p, j) => p.classList.toggle('aktiv', j === i));
-  const b = document.querySelector(`.tipp[data-i="${i}"] .tipp-text`);
-  if (b && !b.querySelector('a')) b.insertAdjacentHTML('beforeend', `<a href="${maps(t.titel)}" target="_blank" rel="noopener">In Maps öffnen ↗</a>`);
   map.easeTo({ center: [t.lon, t.lat], zoom: 15, padding: { top: 120, bottom: innerHeight * .56, left: 0, right: 0 }, duration: 1200 });
 }
 
 /* ---------- Start ---------- */
-$('los').onclick = () => { $('start').hidden = true; zeigeLand(); };
+const losGehts = () => { $('start').hidden = true; $('ticket-start').hidden = true; zeigeLand(); };
+$('los').onclick = losGehts;
+$('los-ticket').onclick = losGehts;
+/* Deko-Code auf dem Ticket (kein echter Code) */
+(() => {
+  let r = 7, z = '';
+  const n = 21, zufall = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const rand = x < 7 && y < 7 || x > 13 && y < 7 || x < 7 && y > 13;
+    const an = rand ? (Math.max(Math.abs(x % 14 - 3), Math.abs(y % 14 - 3)) !== 2) : zufall() > .5;
+    if (an) z += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+  }
+  $('ticket-code').innerHTML = z;
+})();
 karteStarten();
 })();

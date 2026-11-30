@@ -140,3 +140,81 @@ body{background:var(--grund);color:var(--text);font-family:var(--fliess)}
 
 .maplibregl-ctrl-attrib{font-size:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* =========================================================
+   Entwurf A+B (Sprint 2, Runde 2): Farben von B, Schrift von A,
+   Startseite als Bahnticket, Lok im Icon-Stil, Tipps mit Foto + Linie
+   ========================================================= */
+.stil-c{
+  --grund:#f3f5ff; --flaeche:#ffffff; --text:#14142b; --leise:#5c5f80;
+  --akzent:#2f5bff; --akzent-text:#fff; --zweit:#ff4fa3; --sonne:#c6f432; --lila:#7b5cff;
+  --wasser:#d6e0ff; --land:#ffffff; --gruen:#e3f8c4; --strasse:#ffe0ef; --grenze:#b9b2ff;
+  --radius:22px; --knopf-radius:999px; --schatten:0 8px 24px rgba(20,20,60,.16);
+  --titel:'Outfit',system-ui,sans-serif; --fliess:'Outfit',system-ui,sans-serif;
+  --sheet-bg:#2f5bff; --sheet-text:#ffffff; --sheet-leise:#dbe3ff;
+  --bahnrot:#e3051b;
+}
+.stil-c .knopf-haupt{background:var(--sonne);color:var(--text);box-shadow:none}
+.stil-c .kasse{background:var(--text);color:#fff}
+.stil-c .kasse-text small{color:#c9cbe6}
+.stil-c .menue{background:var(--text);color:#fff}
+.stil-c .ziel,.stil-c .tipp{background:#fff}
+.stil-c .ziel-farbe{border-radius:50%}
+.stil-c .pin-punkt{border-radius:50%;transform:none}
+.stil-c .pin-punkt span{transform:none}
+.stil-c .start{display:none}
+.ticket-start{display:none}
+.stil-c .ticket-start{display:block;position:fixed;inset:0;z-index:20;overflow-y:auto;background:#eef0f4;padding:calc(64px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+
+/* Bahnticket */
+.ticket{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,20,40,.12);overflow:hidden;max-width:460px;margin:0 auto}
+.ticket-kopf{background:var(--bahnrot);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 18px}
+.ticket-marke{display:flex;align-items:center;gap:8px;font:800 19px var(--titel);letter-spacing:-.01em}
+.ticket-marke svg{width:34px;height:24px}
+.ticket-art{margin-left:auto;font-size:13px;font-weight:600;opacity:.9;text-align:right;line-height:1.2}
+.ticket-koerper{padding:16px 18px 6px}
+.ticket-reise{display:flex;gap:14px;align-items:center}
+.ticket-foto{flex:none;width:84px;height:84px;border-radius:14px;object-fit:cover;object-position:50% 22%}
+.ticket-strecke{font-size:14px;color:var(--leise);line-height:1.35}
+.ticket-strecke b{display:block;font:800 21px/1.15 var(--titel);color:var(--text);margin-bottom:2px}
+.ticket-zeilen{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.ticket-zeilen dt{color:var(--leise)}
+.ticket-zeilen dd{margin:0;font-weight:600}
+.ticket-riss{position:relative;height:28px;margin:6px 0}
+.ticket-riss::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed #d5d8e3}
+.ticket-riss::after,.ticket-riss i{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#eef0f4;transform:translateY(-50%)}
+.ticket-riss::after{right:-13px}.ticket-riss i{left:-13px}
+.ticket-preis{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px}
+.ticket-angebot{display:inline-block;background:var(--bahnrot);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.ticket-preis s{display:block;font-size:13px;color:var(--leise)}
+.ticket-betrag{font:800 46px/1 var(--titel);letter-spacing:-.02em;color:var(--bahnrot)}
+.ticket-code{flex:none;width:86px;height:86px;border:6px solid #fff;outline:1px solid #e3e5ec;border-radius:6px}
+.ticket-wofuer{margin:10px 18px 0;font-size:15px;font-weight:600}
+.ticket-gruss{margin:14px 18px 0;padding:12px 14px;background:#f6f7fb;border-radius:12px;font-size:15px;color:var(--text)}
+.ticket-gruss small{display:block;font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.ticket-fuss{padding:16px 18px 18px}
+.ticket-fuss .knopf-haupt{background:var(--bahnrot);color:#fff}
+.ticket-klein{margin:10px 0 0;text-align:center;font-size:12px;color:var(--leise)}
+
+/* Tipps mit Foto und Linie */
+.tipp{align-items:center}
+.tipp-bild{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#e8ebf7}
+.tipp-ersatz{flex:none;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:28px}
+.tipp-text{flex:1}
+.tipp-kopf{display:flex;align-items:center;gap:8px}
+.tipp-kopf .tipp-nr{width:24px;height:24px;font-size:13px}
+.linie{display:inline-flex;align-items:center;gap:6px;margin-top:5px;font-size:13px;font-weight:600;color:var(--text)}
+.linie i{font-style:normal;display:inline-block;border-radius:6px;padding:1px 7px;color:#fff;font-weight:800;font-size:12px}
+.linie i.tram{background:#d9232e}.linie i.metro-a{background:#1a9e4a}.linie i.metro-b{background:#f5b800;color:#14142b}.linie i.metro-c{background:#d9232e}
+.tipp-mehr{display:none;width:100%;margin-top:10px}
+.tipp.aktiv{flex-wrap:wrap}
+.tipp.aktiv .tipp-mehr{display:block}
+.tipp-mehr img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#e8ebf7}
+.tipp-mehr small{display:block;font-size:11px;color:var(--leise);margin-top:4px}
+.tipp-mehr a{display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:var(--akzent)}
+.tipp.aktiv .tipp-bild,.tipp.aktiv .tipp-ersatz{display:none}
+
+/* Neue Lok */
+.lok-neu{position:relative;width:132px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.lok-neu svg{width:100%;height:100%;display:block}
+.lok-neu img{position:absolute;left:48px;top:16px;width:19px;height:19px;border-radius:5px;object-fit:cover;object-position:50% 30%}
