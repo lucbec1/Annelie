@@ -1,0 +1,87 @@
+{
+  "start": { "name": "Leipzig", "lat": 51.3455, "lon": 12.3828 },
+  "budget": 500,
+  "naechteProHalt": 2,
+  "pass": {
+    "name": "Interrail Global Pass, Jugend, 2. Klasse",
+    "stand": "Preise 2026",
+    "stufen": [
+      { "tage": 4, "preis": 212, "text": "4 Reisetage in 1 Monat" },
+      { "tage": 5, "preis": 239, "text": "5 Reisetage in 1 Monat" },
+      { "tage": 7, "preis": 286, "text": "7 Reisetage in 1 Monat" },
+      { "tage": 10, "preis": 335, "text": "10 Reisetage in 2 Monaten" },
+      { "tage": 15, "preis": 415, "text": "15 Reisetage in 2 Monaten" }
+    ]
+  },
+  "startLaender": ["CZ", "PL", "AT", "DK", "NL", "BE", "LU", "FR", "CH"],
+  "laender": {
+    "CZ": {
+      "name": "Tschechien",
+      "nachbarn": ["PL", "AT", "SK", "DE"],
+      "ziele": [
+        {
+          "id": "prag",
+          "name": "Prag",
+          "art": "Stadt & Musik",
+          "lat": 50.0875, "lon": 14.4214,
+          "teaser": "Goldene Stadt mit Indie-Konzerten",
+          "preisNacht": 22,
+          "infos": [
+            { "typ": "kultur", "text": "DOX – Zentrum für moderne Kunst, abends Konzert im Lucerna Music Bar", "suche": "DOX Centre for Contemporary Art Prague" },
+            { "typ": "vegan", "text": "Vegan's Prague: tschechische Klassiker, komplett vegan, nahe der Burg", "suche": "Vegan's Prague restaurant" },
+            { "typ": "schlafen", "text": "Sir Toby's Hostel in Holešovice, mit Frauen-Schlafsaal", "suche": "Sir Toby's Hostel Prague" }
+          ]
+        },
+        {
+          "id": "brno",
+          "name": "Brno",
+          "art": "Stadt & Bars",
+          "lat": 49.1951, "lon": 16.6068,
+          "teaser": "Studentisch, entspannt, voller Kneipen",
+          "preisNacht": 18,
+          "infos": [
+            { "typ": "kultur", "text": "Kabinet Múz: Galerie, Konzerte und Bar unter einem Dach", "suche": "Kabinet Múz Brno" },
+            { "typ": "vegan", "text": "Die Küche im Kabinet Múz – komplett vegan", "suche": "Die Küche Kabinet Múz Brno" },
+            { "typ": "schlafen", "text": "Hostel Fléda, gleich beim bekannten Musikclub Fléda", "suche": "Hostel Fléda Brno" }
+          ]
+        },
+        {
+          "id": "boehmische-schweiz",
+          "name": "Böhmische Schweiz",
+          "art": "Natur",
+          "lat": 50.8747, "lon": 14.2440,
+          "teaser": "Felsen, Schluchten und Wald",
+          "preisNacht": 28,
+          "infos": [
+            { "typ": "natur", "text": "Wanderung zum Prebischtor, der größten Felsbrücke Europas", "suche": "Pravčická brána" },
+            { "typ": "vegan", "text": "Picknick aus Děčín mitnehmen – in den Dörfern gibt es kaum Veganes", "suche": "Supermarkt Děčín hlavní nádraží" },
+            { "typ": "schlafen", "text": "Hostel Děčín, direkt am Bahnhof", "suche": "Hostel Děčín" }
+          ]
+        },
+        {
+          "id": "krumlov",
+          "name": "Český Krumlov",
+          "art": "Kleinstadt & Kunst",
+          "lat": 48.8127, "lon": 14.3175,
+          "teaser": "Märchen-Altstadt an der Moldau",
+          "preisNacht": 22,
+          "infos": [
+            { "typ": "kultur", "text": "Egon Schiele Art Centrum und die Altstadt (UNESCO-Welterbe)", "suche": "Egon Schiele Art Centrum Český Krumlov" },
+            { "typ": "vegan", "text": "Laibon: viele vegane Gerichte, Terrasse direkt am Fluss", "suche": "Laibon Český Krumlov" },
+            { "typ": "schlafen", "text": "Hostel Krumlov House, mitten in der Altstadt", "suche": "Hostel Krumlov House" }
+          ]
+        }
+      ]
+    },
+    "PL": { "name": "Polen", "nachbarn": ["CZ", "DE", "SK", "LT"], "ziele": [] },
+    "AT": { "name": "Österreich", "nachbarn": ["CZ", "DE", "CH", "IT", "SI", "HU", "SK"], "ziele": [] },
+    "DK": { "name": "Dänemark", "nachbarn": ["DE", "SE"], "ziele": [] },
+    "NL": { "name": "Niederlande", "nachbarn": ["BE", "DE"], "ziele": [] },
+    "BE": { "name": "Belgien", "nachbarn": ["NL", "LU", "FR", "DE"], "ziele": [] },
+    "LU": { "name": "Luxemburg", "nachbarn": ["BE", "FR", "DE"], "ziele": [] },
+    "FR": { "name": "Frankreich", "nachbarn": ["BE", "LU", "CH", "DE", "ES", "IT"], "ziele": [] },
+    "CH": { "name": "Schweiz", "nachbarn": ["FR", "AT", "IT", "DE"], "ziele": [] },
+    "SK": { "name": "Slowakei", "nachbarn": ["CZ", "PL", "AT", "HU"], "ziele": [] },
+    "DE": { "name": "Deutschland", "nachbarn": [], "ziele": [] }
+  }
+}

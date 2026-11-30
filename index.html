@@ -2,87 +2,47 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Testfahrt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ead2">
+<title>Annelies Reise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: warm, verspielt, kurz
-   IDEA: abgestempeltes Retro-Zugticket
-   PICTURE: Zug, der über eine Strecke fährt
-   COLOUR and TYPE: Senfgelb, Petrol, Tomatenrot; Fraunces + Karla
-   LAYOUT: eine Spalte, Ticket oben, drei Prüfstempel darunter */
-:root{color-scheme:light dark;--bg:light-dark(#f4ead2,#1d2a2c);--ink:light-dark(#1d2a2c,#f4ead2);--card:light-dark(#fffaf0,#263638);--pet:#1f6f78;--sen:#e8b33a;--rot:#d9483b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
-main{max-width:520px;margin:0 auto;padding:24px 16px 48px}
-h1{font:700 40px/1.05 Fraunces,Georgia,serif;margin:0 0 4px;text-wrap:balance}
-.sub{margin:0 0 20px;opacity:.75}
-.ticket{background:var(--card);border-radius:18px;padding:18px;border:2px dashed var(--pet);position:relative}
-.fig{position:relative;height:150px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
-#zug{transition:transform 1.2s cubic-bezier(.5,0,.3,1)}
-@media(prefers-reduced-motion:reduce){#zug{transition:none}}
-button{font:600 18px Karla,sans-serif;min-height:56px;width:100%;border:0;border-radius:14px;background:var(--rot);color:#fff;margin-top:12px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--sen);outline-offset:3px}
-.checks{display:grid;gap:10px;margin-top:20px}
-.c{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
-.st{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px;border:3px solid currentColor}
-.ok{color:var(--pet)}.wait{color:var(--sen)}.no{color:var(--rot)}
-.c b{display:block}.c span{font-size:15px;opacity:.75}
-.count{font:700 28px Fraunces,serif;color:var(--rot)}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Testfahrt</h1>
-  <p class="sub">Kurzer Technik-Test für Annelies Reise-App.</p>
-  <div class="ticket">
-    <div class="fig">
-      <svg viewBox="0 0 320 150" aria-label="Zug auf einer Strecke">
-        <path d="M10 120 C 90 40, 200 150, 310 60" fill="none" stroke="var(--pet)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
-        <circle cx="10" cy="120" r="9" fill="var(--sen)"/><circle cx="310" cy="60" r="9" fill="var(--rot)"/>
-        <g id="zug">
-          <rect x="-4" y="88" width="62" height="30" rx="9" fill="var(--rot)"/>
-          <rect x="4" y="94" width="20" height="14" rx="4" fill="#fffaf0"/>
-          <rect x="30" y="94" width="20" height="14" rx="4" fill="#fffaf0"/>
-          <circle cx="10" cy="121" r="5" fill="var(--ink)"/><circle cx="44" cy="121" r="5" fill="var(--ink)"/>
-        </g>
-      </svg>
-    </div>
-    <div>Gestempelt: <span class="count" id="n">0</span></div>
-    <button id="stempel">Ticket stempeln</button>
+<div id="app">
+  <div id="karte-wrap">
+    <svg id="karte" role="img" aria-label="Europakarte mit deinem Zug"></svg>
+    <button id="kasse" class="kasse" type="button" aria-label="Reisekasse anzeigen">
+      <span class="kasse-label">Reisekasse</span>
+      <span class="kasse-betrag"><span id="kasse-zahl">500</span> €</span>
+      <span id="kasse-delta" class="kasse-delta"></span>
+    </button>
+    <button id="brief-btn" class="brief-btn" type="button" aria-label="Gruß von Luca nochmal lesen">✉</button>
   </div>
+  <section id="sheet" class="sheet" aria-live="polite"></section>
+</div>
 
-  <div class="checks">
-    <div class="c"><div class="st ok" id="s1">✓</div><div><b>Seite lädt</b><span id="t1"></span></div></div>
-    <div class="c"><div class="st wait" id="s2">?</div><div><b>Speichern</b><span id="t2">Stempeln, Browser ganz schließen, Link neu öffnen.</span></div></div>
-    <div class="c"><div class="st ok">✓</div><div><b>Ohne Login</b><span>Du siehst diese Seite, ohne angemeldet zu sein.</span></div></div>
+<div id="geschenk" class="geschenk" hidden>
+  <div class="sticker-feld" id="sticker" aria-hidden="true"></div>
+  <div class="ticket">
+    <p class="vorzeile">Frohe Weihnachten, Annelie</p>
+    <div class="stempel"><img src="bilder/annelie.jpg" alt="" width="120" height="120"></div>
+    <p class="summe">500 €</p>
+    <p class="wofuer">für deine Zugreise durch Europa</p>
+    <p class="gruss">Hey Annelie, viel Spaß beim Reisen! Ich bin gespannt, wohin es dich verschlagen wird! Hab dich lieb :)<span class="unterschrift">Luca</span></p>
+    <button id="los" class="btn btn-haupt" type="button">Los geht’s</button>
   </div>
-</main>
-<script>
-{
-  const $=id=>document.getElementById(id);
-  const K='testfahrt-stempel';
-  let store=null;
-  try{localStorage.setItem('t','1');localStorage.removeItem('t');store=localStorage}catch(e){}
-  let n=0;
-  try{n=parseInt(store&&store.getItem(K)||'0',10)||0}catch(e){}
-  const pos=[[0,0],[80,-30],[150,0],[230,-40]];
-  const render=()=>{
-    $('n').textContent=n;
-    const p=pos[n%pos.length];
-    $('zug').style.transform=`translate(${p[0]}px,${p[1]}px)`;
-  };
-  $('t1').textContent='Bildschirmbreite: '+window.innerWidth+' px';
-  if(!store){$('s2').className='st no';$('s2').textContent='✕';$('t2').textContent='Dieser Browser erlaubt kein Speichern.'}
-  else if(n>0){$('s2').className='st ok';$('s2').textContent='✓';$('t2').textContent='Stempel sind nach dem Neuöffnen noch da.'}
-  $('stempel').addEventListener('click',()=>{
-    n++;try{store&&store.setItem(K,String(n))}catch(e){}
-    render();
-  });
-  render();
-}
-</script>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="overlay-karte" role="dialog" aria-modal="true" aria-labelledby="overlay-titel">
+    <div id="overlay-inhalt"></div>
+    <button id="overlay-zu" class="btn btn-zweit" type="button">Schließen</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
