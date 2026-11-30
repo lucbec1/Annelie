@@ -80,29 +80,46 @@ function einfaerben() {
   }
 }
 
-function flaggeBild(id) {
+/* Blasse Flaggen: ein Bild über ganz Europa, jede Flagge einmal pro Land in die Grenzen geschnitten */
+const EU = { w: -25, e: 45, n: 71.5, s: 34 };
+const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+function svgBild(id) {
   return new Promise(res => {
     const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = 180; c.height = 120;
-      c.getContext('2d').drawImage(img, 0, 0, 180, 120);
-      res(c.getContext('2d').getImageData(0, 0, 180, 120));
-    };
-    img.onerror = () => res(null);
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="180" height="120" preserveAspectRatio="none">${FLAGGEN[id]}</svg>`);
+    img.onload = () => res(img); img.onerror = () => res(null);
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="300" height="200" preserveAspectRatio="none">${FLAGGEN[id]}</svg>`);
   });
 }
 async function flaggen() {
-  const ids = Object.keys(FLAGGEN);
-  const bilder = await Promise.all(ids.map(flaggeBild));
-  ids.forEach((id, i) => { if (bilder[i] && !map.hasImage('fl-' + id)) map.addImage('fl-' + id, bilder[i]); });
-  map.addSource('laender', { type: 'geojson', data: '../daten/laender.geojson' });
+  const geo = await fetch('../daten/laender.geojson').then(r => r.json());
+  const W = 2048, H = Math.round(W * (merc(EU.n) - merc(EU.s)) / ((EU.e - EU.w) * Math.PI / 180));
+  const xy = ([lon, lat]) => [(lon - EU.w) / (EU.e - EU.w) * W, (merc(EU.n) - merc(lat)) / (merc(EU.n) - merc(EU.s)) * H];
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  for (const f of geo.features) {
+    const id = f.properties.id; if (!FLAGGEN[id]) continue;
+    const img = await svgBild(id); if (!img) continue;
+    let gross = null, flaeche = -1;
+    g.save(); g.beginPath();
+    for (const poly of f.geometry.coordinates) {
+      const pts = poly[0].map(xy);
+      pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+      g.closePath();
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      const a = (b[2] - b[0]) * (b[3] - b[1]);
+      if (a > flaeche) { flaeche = a; gross = b; }
+    }
+    g.clip();
+    g.drawImage(img, gross[0], gross[1], gross[2] - gross[0], gross[3] - gross[1]);
+    g.restore();
+  }
+  map.addSource('flaggen', { type: 'image', url: c.toDataURL('image/png'),
+    coordinates: [[EU.w, EU.n], [EU.e, EU.n], [EU.e, EU.s], [EU.w, EU.s]] });
   const ersteSchrift = map.getStyle().layers.find(l => l.type === 'symbol');
-  map.addLayer({
-    id: 'flaggen', type: 'fill', source: 'laender',
-    filter: ['in', ['get', 'id'], ['literal', ids]],
-    paint: { 'fill-pattern': ['concat', 'fl-', ['get', 'id']], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 4, .2, 6.5, .12, 8, 0] }
-  }, ersteSchrift && ersteSchrift.id);
+  map.addLayer({ id: 'flaggen', type: 'raster', source: 'flaggen',
+    paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 4, .22, 6.5, .14, 8, 0], 'raster-fade-duration': 0 } },
+    ersteSchrift && ersteSchrift.id);
 }
 
 function lokSetzen() {
@@ -143,7 +160,7 @@ function zeigeLand() {
     <button class="knopf knopf-leise" type="button">✨ Überrasch mich</button>`;
   $('sheet').querySelectorAll('.ziel').forEach(b => b.onclick = () => { if (b.dataset.id === 'prag') zeigePrag(); });
   const h = $('sheet').offsetHeight;
-  map.fitBounds([[12.0, 48.5], [16.9, 51.5]], { padding: { top: 120, bottom: h + 20, left: 30, right: 30 }, duration: 1600 });
+  map.fitBounds([[12.0, 48.5], [16.9, 51.5]], { padding: { top: 190, bottom: h + 20, left: 40, right: 40 }, duration: 1600 });
 }
 
 function zeigePrag() {
