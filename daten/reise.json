@@ -264,7 +264,9 @@
               "preis": 15,
               "suche": "Camping Troja Praha"
             }
-          ]
+          ],
+          "foto": "Prague 07-2016 view from Lesser Town Tower of Charles Bridge img5.jpg",
+          "credit": "A.Savin, Free Art License"
         },
         {
           "id": "boehmische-schweiz",
@@ -315,7 +317,9 @@
               "preis": 12,
               "suche": "Kemp Mezní Louka"
             }
-          ]
+          ],
+          "foto": "Pravcicka brana 001.jpg",
+          "credit": "Olaf1541, CC BY-SA 3.0"
         },
         {
           "id": "brno",
@@ -359,7 +363,9 @@
               "preis": 35,
               "suche": "Pension Brno centrum"
             }
-          ]
+          ],
+          "foto": "Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg",
+          "credit": "Harold, CC BY-SA 3.0"
         },
         {
           "id": "krumlov",
@@ -410,7 +416,9 @@
               "preis": 12,
               "suche": "Kemp Nové Spolí Český Krumlov"
             }
-          ]
+          ],
+          "foto": "Cesky Krumlov - panorama.jpg",
+          "credit": "Jerzy Strzelecki, CC BY-SA 3.0"
         }
       ]
     },

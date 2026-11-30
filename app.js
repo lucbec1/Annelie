@@ -13,6 +13,9 @@ const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const warte = ms => new Promise(r => setTimeout(r, ms));
 const mapsLink = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const zielBild = (z, klasse = 'ziel-farbe') => z.foto
+  ? `<img class="${klasse} ziel-foto" src="${foto(z.foto, 200)}" alt="" loading="lazy">`
+  : `<span class="${klasse}" style="background:color-mix(in srgb,var(${z.farbe}) 25%,#fff)">${z.icon}</span>`;
 const foto = (f, w) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=' + w;
 
 /* ---------- Flaggen ---------- */
@@ -520,7 +523,7 @@ async function zeigeZiele(lid) {
     <h2>Wohin in ${esc(l.name)}?</h2>
     <p class="unter">Fahrzeit ab ${esc(vonHier.name)}. Tipp ein Ziel an für deinen Mini-Reiseführer.</p>
     <div class="ziele">${ziele.map(({ z, w, war }) => `<button class="ziel" data-ziel="${z.id}" ${war ? 'disabled style="opacity:.6"' : ''}>
-        <span class="ziel-farbe" style="background:color-mix(in srgb,var(${z.farbe}) 25%,#fff)">${z.icon}</span>
+        ${zielBild(z)}
         <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length ? '<span class="marke">am nächsten dran</span>' : ''}</span>
         ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>`);
   await kartenBereit;
@@ -542,6 +545,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen) {
   const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
   sheetSetzen(`
     <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : 'Alle Ziele in ' + esc(land(lid).name)}</button>
+    ${z.foto ? `<figure class="ziel-titelbild"><img src="${foto(z.foto, 800)}" alt="${esc(z.name)}"><figcaption>Foto: ${esc(z.credit)}, Wikimedia Commons</figcaption></figure>` : ''}
     <h2>${esc(z.name)}</h2>
     <p class="unter">${unterwegs}</p>
     <p class="einstieg">${esc(z.einstieg)}</p>
@@ -662,7 +666,7 @@ async function zeigeHalt() {
   const schlafText = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} · ${D.schlafArten[x.schlaf].name}` : 'Nur Durchfahrt';
   const zuLangePlan = st.wochen && r.dauer > st.wochen * 7;
   sheetSetzen(`
-    <div class="halt-kopf"><span class="ziel-farbe" style="background:color-mix(in srgb,var(${z.farbe}) 30%,#fff)">${z.icon}</span>
+    <div class="halt-kopf">${zielBild(z)}
       <span><h2>${esc(z.name)}</h2><p>${esc(l.name)} · ${schlafText}</p></span></div>
     ${tipp ? `<div class="warnung"><b>Kleiner Routen-Tipp</b>Erst ${esc(tipp.b)}, dann ${esc(tipp.a)} spart dir ca. ${tipp.std} Zugfahrt.
         <button class="knopf knopf-blau" data-tun="tauschen" data-i="${tipp.i}">Reihenfolge tauschen</button>
