@@ -585,7 +585,7 @@ async function zeigeZiele(lid) {
     <p class="unter">Fahrzeit ab ${esc(vonHier.name)}. Tipp ein Ziel an für deinen Mini-Reiseführer.</p>
     <div class="ziele">${ziele.map(({ z, w, war }) => `<button class="ziel" data-ziel="${z.id}" ${war ? 'disabled style="opacity:.6"' : ''}>
         ${zielBild(z)}
-        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length && naechstes.um < 200 ? '<span class="marke">liegt gut auf dem Weg</span>' : ''}</span>
+        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length && naechstes.um < 200 ? '<span class="marke">liegt gut auf dem Weg</span>' : ''}${!war ? lucasMarke(z.id) : ''}</span>
         ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>
     ${naechstes ? wuerfelKnopf([lid]) : ''}`);
   await kartenBereit;
@@ -617,7 +617,7 @@ async function zeigeArt(art) {
     <p class="unter">${liste.length ? `Ziele in deiner Nähe, ${st.halte.length ? 'die gut auf deinen Weg passen' : 'die schnellsten zuerst'}.` : 'Hier in der Nähe gibt es dafür gerade nichts Neues. Schau mal bei den Ländern.'}</p>
     <div class="ziele">${liste.map(({ lid, z, w }) => `<button class="ziel" data-zl="${lid}:${z.id}">
         ${zielBild(z)}
-        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${esc(land(lid).name)} · ${esc(z.art)}</span></span>
+        <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${esc(land(lid).name)} · ${esc(z.art)}</span>${lucasMarke(z.id)}</span>
         <span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span></button>`).join('')}</div>
     ${liste.length ? `<button class="knopf knopf-wuerfel" data-tun="art-wuerfeln">🎲 Überrasch mich</button>` : ''}`);
   sheet.dataset.liste = liste.map(x => x.lid + ':' + x.z.id).join(',');
@@ -647,6 +647,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
     ${gewuerfelt ? `<p class="gewuerfelt">🎲 Wie wär’s mit ${esc(land(lid).name)}?</p>` : ''}
     <h2>${esc(z.name)}</h2>
     <p class="unter">${unterwegs}</p>
+    ${lucasBei(zid).map(t => lucasKarte(t)).join('')}
     <p class="einstieg">${esc(z.einstieg)}</p>
     ${z.anreise ? `<div class="anreise"><b>So kommst du hin</b>${esc(z.anreise)}</div>` : ''}
     ${z.musik ? `<a class="musik" href="${spotify(z.musik)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
@@ -904,6 +905,7 @@ function menueZeigen() {
       ${gleis(5, 'packliste', 'Packliste', packStand())}
       ${gleis(6, 'postfach', 'Post von Luca', postStand())}
       ${gleis(7, 'soundtrack', 'Dein Soundtrack', st.halte.length ? 'Songs zu deinen Halten' : 'Musik für unterwegs')}
+      ${lucas().length ? gleis(8, 'lucas-tipps', 'Lucas Tipps', lucas().length + ' Empfehlungen von Luca') : ''}
     </div>
     ${st.halte.length ? '<button class="neu-link" data-tun="neu">Ganz neu planen</button>' : ''}
     <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
@@ -941,6 +943,7 @@ $('dialog').addEventListener('click', e => {
     case 'packliste': return packlisteZeigen();
     case 'postfach': return postfachZeigen();
     case 'soundtrack': return soundtrackZeigen();
+    case 'lucas-tipps': return lucasTippsZeigen();
     case 'm-ticket': dialogZu(); return ticketZeigen(true);
     case 'm-wie': dialogZu(); return wieZeigen(true);
     case 'm-plan': dialogZu(); return wannZeigen(true);
@@ -963,7 +966,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden
 /* =========================================================
    Post von Luca (B32; Grundlage für Nachrichten B13, Fotos B29, Überraschungen B33)
    Inhalte: daten/reise.json → post.nachrichten [{ id, moment?, ab?, text, foto?, unterschrift? }]
-   moment: ticket · erster-halt · erstes-land · dritter-halt · kasse-leer · ende
+   moment: ticket · erster-halt · erstes-land · dritter-halt · kasse-leer · ende · ziel:<ziel-id> (bei Ankunft dort, z. B. ziel:prag)
    ab: "JJJJ-MM-TT" – erscheint erst ab diesem Tag (ohne moment: beim nächsten Öffnen)
    ========================================================= */
 const heute = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
@@ -1047,6 +1050,34 @@ function soundtrackZeigen() {
 }
 
 /* =========================================================
+   Lucas Tipps (B30): eigene Empfehlungen, ganz oben im Reiseführer + Gleis 8
+   Inhalte: daten/reise.json → lucasTipps [{ id, ziel?, ort?, titel, typ, text, suche?, foto?, song?: { song, von, spotify? } }]
+   ziel: Ziel-ID (erscheint im Reiseführer) · ohne ziel: nur Gleis 8, dann „ort“ angeben
+   ========================================================= */
+const lucas = () => (D.lucasTipps || []).filter(t => t.titel && t.text);
+const lucasBei = zid => lucas().filter(t => t.ziel === zid);
+const lucasMarke = zid => lucasBei(zid).length ? '<span class="marke marke-luca">♥ Lucas Tipp</span>' : '';
+const zielName = zid => { for (const l of Object.values(D.laender)) { const z = (l.ziele || []).find(x => x.id === zid); if (z) return z.name; } return ''; };
+function lucasKarte(t, mitOrt) {
+  const wo = t.ziel ? zielName(t.ziel) : (t.ort || '');
+  const link = t.song ? spotify(t.song) : mapsLink(t.suche || t.titel + ' ' + wo);
+  return `<a class="luca-tipp" href="${link}" target="_blank" rel="noopener">
+    <span class="luca-kopf"><img src="bilder/luca-kopf.jpg" alt=""><b>Lucas Tipp</b><span class="luca-herz" aria-hidden="true">♥</span></span>
+    ${t.foto ? `<img class="luca-foto" src="bilder/${esc(t.foto)}" alt="" loading="lazy">` : ''}
+    <strong>${esc(t.titel)}</strong>
+    <small>${esc(t.typ || '')}${mitOrt && wo ? (t.typ ? ' · ' : '') + esc(wo) : ''}</small>
+    <span class="luca-text">„${esc(t.text)}“</span>
+    <span class="luca-los">${t.song ? '▶ In Spotify anhören' : 'In Google Maps öffnen ↗'}</span>
+  </a>`;
+}
+function lucasTippsZeigen() {
+  dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Lucas Tipps</h2><span>Gleis 8</span></div>
+    <p class="unter-dunkel">Orte und Songs, die Luca dir ans Herz legt.</p>
+    <div class="luca-liste">${lucas().map(t => lucasKarte(t, true)).join('')}</div>
+    <button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+}
+
+/* =========================================================
    Kleine Animationen (B31): nie länger als 2 Sekunden, jede nur einmal
    ========================================================= */
 const GRUSS = { CZ: 'Ahoj', PL: 'Cześć', AT: 'Servus', DK: 'Hej', NL: 'Hoi', BE: 'Bonjour', LU: 'Moien', FR: 'Bonjour', CH: 'Grüezi' };
@@ -1110,6 +1141,7 @@ async function momenteNachHalt(neu) {
     flaggenGruss(neu.land);
     await warte(2100);
   }
+  post('ziel:' + neu.ziel);
   post('erster-halt');
   post('erstes-land');
   if (st.halte.length >= 3) post('dritter-halt');
