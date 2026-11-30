@@ -218,3 +218,10 @@ body{background:var(--grund);color:var(--text);font-family:var(--fliess)}
 .lok-neu{position:relative;width:132px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
 .lok-neu svg{width:100%;height:100%;display:block}
 .lok-neu img{position:absolute;left:48px;top:16px;width:19px;height:19px;border-radius:5px;object-fit:cover;object-position:50% 30%}
+
+/* Runde 3: Lucas Bummelzug + Zugbegleiter */
+.lb-zeichen{display:inline-grid;place-items:center;width:40px;height:30px;border-radius:15px;background:#fff;color:var(--bahnrot);font:800 17px/1 var(--titel);letter-spacing:-.04em}
+.ticket-gruss{display:flex;gap:10px;align-items:flex-end;padding:10px 12px 0 6px;overflow:hidden}
+.ticket-gruss p{margin:0 0 12px;flex:1}
+.schaffner{flex:none;width:96px;height:120px;display:block}
+.ticket-marke{white-space:nowrap;font-size:18px}.ticket-art{white-space:nowrap;font-size:12px}
