@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annelies Reise – Design-Entwurf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Space+Grotesk:wght@400;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/maplibre-gl.css">
+<link rel="stylesheet" href="entwurf.css">
+</head>
+<body>
+<nav class="entwurf-schild" aria-label="Entwurf wechseln">
+  <a href="?stil=a" data-stil="a">A Sommerfrisch</a>
+  <a href="?stil=b" data-stil="b">B Pop</a>
+</nav>
+
+<div id="karte"></div>
+<div class="oben">
+  <button class="kasse" type="button" aria-label="Reisekasse">
+    <span class="kasse-icon">💰</span>
+    <span class="kasse-text"><small>Reisekasse</small><strong>500 €</strong></span>
+  </button>
+  <button class="menue" type="button" aria-label="Menü">☰</button>
+</div>
+<section id="sheet" class="sheet" aria-live="polite"></section>
+
+<div id="start" class="start">
+  <div class="start-foto"><img src="../bilder/start.jpg" alt="Luca und Annelie"></div>
+  <div class="start-inhalt">
+    <div class="punkte" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="start-vorzeile">Frohe Weihnachten, Annelie</p>
+    <p class="start-summe">500 €<small>für dich</small></p>
+    <p class="start-wofuer">für dein Interrail-Ticket und deine Schlafplätze</p>
+    <p class="start-gruss">Hey Annelie, viel Spaß beim Reisen! Ich bin gespannt, wohin es dich verschlagen wird! Hab dich lieb :)<b>Luca</b></p>
+    <button id="los" class="knopf knopf-haupt" type="button">Los geht’s</button>
+  </div>
+</div>
+
+<script src="../vendor/maplibre-gl.js"></script>
+<script src="entwurf.js"></script>
+</body>
+</html>
