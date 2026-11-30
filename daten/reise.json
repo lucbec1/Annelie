@@ -283,16 +283,72 @@
               "typ": "Natur",
               "icon": "🌲",
               "farbe": "--zweit",
-              "text": "Wanderung zur größten Felsbrücke Europas.",
+              "text": "Größtes Sandsteintor Europas. Von Hřensko ca. 1½ Std. bergauf. April bis Oktober täglich offen, im Winter nur Fr–So.",
+              "adresse": "Pravčická brána, Hřensko",
+              "halt": "Mit dem Bus von Děčín nach Hřensko, ca. 20 Min.",
+              "foto": null,
+              "credit": "",
               "suche": "Pravčická brána"
+            },
+            {
+              "titel": "Edmundsklamm",
+              "typ": "Natur",
+              "icon": "🛶",
+              "farbe": "--akzent",
+              "text": "Ein Fährmann stakt dich im Kahn durch eine enge Schlucht. Nach dem Waldbrand von 2022 wieder offen, meist Frühling bis Oktober: vorher kurz prüfen.",
+              "adresse": "Edmundova soutěska, Hřensko",
+              "halt": "Vom Ortsrand Hřensko ca. 30 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Edmundova soutěska Hřensko"
+            },
+            {
+              "titel": "Schäferwand",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Felsen direkt über der Elbe mit Blick auf Schloss und Stadt Děčín. Ein kurzer, steiler Spaziergang.",
+              "adresse": "Pastýřská stěna, Děčín",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof Děčín",
+              "foto": null,
+              "credit": "",
+              "suche": "Pastýřská stěna Děčín"
+            },
+            {
+              "titel": "Schloss Děčín",
+              "typ": "Kultur",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Großes Schloss auf einem Felsen über der Elbe, mit Rosengarten und langer Auffahrt, der „Langen Fahrt“.",
+              "adresse": "Zámek Děčín",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Zámek Děčín"
+            },
+            {
+              "titel": "Taj Mahal",
+              "typ": "Vegan essen",
+              "icon": "🍛",
+              "farbe": "--sonne-dunkel",
+              "text": "Indisches Restaurant am Marktplatz mit mehreren veganen Gerichten, z. B. Aloo Gobi. Beim Bestellen „vegan“ sagen. Montags zu.",
+              "adresse": "Masarykovo náměstí 60/7, Děčín",
+              "halt": "Am Marktplatz von Děčín",
+              "foto": null,
+              "credit": "",
+              "suche": "Taj Mahal Masarykovo nám. 60 Děčín"
             },
             {
               "titel": "Picknick einpacken",
               "typ": "Vegan essen",
               "icon": "🥪",
               "farbe": "--sonne-dunkel",
-              "text": "In den Dörfern gibt es kaum Veganes, also in Děčín im Supermarkt einkaufen.",
-              "suche": "Supermarkt Děčín"
+              "text": "In den Dörfern im Nationalpark gibt es kaum Veganes. Vor der Wanderung in Děčín im Supermarkt einkaufen.",
+              "adresse": "Děčín",
+              "halt": "Supermärkte nahe Bahnhof Děčín",
+              "foto": null,
+              "credit": "",
+              "suche": "Supermarkt Děčín hlavní nádraží"
             }
           ],
           "schlafen": [
@@ -332,20 +388,76 @@
           "einstieg": "Tschechiens zweitgrößte Stadt ist jung, entspannt und voller kleiner Bars. Weniger Touristen als Prag, dafür viel Kultur.",
           "tipps": [
             {
-              "titel": "Kabinet Múz",
-              "typ": "Kultur & Konzerte",
-              "icon": "🎸",
-              "farbe": "--lila",
-              "text": "Galerie, Konzerte und Bar unter einem Dach.",
-              "suche": "Kabinet Múz Brno"
-            },
-            {
               "titel": "Villa Tugendhat",
               "typ": "Architektur",
               "icon": "🏛️",
               "farbe": "--akzent",
-              "text": "Berühmtes modernes Haus (UNESCO-Welterbe), Führung vorher reservieren.",
-              "suche": "Villa Tugendhat Brno"
+              "text": "Mies van der Rohes berühmtes Glashaus von 1930, UNESCO-Welterbe. Führungen sind schnell ausgebucht: ein paar Wochen vorher online reservieren.",
+              "adresse": "Černopolní 45, Brno",
+              "halt": "Bergauf, ca. 20 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Vila Tugendhat Brno"
+            },
+            {
+              "titel": "Kabinet Múz",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner Club mit Galerie und Bar: Punk, Indie und Elektro, oft für wenige Euro. Ins Monatsprogramm schauen lohnt sich.",
+              "adresse": "Sukova 4, Brno",
+              "halt": "Mitten in der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Kabinet MÚZ Sukova 4 Brno"
+            },
+            {
+              "titel": "Vegalité",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegane Kneipe im Keller: tschechische Klassiker wie Svíčková, eigenes Bier und mittags ein günstiges Tagesmenü. Manchmal Punk-Konzerte.",
+              "adresse": "Slovákova 10, Brno",
+              "halt": "Ca. 10 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegalité Slovákova 10 Brno"
+            },
+            {
+              "titel": "Špilberk",
+              "typ": "Natur & Ausblick",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Burg auf einem grünen Hügel mitten in der Stadt. Oben Park und weiter Blick über die Dächer, am schönsten zum Sonnenuntergang.",
+              "adresse": "Špilberk 210/1, Brno",
+              "halt": "Kurzer Aufstieg vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Hrad Špilberk Brno"
+            },
+            {
+              "titel": "Dům umění",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Das Haus der Kunst zeigt wechselnde zeitgenössische Ausstellungen, oft politisch und experimentell. Klein genug für eine Stunde.",
+              "adresse": "Malinovského náměstí 2, Brno",
+              "halt": "Mitten im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Dům umění města Brna"
+            },
+            {
+              "titel": "Bar, která neexistuje",
+              "typ": "Bar",
+              "icon": "🍹",
+              "farbe": "--zweit",
+              "text": "Die „Bar, die es nicht gibt“: lange Theke, entspannte Stimmung, gute Drinks auch ohne Alkohol.",
+              "adresse": "Dvořákova 1, Brno",
+              "halt": "Mitten im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Bar, která neexistuje Brno"
             }
           ],
           "schlafen": [
@@ -382,7 +494,11 @@
               "typ": "Museum",
               "icon": "🎨",
               "farbe": "--akzent",
-              "text": "Kunst von Schiele und wechselnde moderne Ausstellungen.",
+              "text": "Zeichnungen und Leben von Schiele, der hier malte, dazu moderne Kunst in einer alten Brauerei. Geöffnet April bis Dezember, Di–So.",
+              "adresse": "Široká 71, Český Krumlov",
+              "halt": "In der Altstadt",
+              "foto": null,
+              "credit": "",
               "suche": "Egon Schiele Art Centrum Český Krumlov"
             },
             {
@@ -390,8 +506,60 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Viele vegane Gerichte, Terrasse direkt am Fluss.",
+              "text": "Vegetarisches Restaurant mit vielen veganen Gerichten (Dal, Chili, Burrito) und Terrasse direkt am Fluss mit Blick aufs Schloss.",
+              "adresse": "Parkán 105, Český Krumlov",
+              "halt": "In der Altstadt, am Fluss",
+              "foto": null,
+              "credit": "",
               "suche": "Laibon Český Krumlov"
+            },
+            {
+              "titel": "Schloss & Mantelbrücke",
+              "typ": "Kultur",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Durch die Schlosshöfe und über die mehrstöckige Mantelbrücke bis in den Schlossgarten. Höfe und Brücke sind frei zugänglich.",
+              "adresse": "Zámek 59, Český Krumlov",
+              "halt": "Von der Altstadt über die Brücke",
+              "foto": null,
+              "credit": "",
+              "suche": "Plášťový most Český Krumlov"
+            },
+            {
+              "titel": "Schlossturm",
+              "typ": "Ausblick",
+              "icon": "🗼",
+              "farbe": "--sonne-dunkel",
+              "text": "Der bunt bemalte Turm ist das Wahrzeichen der Stadt. Oben Rundblick über die rote Dächerlandschaft in der Moldauschleife.",
+              "adresse": "Zámecká věž, Český Krumlov",
+              "halt": "Im ersten Schlosshof",
+              "foto": null,
+              "credit": "",
+              "suche": "Zámecká věž Český Krumlov"
+            },
+            {
+              "titel": "Kreuzberg",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Kurzer Spaziergang auf einen Hügel mit Kapelle. Von oben sieht die Altstadt aus wie eine Postkarte, und es ist fast niemand da.",
+              "adresse": "Křížová hora, Český Krumlov",
+              "halt": "Ca. 20 Min. zu Fuß von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Křížová hora Český Krumlov"
+            },
+            {
+              "titel": "Kanu auf der Moldau",
+              "typ": "Natur",
+              "icon": "🛶",
+              "farbe": "--akzent",
+              "text": "Im Sommer mit Kanu oder Schlauchboot ein Stück die Moldau hinunter. Viele Verleiher in der Stadt, keine Erfahrung nötig.",
+              "adresse": "Český Krumlov",
+              "halt": "Verleiher am Flussufer",
+              "foto": null,
+              "credit": "",
+              "suche": "Půjčovna lodí Český Krumlov"
             }
           ],
           "schlafen": [
@@ -430,7 +598,444 @@
         "SK",
         "LT"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "breslau",
+          "name": "Breslau",
+          "art": "Stadt & Kultur",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 51.11,
+          "lon": 17.032,
+          "einstieg": "Breslau (Wrocław) ist jung, bunt und voller Brücken. Überall stehen kleine Bronze-Zwerge herum, und die Kneipen im alten jüdischen Viertel sind gemütlicher als jede Partymeile.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Mleczarnia Hostel",
+              "text": "Ruhiges Hostel über dem schönsten Café der Stadt, mit Frauen-Schlafsaal.",
+              "preis": 18,
+              "suche": "Mleczarnia Hostel Włodkowica 5 Wrocław"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Nadodrze",
+              "text": "Kreatives Viertel jenseits der Oder, ruhig und günstig.",
+              "preis": 40,
+              "suche": "Apartament Nadodrze Wrocław"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Stadtrand",
+              "text": "Einfache Zeltplätze außerhalb, mit Tram oder Bus ins Zentrum. Nur im Sommer.",
+              "preis": 14,
+              "suche": "Camping Wrocław"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Vega",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant direkt am Marktplatz, seit Jahrzehnten eine Institution. Pierogi und polnische Hausmannskost, günstig.",
+              "adresse": "Rynek, Sukiennice 1/2, Wrocław",
+              "halt": "Am Marktplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Vega Bar Wegański Wrocław Rynek"
+            },
+            {
+              "titel": "Mleczarnia",
+              "typ": "Café & Bar",
+              "icon": "🍹",
+              "farbe": "--lila",
+              "text": "Kerzenlicht, alte Möbel und ein Hof unter einer riesigen Kastanie. Tagsüber Kaffee, abends Bar, manchmal Livemusik.",
+              "adresse": "Włodkowica 5, Wrocław",
+              "halt": "Tram bis Narodowe Forum Muzyki",
+              "foto": null,
+              "credit": "",
+              "suche": "Klubokawiarnia Mleczarnia Wrocław"
+            },
+            {
+              "titel": "Dominsel",
+              "typ": "Altstadt",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Der älteste Teil der Stadt. Abends zündet ein Laternenanzünder jede Gaslaterne von Hand an, sehr magisch.",
+              "adresse": "Ostrów Tumski, Wrocław",
+              "halt": "Ca. 15 Min. zu Fuß vom Marktplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Ostrów Tumski Wrocław"
+            },
+            {
+              "titel": "Museum für zeitgenössische Kunst",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst in einem runden Hochbunker. Ganz oben ein Café mit Dachterrasse und Blick über die Stadt.",
+              "adresse": "plac Strzegomski 2a, Wrocław",
+              "halt": "Tram bis plac Strzegomski",
+              "foto": null,
+              "credit": "",
+              "suche": "Muzeum Współczesne Wrocław"
+            },
+            {
+              "titel": "Jahrhunderthalle & Japanischer Garten",
+              "typ": "Natur & Architektur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Riesige Betonkuppel von 1913 (UNESCO), daneben ein stiller Japanischer Garten (April bis Oktober) und ein großer Park.",
+              "adresse": "Wystawowa 1, Wrocław",
+              "halt": "Tram bis Hala Stulecia",
+              "foto": null,
+              "credit": "",
+              "suche": "Hala Stulecia Wrocław"
+            },
+            {
+              "titel": "Zwerge suchen",
+              "typ": "Stadtspiel",
+              "icon": "🧙",
+              "farbe": "--sonne-dunkel",
+              "text": "Über 600 kleine Bronze-Zwerge verstecken sich in der Stadt. Ursprünglich ein Zeichen des Protests gegen die Diktatur.",
+              "adresse": "Rynek, Wrocław",
+              "halt": "Überall in der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Krasnale Wrocław"
+            }
+          ]
+        },
+        {
+          "id": "krakau",
+          "name": "Krakau",
+          "art": "Stadt & Musik",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 50.0614,
+          "lon": 19.9372,
+          "einstieg": "Krakau hat eine wunderschöne Altstadt, aber das Herz schlägt in Kazimierz, dem alten jüdischen Viertel: Kerzenlicht-Bars, Konzertkeller und kleine Cafés.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Kazimierz",
+              "text": "Viele kleine Hostels mit Frauen-Schlafsaal, mitten im schönsten Viertel.",
+              "preis": 16,
+              "suche": "Hostel Kazimierz Kraków"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Podgórze",
+              "text": "Ruhiges Viertel gleich über der Weichsel, nah an Kazimierz.",
+              "preis": 40,
+              "suche": "Apartament Podgórze Kraków"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Smok",
+              "text": "Zeltplatz im Grünen am Stadtrand, mit Bus und Tram ins Zentrum. Eher im Sommer.",
+              "preis": 14,
+              "suche": "Camping Smok Kraków"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Alchemia",
+              "typ": "Bar & Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Die berühmteste Bar in Kazimierz: dunkel, Kerzen, alte Fotos. Im Keller Jazz-, Indie- und Experimental-Konzerte.",
+              "adresse": "Estery 5, Kraków",
+              "halt": "Am Plac Nowy in Kazimierz",
+              "foto": null,
+              "credit": "",
+              "suche": "Alchemia Estery 5 Kraków"
+            },
+            {
+              "titel": "Veganic",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Schönes Bistro in einer alten Villa mit Garten: polnische Klassiker wie Pierogi und Gołąbki, vegan klar gekennzeichnet. Am Wochenende Frühstücksbuffet.",
+              "adresse": "Karmelicka 34, Kraków",
+              "halt": "Ca. 10 Min. zu Fuß vom Marktplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Veganic Karmelicka 34 Kraków"
+            },
+            {
+              "titel": "MOCAK",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum für Gegenwartskunst auf dem Gelände von Schindlers Fabrik. Oft politische und feministische Ausstellungen.",
+              "adresse": "Lipowa 4, Kraków",
+              "halt": "Tram bis Zabłocie",
+              "foto": null,
+              "credit": "",
+              "suche": "MOCAK Kraków"
+            },
+            {
+              "titel": "Kazimierz",
+              "typ": "Viertel",
+              "icon": "🕍",
+              "farbe": "--sonne-dunkel",
+              "text": "Alte Synagogen, Hinterhöfe, Street Art und abends die Zapiekanka-Stände am Plac Nowy (frag nach der veganen).",
+              "adresse": "Plac Nowy, Kraków",
+              "halt": "Tram bis Miodowa",
+              "foto": null,
+              "credit": "",
+              "suche": "Plac Nowy Kraków"
+            },
+            {
+              "titel": "Weichselufer & Wawel",
+              "typ": "Natur & Kultur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Vom Königsschloss Wawel den Fluss entlang spazieren, am besten zum Sonnenuntergang. Im Sommer liegen Boote mit Cafés am Ufer.",
+              "adresse": "Bulwar Czerwieński, Kraków",
+              "halt": "Zu Fuß von Kazimierz oder der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Bulwar Czerwieński Kraków"
+            },
+            {
+              "titel": "Krakus-Hügel",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Ein uralter Grabhügel über Podgórze. Oben weiter Blick über die ganze Stadt, kaum Touristen.",
+              "adresse": "Kopiec Krakusa, Kraków",
+              "halt": "Tram bis Kopiec Krakusa",
+              "foto": null,
+              "credit": "",
+              "suche": "Kopiec Krakusa"
+            }
+          ]
+        },
+        {
+          "id": "danzig",
+          "name": "Danzig",
+          "art": "Stadt & Geschichte",
+          "icon": "⚓",
+          "farbe": "--akzent",
+          "lat": 54.352,
+          "lon": 18.6466,
+          "einstieg": "Bunte Giebelhäuser am Wasser und eine Werft, in der Geschichte geschrieben wurde: Hier begann die Gewerkschaft Solidarność. Heute sind in den alten Hallen Clubs und Cafés.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Mehrere Hostels mit Frauen-Schlafsaal zwischen Bahnhof und Langem Markt.",
+              "preis": 18,
+              "suche": "Hostel Gdańsk Główne Miasto"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Wrzeszcz",
+              "text": "Lebendiges Viertel mit Cafés, mit der S-Bahn schnell im Zentrum.",
+              "preis": 40,
+              "suche": "Apartament Wrzeszcz Gdańsk"
+            },
+            {
+              "art": "camping",
+              "name": "Camping in Stogi",
+              "text": "Zeltplatz im Kiefernwald, mit der Tram ins Zentrum. Nur im Sommer.",
+              "preis": 15,
+              "suche": "Camping Stogi Gdańsk"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Europäisches Solidarność-Zentrum",
+              "typ": "Museum",
+              "icon": "✊",
+              "farbe": "--akzent",
+              "text": "Spannendes Museum über die Streiks auf der Werft und den friedlichen Weg zur Demokratie. Oben ein grüner Wintergarten und eine Dachterrasse.",
+              "adresse": "plac Solidarności 1, Gdańsk",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Europejskie Centrum Solidarności"
+            },
+            {
+              "titel": "Manna 68",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant nahe der Altstadt, polnisch und international. Etwas teurer, aber besonders. Lieber vorher reservieren.",
+              "adresse": "Świętego Ducha 68, Gdańsk",
+              "halt": "In der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Manna 68 Gdańsk"
+            },
+            {
+              "titel": "Avocado Vegan Bistro",
+              "typ": "Vegan essen",
+              "icon": "🥑",
+              "farbe": "--sonne-dunkel",
+              "text": "Ganz vegan, günstig und entspannt: polnisches Alltagsessen ohne Tier. Gut nach einem Spaziergang durch Wrzeszcz.",
+              "adresse": "Wajdeloty 25, Gdańsk",
+              "halt": "S-Bahn bis Gdańsk Wrzeszcz",
+              "foto": null,
+              "credit": "",
+              "suche": "Avocado Vegan Bistro Gdańsk"
+            },
+            {
+              "titel": "Drizzly Grizzly",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner Club in den alten Werfthallen: Indie, Punk und Postrock. Gleich daneben die große Konzerthalle B90.",
+              "adresse": "Elektryków 1, Gdańsk",
+              "halt": "Auf dem Werftgelände, ca. 15 Min. vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Drizzly Grizzly Gdańsk"
+            },
+            {
+              "titel": "Langer Markt & Mottlau",
+              "typ": "Altstadt",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Prachtstraße mit bunten Häusern bis hinunter zum Fluss. Am Ufer steht das alte Krantor aus Holz.",
+              "adresse": "Długi Targ, Gdańsk",
+              "halt": "Mitten in der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Długi Targ Gdańsk"
+            },
+            {
+              "titel": "Park Oliwa",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ruhiger Schlosspark mit Teichen und Palmenhaus. In der Kathedrale nebenan gibt es kurze Orgelkonzerte.",
+              "adresse": "Cystersów 18a, Gdańsk",
+              "halt": "S-Bahn bis Gdańsk Oliwa",
+              "foto": null,
+              "credit": "",
+              "suche": "Park Oliwski Gdańsk"
+            }
+          ]
+        },
+        {
+          "id": "riesengebirge",
+          "name": "Riesengebirge",
+          "art": "Natur & Berge",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 50.827,
+          "lon": 15.522,
+          "einstieg": "Szklarska Poręba liegt im Wald am Fuß des Riesengebirges. Der Zug fährt bis ins Dorf, und von dort geht es zu Wasserfällen, Felsen und Kammwegen.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Herberge in Szklarska Poręba",
+              "text": "Einfache Berghütten und Hostels im Ort, viele Wanderer.",
+              "preis": 18,
+              "suche": "Schronisko Szklarska Poręba"
+            },
+            {
+              "art": "pension",
+              "name": "Pension im Ort",
+              "text": "Viele kleine Pensionen, außerhalb der Ferien günstig.",
+              "preis": 35,
+              "suche": "Pensjonat Szklarska Poręba"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Waldrand",
+              "text": "Kleine Zeltplätze am Ortsrand. Nur im Sommer.",
+              "preis": 12,
+              "suche": "Camping Szklarska Poręba"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Zackelfall",
+              "typ": "Natur",
+              "icon": "💧",
+              "farbe": "--akzent",
+              "text": "Wasserfall in einer engen Felsschlucht, ca. 30 Min. zu Fuß vom Ort. Im Winter ist die Schlucht oft gesperrt.",
+              "adresse": "Wodospad Kamieńczyka, Szklarska Poręba",
+              "halt": "Ca. 30 Min. zu Fuß vom Bahnhof Szklarska Poręba Górna",
+              "foto": null,
+              "credit": "",
+              "suche": "Wodospad Kamieńczyka"
+            },
+            {
+              "titel": "Reifträger",
+              "typ": "Wandern",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Zu Fuß oder mit dem Sessellift auf den Gipfel, oben Hütte und Blick bis nach Tschechien.",
+              "adresse": "Szrenica, Szklarska Poręba",
+              "halt": "Lift startet im Ort",
+              "foto": null,
+              "credit": "",
+              "suche": "Szrenica"
+            },
+            {
+              "titel": "Isergebirgsbahn",
+              "typ": "Bahnfahrt",
+              "icon": "🚂",
+              "farbe": "--sonne-dunkel",
+              "text": "Eine der schönsten Bergstrecken: mit dem Regionalzug über Jakuszyce durch den Wald bis nach Harrachov in Tschechien.",
+              "adresse": "Szklarska Poręba Górna",
+              "halt": "Ab Bahnhof Szklarska Poręba Górna",
+              "foto": null,
+              "credit": "",
+              "suche": "Szklarska Poręba Górna stacja"
+            },
+            {
+              "titel": "Hauptmann-Haus",
+              "typ": "Museum",
+              "icon": "📚",
+              "farbe": "--lila",
+              "text": "Kleines Museum im Wohnhaus der Brüder Carl und Gerhart Hauptmann, zwei deutschen Schriftstellern.",
+              "adresse": "Muzeum Karkonoskie Dom Hauptmannów, Szklarska Poręba",
+              "halt": "Im Ortsteil Szklarska Poręba Średnia",
+              "foto": null,
+              "credit": "",
+              "suche": "Dom Carla i Gerharta Hauptmannów"
+            },
+            {
+              "titel": "Räuberfelsen",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--zweit",
+              "text": "Leichter Waldweg zu bizarren Granitfelsen, auf die man ein Stück hinaufklettern kann.",
+              "adresse": "Zbójeckie Skały, Szklarska Poręba",
+              "halt": "Vom Ortszentrum ca. 1 Std.",
+              "foto": null,
+              "credit": "",
+              "suche": "Zbójeckie Skały Szklarska Poręba"
+            },
+            {
+              "titel": "Picknick einpacken",
+              "typ": "Vegan essen",
+              "icon": "🥪",
+              "farbe": "--sonne-dunkel",
+              "text": "Vegane Restaurants gibt es hier kaum. Im Supermarkt im Ort einkaufen, Brot und Hummus gibt es überall.",
+              "adresse": "Szklarska Poręba",
+              "halt": "Supermärkte an der Hauptstraße",
+              "foto": null,
+              "credit": "",
+              "suche": "Biedronka Szklarska Poręba"
+            }
+          ]
+        }
+      ]
     },
     "AT": {
       "name": "Österreich",
@@ -443,7 +1048,450 @@
         "HU",
         "SK"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "salzburg",
+          "name": "Salzburg",
+          "art": "Stadt & Berge",
+          "icon": "⛰️",
+          "farbe": "--akzent",
+          "lat": 47.8,
+          "lon": 13.044,
+          "einstieg": "Barocke Altstadt zwischen zwei Stadtbergen, dahinter schon die Alpen. Wer den Mozart-Rummel meidet, findet moderne Kunst, Konzerte und stille Wege mit Blick über die Dächer.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel nahe Bahnhof",
+              "text": "Mehrere Hostels mit Frauen-Schlafsaal, zu Fuß in die Altstadt.",
+              "preis": 30,
+              "suche": "Hostel Salzburg Hauptbahnhof"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Lehen oder Schallmoos",
+              "text": "Ruhigere Viertel, günstiger als die Altstadt.",
+              "preis": 60,
+              "suche": "Pension Salzburg Schallmoos"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Nord-Sam",
+              "text": "Zeltplatz am Stadtrand, mit dem Bus in die Stadt. Ostern bis Oktober.",
+              "preis": 18,
+              "suche": "Camping Nord-Sam Salzburg"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Museum der Moderne",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Gegenwartskunst oben auf dem Mönchsberg. Mit dem Aufzug durch den Felsen hinauf, von der Terrasse liegt die ganze Altstadt vor dir.",
+              "adresse": "Mönchsberg 32, Salzburg",
+              "halt": "Mönchsbergaufzug an der Gstättengasse",
+              "foto": null,
+              "credit": "",
+              "suche": "Museum der Moderne Mönchsberg"
+            },
+            {
+              "titel": "Rockhouse",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Salzburgs Club für Indie, Punk und Alternative, in einem alten Gewölbe. Kleine Bühne, gute Bar.",
+              "adresse": "Schallmooser Hauptstraße 46, Salzburg",
+              "halt": "Bus bis Canavalstraße",
+              "foto": null,
+              "credit": "",
+              "suche": "Rockhouse Salzburg"
+            },
+            {
+              "titel": "GustaV",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Winziges, ganz veganes Bistro, bunt eingerichtet: Frühstück, Sandwich des Monats und Kuchen. Nur Barzahlung.",
+              "adresse": "Wolf-Dietrich-Straße 33, Salzburg",
+              "halt": "Nahe Linzer Gasse",
+              "foto": null,
+              "credit": "",
+              "suche": "GustaV Salzburg"
+            },
+            {
+              "titel": "The Green Garden",
+              "typ": "Vegan essen",
+              "icon": "🥑",
+              "farbe": "--sonne-dunkel",
+              "text": "Vegetarisch-veganes Restaurant in Nonntal mit Burgern, Tacos und veganem Eis. Fürs Abendessen gut.",
+              "adresse": "Nonntaler Hauptstraße 16, Salzburg",
+              "halt": "Ca. 10 Min. zu Fuß von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "The Green Garden Salzburg"
+            },
+            {
+              "titel": "Kapuzinerberg",
+              "typ": "Natur & Ausblick",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Steile Stufen von der Linzer Gasse hinauf in einen Wald mitten in der Stadt. Oben Aussichtspunkte und Ruhe.",
+              "adresse": "Kapuzinerberg, Salzburg",
+              "halt": "Aufgang an der Linzer Gasse",
+              "foto": null,
+              "credit": "",
+              "suche": "Kapuzinerberg Salzburg"
+            },
+            {
+              "titel": "Mirabellgarten",
+              "typ": "Garten",
+              "icon": "🌷",
+              "farbe": "--akzent",
+              "text": "Bunter Barockgarten mit Blick auf die Festung. Frei zugänglich, schön für eine Pause.",
+              "adresse": "Mirabellplatz, Salzburg",
+              "halt": "Bus bis Mirabellplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Mirabellgarten"
+            }
+          ]
+        },
+        {
+          "id": "linz",
+          "name": "Linz",
+          "art": "Kunst & Musik",
+          "icon": "🎛️",
+          "farbe": "--lila",
+          "lat": 48.3069,
+          "lon": 14.2858,
+          "einstieg": "Linz ist die Stadt der Medienkunst: Abends leuchten die Museen an der Donau in bunten Farben. Entspannt, nicht überlaufen und mit erstaunlich viel Kultur.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Innenstadt",
+              "text": "Einfache Hostels und Jugendherbergen nahe der Donau.",
+              "preis": 28,
+              "suche": "Jugendherberge Linz"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Urfahr",
+              "text": "Ruhige Seite der Donau, mit der Tram schnell im Zentrum.",
+              "preis": 55,
+              "suche": "Pension Linz Urfahr"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Pichlinger See",
+              "text": "Zeltplatz an einem Badesee am Stadtrand. Nur im Sommer.",
+              "preis": 18,
+              "suche": "Camping Pichlinger See Linz"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Ars Electronica Center",
+              "typ": "Museum",
+              "icon": "🤖",
+              "farbe": "--akzent",
+              "text": "Museum der Zukunft: Kunst, Technik und Wissenschaft zum Ausprobieren. Abends leuchtet die Glasfassade in wechselnden Farben.",
+              "adresse": "Ars-Electronica-Straße 1, Linz",
+              "halt": "Gleich über die Nibelungenbrücke",
+              "foto": null,
+              "credit": "",
+              "suche": "Ars Electronica Center Linz"
+            },
+            {
+              "titel": "Lentos",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst in einem gläsernen Kasten direkt an der Donau, mit Werken von Klimt bis heute.",
+              "adresse": "Ernst-Koref-Promenade 1, Linz",
+              "halt": "Am Donauufer, Hauptplatz um die Ecke",
+              "foto": null,
+              "credit": "",
+              "suche": "Lentos Kunstmuseum Linz"
+            },
+            {
+              "titel": "Posthof",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Bekanntes Kulturhaus für Indie, Alternative und Kabarett. Ein Blick ins Programm lohnt sich.",
+              "adresse": "Posthofstraße 43, Linz",
+              "halt": "Bus bis Posthof",
+              "foto": null,
+              "credit": "",
+              "suche": "Posthof Linz"
+            },
+            {
+              "titel": "Mural Harbor",
+              "typ": "Street Art",
+              "icon": "🎨",
+              "farbe": "--sonne-dunkel",
+              "text": "Riesige Graffiti an Hafenhallen und Silos, eine der größten Street-Art-Galerien Europas. Zu Fuß entdecken oder mit dem Boot.",
+              "adresse": "Industriezeile, Linz",
+              "halt": "Bus bis Industriezeile",
+              "foto": null,
+              "credit": "",
+              "suche": "Mural Harbor Linz"
+            },
+            {
+              "titel": "Pöstlingberg",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit der steilsten Straßenbahn der Welt hinauf auf den Hausberg. Oben Kirche, Wald und Blick über die Donau.",
+              "adresse": "Pöstlingberg, Linz",
+              "linie": [
+                [
+                  "tram",
+                  "50"
+                ]
+              ],
+              "halt": "Pöstlingbergbahn (Linie 50) ab Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Pöstlingberg Linz"
+            },
+            {
+              "titel": "Schadzi",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines persisches Café mit Innenhof: vegetarisch, vieles vegan, jeden Tag ein anderes Mittagsgericht. Nur Di–Sa, Barzahlung.",
+              "adresse": "Mozartstraße 19, Linz",
+              "halt": "Bus bis Hessenplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Schadzi Café Linz"
+            }
+          ]
+        },
+        {
+          "id": "graz",
+          "name": "Graz",
+          "art": "Stadt & Kultur",
+          "icon": "🎨",
+          "farbe": "--sonne-dunkel",
+          "lat": 47.0707,
+          "lon": 15.4395,
+          "einstieg": "Graz ist eine Studentenstadt mit südlichem Flair: rote Dächer, ein Uhrturm auf dem Berg und am anderen Murufer das junge Viertel Lend mit Bars und Ateliers.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Lend",
+              "text": "Hostels im lebendigen Viertel Lend, nah am Kunsthaus.",
+              "preis": 28,
+              "suche": "Hostel Graz Lend"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Geidorf",
+              "text": "Ruhiges Uni-Viertel mit Cafés und Parks.",
+              "preis": 55,
+              "suche": "Pension Graz Geidorf"
+            },
+            {
+              "art": "camping",
+              "name": "Camping in Graz-Süd",
+              "text": "Zeltplatz am Stadtrand, mit dem Bus ins Zentrum. Eher im Sommer.",
+              "preis": 18,
+              "suche": "Camping Graz"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Kunsthaus Graz",
+              "typ": "Museum",
+              "icon": "👽",
+              "farbe": "--akzent",
+              "text": "Die „blaue Blase“ an der Mur sieht aus wie ein gelandetes Raumschiff. Drinnen wechselnde Ausstellungen zeitgenössischer Kunst.",
+              "adresse": "Lendkai 1, Graz",
+              "halt": "Tram bis Südtiroler Platz/Kunsthaus",
+              "foto": null,
+              "credit": "",
+              "suche": "Kunsthaus Graz"
+            },
+            {
+              "titel": "Schlossberg & Uhrturm",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Zu Fuß über Treppen oder mit dem Lift durch den Berg hinauf. Oben Gärten, der Uhrturm und Blick über die roten Dächer.",
+              "adresse": "Schlossberg, Graz",
+              "halt": "Lift am Schlossbergplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Grazer Schlossberg Uhrturm"
+            },
+            {
+              "titel": "Gerüchteküche",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Lokal im skandinavischen Stil, mittags wechselnde Gerichte. Nur Montag bis Freitag.",
+              "adresse": "Gartengasse 28, Graz",
+              "halt": "Ca. 10 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Gerüchteküche Graz"
+            },
+            {
+              "titel": "Ginko",
+              "typ": "Vegan essen",
+              "icon": "🥦",
+              "farbe": "--sonne-dunkel",
+              "text": "Vegetarisches Buffet-Lokal seit 1996, viele vegane Gerichte. Man zahlt nach Gewicht, also günstig.",
+              "adresse": "Grazbachgasse 33, Graz",
+              "halt": "Nahe Jakominiplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Ginko Graz Grazbachgasse"
+            },
+            {
+              "titel": "ppc",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner Club für Indie, Punk und Elektro, gern auch internationale Bands. Abends ins Programm schauen.",
+              "adresse": "Neubaugasse 6, Graz",
+              "halt": "In Lend, nahe Kunsthaus",
+              "foto": null,
+              "credit": "",
+              "suche": "ppc Graz Neubaugasse"
+            },
+            {
+              "titel": "Murinsel",
+              "typ": "Architektur",
+              "icon": "🐚",
+              "farbe": "--akzent",
+              "text": "Eine schwimmende Muschel aus Stahl und Glas mitten im Fluss, mit kleinem Café. Schön am Abend, wenn sie leuchtet.",
+              "adresse": "Murinsel, Graz",
+              "halt": "Zwischen Altstadt und Lend",
+              "foto": null,
+              "credit": "",
+              "suche": "Murinsel Graz"
+            }
+          ]
+        },
+        {
+          "id": "salzkammergut",
+          "name": "Hallstatt & Obertraun",
+          "art": "Natur & Seen",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 47.5622,
+          "lon": 13.6493,
+          "einstieg": "Ein Dorf zwischen steilen Bergen und einem dunklen See, dazu Höhlen und Gipfel. Am Tag sehr voll, morgens und abends wunderschön still. Übernachten am besten im ruhigeren Obertraun.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Obertraun",
+              "text": "Einfache Zimmer und Schlafsäle, nah am See und an der Seilbahn.",
+              "preis": 30,
+              "suche": "Jugendgästehaus Obertraun"
+            },
+            {
+              "art": "pension",
+              "name": "Pension in Obertraun",
+              "text": "Ruhige Pensionen am See, günstiger als in Hallstatt.",
+              "preis": 65,
+              "suche": "Pension Obertraun"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Klausner-Höll",
+              "text": "Kleiner Zeltplatz am Ortsrand von Hallstatt. April bis Oktober.",
+              "preis": 20,
+              "suche": "Camping Klausner-Höll Hallstatt"
+            }
+          ],
+          "foto": null,
+          "credit": "",
+          "tipps": [
+            {
+              "titel": "Mit dem Schiff nach Hallstatt",
+              "typ": "Ankommen",
+              "icon": "⛴️",
+              "farbe": "--akzent",
+              "text": "Der Bahnhof liegt auf der anderen Seeseite. Ein kleines Schiff bringt dich in wenigen Minuten hinüber, der schönste Weg anzukommen.",
+              "adresse": "Bahnhof Hallstatt",
+              "halt": "Schiff ab Bahnhof Hallstatt, passend zu den Zügen",
+              "foto": null,
+              "credit": "",
+              "suche": "Hallstatt Schiff Bahnhof Markt"
+            },
+            {
+              "titel": "Fünf-Finger-Aussicht",
+              "typ": "Natur & Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit der Seilbahn auf den Krippenstein, dann ein kurzer Weg zu einer Plattform, die wie eine Hand über dem Abgrund schwebt. Meist Mai bis Oktober.",
+              "adresse": "Dachstein Krippenstein, Obertraun",
+              "halt": "Seilbahn ab Obertraun",
+              "foto": null,
+              "credit": "",
+              "suche": "5 Fingers Krippenstein"
+            },
+            {
+              "titel": "Seeuferweg",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--zweit",
+              "text": "Flacher Weg am Wasser von Obertraun nach Hallstatt, ca. 1 Std. Abseits der Massen und mit Blick auf die Berge.",
+              "adresse": "Obertraun, Seeufer",
+              "halt": "Start am Seeufer Obertraun",
+              "foto": null,
+              "credit": "",
+              "suche": "Uferweg Obertraun Hallstatt"
+            },
+            {
+              "titel": "Salzwelten",
+              "typ": "Museum",
+              "icon": "🧂",
+              "farbe": "--lila",
+              "text": "Das älteste Salzbergwerk der Welt, mit Holzrutschen unter Tage. Hinauf geht es mit der Standseilbahn.",
+              "adresse": "Salzbergstraße 21, Hallstatt",
+              "halt": "Standseilbahn ab Hallstatt-Lahn",
+              "foto": null,
+              "credit": "",
+              "suche": "Salzwelten Hallstatt"
+            },
+            {
+              "titel": "Früh oder spät kommen",
+              "typ": "Tipp",
+              "icon": "🌅",
+              "farbe": "--sonne-dunkel",
+              "text": "Zwischen 10 und 16 Uhr ist Hallstatt voller Reisegruppen. Morgens und abends hast du die Gassen fast für dich.",
+              "adresse": "Marktplatz, Hallstatt",
+              "halt": "Am besten in Obertraun schlafen",
+              "foto": null,
+              "credit": "",
+              "suche": "Marktplatz Hallstatt"
+            },
+            {
+              "titel": "Café Derbl",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Gasthaus über dem Ortskern mit ein paar gekennzeichneten veganen Gerichten. Sonst lieber Picknick vom Supermarkt in Obertraun.",
+              "adresse": "Hallstatt",
+              "halt": "Im Ortskern",
+              "foto": null,
+              "credit": "",
+              "suche": "Café Derbl Hallstatt"
+            }
+          ]
+        }
+      ]
     },
     "DK": {
       "name": "Dänemark",

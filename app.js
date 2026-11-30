@@ -598,7 +598,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
         <span class="tipp-text">
           <span class="tipp-kopf"><span class="tipp-nr" style="background:var(${t.farbe})">${i + 1}</span><strong>${esc(t.titel)}</strong></span>
           <span>${esc(t.typ)} · ${esc(t.text)}</span>
-          ${t.linie ? `<span class="linie">${t.linie.map(([k, n]) => `<i class="${k}">${esc(n)}</i>`).join('')} ${esc(t.halt)}</span>` : ''}
+          ${t.linie || t.halt ? `<span class="linie">${t.linie ? t.linie.map(([k, n]) => `<i class="${k}">${esc(n)}</i>`).join('') : '📍'} ${esc(t.halt || '')}</span>` : ''}
         </span>
         <span class="tipp-mehr">${t.foto ? `<img src="${foto(t.foto, 640)}" alt="${esc(t.titel)}" loading="lazy"><small>Foto: ${esc(t.credit)}, Wikimedia Commons</small>` : ''}
           <a href="${mapsLink(t.suche || t.titel + ' ' + z.name)}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></span>
