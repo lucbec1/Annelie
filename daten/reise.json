@@ -3162,7 +3162,473 @@
         "ES",
         "IT"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "paris",
+          "name": "Paris",
+          "art": "Kunst & Musik",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 48.8566,
+          "lon": 2.3522,
+          "einstieg": "Die große Kunststadt. Wer unter 26 ist und in der EU lebt, kommt in die staatlichen Museen gratis. Am schönsten ist der Osten: Kanal, Parks und kleine Konzertsäle. Das Centre Pompidou ist bis 2030 wegen Umbau zu.",
+          "anreise": "Mit dem Zug über Frankfurt oder Stuttgart, dann ICE oder TGV nach Paris (ca. 8–9 Std. ab Leipzig). Der Pass gilt, aber für die Strecke nach Paris ist eine Platzreservierung Pflicht (ca. 19 €, nur begrenzt für Pass-Inhaber, früh buchen). Metro und RER in Paris kosten extra.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Generator Paris",
+              "text": "Modernes Hostel nahe Canal Saint-Martin mit Dachterrasse, auch mit Frauen-Schlafsälen.",
+              "preis": 42,
+              "suche": "Generator Paris Place du Colonel Fabien"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Belleville",
+              "text": "Bunter Hügel im Osten mit Street Art, Bars und Blick über die Stadt.",
+              "preis": 95,
+              "suche": "Apartment Belleville Paris"
+            }
+          ],
+          "foto": "2022-04-14-Passerelle de la Grange-aux-Belles-8590.jpg",
+          "credit": "Superbass, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Season Square",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz vegane Kantine mit Burgern, Bowls und hausgemachtem Kuchen. Günstig für Paris, mit Blumenterrasse.",
+              "adresse": "3 Rue Louise Weiss, 75013 Paris",
+              "halt": "Metro 14 bis Bibliothèque François-Mitterrand, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Season Square vegan Paris Rue Louise Weiss",
+              "lat": 48.83293,
+              "lon": 2.37076
+            },
+            {
+              "titel": "Musée d'Orsay",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Monet, Van Gogh und Co. in einem alten Bahnhof. Unter 26 mit Wohnsitz in der EU gratis, vorher online ein Gratis-Ticket holen.",
+              "adresse": "Esplanade Valéry Giscard d'Estaing, 75007 Paris",
+              "halt": "RER C bis Musée d'Orsay",
+              "foto": "Musée d'Orsay from on the water of the Seine.jpg",
+              "credit": "Richard N Horne, CC BY 4.0",
+              "suche": "Musée d'Orsay",
+              "lat": 48.85992,
+              "lon": 2.32658
+            },
+            {
+              "titel": "Philharmonie & Musikmuseum",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Riesiger, glitzernder Konzertbau im Park La Villette. Daneben das Musée de la Musique mit über tausend Instrumenten.",
+              "adresse": "221 Avenue Jean Jaurès, 75019 Paris",
+              "halt": "Metro 5 bis Porte de Pantin",
+              "foto": null,
+              "credit": "",
+              "suche": "Philharmonie de Paris",
+              "lat": 48.89192,
+              "lon": 2.39414
+            },
+            {
+              "titel": "La Maroquinerie",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner Konzertkeller in einer alten Lederfabrik. Hier spielen Indie- und Post-Punk-Bands, bevor sie groß werden.",
+              "adresse": "23 Rue Boyer, 75020 Paris",
+              "halt": "Metro 2 bis Ménilmontant, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "La Maroquinerie Paris",
+              "lat": 48.86851,
+              "lon": 2.39205
+            },
+            {
+              "titel": "Parc des Buttes-Chaumont",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Wilder Park mit Felsen, See und einem kleinen Tempel oben drauf. Toller Blick über den Pariser Osten.",
+              "adresse": "1 Rue Botzaris, 75019 Paris",
+              "halt": "Metro 7bis bis Buttes Chaumont",
+              "foto": "Temple de la Sybille @ Parc des Buttes Chaumont @ Paris (25674109042).jpg",
+              "credit": "Guilhem Vellut, CC BY 2.0",
+              "suche": "Parc des Buttes-Chaumont",
+              "lat": 48.87956,
+              "lon": 2.3821
+            },
+            {
+              "titel": "Père-Lachaise",
+              "typ": "Spaziergang",
+              "icon": "🌿",
+              "farbe": "--sonne-dunkel",
+              "text": "Ruhiger, grüner Friedhof wie eine kleine Stadt. Hier liegen u. a. Oscar Wilde, Édith Piaf und Chopin.",
+              "adresse": "16 Rue du Repos, 75020 Paris",
+              "halt": "Metro 2 oder 3 bis Père Lachaise",
+              "foto": "Père-Lachaise - Avenue latérale du Nord 02.jpg",
+              "credit": "Pierre-Yves Beaudouin, CC BY-SA 3.0",
+              "suche": "Cimetière du Père-Lachaise",
+              "lat": 48.86113,
+              "lon": 2.39401
+            }
+          ]
+        },
+        {
+          "id": "strassburg",
+          "name": "Straßburg",
+          "art": "Altstadt & Kultur",
+          "icon": "🏘️",
+          "farbe": "--sonne-dunkel",
+          "lat": 48.5734,
+          "lon": 7.7521,
+          "einstieg": "Fachwerk, Kanäle und ein riesiges Münster, gleich hinter der deutschen Grenze. Klein genug, um alles zu Fuß zu machen, und eine Studistadt mit guter Musikszene.",
+          "anreise": "Mit dem Zug über Frankfurt und Karlsruhe nach Offenburg, dann Regionalzug über Kehl (ca. 6,5–7 Std. ab Leipzig). Im Pass enthalten, ohne Reservierung. Direkte TGV/ICE nach Straßburg brauchen eine Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Les Deux Rives",
+              "text": "Große Jugendherberge im Grünen am Rhein, mit der Tram schnell in der Altstadt.",
+              "preis": 32,
+              "suche": "Auberge de jeunesse Strasbourg Deux Rives"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Krutenau",
+              "text": "Studentisches Viertel am Wasser, voller Cafés und Bars.",
+              "preis": 75,
+              "suche": "Appartement Krutenau Strasbourg"
+            }
+          ],
+          "foto": "Strasbourg Ponts couverts au coucher du soleil.jpg",
+          "credit": "Aloïs Peiffer, CC BY-SA 3.0",
+          "tipps": [
+            {
+              "titel": "Végéman",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganer Imbiss mit Seitan-Kebab, Burgern und hausgemachten Pommes. Schnell, günstig, beliebt bei Studis.",
+              "adresse": "18 Rue des Bateliers, 67000 Strasbourg",
+              "halt": "Ca. 10 Min. zu Fuß vom Münster",
+              "foto": null,
+              "credit": "",
+              "suche": "Végéman Strasbourg Rue des Bateliers",
+              "lat": 48.57983,
+              "lon": 7.75612
+            },
+            {
+              "titel": "Münster & Plattform",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Die rosa Sandstein-Kathedrale ist riesig. Über viele Stufen geht es auf die Plattform mit Blick bis zum Schwarzwald.",
+              "adresse": "Place de la Cathédrale, 67000 Strasbourg",
+              "halt": "Tram A oder D bis Langstross/Grand Rue, ca. 5 Min. zu Fuß",
+              "foto": "Strasbourg Cathedral Exterior - Diliff.jpg",
+              "credit": "Diliff, CC BY-SA 3.0",
+              "suche": "Cathédrale Notre-Dame de Strasbourg",
+              "lat": 48.58189,
+              "lon": 7.75105
+            },
+            {
+              "titel": "La Petite France",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Altes Gerberviertel mit Fachwerkhäusern, Schleusen und Brücken. Am schönsten früh morgens.",
+              "adresse": "Rue du Bain-aux-Plantes, 67000 Strasbourg",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Straßburg (Frankreich), Petite France -- 2011 -- 1759.jpg",
+              "credit": "Dietmar Rabich, CC BY-SA 4.0",
+              "suche": "La Petite France Strasbourg",
+              "lat": 48.58136,
+              "lon": 7.74218
+            },
+            {
+              "titel": "MAMCS",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum für moderne Kunst direkt am Wasser, mit Werken von Hans Arp, Kandinsky und viel Gegenwartskunst.",
+              "adresse": "1 Place Hans-Jean-Arp, 67000 Strasbourg",
+              "halt": "Tram B oder F bis Musée d'Art Moderne",
+              "foto": "Intérieur du musée d'art moderne et contemporain de Strasbourg.jpg",
+              "credit": "Thomon, CC BY-SA 4.0",
+              "suche": "Musée d'Art Moderne et Contemporain Strasbourg",
+              "lat": 48.57948,
+              "lon": 7.7361
+            },
+            {
+              "titel": "La Laiterie",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kultiger Konzertsaal in einer alten Molkerei, seit April 2026 umgebaut und größer. Rock, Indie, Elektro.",
+              "adresse": "13 Rue du Hohwald, 67000 Strasbourg",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "La Laiterie Strasbourg",
+              "lat": 48.57598,
+              "lon": 7.72983
+            },
+            {
+              "titel": "Parc de l'Orangerie",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ältester Park der Stadt mit See, Ruderbooten und Storchennestern. Gleich neben dem Europaparlament.",
+              "adresse": "Avenue de l'Europe, 67000 Strasbourg",
+              "halt": "Tram E bis Droits de l'Homme, ca. 5 Min. zu Fuß",
+              "foto": "Parc de l'Orangerie @ Strasbourg (31746229648).jpg",
+              "credit": "Guilhem Vellut, CC BY 2.0",
+              "suche": "Parc de l'Orangerie Strasbourg",
+              "lat": 48.59173,
+              "lon": 7.77448
+            }
+          ]
+        },
+        {
+          "id": "lyon",
+          "name": "Lyon",
+          "art": "Stadt & Hügel",
+          "icon": "🎨",
+          "farbe": "--lila",
+          "lat": 45.764,
+          "lon": 4.8357,
+          "einstieg": "Zwei Flüsse, zwei Hügel und versteckte Durchgänge zwischen den Häusern. Lyon ist entspannter als Paris, hat tolle Museen und eine junge Szene auf dem Hügel Croix-Rousse.",
+          "anreise": "Am einfachsten über Genf: von dort Regionalzug nach Lyon (ca. 2 Std., im Pass, ohne Reservierung). Von Straßburg oder Paris mit dem TGV schneller, dann Platzreservierung Pflicht (ca. 10–20 €). Metro und Tram in Lyon kosten extra.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "HI Jugendherberge Vieux Lyon",
+              "text": "Am Hang unter Fourvière, mit Terrasse und Blick über die ganze Stadt.",
+              "preis": 32,
+              "suche": "HI Lyon Vieux Lyon Montée du Chemin Neuf"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer an der Croix-Rousse",
+              "text": "Altes Weberviertel auf dem Hügel, mit Markt, Cafés und Treppengassen.",
+              "preis": 75,
+              "suche": "Appartement Croix-Rousse Lyon"
+            }
+          ],
+          "foto": "Lyon - Saône - Quai Maréchal Joffre vu depuis le quai Fulchiron - Péniches - Panorama.jpg",
+          "credit": "Romainbehar, CC0",
+          "tipps": [
+            {
+              "titel": "Like An Elephant",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Bistro am Hang der Croix-Rousse. Französische Klassiker in pflanzlich, bio und nach Saison.",
+              "adresse": "11 Montée Saint-Sébastien, 69001 Lyon",
+              "halt": "Metro C bis Croix-Paquet",
+              "foto": null,
+              "credit": "",
+              "suche": "Like An Elephant Lyon",
+              "lat": 45.77364,
+              "lon": 4.83475
+            },
+            {
+              "titel": "Musée des Confluences",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Futuristischer Bau dort, wo Rhône und Saône zusammenfließen. Drinnen geht es um Mensch, Natur und Wissenschaft.",
+              "adresse": "86 Quai Perrache, 69002 Lyon",
+              "halt": "Tram T1 bis Musée des Confluences",
+              "foto": "Lyon - Musée des Confluences (49525806051).jpg",
+              "credit": "Fred Romero, CC BY 2.0",
+              "suche": "Musée des Confluences",
+              "lat": 45.73268,
+              "lon": 4.81816
+            },
+            {
+              "titel": "Fourvière",
+              "typ": "Ausblick",
+              "icon": "🔭",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit der Standseilbahn hinauf zur weißen Basilika. Oben der beste Blick über Lyon, darunter ein römisches Theater.",
+              "adresse": "Place de Fourvière, 69005 Lyon",
+              "halt": "Standseilbahn F2 ab Vieux Lyon",
+              "foto": "Exterior Basilica of Notre Dame de Fourvière Lyon France.jpg",
+              "credit": "Tim Adams, CC BY 3.0",
+              "suche": "Basilique Notre-Dame de Fourvière",
+              "lat": 45.76234,
+              "lon": 4.82199
+            },
+            {
+              "titel": "Traboules im Vieux Lyon",
+              "typ": "Altstadt",
+              "icon": "🚪",
+              "farbe": "--sonne-dunkel",
+              "text": "Geheime Durchgänge durch Innenhöfe und Treppenhäuser. Einfach Türen mit Schild suchen und durchgehen.",
+              "adresse": "Rue Saint-Jean, 69005 Lyon",
+              "halt": "Metro D bis Vieux Lyon",
+              "foto": "Traboule 8.jpg",
+              "credit": "Mathounette, CC BY-SA 3.0",
+              "suche": "Traboules Vieux Lyon",
+              "lat": 45.76136,
+              "lon": 4.82714
+            },
+            {
+              "titel": "Le Transbordeur",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Großer Konzertsaal in einer alten Industriehalle am Park Tête d'Or. Indie, Rock und Elektro.",
+              "adresse": "3 Boulevard de Stalingrad, 69100 Villeurbanne",
+              "halt": "📍 Am Nordrand des Parc de la Tête d'Or",
+              "foto": null,
+              "credit": "",
+              "suche": "Le Transbordeur Lyon",
+              "lat": 45.78404,
+              "lon": 4.86079
+            },
+            {
+              "titel": "Parc de la Tête d'Or",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Riesiger Stadtpark mit See, Rosengarten und Gewächshäusern. Eintritt frei.",
+              "adresse": "Place Général Leclerc, 69006 Lyon",
+              "halt": "Metro A bis Masséna, ca. 10 Min. zu Fuß",
+              "foto": "Lac du Parc de la tête d'or, Lyon.jpg",
+              "credit": "Matt Neale, CC BY-SA 2.0",
+              "suche": "Parc de la Tête d'Or",
+              "lat": 45.77858,
+              "lon": 4.8521
+            }
+          ]
+        },
+        {
+          "id": "annecy",
+          "name": "Annecy & Lac d'Annecy",
+          "art": "See & Berge",
+          "icon": "🏞️",
+          "farbe": "--zweit",
+          "lat": 45.8992,
+          "lon": 6.1294,
+          "einstieg": "Ein türkiser Bergsee, eine Altstadt mit Kanälen und rundherum die Alpen. Hier geht es ums Draußensein: Radeln, Spazieren, auf dem Steg sitzen.",
+          "anreise": "Von Genf mit dem Regionalzug über Annemasse (ca. 1,5 Std.) oder von Lyon direkt (ca. 2 Std.). Im Pass enthalten, ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Annecy",
+              "text": "Am Waldrand über der Stadt, ruhig und mit Bergblick. In die Stadt mit dem Bus oder ca. 25 Min. zu Fuß.",
+              "preis": 30,
+              "suche": "Auberge de jeunesse Annecy Route du Semnoz"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Semnoz",
+              "text": "Zeltplätze zwischen Wald und See, nur im Sommerhalbjahr.",
+              "preis": 22,
+              "suche": "Camping Le Belvédère Annecy"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Altstadt",
+              "text": "Mitten zwischen den Kanälen, alles zu Fuß.",
+              "preis": 85,
+              "suche": "Appartement vieille ville Annecy"
+            }
+          ],
+          "foto": "GRP Tour du Lac d'Annecy at Jardins d'Europe Annecy.jpg",
+          "credit": "MartinD, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Granny Smith",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines Bio-Lokal mit vegetarisch-veganer Küche und Mittagsmenü, etwas abseits vom Trubel. Vegan einfach kurz nachfragen.",
+              "adresse": "4 Rue Louis Revon, 74000 Annecy",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Granny Smith Annecy Rue Louis Revon",
+              "lat": 45.90409,
+              "lon": 6.13039
+            },
+            {
+              "titel": "Altstadt & Palais de l'Isle",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunte Häuser an Kanälen, mittendrin ein altes Gefängnis wie ein Schiff im Wasser.",
+              "adresse": "3 Passage de l'Île, 74000 Annecy",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Palais de l'Isle in Annecy 11.jpg",
+              "credit": "Tournasol7, CC BY-SA 4.0",
+              "suche": "Palais de l'Isle Annecy",
+              "lat": 45.89857,
+              "lon": 6.12706
+            },
+            {
+              "titel": "Seeufer & Pont des Amours",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--akzent",
+              "text": "Große Wiese am See, eine kleine Brücke und Blick auf die Berge. Perfekt für ein Picknick.",
+              "adresse": "Avenue d'Albigny, 74000 Annecy",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "0306 Annecy - Pont des Amours.jpg",
+              "credit": "Semnoz, gemeinfrei",
+              "suche": "Pont des Amours Annecy",
+              "lat": 45.9002,
+              "lon": 6.13136
+            },
+            {
+              "titel": "Radweg um den See",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ein flacher Radweg führt am Westufer entlang, weg vom Verkehr. Räder kann man in der Stadt leihen.",
+              "adresse": "Voie verte du lac d'Annecy",
+              "halt": "Start am Seeufer",
+              "foto": null,
+              "credit": "",
+              "suche": "Voie verte lac d'Annecy location vélo"
+            },
+            {
+              "titel": "Château d'Annecy",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Burg über der Altstadt mit kleinem Museum über die Region und den See. Oben toller Blick auf die Dächer.",
+              "adresse": "Place du Château, 74000 Annecy",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof, steil",
+              "foto": "Musée-Château d'Annecy.JPG",
+              "credit": "Léna, CC BY-SA 3.0",
+              "suche": "Château d'Annecy musée",
+              "lat": 45.89754,
+              "lon": 6.12667
+            },
+            {
+              "titel": "Le Brise Glace",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzerthaus der Stadt für Indie, Rock und Elektro, mit kleinem und großem Saal.",
+              "adresse": "52 bis Rue des Marquisats, 74000 Annecy",
+              "halt": "Ca. 15 Min. zu Fuß von der Altstadt, am See entlang",
+              "foto": null,
+              "credit": "",
+              "suche": "Le Brise Glace Annecy",
+              "lat": 45.89294,
+              "lon": 6.13558
+            }
+          ]
+        }
+      ]
     },
     "CH": {
       "name": "Schweiz",
@@ -3172,7 +3638,480 @@
         "IT",
         "DE"
       ],
-      "ziele": []
+      "ziele": [
+        {
+          "id": "basel",
+          "name": "Basel",
+          "art": "Kunst & Rhein",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 47.5596,
+          "lon": 7.5886,
+          "einstieg": "Die Kunststadt der Schweiz, direkt am Dreiländereck. Viele große Museen, der grüne Rhein mitten durch die Stadt und eine lebendige Ecke im Kleinbasel.",
+          "anreise": "Mit dem ICE über Frankfurt (ca. 6,5–7 Std. ab Leipzig). Im Pass enthalten, keine Reservierung nötig. Wer im Hotel oder Hostel übernachtet, bekommt in der Regel die BaselCard: Tram und Bus gratis.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Basel",
+              "text": "Moderne Jugi in einer alten Seidenfabrik am Fluss St. Alban, ruhig und trotzdem zentral.",
+              "preis": 50,
+              "suche": "Youth Hostel Basel St. Alban-Kirchrain"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Kleinbasel",
+              "text": "Lebendiges Viertel am Rhein mit Bars, Kaserne und Rheinufer.",
+              "preis": 110,
+              "suche": "Apartment Kleinbasel Basel"
+            }
+          ],
+          "foto": "Basel Münster Georgsturm.jpg",
+          "credit": "Relsab, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Lauch",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant mit schönem Garten im Kleinbasel. Eher fein und nicht billig, mittags gibt es ein Mittagsmenü.",
+              "adresse": "Klybeckstrasse 241, 4057 Basel",
+              "halt": "📍 Im nördlichen Kleinbasel, Richtung Kleinhüningen",
+              "foto": null,
+              "credit": "",
+              "suche": "LAUCH Basel Klybeckstrasse 241",
+              "lat": 47.57527,
+              "lon": 7.58919
+            },
+            {
+              "titel": "Kunstmuseum Basel",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Eine der ältesten öffentlichen Kunstsammlungen der Welt, von Holbein bis Picasso und Gegenwart.",
+              "adresse": "St. Alban-Graben 16, 4051 Basel",
+              "halt": "Tram 2 bis Kunstmuseum",
+              "foto": "Basel BS Kunstmuseum Basel Hauptbau Innen 1 St. Alban-Graben 16.jpg",
+              "credit": "PantaRhei, CC BY-SA 4.0",
+              "suche": "Kunstmuseum Basel",
+              "lat": 47.55393,
+              "lon": 7.59445
+            },
+            {
+              "titel": "Fondation Beyeler",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum im Park mit Monet, Giacometti und Co. Seit Herbst 2026 neu erweitert mit Bauten von Peter Zumthor und doppelt so großem Park.",
+              "adresse": "Baselstrasse 101, 4125 Riehen",
+              "halt": "Tram 6 bis Fondation Beyeler",
+              "foto": "La Fondation Beyeler (canton de Bâle, Suisse) (20721783721).jpg",
+              "credit": "Jean-Pierre Dalbéra, CC BY 2.0",
+              "suche": "Fondation Beyeler Riehen",
+              "lat": 47.58805,
+              "lon": 7.65099
+            },
+            {
+              "titel": "Museum Tinguely",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Riesige, ratternde Maschinen-Kunstwerke, die man zum Teil selbst in Bewegung setzen darf. Direkt am Rhein.",
+              "adresse": "Paul Sacher-Anlage 2, 4058 Basel",
+              "halt": "Bus 31 oder 38 bis Tinguely Museum",
+              "foto": "Tinguely Museum Basel.jpg",
+              "credit": "Wattewyl, CC BY 3.0",
+              "suche": "Museum Tinguely",
+              "lat": 47.55922,
+              "lon": 7.6123
+            },
+            {
+              "titel": "Rheinufer & Fähri",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Kleine Holzfähren ziehen sich nur mit der Strömung über den Rhein. Kostet ein paar Franken, danach am Kleinbasler Ufer sitzen.",
+              "adresse": "Unterer Rheinweg, 4057 Basel",
+              "halt": "Ca. 10 Min. zu Fuß vom Marktplatz",
+              "foto": "Basel - Rheinfähre - Wettsteinbrücke - Kleinbasel Rheinweg 2011-10-25 11-02-44.jpg",
+              "credit": "Roland zh, CC BY-SA 3.0",
+              "suche": "Rheinfähre Basel"
+            },
+            {
+              "titel": "Kaserne Basel",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Altes Kasernengelände mit Konzerten, Theater und Bar mitten im Kleinbasel.",
+              "adresse": "Klybeckstrasse 1b, 4057 Basel",
+              "halt": "Tram 8 bis Kaserne",
+              "foto": null,
+              "credit": "",
+              "suche": "Kaserne Basel",
+              "lat": 47.56344,
+              "lon": 7.59009
+            }
+          ]
+        },
+        {
+          "id": "zuerich",
+          "name": "Zürich",
+          "art": "Stadt & See",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 47.3769,
+          "lon": 8.5417,
+          "einstieg": "Teuer, aber spannend: ein See mitten in der Stadt, eine Altstadt am Fluss und die Kreise 4 und 5 voller Bars und Kultur. Hier wurde 1916 Dada erfunden.",
+          "anreise": "Mit dem ICE über Frankfurt und Basel (ca. 7,5–8 Std. ab Leipzig). Im Pass enthalten, keine Reservierung nötig. Trams und Busse in Zürich kosten extra.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Zürich",
+              "text": "Große, moderne Jugi am Seeufer in Wollishofen, mit der S-Bahn schnell in der Stadt.",
+              "preis": 55,
+              "suche": "Youth Hostel Zürich Mutschellenstrasse"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Kreis 4",
+              "text": "Bunt, laut, viele Lokale, nahe am Hauptbahnhof.",
+              "preis": 120,
+              "suche": "Apartment Kreis 4 Zürich"
+            }
+          ],
+          "foto": "Zürich view Quaibrücke 20200702.jpg",
+          "credit": "Daniel Kraft, CC BY-SA 3.0",
+          "tipps": [
+            {
+              "titel": "Marktküche",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganes Restaurant mit Gemüse aus der Region, schön angerichtet. Für einen besonderen Abend.",
+              "adresse": "Feldstrasse 98, 8004 Zürich",
+              "halt": "📍 Im Kreis 4, ca. 15 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Marktküche Zürich Feldstrasse",
+              "lat": 47.37879,
+              "lon": 8.52339
+            },
+            {
+              "titel": "Kunsthaus Zürich",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Größtes Kunstmuseum der Schweiz, mit Munch, Giacometti und einem neuen Bau voller Gegenwartskunst.",
+              "adresse": "Heimplatz 1, 8001 Zürich",
+              "halt": "Tram 3, 5, 8 oder 9 bis Kunsthaus",
+              "foto": "Chipperfield Candrian.jpg",
+              "credit": "Kunsthaus Zürich, CC BY-SA 4.0",
+              "suche": "Kunsthaus Zürich",
+              "lat": 47.37022,
+              "lon": 8.54798
+            },
+            {
+              "titel": "Cabaret Voltaire",
+              "typ": "Kultur",
+              "icon": "🎭",
+              "farbe": "--lila",
+              "text": "Hier haben Künstlerinnen und Künstler 1916 Dada gegründet. Heute kleine Ausstellungen, Lesungen und ein Café.",
+              "adresse": "Spiegelgasse 1, 8001 Zürich",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Cabaret Voltaire Zürich",
+              "lat": 47.37166,
+              "lon": 8.54407
+            },
+            {
+              "titel": "Rote Fabrik",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Alternatives Kulturzentrum in einer alten Fabrik direkt am See. Konzerte, Bar und Seeterrasse.",
+              "adresse": "Seestrasse 395, 8038 Zürich",
+              "halt": "Bus 161 oder 165 bis Rote Fabrik",
+              "foto": null,
+              "credit": "",
+              "suche": "Rote Fabrik Zürich",
+              "lat": 47.34328,
+              "lon": 8.53647
+            },
+            {
+              "titel": "Lindenhof & Limmat",
+              "typ": "Ausblick",
+              "icon": "🔭",
+              "farbe": "--gruen-dunkel",
+              "text": "Kleiner Hügel mit Bäumen mitten in der Altstadt, unten fließt die Limmat. Danach am Fluss entlang zum See.",
+              "adresse": "Lindenhof, 8001 Zürich",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "CH Zürich, Lindenhof, Aussicht 010.jpg",
+              "credit": "-wuppertaler, CC BY 4.0",
+              "suche": "Lindenhof Zürich",
+              "lat": 47.37292,
+              "lon": 8.54018
+            },
+            {
+              "titel": "Frau Gerolds Garten",
+              "typ": "Café & Bar",
+              "icon": "☕",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunter Garten zwischen Bahngleisen und Containern im Kreis 5. Im Sommer am schönsten.",
+              "adresse": "Geroldstrasse 23, 8005 Zürich",
+              "halt": "S-Bahn bis Hardbrücke, ca. 5 Min. zu Fuß",
+              "foto": "Frau Gerolds Garten at night 2.jpg",
+              "credit": "Sdkb, CC BY-SA 4.0",
+              "suche": "Frau Gerolds Garten Zürich",
+              "lat": 47.3853,
+              "lon": 8.51914
+            }
+          ]
+        },
+        {
+          "id": "luzern",
+          "name": "Luzern & Vierwaldstättersee",
+          "art": "See & Berge",
+          "icon": "🏞️",
+          "farbe": "--zweit",
+          "lat": 47.0502,
+          "lon": 8.3093,
+          "einstieg": "Eine Altstadt am See, dahinter Berge wie gemalt. Luzern ist eine Musikstadt mit großem Konzerthaus und war einmal das Zuhause von Richard Wagner.",
+          "anreise": "Mit dem ICE über Frankfurt und Basel, dann ca. 1 Std. weiter (ca. 8 Std. ab Leipzig). Im Pass enthalten, keine Reservierung. Wer in der Stadt übernachtet, fährt mit der Visitor Card gratis Bus.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Luzern",
+              "text": "Am Rotsee, im Grünen und trotzdem schnell in der Stadt.",
+              "preis": 50,
+              "suche": "Youth Hostel Luzern Sedelstrasse"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Lido",
+              "text": "Zeltplatz direkt am See, ca. 25 Min. zu Fuß zur Altstadt. Nur im Sommerhalbjahr.",
+              "preis": 30,
+              "suche": "Camping Lido Luzern"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Neustadt",
+              "text": "Ruhiges Viertel nahe Bahnhof und See.",
+              "preis": 110,
+              "suche": "Apartment Neustadt Luzern"
+            }
+          ],
+          "foto": "CH.LU.Luzern Kapellbrücke 01 16x9-R 16384x9216.jpg",
+          "credit": "Roy Egloff, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Veganitas",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ganz veganer Imbiss mit Pitas, direkt im Bahnhof. Schnell, günstig und gut zum Mitnehmen auf das Schiff.",
+              "adresse": "Zentralstrasse 1, 6003 Luzern",
+              "halt": "Im Untergeschoss des Bahnhofs",
+              "foto": null,
+              "credit": "",
+              "suche": "Veganitas Luzern Bahnhof",
+              "lat": 47.04958,
+              "lon": 8.31113
+            },
+            {
+              "titel": "Kapellbrücke & Altstadt",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Alte Holzbrücke mit Bildern im Dach, dahinter bemalte Häuser und kleine Plätze.",
+              "adresse": "Kapellbrücke, 6002 Luzern",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": "Luzern Kapellbrücke 1180623.jpg",
+              "credit": "Ermell, CC BY-SA 4.0",
+              "suche": "Kapellbrücke Luzern",
+              "lat": 47.05183,
+              "lon": 8.30771
+            },
+            {
+              "titel": "Sammlung Rosengart",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kleines, feines Museum mit vielen Bildern von Picasso und Paul Klee.",
+              "adresse": "Pilatusstrasse 10, 6003 Luzern",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": "Sammlung Rosengart, Luzern IMG 4909.jpg",
+              "credit": "WES1947, CC BY-SA 3.0",
+              "suche": "Sammlung Rosengart Luzern",
+              "lat": 47.04968,
+              "lon": 8.30732
+            },
+            {
+              "titel": "Richard Wagner Museum",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Wagners altes Landhaus auf einer Halbinsel am See, mit Flügel, Briefen und Noten. Nur April bis November offen.",
+              "adresse": "Richard-Wagner-Weg 27, 6005 Luzern",
+              "halt": "Ca. 30 Min. zu Fuß am See entlang",
+              "foto": "Richard-Wagner-Museum auf Tribschen in Luzern, Schweiz, P1010374.jpg",
+              "credit": "Studio1521, CC BY-SA 4.0",
+              "suche": "Richard Wagner Museum Luzern",
+              "lat": 47.04239,
+              "lon": 8.32904
+            },
+            {
+              "titel": "Schiff & Rigi",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit dem Schiff über den See nach Vitznau, dann mit der Zahnradbahn auf die Rigi. Mit dem Pass beides zum halben Preis.",
+              "adresse": "Schiffsteg Luzern Bahnhofquai",
+              "halt": "Schiff ab Bahnhofquai",
+              "foto": "Rack railway Vitznau to Rigi (Kulm)-railway station Kaltbad-First-station Vitznau and harbour-01ASD.jpg",
+              "credit": "Asurnipal, CC BY-SA 4.0",
+              "suche": "Schiff Luzern Vitznau Rigi",
+              "lat": 47.05134,
+              "lon": 8.31012
+            },
+            {
+              "titel": "Schüür",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzerthaus für Rock, Indie und Pop, mit Bar. Hier spielen oft Bands auf Tour.",
+              "adresse": "Tribschenstrasse 1, 6005 Luzern",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Schüür Luzern",
+              "lat": 47.04465,
+              "lon": 8.31123
+            }
+          ]
+        },
+        {
+          "id": "lausanne",
+          "name": "Lausanne & Lavaux",
+          "art": "Stadt & Weinberge",
+          "icon": "🍇",
+          "farbe": "--gruen-dunkel",
+          "lat": 46.5197,
+          "lon": 6.6323,
+          "einstieg": "Eine steile Studistadt am Genfersee, mit neuem Kunstviertel am Bahnhof. Gleich daneben ziehen sich Weinterrassen (UNESCO) bis ans Wasser hinunter.",
+          "anreise": "Mit dem Zug über Basel und Bern oder Biel (ca. 9 Std. ab Leipzig). Im Pass enthalten, keine Reservierung. Wer im Hotel, Hostel oder auf dem Campingplatz übernachtet, bekommt die Lausanne Transport Card: Bus und Metro gratis. Nach Genf (und weiter nach Lyon oder Annecy) ca. 40 Min.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Lausanne",
+              "text": "Moderne Jugi nahe am Seeufer in Vidy.",
+              "preis": 48,
+              "suche": "Lausanne Youth Hostel Jeunotel"
+            },
+            {
+              "art": "camping",
+              "name": "Camping de Vidy",
+              "text": "Zeltplatz direkt am See, mit Blick auf die Berge. Nur im Sommerhalbjahr.",
+              "preis": 30,
+              "suche": "Camping de Vidy Lausanne"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer im Flon",
+              "text": "Altes Lagerhausviertel mit Bars, Läden und kurzen Wegen.",
+              "preis": 100,
+              "suche": "Apartment Flon Lausanne"
+            }
+          ],
+          "foto": "Blick auf Rivaz und Chexbes im Lavaux (2015).jpg",
+          "credit": "JoachimKohler-HB, CC BY-SA 4.0",
+          "tipps": [
+            {
+              "titel": "Racines",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines, ganz veganes Familien-Lokal mit Bowls, Sandwiches, Säften und Kuchen. Nur tagsüber, sonntags und montags zu.",
+              "adresse": "Rue Neuve 11, 1003 Lausanne",
+              "halt": "Metro M2 bis Riponne, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Racines vegan Lausanne Rue Neuve",
+              "lat": 46.52322,
+              "lon": 6.63007
+            },
+            {
+              "titel": "Plateforme 10",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Drei Museen direkt am Bahnhof: Kunst, Design und Fotografie. Die Foto-Sammlung ist gratis, am ersten Samstag im Monat alles.",
+              "adresse": "Place de la Gare 16, 1003 Lausanne",
+              "halt": "Ca. 3 Min. zu Fuß vom Bahnhof",
+              "foto": "Plateforme 10, Lausanne - MCBA et mudac.jpg",
+              "credit": "Rudolf H. Boettcher, CC BY-SA 4.0",
+              "suche": "Plateforme 10 Lausanne",
+              "lat": 46.5184,
+              "lon": 6.62443
+            },
+            {
+              "titel": "Collection de l'Art Brut",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunst von Menschen außerhalb des Kunstbetriebs, wild, eigen und berührend. Einzigartig in Europa.",
+              "adresse": "Avenue des Bergières 11, 1004 Lausanne",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Zentrum, beim Palais de Beaulieu",
+              "foto": null,
+              "credit": "",
+              "suche": "Collection de l'Art Brut Lausanne",
+              "lat": 46.52732,
+              "lon": 6.62469
+            },
+            {
+              "titel": "Lavaux-Weinberge",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Wanderweg durch steile Weinterrassen hoch über dem See. Mit dem Regionalzug nach Cully, zu Fuß weiter und zurück mit dem Zug.",
+              "adresse": "Cully, 1096 Bourg-en-Lavaux",
+              "halt": "Regionalzug bis Cully (ca. 10 Min., im Pass)",
+              "foto": "Lavaux vignobles en terrasses au bord du Léman (2015).jpg",
+              "credit": "JoachimKohler-HB, CC BY-SA 4.0",
+              "suche": "Lavaux Cully",
+              "lat": 46.48814,
+              "lon": 6.72896
+            },
+            {
+              "titel": "Kathedrale & Nachtwächter",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Gotische Kathedrale hoch über der Stadt. Nachts ruft noch immer ein Wächter vom Turm die Stunden aus.",
+              "adresse": "Place de la Cathédrale, 1005 Lausanne",
+              "halt": "Metro M2 bis Bessières, ca. 5 Min. zu Fuß",
+              "foto": "Lausanne Cathédrale Notre-Dame 06.jpg",
+              "credit": "Zairon, CC BY-SA 3.0",
+              "suche": "Cathédrale de Lausanne",
+              "lat": 46.52258,
+              "lon": 6.63536
+            },
+            {
+              "titel": "Les Docks",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzerthalle im Industrieviertel Sévelin, für Indie, Rock und Elektro.",
+              "adresse": "Avenue de Sévelin 34, 1004 Lausanne",
+              "halt": "📍 Im Viertel Sévelin, ca. 15 Min. zu Fuß vom Flon",
+              "foto": null,
+              "credit": "",
+              "suche": "Les Docks Lausanne",
+              "lat": 46.52238,
+              "lon": 6.61925
+            }
+          ]
+        }
+      ]
     },
     "SK": {
       "name": "Slowakei",
