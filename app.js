@@ -218,7 +218,7 @@ function wieZeigen(ausMenue) {
 }
 
 const WANN = [
-  { id: 'fm', name: 'Februar – März', text: 'meist vorlesungsfrei, ruhig und günstig', tag: 'Tipp' },
+  { id: 'fm', name: 'Februar – März', text: 'Vorlesungen enden am 6. Februar, ruhig und günstig', tag: 'Tipp' },
   { id: 'aj', name: 'April – Juni', text: 'Frühling, angenehm warm' },
   { id: 'js', name: 'Ende Juli – September', text: 'meist vorlesungsfrei, mehr los' },
   { id: 'on', name: 'Oktober – November', text: 'bunter Herbst, wenig Touristen' }
@@ -564,7 +564,8 @@ async function zeigeLaender() {
     }).join('')}</div>
     ${sortiert.some(id => nah[id]) ? `<p class="oder">Oder sag, worauf du Lust hast:</p>
     <div class="reisearten">${D.reisearten.map(a => `<button class="reiseart" data-art="${a.id}"><span aria-hidden="true">${a.icon}</span>${esc(a.name)}</button>`).join('')}</div>
-    ${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}`);
+    ${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}
+    ${familieKnopf()}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
   const mitInhalt = sortiert.filter(id => land(id).ziele.length);
@@ -642,7 +643,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
   const z = zielVon(lid, zid), w = weg(hier(), z);
   const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
   sheetSetzen(`
-    <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : artQuelle ? 'art' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : artQuelle ? 'Alle Ziele: ' + esc(D.reisearten.find(a => a.id === artQuelle).lang) : 'Alle Ziele in ' + esc(land(lid).name)}</button>
+    <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : artQuelle ? 'art' : lid === 'DE' ? 'laender' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : artQuelle ? 'Alle Ziele: ' + esc(D.reisearten.find(a => a.id === artQuelle).lang) : lid === 'DE' ? 'alle Länder' : 'Alle Ziele in ' + esc(land(lid).name)}</button>
     ${z.foto ? `<figure class="ziel-titelbild"><img src="${foto(z.foto, 800)}" alt="${esc(z.name)}"><figcaption>Foto: ${esc(z.credit)}, Wikimedia Commons</figcaption></figure>` : ''}
     ${gewuerfelt ? `<p class="gewuerfelt">🎲 Wie wär’s mit ${esc(land(lid).name)}?</p>` : ''}
     <h2>${esc(z.name)}</h2>
@@ -662,6 +663,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
         <span class="tipp-mehr">${t.foto ? `<img src="${foto(t.foto, 640)}" alt="${esc(t.titel)}" loading="lazy"><small>Foto: ${esc(t.credit)}, Wikimedia Commons</small>` : ''}
           <a href="${mapsLink(t.suche || t.titel + ' ' + z.name)}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></span>
       </div>`).join('')}</div>
+    ${sprachHilfe(lid, z)}
     ${nurAnsehen ? '' : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button>
       ${wuerfelQuelle ? `<button class="knopf knopf-wuerfel" data-tun="nochmal">🎲 Nochmal würfeln</button>` : ''}</div>`}`);
   await kartenBereit;
@@ -676,6 +678,15 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
   });
   if (mitOrt.length) blickAuf(mitOrt.map(x => [x.t.lon, x.t.lat]), 15, 2200);
   else blickAuf([[z.lon - .08, z.lat - .05], [z.lon + .08, z.lat + .05]], 12, 2000);
+}
+
+/* Sprachhilfen (B17): ein paar Sätze je Sprache, im Reiseführer zum Aufklappen. Sprache am Land, am Ziel überschreibbar */
+function sprachHilfe(lid, z) {
+  const sp = D.sprachen && D.sprachen[z.sprache || land(lid).sprache];
+  if (!sp) return '';
+  return `<details class="sprache"><summary><span aria-hidden="true">🗣️</span> Ein paar Worte ${esc(sp.name)}</summary>
+    <ul>${sp.saetze.map(([de, fremd, sprich]) => `<li><small>${esc(de)}</small><b>${esc(fremd)}</b><i>${esc(sprich)}</i></li>`).join('')}</ul>
+    ${sp.hinweis ? `<p>${esc(sp.hinweis)}</p>` : ''}</details>`;
 }
 
 function tippWaehlen(i) {
@@ -697,7 +708,7 @@ function zeigeSchlafen(aendern) {
   const x = aendern ? letzter() : null;
   const z = aendern ? ziel(x) : zielVon(aktLand, aktZiel);
   if (aendern) { aktLand = x.land; aktZiel = x.ziel; }
-  entwurf = aendern ? { schlaf: x.schlaf, naechte: x.naechte } : { schlaf: z.schlafen[0].art, naechte: 2 };
+  entwurf = aendern ? { schlaf: x.schlaf, naechte: x.naechte } : { schlaf: z.schlafen[0].art, naechte: z.standardNaechte || 2 };
   schlafenMalen(z, aendern);
 }
 function schlafenMalen(z, aendern) {
@@ -713,7 +724,7 @@ function schlafenMalen(z, aendern) {
     <p class="unter">Nur eine Idee, gebucht wird nichts. Du kannst es später ändern.</p>
     <div class="schlaf-liste">${z.schlafen.map(s => `<button class="schlaf ${entwurf.schlaf === s.art ? 'an' : ''}" data-schlaf="${s.art}">
         <span class="schlaf-icon">${D.schlafArten[s.art].icon}</span>
-        <span class="schlaf-text"><b>${esc(D.schlafArten[s.art].name)}</b><span>${esc(s.name)}: ${esc(s.text)}</span>${entwurf.schlaf === s.art ? `<a href="${mapsLink(s.suche)}" target="_blank" rel="noopener">In Google Maps ansehen ↗</a>` : ''}</span>
+        <span class="schlaf-text"><b>${esc(D.schlafArten[s.art].name)}</b><span>${esc(s.name)}: ${esc(s.text)}</span>${entwurf.schlaf === s.art && s.suche ? `<a href="${mapsLink(s.suche)}" target="_blank" rel="noopener">In Google Maps ansehen ↗</a>` : ''}</span>
         <span class="schlaf-preis">ca. ${s.preis} €<small>pro Nacht</small></span></button>`).join('')}
       <button class="schlaf ${durch ? 'an' : ''}" data-schlaf="durch">
         <span class="schlaf-icon">${D.schlafArten.durch.icon}</span>
@@ -862,6 +873,7 @@ sheet.addEventListener('click', e => {
     }
     case 'packliste': return packlisteZeigen();
     case 'fuehrer': return zeigeFuehrer(aktLand, aktZiel);
+    case 'familie': return zeigeFuehrer('DE', 'familie');
     case 'schlafen': return zeigeSchlafen(false);
     case 'losfahren': return losfahren();
     case 'schlafen-aendern': return zeigeSchlafen(true);
@@ -906,6 +918,7 @@ function menueZeigen() {
       ${gleis(6, 'postfach', 'Post von Luca', postStand())}
       ${gleis(7, 'soundtrack', 'Dein Soundtrack', st.halte.length ? 'Songs zu deinen Halten' : 'Musik für unterwegs')}
       ${lucas().length ? gleis(8, 'lucas-tipps', 'Lucas Tipps', lucas().length + ' Empfehlungen von Luca') : ''}
+      ${alsApp ? '' : gleis(9, 'handy', 'Aufs Handy legen', 'Wie eine echte App öffnen')}
     </div>
     ${st.halte.length ? '<button class="neu-link" data-tun="neu">Ganz neu planen</button>' : ''}
     <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
@@ -944,6 +957,8 @@ $('dialog').addEventListener('click', e => {
     case 'postfach': return postfachZeigen();
     case 'soundtrack': return soundtrackZeigen();
     case 'lucas-tipps': return lucasTippsZeigen();
+    case 'handy': return handyZeigen();
+    case 'installieren': return installieren();
     case 'm-ticket': dialogZu(); return ticketZeigen(true);
     case 'm-wie': dialogZu(); return wieZeigen(true);
     case 'm-plan': dialogZu(); return wannZeigen(true);
@@ -966,11 +981,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden
 /* =========================================================
    Post von Luca (B32; Grundlage für Nachrichten B13, Fotos B29, Überraschungen B33)
    Inhalte: daten/reise.json → post.nachrichten [{ id, moment?, ab?, text, foto?, unterschrift? }]
-   moment: ticket · erster-halt · erstes-land · dritter-halt · kasse-leer · ende · ziel:<ziel-id> (bei Ankunft dort, z. B. ziel:prag)
+   audio: Datei in bilder/ (z. B. sprachnachricht.m4a, unter 1 Min.) – Sprachnachricht mit Abspielknopf (B34)
+   moment: ticket · erster-halt · erstes-land · zweites-land · dritter-halt · kasse-leer · ende · ziel:<ziel-id> (bei Ankunft dort, z. B. ziel:prag)
    ab: "JJJJ-MM-TT" – erscheint erst ab diesem Tag (ohne moment: beim nächsten Öffnen)
    ========================================================= */
 const heute = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const postAlle = () => ((D.post && D.post.nachrichten) || []).filter(n => n.text || n.foto);
+const postAlle = () => ((D.post && D.post.nachrichten) || []).filter(n => n.text || n.foto || n.audio);
+const audioHtml = n => n.audio ? `<span class="post-audio"><b>🎙️ Sprachnachricht von Luca</b><audio controls preload="none" src="bilder/${esc(n.audio)}"></audio></span>` : '';
 const postNachricht = id => postAlle().find(n => n.id === id);
 const erhalten = id => st.post.some(p => p.id === id);
 const ungelesen = () => st.post.filter(p => !p.gelesen && postNachricht(p.id)).length;
@@ -1008,13 +1025,17 @@ function postWeiter() {
   if (!n) return postWeiter();
   postOffen = true;
   const el = $('post-blase');
-  el.innerHTML = `<button type="button" class="post-karte" aria-label="Nachricht von Luca schließen">
+  el.innerHTML = `<div role="button" tabindex="0" class="post-karte" aria-label="Nachricht von Luca schließen">
     <span class="post-figur" aria-hidden="true">${figur()}</span>
-    <span class="post-sprech"><small>Post von Luca</small>${n.foto ? `<img src="bilder/${esc(n.foto)}" alt="${esc(n.unterschrift || 'Foto von Luca')}">` : ''}${esc(n.text || n.unterschrift || '')}<em>Antippen zum Schließen</em></span>
-  </button>`;
+    <span class="post-sprech"><small>Post von Luca</small>${n.foto ? `<img src="bilder/${esc(n.foto)}" alt="${esc(n.unterschrift || 'Foto von Luca')}">` : ''}${esc(n.text || n.unterschrift || '')}${audioHtml(n)}<em>Antippen zum Schließen</em></span>
+  </div>`;
   el.hidden = false;
   requestAnimationFrame(() => el.classList.add('da'));
-  el.querySelector('button').addEventListener('click', () => {
+  const karte = el.querySelector('.post-karte');
+  karte.querySelectorAll('audio').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+  karte.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); karte.click(); } });
+  karte.addEventListener('click', () => {
+    karte.querySelectorAll('audio').forEach(a => a.pause());
     const p = st.post.find(x => x.id === n.id); if (p) { p.gelesen = true; speichern(); postZaehler(); }
     el.classList.remove('da');
     setTimeout(() => { el.hidden = true; el.innerHTML = ''; postOffen = false; postWeiter(); }, ruhig ? 0 : 300);
@@ -1031,6 +1052,7 @@ function postfachZeigen() {
         <header><img src="bilder/luca-kopf.jpg" alt=""><b>Luca</b><time>${datumText(p.am)}</time>${p.gelesen ? '' : '<span class="neu-marke">Neu</span>'}</header>
         ${n.foto ? `<figure><img src="bilder/${esc(n.foto)}" alt="" loading="lazy">${n.unterschrift ? `<figcaption>${esc(n.unterschrift)}</figcaption>` : ''}</figure>` : ''}
         ${n.text ? `<p>${esc(n.text)}</p>` : ''}
+        ${audioHtml(n)}
       </article>`;
     }).join('')}</div>
     ${nochMehr ? '<p class="post-noch">Unterwegs kommt noch mehr Post. 📮</p>' : ''}
@@ -1047,6 +1069,52 @@ function soundtrackZeigen() {
       `<a href="${spotify(s.m)}" target="_blank" rel="noopener"><span><b>${esc(s.m.song)}</b><small>${esc(s.m.von)} · ${esc(s.z.name)}</small></span><span class="song-los" aria-label="In Spotify anhören">▶</span></a>`).join('')}</div>`
     : '<p class="unter-dunkel">Zu jedem Halt gibt es einen Song. Plane deinen ersten Halt, dann sammelt sich hier dein Soundtrack.</p>'}
     <button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+}
+
+/* =========================================================
+   Familienbesuch (B16): optionaler Halt in Deutschland, kein Muss
+   Inhalte: daten/reise.json → familie { name, stadt, lat, lon, einladung, naechte, kostenlos, preis?, zeitraum?, anreise?, std? }
+   Ohne „stadt“ bleibt alles unsichtbar.
+   ========================================================= */
+function familieEinbauen() {
+  const f = D.familie;
+  if (!f || !f.stadt || !f.lat || !D.laender.DE) return;
+  D.schlafArten.familie = { name: 'Bei ' + f.name, icon: '🏡' };
+  D.laender.DE.ziele = [{
+    id: 'familie', name: f.stadt, art: 'Besuch bei ' + f.name, icon: '🏡', farbe: '--zweit', lat: f.lat, lon: f.lon,
+    einstieg: f.einladung || '', anreise: [f.zeitraum ? 'Wann: ' + f.zeitraum + '.' : '', f.anreise || ''].filter(Boolean).join(' '),
+    schlafen: [{ art: 'familie', name: 'Bei ' + f.name, text: f.kostenlos ? 'Kostet dich nichts.' : 'Gemütlich bei uns.', preis: f.kostenlos ? 0 : (f.preis || 0) }],
+    standardNaechte: f.naechte || 2, tipps: [], std: f.std, arten: [], familie: true
+  }];
+}
+const familieZiel = () => D.laender.DE && D.laender.DE.ziele.find(z => z.familie);
+function familieKnopf() {
+  const z = familieZiel();
+  if (!z || besucht('DE', z.id)) return '';
+  return `<button class="familie-knopf" data-tun="familie"><span aria-hidden="true">🏡</span><span><b>${esc(z.art)}</b><small>in ${esc(z.name)} · ${weg(hier(), z).zeit}</small></span></button>`;
+}
+
+/* Aufs Handy legen (B18): Chrome bietet „Installieren“ an, sonst kurze Anleitung */
+const alsApp = matchMedia('(display-mode: standalone)').matches;
+let installHinweis = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installHinweis = e; });
+addEventListener('appinstalled', () => { installHinweis = null; });
+function handyZeigen() {
+  dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Aufs Handy legen</h2><span>Gleis 9</span></div>
+    <p class="unter-dunkel">Dann öffnest du deine Reise mit einem Tipp, wie eine echte App. Deine Planung bleibt dabei erhalten.</p>
+    ${installHinweis ? `<button class="knopf knopf-blau" data-tun="installieren">📲 Jetzt aufs Handy legen</button><p class="unter-dunkel">Falls das nicht klappt:</p>` : ''}
+    <ol class="handy-schritte">
+      <li>Oben rechts in Chrome auf <b>⋮</b> tippen</li>
+      <li><b>„Zum Startbildschirm hinzufügen“</b> oder <b>„App installieren“</b> wählen</li>
+      <li><b>„Hinzufügen“</b> tippen. Fertig, die Lok ist jetzt auf deinem Handy.</li>
+    </ol>
+    <button class="knopf ${installHinweis ? 'knopf-leise' : 'knopf-blau'}" data-tun="zu">Schließen</button>`);
+}
+async function installieren() {
+  if (!installHinweis) return handyZeigen();
+  installHinweis.prompt();
+  try { await installHinweis.userChoice; } catch (e) {}
+  installHinweis = null; dialogZu();
 }
 
 /* =========================================================
@@ -1133,17 +1201,18 @@ function pfeifen() {
 }
 async function momenteNachHalt(neu) {
   const erster = !st.anim.erster, laender = st.anim.laender || [];
-  const neuesLand = !laender.includes(neu.land);
+  const neuesLand = !laender.includes(neu.land) && neu.land !== 'DE';
   if (erster || neuesLand) {
     st.anim = Object.assign({}, st.anim, { erster: true, laender: laender.concat(neuesLand ? [neu.land] : []) });
     speichern();
     if (erster) konfetti(flaggenFarben(neu.land));
-    flaggenGruss(neu.land);
+    if (neuesLand) flaggenGruss(neu.land);
     await warte(2100);
   }
   post('ziel:' + neu.ziel);
   post('erster-halt');
   post('erstes-land');
+  if (new Set(st.halte.map(x => x.land).filter(l => l !== 'DE')).size >= 2) post('zweites-land');
   if (st.halte.length >= 3) post('dritter-halt');
   if (rechnen().rest < 50) post('kasse-leer');
 }
@@ -1152,6 +1221,7 @@ async function momenteNachHalt(neu) {
 Promise.all([fetch('daten/reise.json?v=' + Date.now()).then(r => r.json()), fetch('daten/laender.geojson').then(r => r.json())])
   .then(([daten, geo]) => {
     D = daten; GEO = geo;
+    familieEinbauen();
     laden();
     postZaehler();
     karteStarten();

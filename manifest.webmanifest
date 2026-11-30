@@ -1,0 +1,16 @@
+{
+  "name": "Annelies Reise",
+  "short_name": "Annelies Reise",
+  "description": "500 € für deine Zugreise durch Europa",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2f5bff",
+  "theme_color": "#e3051b",
+  "icons": [
+    { "src": "bilder/icon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "bilder/icon/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -663,7 +663,8 @@
           },
           "anschluss": 1.0
         }
-      ]
+      ],
+      "sprache": "cs"
     },
     "PL": {
       "name": "Polen",
@@ -1195,7 +1196,8 @@
           },
           "anschluss": 1.5
         }
-      ]
+      ],
+      "sprache": "pl"
     },
     "AT": {
       "name": "Österreich",
@@ -2125,7 +2127,8 @@
             "text": "Nirvana haben 1992 beim Roskilde Festival gespielt, am Abend, als Dänemark Europameister wurde."
           }
         }
-      ]
+      ],
+      "sprache": "da"
     },
     "NL": {
       "name": "Niederlande",
@@ -2632,7 +2635,8 @@
             "text": "Studentenstadt, Fahrräder, gute Laune."
           }
         }
-      ]
+      ],
+      "sprache": "nl"
     },
     "BE": {
       "name": "Belgien",
@@ -2888,7 +2892,8 @@
             "song": "NY Excuse",
             "von": "Soulwax",
             "text": "Soulwax kommen aus Gent. Zum Tanzen in der Küche des Hostels."
-          }
+          },
+          "sprache": "nl"
         },
         {
           "id": "antwerpen",
@@ -3012,7 +3017,8 @@
             "song": "Suds & Soda",
             "von": "dEUS",
             "text": "Die bekannteste Indie-Band aus Antwerpen."
-          }
+          },
+          "sprache": "nl"
         },
         {
           "id": "dinant",
@@ -3137,7 +3143,8 @@
             "text": "Bowie spielt hier selbst Saxofon. Das Saxofon wurde in Dinant erfunden."
           }
         }
-      ]
+      ],
+      "sprache": "fr"
     },
     "LU": {
       "name": "Luxemburg",
@@ -3389,7 +3396,8 @@
             "text": "Passt zu „The Family of Man“: Menschen aus aller Welt in einer Ausstellung."
           }
         }
-      ]
+      ],
+      "sprache": "fr_lu"
     },
     "FR": {
       "name": "Frankreich",
@@ -3904,7 +3912,8 @@
             "text": "Sonnig und leicht, für einen Tag am See."
           }
         }
-      ]
+      ],
+      "sprache": "fr"
     },
     "CH": {
       "name": "Schweiz",
@@ -4426,7 +4435,8 @@
             "song": "Favourite",
             "von": "Fontaines D.C.",
             "text": "Für den Spaziergang durch die Weinberge von Lavaux."
-          }
+          },
+          "sprache": "fr"
         }
       ]
     },
@@ -4438,7 +4448,8 @@
         "AT",
         "HU"
       ],
-      "ziele": []
+      "ziele": [],
+      "sprache": "sk"
     },
     "DE": {
       "name": "Deutschland",
@@ -4603,5 +4614,380 @@
       }
     ]
   },
-  "lucasTipps": []
+  "lucasTipps": [],
+  "familie": {
+    "name": "",
+    "stadt": "",
+    "lat": null,
+    "lon": null,
+    "einladung": "",
+    "naechte": 2,
+    "kostenlos": true,
+    "zeitraum": "",
+    "anreise": "",
+    "std": null
+  },
+  "sprachen": {
+    "cs": {
+      "name": "Tschechisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Ahoj",
+          "a-hoi"
+        ],
+        [
+          "Danke",
+          "Děkuju",
+          "dje-ku-ju"
+        ],
+        [
+          "Ist das vegan?",
+          "Je to veganské?",
+          "je to wä-gan-skee"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Bez masa, mléka a vajec, prosím.",
+          "bes ma-ßa, mlee-ka a wa-jez, pro-ßiim"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Kde je nádraží?",
+          "gde je naa-dra-schii"
+        ]
+      ]
+    },
+    "pl": {
+      "name": "Polnisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Cześć",
+          "tschesch-tsch"
+        ],
+        [
+          "Danke",
+          "Dziękuję",
+          "dschän-ku-je"
+        ],
+        [
+          "Ist das vegan?",
+          "Czy to jest wegańskie?",
+          "tschi to jest we-gan-skje"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Bez mięsa, mleka i jajek, proszę.",
+          "bes mjän-ßa, mle-ka i ja-jek, pro-sche"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Gdzie jest dworzec?",
+          "gdsche jest dwo-schez"
+        ]
+      ]
+    },
+    "da": {
+      "name": "Dänisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Hej",
+          "hai"
+        ],
+        [
+          "Danke",
+          "Tak",
+          "tak"
+        ],
+        [
+          "Ist das vegan?",
+          "Er det vegansk?",
+          "är de we-gansk"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Uden kød, mælk og æg, tak.",
+          "u-len köd, mälk o äg, tak"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Hvor er banegården?",
+          "wor är bä-ne-gor-n"
+        ]
+      ]
+    },
+    "nl": {
+      "name": "Niederländisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Hallo",
+          "ha-lo"
+        ],
+        [
+          "Danke",
+          "Dank je wel",
+          "dank je wäl"
+        ],
+        [
+          "Ist das vegan?",
+          "Is dit veganistisch?",
+          "is dit fe-ga-nis-tis"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Zonder vlees, melk en ei, alsjeblieft.",
+          "son-der flees, mälk en ei, al-sche-blieft"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Waar is het station?",
+          "waar is et sta-schon"
+        ]
+      ]
+    },
+    "fr": {
+      "name": "Französisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Bonjour",
+          "bon-schur"
+        ],
+        [
+          "Danke",
+          "Merci",
+          "mär-ßi"
+        ],
+        [
+          "Ist das vegan?",
+          "C’est végan ?",
+          "ße we-gan"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Sans viande, lait ni œufs, s’il vous plaît.",
+          "ßan wjand, lä ni ö, ßil wu plä"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Où est la gare ?",
+          "u ä la gar"
+        ]
+      ]
+    },
+    "sk": {
+      "name": "Slowakisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Ahoj",
+          "a-hoi"
+        ],
+        [
+          "Danke",
+          "Ďakujem",
+          "dja-ku-jem"
+        ],
+        [
+          "Ist das vegan?",
+          "Je to vegánske?",
+          "je to we-gaan-ske"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Bez mäsa, mlieka a vajec, prosím.",
+          "bes mä-ßa, mlje-ka a wa-jez, pro-ßiim"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Kde je stanica?",
+          "gde je sta-ni-za"
+        ]
+      ]
+    },
+    "hu": {
+      "name": "Ungarisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Szia",
+          "ßi-a"
+        ],
+        [
+          "Danke",
+          "Köszönöm",
+          "kö-ßö-nöm"
+        ],
+        [
+          "Ist das vegan?",
+          "Ez vegán?",
+          "es we-gaan"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Hús, tej és tojás nélkül, kérem.",
+          "huusch, tej eesch to-jaasch neel-kül, kee-rem"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Hol van a pályaudvar?",
+          "hol won o paa-jo-ud-wor"
+        ]
+      ]
+    },
+    "sl": {
+      "name": "Slowenisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Živjo",
+          "schiw-jo"
+        ],
+        [
+          "Danke",
+          "Hvala",
+          "hwa-la"
+        ],
+        [
+          "Ist das vegan?",
+          "Je to vegansko?",
+          "je to we-gan-sko"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Brez mesa, mleka in jajc, prosim.",
+          "bres me-ßa, mle-ka in jaiz, pro-ßim"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Kje je železniška postaja?",
+          "kje je sche-les-nisch-ka pos-ta-ja"
+        ]
+      ]
+    },
+    "it": {
+      "name": "Italienisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Ciao",
+          "tschao"
+        ],
+        [
+          "Danke",
+          "Grazie",
+          "gra-zje"
+        ],
+        [
+          "Ist das vegan?",
+          "È vegano?",
+          "ä we-ga-no"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Senza carne, latte e uova, per favore.",
+          "ßen-za kar-ne, lat-te e uo-wa, per fa-wo-re"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Dov’è la stazione?",
+          "do-wä la sta-zjo-ne"
+        ]
+      ]
+    },
+    "sv": {
+      "name": "Schwedisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Hej",
+          "hej"
+        ],
+        [
+          "Danke",
+          "Tack",
+          "tack"
+        ],
+        [
+          "Ist das vegan?",
+          "Är det veganskt?",
+          "är de we-ganskt"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Utan kött, mjölk och ägg, tack.",
+          "u-tan schött, mjölk o äg, tack"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Var är stationen?",
+          "war är sta-schu-nen"
+        ]
+      ]
+    },
+    "en": {
+      "name": "Englisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Hi",
+          "hai"
+        ],
+        [
+          "Danke",
+          "Thanks",
+          "ßänks"
+        ],
+        [
+          "Ist das vegan?",
+          "Is this vegan?",
+          "is dis wie-gen"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "No meat, milk or eggs, please.",
+          "nou miet, milk or ägs, plies"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Where is the station?",
+          "wär is de stei-schen"
+        ]
+      ]
+    },
+    "fr_lu": {
+      "name": "Französisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Bonjour",
+          "bon-schur"
+        ],
+        [
+          "Danke",
+          "Merci",
+          "mär-ßi"
+        ],
+        [
+          "Ist das vegan?",
+          "C’est végan ?",
+          "ße we-gan"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Sans viande, lait ni œufs, s’il vous plaît.",
+          "ßan wjand, lä ni ö, ßil wu plä"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Où est la gare ?",
+          "u ä la gar"
+        ]
+      ],
+      "hinweis": "In Luxemburg klappt Französisch (oder Deutsch) fast überall. Auf Luxemburgisch heißt Hallo „Moien“."
+    }
+  }
 }
