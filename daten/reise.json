@@ -660,7 +660,8 @@
             "song": "Die Moldau",
             "von": "Bedřich Smetana",
             "text": "Die Moldau macht in Krumlov eine Schleife mitten durch die Altstadt."
-          }
+          },
+          "anschluss": 1.0
         }
       ]
     },
@@ -1191,7 +1192,8 @@
             "song": "Where Did You Sleep Last Night",
             "von": "Nirvana",
             "text": "„In the pines“: passt zum Wald auf dem Weg nach oben. Unplugged-Version."
-          }
+          },
+          "anschluss": 1.5
         }
       ]
     },
@@ -1731,7 +1733,8 @@
             "song": "Please, Please, Please, Let Me Get What I Want",
             "von": "The Smiths",
             "text": "Unter zwei Minuten, genau richtig für den Blick über den See."
-          }
+          },
+          "anschluss": 0.5
         }
       ]
     },

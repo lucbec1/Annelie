@@ -75,9 +75,8 @@ const bahnKm = (a, b) => luftKm(a, b) * 1.3; // Gleise fahren Umwege
 // Fahrzeit: ab/bis Leipzig die echte Zeit aus den Daten (Feld „std“),
 // sonst Schätzung aus der Luftlinie, abgeglichen mit echten Fahrplänen (2026)
 const schaetzStd = luft => .018 * Math.pow(Math.max(luft, 5), .961);
-// Ziele, die nur per Regionalzug angebunden sind (z. B. Riesengebirge), brauchen länger als die Luftlinie sagt:
-// die Hälfte der Abweichung ab Leipzig wird als Anschluss-Zuschlag angerechnet (max. 1½ Std)
-const zuschlag = z => z.std ? Math.min(1.5, Math.max(0, (z.std - schaetzStd(luftKm(D.start, z))) / 2)) : 0;
+// Ziele, die nur per Regionalzug angebunden sind (Feld „anschluss“ in Std), brauchen länger als die Luftlinie sagt
+const zuschlag = z => z.anschluss || 0;
 function bahnStd(a, b) {
   if (a === D.start && b.std) return b.std;
   if (b === D.start && a.std) return a.std;
