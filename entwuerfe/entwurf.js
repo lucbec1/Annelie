@@ -160,7 +160,7 @@ function zeigeLand() {
     <button class="knopf knopf-leise" type="button">✨ Überrasch mich</button>`;
   $('sheet').querySelectorAll('.ziel').forEach(b => b.onclick = () => { if (b.dataset.id === 'prag') zeigePrag(); });
   const h = $('sheet').offsetHeight;
-  map.fitBounds([[12.0, 48.5], [16.9, 51.5]], { padding: { top: 190, bottom: h + 20, left: 40, right: 40 }, duration: 1600 });
+  map.fitBounds([[11.6, 48.5], [16.9, 52.1]], { padding: { top: 190, bottom: h + 20, left: 40, right: 40 }, duration: 1600 });
 }
 
 function zeigePrag() {
