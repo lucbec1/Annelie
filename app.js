@@ -42,15 +42,18 @@ const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRa
 
 /* ---------- Zustand ---------- */
 let D, GEO; // Inhalte, Ländergrenzen
-const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [], post: [], anim: {} });
+const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [], post: [], anim: {}, eigene: [] });
 let st = LEER();
 function laden() {
   try {
     const s = JSON.parse(localStorage.getItem(SPEICHER));
     if (s && s.v === 2 && Array.isArray(s.halte)) st = Object.assign(LEER(), s);
   } catch (e) {}
+  if (!Array.isArray(st.eigene)) st.eigene = [];
+  eigeneEinbauen(st.eigene);
   // nur Halte behalten, die es in den Inhalten noch gibt
-  st.halte = st.halte.filter(x => land(x.land) && land(x.land).ziele.some(z => z.id === x.ziel));
+  st.halte = st.halte.filter(x => land(x.land) && zielVon(x.land, x.ziel));
+  st.eigene = st.eigene.filter(e => st.halte.some(x => x.ziel === e.id)); // Wunschziele ohne Halt aufräumen
   st.halte.forEach((x, i) => { if (!x.nr) x.nr = i + 1; }); // ältere Speicherstände: Reihenfolge des Hinzufügens
   delete st.routeOk;
   // ältere Speicherstände: schon geplante Halte lösen keine Animation mehr aus
@@ -60,7 +63,7 @@ function laden() {
 const speichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(st)); } catch (e) {} };
 
 const land = id => D.laender[id];
-const zielVon = (lid, zid) => land(lid).ziele.find(z => z.id === zid);
+const zielVon = (lid, zid) => (land(lid) && land(lid).ziele.find(z => z.id === zid)) || (EIGEN[zid] && EIGEN[zid].land === lid ? EIGEN[zid] : undefined);
 const ziel = x => zielVon(x.land, x.ziel);
 // „Dein Halt“ ist immer das zuletzt gewählte Ziel; die Route selbst ist nach Fahrzeit sortiert
 const letzter = () => st.halte.reduce((a, x) => !a || x.nr > a.nr ? x : a, null);
@@ -568,6 +571,7 @@ async function zeigeLaender() {
     ${sortiert.some(id => nah[id]) ? `<p class="oder">Oder sag, worauf du Lust hast:</p>
     <div class="reisearten">${D.reisearten.map(a => `<button class="reiseart" data-art="${a.id}"><span aria-hidden="true">${a.icon}</span>${esc(a.name)}</button>`).join('')}</div>
     ${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}
+    ${wunschKnopf('laender')}
     ${familieKnopf()}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
@@ -591,7 +595,8 @@ async function zeigeZiele(lid) {
         ${zielBild(z)}
         <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length && naechstes.um < 200 ? '<span class="marke">liegt gut auf dem Weg</span>' : ''}${!war ? lucasMarke(z.id) : ''}</span>
         ${z === vonHier ? '' : `<span class="ziel-weg"><b>${w.zeit}</b>${w.kmText}</span>`}</button>`).join('')}</div>
-    ${naechstes ? wuerfelKnopf([lid]) : ''}`);
+    ${naechstes ? wuerfelKnopf([lid]) : ''}
+    ${wunschKnopf('ziele')}`);
   await kartenBereit;
   laenderMarkieren([]);
   markerWeg(); karteAktualisieren();
@@ -644,6 +649,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
   ansicht = 'fuehrer'; aktLand = lid; aktZiel = zid;
   if (!gewuerfelt) wuerfelQuelle = null;
   const z = zielVon(lid, zid), w = weg(hier(), z);
+  if (z.eigen) return zeigeWunschZiel(z, nurAnsehen);
   const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
   sheetSetzen(`
     <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : artQuelle ? 'art' : lid === 'DE' ? 'laender' : 'ziele'}">← ${nurAnsehen ? 'zurück zum Halt' : artQuelle ? 'Alle Ziele: ' + esc(D.reisearten.find(a => a.id === artQuelle).lang) : lid === 'DE' ? 'alle Länder' : 'Alle Ziele in ' + esc(land(lid).name)}</button>
@@ -800,11 +806,12 @@ async function zeigeHalt() {
   const zuLangePlan = st.wochen && r.dauer > st.wochen * 7;
   sheetSetzen(`
     <div class="halt-kopf">${zielBild(z)}
-      <span><h2>${esc(z.name)}</h2><p>${esc(l.name)} · ${schlafText}${st.halte.length > 1 ? ` · Halt ${pos} von ${st.halte.length}` : ''}</p></span></div>
+      <span><h2>${esc(z.name)}</h2>${z.eigen ? '<span class="marke-eigen">📍 Dein Wunschziel · nicht geprüft</span>' : ''}<p>${esc(l.name)} · ${schlafText}${st.halte.length > 1 ? ` · Halt ${pos} von ${st.halte.length}` : ''}</p></span></div>
     ${h ? `<div class="warnung info"><b>Ich habe deine Route sortiert</b>${[D.start, ...st.halte.map(ziel), D.start].map(p => esc(p.name)).join(' → ')}<br>So sparst du ca. ${h.std} Zugfahrt, ohne Zickzack.</div>` : ''}
     ${zuLangePlan ? `<div class="warnung"><b>Länger als geplant</b>Deine Route dauert jetzt ca. ${r.dauer} Tage, geplant waren ${st.wochen * 7}. Ist aber kein Problem, wenn du mehr Zeit hast.</div>` : ''}
     ${r.rest < 0 ? `<div class="warnung"><b>Die Kasse ist leer geschaut</b>Das sind nur Schätzwerte. Vielleicht eine Nacht weniger oder ein günstigerer Schlafplatz?</div>` : ''}
     ${deHinweisHalt(x)}
+    ${z.eigen && !imPass(x.land) ? `<div class="warnung"><b>Nicht im Interrail-Pass</b>${esc(l.name)} ist beim Pass nicht dabei. Für diese Strecke brauchst du ein eigenes Ticket.</div>` : ''}
     ${r.zuLang ? `<div class="warnung"><b>Sehr lange Reise</b>So lange gilt kein Pass am Stück. Für mehr als einen Monat bräuchtest du einen größeren Pass.</div>` : ''}
     <div class="knoepfe">
       ${nochHier ? `<button class="knopf" data-tun="noch-hier">Noch ein Ziel in ${esc(l.name)}</button>` : ''}
@@ -828,7 +835,7 @@ function routenListe() {
   return st.halte.map((x, i) => {
     const z = ziel(x), w = weg(vorher, z); vorher = z;
     const s = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} · ${D.schlafArten[x.schlaf].name}` : 'Durchfahrt';
-    return `<li><span class="nr">${i + 1}</span><span><b>${esc(z.name)}</b><small>${esc(land(x.land).name)} · ${s}</small></span><span class="fahrt">🚆 ${w.zeit}</span></li>`;
+    return `<li><span class="nr">${i + 1}</span><span><b>${esc(z.name)}</b><small>${esc(land(x.land).name)} · ${s}${z.eigen ? ' · 📍 Wunschziel' : ''}</small></span><span class="fahrt">🚆 ${w.zeit}</span></li>`;
   }).join('') + (st.halte.length ? `<li class="heim"><span class="nr">🏠</span><span><b>Zurück nach ${esc(D.start.name)}</b><small>mit deinem Pass</small></span><span class="fahrt">🚆 ${weg(vorher, D.start).zeit}</span></li>` : '');
 }
 
@@ -870,6 +877,7 @@ sheet.addEventListener('click', e => {
   if (b.dataset.ziel) return zeigeFuehrer(aktLand, b.dataset.ziel);
   if (b.dataset.art) return zeigeArt(b.dataset.art);
   if (b.dataset.zl) { const [l, z] = b.dataset.zl.split(':'); return zeigeFuehrer(l, z); }
+  if (b.dataset.treffer) return wunschWaehlen(+b.dataset.treffer);
   const aendern = !!sheet.dataset.aendern;
   if (b.dataset.schlaf) { entwurf.schlaf = b.dataset.schlaf; return schlafenMalen(zielVon(aktLand, aktZiel), aendern); }
   if (b.dataset.naechte) { entwurf.naechte = Math.min(14, Math.max(1, entwurf.naechte + +b.dataset.naechte)); return schlafenMalen(zielVon(aktLand, aktZiel), aendern); }
@@ -885,6 +893,9 @@ sheet.addEventListener('click', e => {
     case 'packliste': return packlisteZeigen();
     case 'fuehrer': return zeigeFuehrer(aktLand, aktZiel);
     case 'familie': return zeigeFuehrer('DE', 'familie');
+    case 'wunsch': return zeigeWunschSuche(b.dataset.von);
+    case 'wunsch-zurueck': return wunschVon === 'ziele' && wunschLand ? zeigeZiele(wunschLand) : zeigeLaender();
+    case 'wunsch-suche': return zeigeWunschSuche(wunschVon, true);
     case 'schlafen': return zeigeSchlafen(false);
     case 'losfahren': return losfahren();
     case 'schlafen-aendern': return zeigeSchlafen(true);
@@ -915,7 +926,7 @@ sheet.addEventListener('click', e => {
   }
 });
 sheet.addEventListener('keydown', e => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tipp')) { e.preventDefault(); tippWaehlen(+e.target.dataset.i); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('tipp') && !e.target.classList.contains('wiki-tipp')) { e.preventDefault(); tippWaehlen(+e.target.dataset.i); }
 });
 
 /* ---------- Menü, Rückfragen ---------- */
@@ -1164,7 +1175,7 @@ function lucasTippsZeigen() {
 /* =========================================================
    Kleine Animationen (B31): nie länger als 2 Sekunden, jede nur einmal
    ========================================================= */
-const GRUSS = { CZ: 'Ahoj', PL: 'Cześć', AT: 'Servus', DK: 'Hej', NL: 'Hoi', BE: 'Bonjour', LU: 'Moien', FR: 'Bonjour', CH: 'Grüezi', SK: 'Ahoj', HU: 'Szia', SI: 'Živjo', IT: 'Ciao', SE: 'Hej', GB: 'Hello' };
+const GRUSS = { CZ: 'Ahoj', PL: 'Cześć', AT: 'Servus', DK: 'Hej', NL: 'Hoi', BE: 'Bonjour', LU: 'Moien', FR: 'Bonjour', CH: 'Grüezi', SK: 'Ahoj', HU: 'Szia', SI: 'Živjo', IT: 'Ciao', SE: 'Hej', GB: 'Hello', HR: 'Bok', NO: 'Hei', FI: 'Moi', ES: 'Hola', PT: 'Olá', IE: 'Hello', GR: 'Geia sou', RO: 'Salut', BG: 'Zdravei', RS: 'Zdravo', BA: 'Zdravo', ME: 'Zdravo', MK: 'Zdravo', EE: 'Tere', LV: 'Sveiki', LT: 'Labas', TR: 'Merhaba', LI: 'Hoi', MC: 'Bonjour' };
 const flaggenFarben = id => [...new Set((FLAGGEN[id] || '').match(/#[0-9a-f]{3,6}/gi) || [])];
 function konfetti(farben) {
   if (ruhig) return;
@@ -1320,12 +1331,13 @@ const B64 = { an: s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-')
   ab: s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))) };
 function planLink() {
   const code = [st.wann || '', st.wochen || '', ...st.halte.map(x => [x.land, x.ziel, x.schlaf, x.naechte].join('.'))].join('_');
-  return location.origin + location.pathname + '#plan=' + B64.an(code);
+  const eigene = st.eigene.filter(e => st.halte.some(x => x.ziel === e.id)).map(e => [e.id, e.name, e.ort, e.land, e.landName, e.lat, e.lon]);
+  return location.origin + location.pathname + '#plan=' + B64.an(code) + (eigene.length ? '&eigen=' + B64.an(JSON.stringify(eigene)) : '');
 }
 function planText() {
   const r = rechnen(), z = st.halte.map((x, i) => {
     const n = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'}, ${D.schlafArten[x.schlaf].name}` : 'Durchfahrt';
-    return `${i + 1}. ${ziel(x).name} (${n})`;
+    return `${i + 1}. ${ziel(x).name}${ziel(x).eigen ? ' 📍' : ''} (${n})`;
   });
   return ['🚆 Meine Reise', '', `Start: ${D.start.name}`, ...z, `🏠 zurück nach ${D.start.name}`, '',
     `🎫 Pass: ${r.pass.text}, ca. ${euro(r.pass.preis)}`, `💰 übrig: ca. ${euro(Math.max(r.rest, 0))}`, '',
@@ -1339,13 +1351,20 @@ let linkPlan = null;
 function linkPlanPruefen() {
   const m = location.hash.match(/plan=([\w-]+)/);
   if (!m) return;
+  const me = location.hash.match(/eigen=([\w-]+)/);
   history.replaceState(null, '', location.pathname + location.search);
+  let eigene = [];
+  try {
+    if (me) eigene = JSON.parse(B64.ab(me[1])).map(([id, name, ort, l, landName, lat, lon]) => ({ id, name, ort, land: l, landName, lat: +lat, lon: +lon }))
+      .filter(e => /^w[\w]+$/.test(e.id) && e.name && isFinite(e.lat) && isFinite(e.lon) && /^[A-Z]{2}$/.test(e.land));
+    eigeneEinbauen(eigene);
+  } catch (e) { eigene = []; }
   try {
     const [wann, wochen, ...teile] = B64.ab(m[1]).split('_');
     const halte = teile.map((t, i) => { const [l, z, s, n] = t.split('.'); return { land: l, ziel: z, schlaf: s, naechte: +n || 0, nr: i + 1 }; })
       .filter(x => land(x.land) && zielVon(x.land, x.ziel) && zielVon(x.land, x.ziel).schlafen.some(s => s.art === x.schlaf || x.schlaf === 'durch'));
     if (!halte.length) return;
-    linkPlan = { wann: wann || null, wochen: +wochen || null, halte };
+    linkPlan = { wann: wann || null, wochen: +wochen || null, halte, eigene: eigene.filter(e => halte.some(x => x.ziel === e.id)) };
   } catch (e) { return; }
   const gleich = JSON.stringify(st.halte.map(x => [x.land, x.ziel])) === JSON.stringify(linkPlan.halte.map(x => [x.land, x.ziel]));
   if (gleich) { linkPlan = null; return; }
@@ -1356,7 +1375,7 @@ function linkPlanPruefen() {
 }
 function planUebernehmen() {
   if (!linkPlan) return dialogZu();
-  Object.assign(st, { ticket: true, wie: true, plan: true, wann: linkPlan.wann, wochen: linkPlan.wochen, halte: linkPlan.halte, beendet: true, hinweis: null });
+  Object.assign(st, { ticket: true, wie: true, plan: true, wann: linkPlan.wann, wochen: linkPlan.wochen, halte: linkPlan.halte, eigene: linkPlan.eigene || [], beendet: true, hinweis: null });
   st.anim = Object.assign({}, st.anim, { erster: true, laender: [...new Set(linkPlan.halte.map(x => x.land))] });
   postMerken('ticket', true);
   linkPlan = null; speichern(); dialogZu();
@@ -1384,6 +1403,218 @@ function offlineStarten() {
   document.body.appendChild(el);
   addEventListener('offline', () => { el.hidden = false; });
   addEventListener('online', () => { el.hidden = true; });
+}
+
+/* =========================================================
+   Wunschziel (B43): Annelie sucht einen eigenen Ort (OpenStreetMap, nur auf Knopfdruck).
+   Vorschläge: kuratierte Ziele in der Nähe, „Sehenswert in der Umgebung“ aus Wikipedia,
+   Such-Knöpfe für vegan essen und Hostels. Immer als „Wunschziel, nicht geprüft“ markiert.
+   Gespeichert in st.eigene: { id, name, ort, land, landName, lat, lon }
+   ========================================================= */
+const EIGEN = {}; // id → Ziel-Objekt (fest, damit Vergleiche wie z === hier() klappen)
+// Länder im Interrail Global Pass (33, Stand Herbst 2026) + Kleinstaaten mit Bahn über die Nachbarn
+const PASS_LAENDER = 'AT BE BA BG HR CZ DK EE FI FR DE GB GR HU IE IT LV LT LU ME NL MK NO PL PT RO RS SK SI ES SE CH TR LI MC VA'.split(' ');
+const imPass = cc => PASS_LAENDER.includes(cc);
+// grobe Preis-Faktoren für Länder ohne eigene Daten (Hostel-Niveau im Vergleich zum Durchschnitt)
+const PREIS_FAKTOR = { NO: 1.5, IS: 1.6, IE: 1.3, FI: 1.2, LI: 1.4, MC: 1.6, CH: 1.4, GB: 1.3,
+  ES: .9, PT: .85, GR: .85, HR: .9, EE: .8, LV: .75, LT: .75, RO: .6, BG: .6, RS: .6, BA: .6, ME: .7, MK: .55, AL: .55, TR: .6, XK: .5, MD: .5, UA: .5 };
+function schaetzSchlafen(cc, name) {
+  const alle = {}, imLand = {};
+  Object.entries(D.laender).forEach(([id, l]) => (l.ziele || []).forEach(z => (z.schlafen || []).forEach(o => {
+    if (!D.schlafArten[o.art] || o.art === 'familie') return;
+    (alle[o.art] = alle[o.art] || []).push(o.preis);
+    if (id === cc) (imLand[o.art] = imLand[o.art] || []).push(o.preis);
+  })));
+  const mittel = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const preis = art => {
+    const p = imLand[art] ? mittel(imLand[art]) : (alle[art] ? mittel(alle[art]) : 30) * (PREIS_FAKTOR[cc] || 1);
+    return Math.max(5, Math.round(p / 5) * 5);
+  };
+  return [
+    { art: 'hostel', name: 'Hostel vor Ort', text: 'Schätzpreis. Such dir eins in Google Maps aus.', preis: preis('hostel'), suche: 'Hostel ' + name },
+    { art: 'pension', name: 'Pension oder Airbnb', text: 'Schätzpreis. Vor Ort oft günstiger als gedacht.', preis: preis('pension'), suche: 'Pension ' + name },
+    { art: 'camping', name: 'Camping in der Nähe', text: 'Schätzpreis. Nur im Sommerhalbjahr sinnvoll.', preis: preis('camping'), suche: 'Camping ' + name }
+  ];
+}
+function eigeneEinbauen(liste) {
+  liste.forEach(e => {
+    if (!land(e.land)) D.laender[e.land] = { name: e.landName || e.land, nachbarn: [], ziele: [], eigen: true };
+    if (EIGEN[e.id]) return;
+    EIGEN[e.id] = { id: e.id, name: e.name, ort: e.ort, land: e.land, lat: e.lat, lon: e.lon, eigen: true,
+      art: 'Dein Wunschziel', icon: '📍', farbe: '--zweit', einstieg: '', tipps: [], arten: [],
+      schlafen: schaetzSchlafen(e.land, e.name), standardNaechte: 2 };
+  });
+}
+
+let wunschVon = 'laender', wunschLand = null, wunschText = '', wunschTreffer = [], wunschZuletzt = 0, wunschLaeuft = false;
+const wunschKnopf = von => `<button class="familie-knopf wunsch-knopf" data-tun="wunsch" data-von="${von}"><span aria-hidden="true">📍</span><span><b>Dein Wunschziel</b><small>Ein Ort fehlt? Such ihn dir selbst.</small></span></button>`;
+
+async function zeigeWunschSuche(von, behalten) {
+  ansicht = 'wunsch';
+  if (!behalten) { wunschVon = von || 'laender'; wunschLand = aktLand; wunschText = ''; wunschTreffer = []; }
+  sheetSetzen(`
+    <button class="zurueck" data-tun="wunsch-zurueck">← ${wunschVon === 'ziele' && wunschLand ? 'Alle Ziele in ' + esc(land(wunschLand).name) : 'alle Länder'}</button>
+    <h2>📍 Dein Wunschziel</h2>
+    <p class="unter">Fehlt dir ein Ort? Tipp ihn ein, zum Beispiel „Zagreb“ oder „Plitvicer Seen“.</p>
+    <form class="wunsch-suche" id="wunsch-form" autocomplete="off">
+      <input id="wunsch-eingabe" type="search" enterkeyhint="search" placeholder="Ort eintippen" aria-label="Ort eintippen" maxlength="80" value="${esc(wunschText)}">
+      <button class="knopf" type="submit">Suchen</button>
+    </form>
+    <div id="wunsch-treffer" aria-live="polite"></div>
+    <p class="quelle">Suche: © OpenStreetMap-Mitwirkende</p>`);
+  $('wunsch-form').addEventListener('submit', e => { e.preventDefault(); wunschSuchen(); });
+  if (wunschTreffer.length) trefferMalen(); else if (!behalten) setTimeout(() => { const i = $('wunsch-eingabe'); if (i) i.focus(); }, 300);
+  await kartenBereit;
+  laenderMarkieren([]); markerWeg(); karteAktualisieren();
+}
+
+async function wunschSuchen() {
+  const eingabe = $('wunsch-eingabe'), feld = $('wunsch-treffer');
+  const q = (eingabe.value || '').trim();
+  if (q.length < 2 || wunschLaeuft) return;
+  eingabe.blur();
+  if (!navigator.onLine) { feld.innerHTML = '<p class="wunsch-info">Für die Suche brauchst du Internet. Probier es gleich nochmal.</p>'; return; }
+  wunschText = q; wunschLaeuft = true;
+  feld.innerHTML = '<p class="wunsch-info">Ich suche …</p>';
+  const warten = 1100 - (Date.now() - wunschZuletzt); // OpenStreetMap: höchstens 1 Suche pro Sekunde
+  if (warten > 0) await warte(warten);
+  wunschZuletzt = Date.now();
+  try {
+    const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({
+      q, format: 'jsonv2', addressdetails: '1', limit: '8', 'accept-language': 'de', viewbox: '-25,72,45,34', bounded: '1' });
+    const r = await fetch(u, { headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error(r.status);
+    const daten = await r.json(), gesehen = new Set();
+    wunschTreffer = daten.map(t => {
+      const a = t.address || {}, cc = (a.country_code || '').toUpperCase();
+      const name = t.name || (t.display_name || '').split(',')[0];
+      const region = a.state || a.county || a.region || '';
+      return { name, region, cc, landName: a.country || cc, lat: +t.lat, lon: +t.lon };
+    }).filter(t => {
+      const k = t.name + '|' + t.region + '|' + t.cc;
+      if (!t.name || !t.cc || gesehen.has(k)) return false;
+      gesehen.add(k); return true;
+    }).slice(0, 6);
+  } catch (e) {
+    wunschTreffer = [];
+    if ($('wunsch-treffer')) $('wunsch-treffer').innerHTML = '<p class="wunsch-info">Das hat gerade nicht geklappt. Versuch es gleich nochmal.</p>';
+    wunschLaeuft = false; return;
+  }
+  wunschLaeuft = false;
+  if (ansicht === 'wunsch') trefferMalen();
+}
+
+function trefferMalen() {
+  const feld = $('wunsch-treffer');
+  if (!feld) return;
+  if (!wunschTreffer.length) { feld.innerHTML = `<p class="wunsch-info">Zu „${esc(wunschText)}“ habe ich in Europa nichts gefunden. Vielleicht anders geschrieben?</p>`; return; }
+  const vonHier = hier();
+  feld.innerHTML = `<p class="wunsch-info">Welchen Ort meinst du?</p><div class="ziele">${wunschTreffer.map((t, i) => `<button class="ziel" data-treffer="${i}">
+      <span class="ziel-farbe" style="background:color-mix(in srgb,var(--zweit) 25%,#fff)">📍</span>
+      <span class="ziel-text"><strong>${esc(t.name)}</strong><span>${esc([t.region, t.landName].filter(Boolean).join(' · '))}</span>${imPass(t.cc) ? '' : '<span class="marke marke-warn">nicht im Interrail-Pass</span>'}</span>
+      <span class="ziel-weg"><b>${weg(vonHier, t).zeit}</b>${weg(vonHier, t).kmText}</span></button>`).join('')}</div>`;
+  if (!kartenBereit) return;
+  kartenBereit.then(() => {
+    if (ansicht !== 'wunsch') return;
+    markerWeg();
+    wunschTreffer.forEach((t, i) => {
+      const el = document.createElement('button');
+      el.className = 'pin'; el.type = 'button'; el.setAttribute('aria-label', t.name);
+      el.innerHTML = `<span class="pin-punkt" style="background:var(--zweit)"></span><span class="pin-name">${esc(t.name)}</span>`;
+      el.onclick = () => wunschWaehlen(i);
+      marker.push(new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([t.lon, t.lat]).addTo(map));
+    });
+    blickAuf([...wunschTreffer.map(t => [t.lon, t.lat]), hierLngLat()], 8);
+  });
+}
+
+function wunschWaehlen(i) {
+  const t = wunschTreffer[i];
+  if (!t) return;
+  let e = st.eigene.find(x => x.name === t.name && luftKm(x, t) < 2);
+  if (!e) {
+    e = { id: 'w' + Date.now().toString(36), name: t.name.slice(0, 60), ort: [t.region, t.landName].filter(Boolean).join(' · ').slice(0, 80),
+      land: t.cc, landName: t.landName, lat: Math.round(t.lat * 1e5) / 1e5, lon: Math.round(t.lon * 1e5) / 1e5 };
+    st.eigene.push(e); speichern();
+  }
+  eigeneEinbauen([e]);
+  zeigeFuehrer(e.land, e.id);
+}
+
+// kuratierte Ziele mit Reiseführer in der Nähe
+const zieleInDerNaehe = (z, maxKm = 130) => Object.entries(D.laender).flatMap(([lid, l]) => (l.ziele || [])
+    .filter(x => !x.familie && !besucht(lid, x.id)).map(x => ({ lid, x, km: luftKm(z, x) })))
+  .filter(a => a.km <= maxKm).sort((a, b) => a.km - b.km).slice(0, 3);
+
+const WIKI = {};
+async function umgebungLaden(z) {
+  if (WIKI[z.id]) return WIKI[z.id];
+  const u = 'https://de.wikipedia.org/w/api.php?' + new URLSearchParams({
+    action: 'query', format: 'json', origin: '*', generator: 'geosearch', ggscoord: z.lat + '|' + z.lon, ggsradius: '10000', ggslimit: '40',
+    prop: 'pageimages|description|coordinates', piprop: 'thumbnail', pithumbsize: '240', redirects: '1' });
+  const r = await fetch(u);
+  if (!r.ok) throw new Error(r.status);
+  const seiten = Object.values(((await r.json()).query || {}).pages || {});
+  const raus = /bahnhof|haltepunkt|haltestelle|straße|strasse|platz in|schule|gymnasium|unternehmen|gemeinde|ortsteil|stadtteil|stadtbezirk|ortschaft|dorf in|wahlkreis|verein|fußball|sportler|politiker|bistum|pfarrei|krankenhaus|gefängnis|kaserne|flughafen|autobahn|bundesstraße|straßenbahn|buslinie|bahnstrecke|brücke über|asteroid|person|band\b/i;
+  const liste = seiten.filter(p => p.coordinates && p.title !== z.name && !raus.test(p.description || '') && !raus.test(p.title))
+    .map(p => ({ titel: p.title, text: p.description || '', bild: p.thumbnail && p.thumbnail.source, lat: p.coordinates[0].lat, lon: p.coordinates[0].lon }))
+    .map(p => Object.assign(p, { km: luftKm(z, p) }))
+    .sort((a, b) => (!!b.bild - !!a.bild) || a.km - b.km)
+    .slice(0, 6);
+  return (WIKI[z.id] = liste);
+}
+const kmKurz = km => km < 1 ? Math.max(100, Math.round(km * 10) * 100) + ' m' : (km < 10 ? km.toFixed(1).replace('.', ',') : Math.round(km)) + ' km';
+
+async function zeigeWunschZiel(z, nurAnsehen) {
+  const l = land(z.land), w = weg(hier(), z);
+  const nah = zieleInDerNaehe(z);
+  const unterwegs = nurAnsehen ? `🛏️ Dein Halt · ${letzter().naechte} ${letzter().naechte === 1 ? 'Nacht' : 'Nächte'}` : `🚆 ${w.zeit} ab ${esc(hier().name)} · ${w.kmText}`;
+  sheetSetzen(`
+    <button class="zurueck" data-tun="${nurAnsehen ? 'halt' : wunschTreffer.length ? 'wunsch-suche' : 'wunsch-zurueck'}">← ${nurAnsehen ? 'zurück zum Halt' : wunschTreffer.length ? 'zurück zur Suche' : 'zurück'}</button>
+    <span class="marke-eigen">📍 Dein Wunschziel</span>
+    <h2>${esc(z.name)}</h2>
+    <p class="unter">${esc(z.ort || l.name)}<br>${unterwegs}</p>
+    <div class="eigen-hinweis">Diesen Ort hast du selbst gefunden. Luca hat ihn nicht geprüft: Fahrzeit und Preise sind grobe Schätzungen.</div>
+    ${imPass(z.land) ? '' : `<div class="warnung"><b>Nicht im Interrail-Pass</b>${esc(l.name)} ist beim Pass nicht dabei. Für die Fahrt dorthin brauchst du ein eigenes Ticket.</div>`}
+    ${z.land === 'DE' ? `<div class="warnung"><b>In Deutschland</b>Hier gilt dein Pass nur für die Hin- und Rückfahrt ab Leipzig. Mitten in der Reise brauchst du ein extra Ticket, im Regionalzug reicht dein Semesterticket.</div>` : ''}
+    ${nah.length ? `<h3 class="wunsch-titel">Mit Reiseführer, ganz in der Nähe</h3>
+      <div class="ziele">${nah.map(({ lid, x, km }) => `<button class="ziel" data-zl="${lid}:${x.id}">
+        ${zielBild(x)}
+        <span class="ziel-text"><strong>${esc(x.name)}</strong><span>${esc(land(lid).name)} · ${esc(x.art)}</span></span>
+        <span class="ziel-weg"><b>${kmKurz(km)}</b>entfernt</span></button>`).join('')}</div>` : ''}
+    <h3 class="wunsch-titel">Sehenswert in der Umgebung</h3>
+    <div id="wunsch-umgebung" class="tipps"><p class="wunsch-info">${navigator.onLine ? 'Ich schaue nach …' : 'Ohne Internet kann ich gerade nicht nachschauen.'}</p></div>
+    <div class="wunsch-suchen">
+      <a class="knopf knopf-hell" href="${mapsLink('vegan restaurant ' + z.name)}" target="_blank" rel="noopener">🌱 Vegan essen hier</a>
+      <a class="knopf knopf-hell" href="${mapsLink('Hostel ' + z.name)}" target="_blank" rel="noopener">🛏️ Hostels hier</a>
+    </div>
+    ${nurAnsehen ? '' : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button></div>`}`);
+  await kartenBereit;
+  laenderMarkieren([]); markerWeg(); karteAktualisieren();
+  const ort = document.createElement('div');
+  ort.className = 'pin'; ort.innerHTML = `<span class="pin-punkt" style="background:var(--zweit)"></span><span class="pin-name">📍 ${esc(z.name)}</span>`;
+  marker.push(new maplibregl.Marker({ element: ort, anchor: 'bottom' }).setLngLat([z.lon, z.lat]).addTo(map));
+  blickAuf([[z.lon - .1, z.lat - .06], [z.lon + .1, z.lat + .06]], 11, 2000);
+  if (!navigator.onLine) return;
+  let liste = [];
+  try { liste = await umgebungLaden(z); } catch (e) { liste = null; }
+  const feld = $('wunsch-umgebung');
+  if (!feld || ansicht !== 'fuehrer' || aktZiel !== z.id) return;
+  if (!liste) { feld.innerHTML = '<p class="wunsch-info">Das hat gerade nicht geklappt. Schau später nochmal rein.</p>'; return; }
+  if (!liste.length) { feld.innerHTML = '<p class="wunsch-info">Dazu habe ich nichts gefunden. Frag vor Ort oder schau in Google Maps.</p>'; return; }
+  feld.innerHTML = liste.map((p, i) => `<a class="tipp wiki-tipp" href="https://de.m.wikipedia.org/wiki/${encodeURIComponent(p.titel.replace(/ /g, '_'))}" target="_blank" rel="noopener">
+      ${p.bild ? `<img class="tipp-bild" src="${esc(p.bild)}" alt="" loading="lazy">` : '<span class="tipp-ersatz" style="background:color-mix(in srgb,var(--zweit) 20%,#fff)">📍</span>'}
+      <span class="tipp-text"><span class="tipp-kopf"><span class="tipp-nr" style="background:var(--zweit)">${i + 1}</span><strong>${esc(p.titel)}</strong></span>
+      <span>${p.text ? esc(p.text) + ' · ' : ''}${kmKurz(p.km)} entfernt</span></span></a>`).join('') +
+    '<p class="quelle">Aus Wikipedia, nicht geprüft · Fotos: Wikimedia Commons</p>';
+  liste.forEach((p, i) => {
+    const el = document.createElement('button');
+    el.className = 'pin-tipp'; el.type = 'button'; el.textContent = i + 1;
+    el.style.background = 'var(--zweit)'; el.setAttribute('aria-label', p.titel);
+    el.onclick = () => { const a = feld.querySelectorAll('.wiki-tipp')[i]; if (a) a.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' }); };
+    marker.push(new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).addTo(map));
+  });
+  blickAuf([[z.lon, z.lat], ...liste.map(p => [p.lon, p.lat])], 13, 1800);
 }
 
 /* ---------- Start ---------- */
