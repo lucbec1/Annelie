@@ -6587,7 +6587,7 @@
           "lat": 48.8945,
           "lon": 18.0444,
           "einstieg": "Eine kleine Stadt unter einer mächtigen Burg am Fluss Waag. 2026 war Trenčín Kulturhauptstadt Europas, davon sind neue Kulturorte geblieben. Ruhig, günstig und von Hügeln umgeben.",
-          "anreise": "Über Prag nach Bratislava (siehe dort), dann mit dem Schnellzug in ca. 1½ Std. nach Trenčín. Im Pass enthalten.",
+          "anreise": "Über Prag nach Bratislava (siehe dort), dann in ca. 1½ Std. nach Trenčín. Im Pass enthalten, Schnell- und Regionalzüge ohne Reservierung (Intercitys kosten eine Reservierung).",
           "schlafen": [
             {
               "art": "pension",
@@ -6644,7 +6644,7 @@
               "icon": "🕍",
               "farbe": "--akzent",
               "text": "Prachtvolle Kuppelsynagoge von 1913, aufwendig restauriert und seit Ende 2025 wieder geöffnet, als Ort für Dialog mit Ausstellung und Kulturprogramm. Öffnungszeiten vorher prüfen.",
-              "adresse": "Hviezdová, Trenčín",
+              "adresse": "Štúrovo námestie, Trenčín",
               "halt": "📍 Altstadt",
               "foto": "Trenčín synagóga ZJZ.jpg",
               "credit": "Motacilla, CC BY-SA 4.0",
@@ -6685,7 +6685,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Komplett veganes Bistro am Hauptplatz mit wechselndem Tagesmenü, Suppen, Burritos und Limonaden. Nur mittags unter der Woche.",
+              "text": "Komplett veganes Bistro am Hauptplatz mit wechselndem Tagesmenü, Ramen, Burritos und Limonaden. Nur mittags unter der Woche.",
               "adresse": "Mierové námestie 11, Trenčín",
               "halt": "📍 Hauptplatz",
               "foto": null,
@@ -6979,7 +6979,7 @@
           "lat": 47.9025,
           "lon": 20.3772,
           "einstieg": "Eine barocke Kleinstadt zwischen Weinbergen: Burg, ein Minarett aus der Türkenzeit, ein Sternwarten-Turm mit uraltem Periskop und warmes Thermalwasser.",
-          "anreise": "Erst nach Budapest (siehe dort), dann ab Budapest-Keleti direkt mit dem Zug nach Eger, ca. 2 Std. Im Pass enthalten, für ungarische Intercitys kostet die Platzreservierung wenige Euro.",
+          "anreise": "Erst nach Budapest (siehe dort), dann ab Budapest-Keleti direkt mit dem InterRégió-Zug nach Eger, ca. 2 Std. Im Pass enthalten, ohne Reservierung.",
           "schlafen": [
             {
               "art": "pension",
@@ -7021,8 +7021,8 @@
               "typ": "Ausblick",
               "icon": "🕌",
               "farbe": "--akzent",
-              "text": "Das nördlichste Minarett aus der Türkenzeit in Europa. Eine sehr enge Wendeltreppe führt zum Balkon, nichts für Platzangst. Kostet ein paar Euro.",
-              "adresse": "Knézich Károly utca, Eger",
+              "text": "Eines der nördlichsten Minarette aus der Türkenzeit in Europa. Eine sehr enge Wendeltreppe führt zum Balkon, nichts für Platzangst. Kostet ein paar Euro, im Winter oft zu.",
+              "adresse": "Knézich Károly utca 4, Eger",
               "halt": "📍 Altstadt, nahe Dobó-Platz",
               "foto": "Eger minaret DK.jpg",
               "credit": "Motacilla, CC BY-SA 4.0",
@@ -7035,7 +7035,7 @@
               "typ": "Wissenschaft",
               "icon": "🔭",
               "farbe": "--lila",
-              "text": "Prachtbau mit alter Bibliothek und einer Sternwarte. Ganz oben wirft ein Periskop aus dem 18. Jahrhundert die Stadt live auf einen Tisch. Über 300 Stufen.",
+              "text": "Prachtbau mit alter Bibliothek und einer Sternwarte. Ganz oben wirft ein Periskop aus dem 18. Jahrhundert die Stadt live auf einen Tisch. Über 300 Stufen, im Winter montags zu.",
               "adresse": "Eszterházy tér 1, Eger",
               "halt": "📍 Gegenüber der Basilika",
               "foto": "Lyceum, Eger 2014.JPG",
@@ -7372,7 +7372,7 @@
           "lat": 46.5547,
           "lon": 15.6459,
           "einstieg": "Sloweniens zweite Stadt liegt an der Drau zwischen Weinbergen und einem Waldgebirge. Klein, entspannt, mit der ältesten Weinrebe der Welt und einer lebendigen alternativen Szene.",
-          "anreise": "Über Prag und Wien oder Salzburg nach Graz, dann mit dem Zug in ca. 1 Std. nach Maribor. Ab Wien direkt ca. 3½ Std. Im Pass enthalten.",
+          "anreise": "Über Prag und Wien, ab Wien direkt ca. 3½ Std. (über Graz). Im Pass enthalten. Der Weg über München und Salzburg ist von Februar bis Juli 2027 wegen einer Baustelle deutlich langsamer.",
           "schlafen": [
             {
               "art": "hostel",
@@ -7450,14 +7450,14 @@
               "typ": "Natur",
               "icon": "🌲",
               "farbe": "--gruen-dunkel",
-              "text": "Das Waldgebirge am Stadtrand. Mit der Kabinenbahn (kostet extra) in wenigen Minuten auf über 1000 m, oben Wanderwege durch den Wald. Hin mit Stadtbus 6.",
-              "adresse": "Pohorska vzpenjača, Maribor",
-              "halt": "🚌 Bus 6 bis Vzpenjača",
+              "text": "Das Waldgebirge am Stadtrand. Mit der Kabinenbahn (kostet extra) in wenigen Minuten auf über 1000 m, oben Wanderwege durch den Wald. An einzelnen Wartungstagen steht sie still.",
+              "adresse": "Pohorska ulica 60, Maribor",
+              "halt": "🚌 Stadtbus G6 bis Vzpenjača",
               "foto": null,
               "credit": "",
               "suche": "Pohorska vzpenjača spodnja postaja",
-              "lat": 46.52445,
-              "lon": 15.58932
+              "lat": 46.5329,
+              "lon": 15.5992
             },
             {
               "titel": "Pekarna",
@@ -7995,7 +7995,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Komplett veganes Restaurant nahe Porta Venezia, seit Jahrzehnten von Mutter und Tochter geführt. Pizza, Pasta und Käse aus Nüssen.",
+              "text": "Komplett veganes Restaurant nahe Porta Venezia, seit Jahrzehnten von Mutter und Tochter geführt. Pizza, Pasta und Käse aus Nüssen. Montags zu.",
               "adresse": "Via Felice Casati 5, Milano",
               "halt": "🚇 M1 Porta Venezia",
               "foto": null,
@@ -8015,12 +8015,12 @@
           "lat": 45.4384,
           "lon": 10.9916,
           "einstieg": "Verona ist klein, rosa-golden und voller Musik: eine Römerarena, in der im Sommer Opern gespielt werden, eine Altstadt in einer Flussschleife und Hügel mit Blick über die Dächer.",
-          "anreise": "Ab München mit dem Eurocity über den Brenner direkt, ca. 5½ Std. Im Pass enthalten, in Italien kostet ein Zuschlag einige Euro. Ohne Aufpreis: Regionalzüge über Innsbruck, Brenner und Bozen (länger).",
+          "anreise": "Ab München mit dem Eurocity über den Brenner direkt, ca. 5½ Std. Im Pass enthalten, in Italien kostet ein Zuschlag (ca. 10 €). Ohne Aufpreis: Regionalzüge über Innsbruck, Brenner und Bozen (länger).",
           "schlafen": [
             {
               "art": "hostel",
               "name": "The Hostello",
-              "text": "Kleines, ruhiges Hostel mit Garten, ca. 15 Min. zu Fuß zur Arena. Es gibt auch Zimmer nur für Frauen.",
+              "text": "Kleines, ruhiges Hostel mit Garten, ca. 20–25 Min. zu Fuß zur Arena. Es gibt auch Zimmer nur für Frauen.",
               "preis": 40,
               "suche": "The Hostello Verona"
             },
@@ -8120,14 +8120,14 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Komplett veganes Bio-Restaurant seit 2012, italienische Klassiker wie Carbonara und Tiramisu in vegan. Abends besser reservieren.",
-              "adresse": "Via Rosa 11, Verona",
-              "halt": "📍 Altstadt, nahe Piazza delle Erbe",
+              "text": "Komplett veganes Bio-Restaurant seit 2013, italienische Klassiker wie Carbonara und Tiramisu in vegan. Abends besser reservieren.",
+              "adresse": "Piazzetta Portichetti 6, Verona",
+              "halt": "📍 Viertel San Zeno, nahe Castelvecchio",
               "foto": null,
               "credit": "",
               "suche": "Ristorante Vegano La Lanterna Verona",
-              "lat": 45.4443,
-              "lon": 10.9971
+              "lat": 45.44182,
+              "lon": 10.98203
             }
           ]
         },
@@ -8140,14 +8140,14 @@
           "lat": 45.4375,
           "lon": 12.3358,
           "einstieg": "Eine Stadt ohne Autos, nur Wasser, Brücken und Gassen. Tagsüber voll, aber abends und in den Seitenvierteln still und magisch, mit viel Kunst und Musik.",
-          "anreise": "Ab München mit dem Eurocity über den Brenner und Verona direkt, ca. 7 Std. (Zuschlag einige Euro). Ab Verona mit dem Regionalzug ca. 1½ Std. ohne Aufpreis. Wer in Venedig übernachtet, zahlt keinen Eintritt für die Stadt. An manchen Frühlings- und Sommertagen braucht man dafür aber eine kostenlose Befreiung im Internet (die Unterkunft hilft).",
+          "anreise": "Ab München mit dem Eurocity über den Brenner und Verona direkt, ca. 7 Std. (Zuschlag ca. 10 €). Ab Verona mit dem Regionalzug ca. 1½ Std. ohne Aufpreis. Wer in Venedig übernachtet, zahlt keinen Eintritt für die Stadt. An vielen Tagen zwischen Ende März und Sommer braucht man dafür aber eine kostenlose Befreiung im Internet (die Unterkunft hilft).",
           "schlafen": [
             {
               "art": "hostel",
-              "name": "Generator Venice",
-              "text": "Hostel in einem alten Speicher auf der Insel Giudecca, mit Blick aufs Wasser. Vaporetto kostet extra.",
-              "preis": 40,
-              "suche": "Generator Venice"
+              "name": "Hostel in Mestre",
+              "text": "Große, günstige Hostels direkt am Bahnhof Mestre. Von dort in 10 Min. mit dem Zug nach Venedig, im Pass.",
+              "preis": 32,
+              "suche": "hostel Venezia Mestre stazione"
             },
             {
               "art": "pension",
@@ -8651,13 +8651,13 @@
           "lat": 59.8586,
           "lon": 17.6389,
           "einstieg": "Die älteste Universitätsstadt Skandinaviens, nur 40 Minuten von Stockholm: ein Fluss, eine riesige Kathedrale, alte Hörsäle, Wikinger-Hügel und viele Studis. 2027 feiert die Uni ihr 550. Jubiläum.",
-          "anreise": "Erst nach Stockholm (siehe dort), dann mit SJ-Zügen in ca. 40 Min. nach Uppsala. Im Pass enthalten, je nach Zug kostet eine Reservierung wenige Euro. Die Stockholmer Pendelzüge (SL) gelten nicht.",
+          "anreise": "Erst nach Stockholm (siehe dort), dann in ca. 40 Min. nach Uppsala. Die Mälartåg-Züge sind im Pass ohne Reservierung, bei SJ-Zügen kostet sie je nach Zug wenige Euro. Die Stockholmer Pendelzüge (SL) gelten nicht.",
           "schlafen": [
             {
               "art": "hostel",
               "name": "Vandrarhem Kvarntorget",
-              "text": "Einfaches Hostel ca. 15 Min. zu Fuß vom Bahnhof, mit Küche.",
-              "preis": 35,
+              "text": "Einfaches Hostel mit Einzel- und Zweibettzimmern (keine Schlafsäle), ca. 15 Min. zu Fuß vom Bahnhof, mit Küche.",
+              "preis": 45,
               "suche": "Uppsala Vandrarhem Kvarntorget"
             },
             {
@@ -8714,7 +8714,7 @@
               "typ": "Bücher",
               "icon": "📚",
               "farbe": "--lila",
-              "text": "Die alte Unibibliothek. In der Ausstellung liegt die Silberbibel, eine prachtvolle Handschrift von ca. 520. Eintritt frei, meist nur nachmittags offen.",
+              "text": "Die alte Unibibliothek. In der Ausstellung liegt die Silberbibel, eine prachtvolle Handschrift von ca. 520. Eintritt frei, meist nur Mo–Do nachmittags offen.",
               "adresse": "Dag Hammarskjölds väg 1, Uppsala",
               "halt": "📍 Ca. 5 Min. von der Kathedrale",
               "foto": "Carolina Rediviva in summer.jpg",
@@ -8728,21 +8728,21 @@
               "typ": "Geschichte",
               "icon": "⛰️",
               "farbe": "--gruen-dunkel",
-              "text": "Riesige Grabhügel aus der Zeit vor den Wikingern auf einer weiten Wiese, dazu ein kleines Museum. Schöner Spaziergang oder kurze Busfahrt (kostet extra).",
-              "adresse": "Disavägen, Gamla Uppsala",
-              "halt": "🚌 Stadtbus ab Zentrum, ca. 15 Min.",
+              "text": "Riesige Grabhügel aus der Zeit vor den Wikingern auf einer weiten Wiese, frei zugänglich. Das kleine Museum kostet Eintritt und hat im Winter nur Mi–So nachmittags offen.",
+              "adresse": "Disavägen 15, Gamla Uppsala",
+              "halt": "🚌 Bus 2 bis Kungshögarna (kostet extra)",
               "foto": "Royal Mounds of Gamla Uppsala (by Pudelek).JPG",
               "credit": "Pudelek, CC BY-SA 4.0",
               "suche": "Gamla Uppsala högar",
-              "lat": 59.89691,
-              "lon": 17.63606
+              "lat": 59.89769,
+              "lon": 17.63002
             },
             {
               "titel": "Botanischer Garten",
               "typ": "Garten",
               "icon": "🌿",
               "farbe": "--gruen-dunkel",
-              "text": "Der Garten der Uni, mit einem Tropenhaus, das auch im Winter warm und grün ist (kostet wenig extra).",
+              "text": "Der Garten der Uni, mit einem Tropenhaus, das auch im Winter warm und grün ist (kostet wenig extra, schließt schon um 15 Uhr).",
               "adresse": "Villavägen 8, Uppsala",
               "halt": "📍 Ca. 10 Min. zu Fuß südlich vom Schloss",
               "foto": "Botaniska trädgården i Uppsala 4.jpg",
@@ -9036,7 +9036,7 @@
           "lat": 55.9533,
           "lon": -3.1883,
           "einstieg": "Edinburgh sieht aus wie gemalt: eine Burg auf dem Felsen, dunkle Gassen, viele Gratis-Museen und mitten in der Stadt ein echter Berg, den man in einer Stunde besteigt.",
-          "anreise": "Nach London wie dort beschrieben (Eurostar mit Reservierung ca. 35 €, Reisepass und ETA). Dann ab London King's Cross mit dem Schnellzug, ca. 4½ Std., im Pass ohne Reservierung.",
+          "anreise": "Nach London wie dort beschrieben (Eurostar mit Reservierung ca. 35 €, Reisepass und ETA). Dann ab London King's Cross mit dem Schnellzug, ca. 4½ Std., im Pass. Eine kostenlose Reservierung bei LNER ist empfohlen.",
           "schlafen": [
             {
               "art": "hostel",
@@ -9063,7 +9063,7 @@
           "musik": {
             "song": "Sunshine on Leith",
             "von": "The Proclaimers",
-            "text": "Die Zwillinge der Proclaimers kommen aus Leith, dem Hafenviertel von Edinburgh. Ihr Liebeslied auf die Stadt."
+            "text": "Die Zwillinge der Proclaimers sind in Leith geboren, dem Hafenviertel von Edinburgh. Ihr Liebeslied auf die Stadt."
           },
           "tipps": [
             {
@@ -9141,7 +9141,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Kleines, komplett veganes italienisches Restaurant, mehrfach ausgezeichnet. Pizza und Pasta, abends besser reservieren.",
+              "text": "Kleines, komplett veganes italienisches Restaurant, mehrfach ausgezeichnet. Pizza und Pasta, nur abends, dienstags und mittwochs zu. Besser reservieren.",
               "adresse": "42 Howe Street, Edinburgh",
               "halt": "📍 New Town, ca. 15 Min. zu Fuß von Waverley",
               "foto": null,
@@ -9187,7 +9187,7 @@
           "musik": {
             "song": "Take Me Out",
             "von": "Franz Ferdinand",
-            "text": "Franz Ferdinand haben sich an der Glasgower Kunsthochschule gegründet. Post-Punk zum Tanzen."
+            "text": "Franz Ferdinand haben sich 2002 in Glasgow gegründet, im Umfeld der Kunsthochschule. Post-Punk zum Tanzen."
           },
           "tipps": [
             {
