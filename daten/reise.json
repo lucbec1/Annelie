@@ -442,8 +442,8 @@
               "text": "Kleiner Club mit Galerie und Bar: Punk, Indie und Elektro, oft für wenige Euro. Ins Monatsprogramm schauen lohnt sich.",
               "adresse": "Sukova 4, Brno",
               "halt": "Mitten in der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "Brno, Sukova 4, Kabinet múz (6892).jpg",
+              "credit": "Martin Strachoň, CC BY-SA 4.0",
               "suche": "Kabinet MÚZ Sukova 4 Brno"
             },
             {
@@ -470,8 +470,8 @@
               "text": "Burg auf einem grünen Hügel mitten in der Stadt. Oben Park und weiter Blick über die Dächer, am schönsten zum Sonnenuntergang.",
               "adresse": "Špilberk 210/1, Brno",
               "halt": "Kurzer Aufstieg vom Zentrum",
-              "foto": null,
-              "credit": "",
+              "foto": "Mesto Brno - hrad Spilberk.jpg",
+              "credit": "Kirk, CC BY-SA 3.0",
               "suche": "Hrad Špilberk Brno"
             },
             {
@@ -484,8 +484,8 @@
               "text": "Das Haus der Kunst zeigt wechselnde zeitgenössische Ausstellungen, oft politisch und experimentell. Klein genug für eine Stunde.",
               "adresse": "Malinovského náměstí 2, Brno",
               "halt": "Mitten im Zentrum",
-              "foto": null,
-              "credit": "",
+              "foto": "Dům umění města Brna (3).jpg",
+              "credit": "Mercy, CC BY-SA 3.0",
               "suche": "Dům umění města Brna"
             },
             {
@@ -498,8 +498,8 @@
               "text": "Die „Bar, die es nicht gibt“: lange Theke, entspannte Stimmung, gute Drinks auch ohne Alkohol.",
               "adresse": "Dvořákova 1, Brno",
               "halt": "Mitten im Zentrum",
-              "foto": null,
-              "credit": "",
+              "foto": "Brno Dvorakova 1 bar.jpg",
+              "credit": "JiriMatejicek, CC BY-SA 4.0",
               "suche": "Bar, která neexistuje Brno"
             }
           ],
@@ -517,6 +517,13 @@
               "text": "Privatzimmer sind hier günstig.",
               "preis": 35,
               "suche": "Pension Brno centrum"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Hana",
+              "text": "Am Brünner Stausee bei Veverská Bítýška, ca. 20 km draußen. Im Sommer fährt ein Schiff über den See Richtung Brünn. Viel Wald und Wasser, eher für Naturfans. Nur im Sommer.",
+              "preis": 12,
+              "suche": "Camping Hana Brněnská přehrada"
             }
           ],
           "foto": "Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg",
@@ -566,8 +573,8 @@
               "text": "Vegetarisches Restaurant mit vielen veganen Gerichten (Dal, Chili, Burrito) und Terrasse direkt am Fluss mit Blick aufs Schloss.",
               "adresse": "Parkán 105, Český Krumlov",
               "halt": "In der Altstadt, am Fluss",
-              "foto": null,
-              "credit": "",
+              "foto": "Parkán 106, Český Krumlov 02.jpg",
+              "credit": "Jirka Dl, CC BY-SA 4.0",
               "suche": "Laibon Český Krumlov"
             },
             {
@@ -594,8 +601,8 @@
               "text": "Der bunt bemalte Turm ist das Wahrzeichen der Stadt. Oben Rundblick über die rote Dächerlandschaft in der Moldauschleife.",
               "adresse": "Zámecká věž, Český Krumlov",
               "halt": "Im ersten Schlosshof",
-              "foto": null,
-              "credit": "",
+              "foto": "Český Krumlov-110-Schlossturm-2004-gje.jpg",
+              "credit": "Gerd Eichmann, CC BY-SA 4.0",
               "suche": "Zámecká věž Český Krumlov"
             },
             {
@@ -608,8 +615,8 @@
               "text": "Kurzer Spaziergang auf einen Hügel mit Kapelle. Von oben sieht die Altstadt aus wie eine Postkarte, und es ist fast niemand da.",
               "adresse": "Křížová hora, Český Krumlov",
               "halt": "Ca. 20 Min. zu Fuß von der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "Kaple Povýšení svatého Kříže.JPG",
+              "credit": "Petr Kadlec, CC BY-SA 4.0",
               "suche": "Křížová hora Český Krumlov"
             },
             {
@@ -773,6 +780,13 @@
               "text": "Privatzimmer und Apartments sind hier günstig.",
               "preis": 40,
               "suche": "Apartmán Olomouc centrum"
+            },
+            {
+              "art": "camping",
+              "name": "Kemp Krásná Morava",
+              "text": "Kleiner Platz am Flussarm im Grünen, zu Fuß ca. 20 Min. am Fluss entlang bis zum Hauptplatz. Auch für Kanufahrer.",
+              "preis": 10,
+              "suche": "Kemp Krásná Morava Olomouc"
             }
           ],
           "foto": "Olomouc, Horní náměstí (2017).jpg",
@@ -843,9 +857,11 @@
               "text": "Ganz veganes Restaurant direkt am Marktplatz, seit Jahrzehnten eine Institution. Pierogi und polnische Hausmannskost, günstig.",
               "adresse": "Rynek, Sukiennice 1/2, Wrocław",
               "halt": "Am Marktplatz",
-              "foto": null,
-              "credit": "",
-              "suche": "Vega Bar Wegański Wrocław Rynek"
+              "foto": "Rynek (Wroclaw).11.jpg",
+              "credit": "Stepet49, CC BY-SA 4.0",
+              "suche": "Vega Bar Wegański Sukiennice 1/2 Wrocław",
+              "lat": 51.1098,
+              "lon": 17.0327
             },
             {
               "titel": "Mleczarnia",
@@ -871,8 +887,8 @@
               "text": "Der älteste Teil der Stadt. Abends zündet ein Laternenanzünder jede Gaslaterne von Hand an, sehr magisch.",
               "adresse": "Ostrów Tumski, Wrocław",
               "halt": "Ca. 15 Min. zu Fuß vom Marktplatz",
-              "foto": null,
-              "credit": "",
+              "foto": "Wroclaw - Ostrow Tumski.jpg",
+              "credit": "Jar.ciurus, CC BY-SA 3.0 pl",
               "suche": "Ostrów Tumski Wrocław"
             },
             {
@@ -913,7 +929,9 @@
               "halt": "Überall in der Altstadt",
               "foto": null,
               "credit": "",
-              "suche": "Krasnale Wrocław"
+              "suche": "Krasnale Wrocław",
+              "lat": 51.1075,
+              "lon": 17.0325
             }
           ],
           "std": 3.6,
@@ -973,8 +991,8 @@
               "text": "Die berühmteste Bar in Kazimierz: dunkel, Kerzen, alte Fotos. Im Keller Jazz-, Indie- und Experimental-Konzerte.",
               "adresse": "Estery 5, Kraków",
               "halt": "Am Plac Nowy in Kazimierz",
-              "foto": null,
-              "credit": "",
+              "foto": "Estery, Kraków.jpg",
+              "credit": "tomasz przechlewski, CC BY 4.0",
               "suche": "Alchemia Estery 5 Kraków"
             },
             {
@@ -1015,8 +1033,8 @@
               "text": "Alte Synagogen, Hinterhöfe, Street Art und abends die Zapiekanka-Stände am Plac Nowy (frag nach der veganen).",
               "adresse": "Plac Nowy, Kraków",
               "halt": "Tram bis Miodowa",
-              "foto": null,
-              "credit": "",
+              "foto": "Krakau-Kazimierz-Alte Synagoge-02-2014-gje.jpg",
+              "credit": "Gerd Eichmann, CC BY 4.0",
               "suche": "Plac Nowy Kraków"
             },
             {
@@ -1029,8 +1047,8 @@
               "text": "Vom Königsschloss Wawel den Fluss entlang spazieren, am besten zum Sonnenuntergang. Im Sommer liegen Boote mit Cafés am Ufer.",
               "adresse": "Bulwar Czerwieński, Kraków",
               "halt": "Zu Fuß von Kazimierz oder der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "I10 073 Weichsel, Wawel.jpg",
+              "credit": "Falk2, CC BY-SA 4.0",
               "suche": "Bulwar Czerwieński Kraków"
             },
             {
@@ -1043,8 +1061,8 @@
               "text": "Ein uralter Grabhügel über Podgórze. Oben weiter Blick über die ganze Stadt, kaum Touristen.",
               "adresse": "Kopiec Krakusa, Kraków",
               "halt": "Tram nach Podgórze, dann ca. 10 Min. zu Fuß bergauf",
-              "foto": null,
-              "credit": "",
+              "foto": "Krakus Mound, Kraków, Poland - panoramio (69).jpg",
+              "credit": "marek7400, CC BY 3.0",
               "suche": "Kopiec Krakusa"
             }
           ],
@@ -1104,8 +1122,8 @@
               "text": "Spannendes Museum über die Streiks auf der Werft und den friedlichen Weg zur Demokratie. Oben ein grüner Wintergarten und eine Dachterrasse.",
               "adresse": "plac Solidarności 1, Gdańsk",
               "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Solidarnosc-Museum in Danzig.JPG",
+              "credit": "Claus-Joachim Dickow, CC BY-SA 3.0 de",
               "suche": "Europejskie Centrum Solidarności"
             },
             {
@@ -1160,8 +1178,8 @@
               "text": "Prachtstraße mit bunten Häusern bis hinunter zum Fluss. Am Ufer steht das alte Krantor aus Holz.",
               "adresse": "Długi Targ, Gdańsk",
               "halt": "Mitten in der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "The Gdańsk Town Hall (4820949962).jpg",
+              "credit": "Filip Maljković, CC BY-SA 2.0",
               "suche": "Długi Targ Gdańsk"
             },
             {
@@ -1174,8 +1192,8 @@
               "text": "Ruhiger Schlosspark mit Teichen und Palmenhaus. In der Kathedrale nebenan gibt es kurze Orgelkonzerte.",
               "adresse": "Cystersów 18a, Gdańsk",
               "halt": "S-Bahn bis Gdańsk Oliwa",
-              "foto": null,
-              "credit": "",
+              "foto": "Park Oliwski.jpg",
+              "credit": "Arkate79, CC BY-SA 4.0",
               "suche": "Park Oliwski Gdańsk"
             }
           ],
@@ -1262,9 +1280,11 @@
               "text": "Eine der schönsten Bergstrecken: mit dem Regionalzug über Jakuszyce durch den Wald bis nach Harrachov in Tschechien.",
               "adresse": "Szklarska Poręba Górna",
               "halt": "Ab Bahnhof Szklarska Poręba Górna",
-              "foto": null,
-              "credit": "",
-              "suche": "Szklarska Poręba Górna stacja"
+              "foto": "Szklarska Poręba Górna (IMG 20220723 102820).jpg",
+              "credit": "Simon Legner, CC BY-SA 4.0",
+              "suche": "Szklarska Poręba Górna stacja",
+              "lat": 50.8329,
+              "lon": 15.5182
             },
             {
               "titel": "Hauptmann-Haus",
@@ -1276,8 +1296,8 @@
               "text": "Kleines Museum im Wohnhaus der Brüder Carl und Gerhart Hauptmann, zwei deutschen Schriftstellern.",
               "adresse": "Muzeum Karkonoskie Dom Hauptmannów, Szklarska Poręba",
               "halt": "Im Ortsteil Szklarska Poręba Średnia",
-              "foto": null,
-              "credit": "",
+              "foto": "11 listopada 23 (2).jpg",
+              "credit": "Cieslak Jürgen, CC BY-SA 3.0",
               "suche": "Dom Carla i Gerharta Hauptmannów"
             },
             {
@@ -1409,8 +1429,8 @@
               "text": "See mitten in der Stadt mit einem Rundweg von gut 5 km. Gut zum Spazieren, Joggen oder einfach auf einer Bank sitzen.",
               "adresse": "Jezioro Maltańskie, Poznań",
               "halt": "Ca. 20 Min. zu Fuß von der Dominsel",
-              "foto": null,
-              "credit": "",
+              "foto": "2023-06-18 Lake Malta 02.jpg",
+              "credit": "Bärbel Miemietz, CC BY-SA 4.0",
               "suche": "Jezioro Maltańskie Poznań",
               "lat": 52.40387,
               "lon": 16.96203
@@ -1430,6 +1450,13 @@
               "text": "Apartments sind hier günstig, Jeżyce ist ein schönes Viertel.",
               "preis": 40,
               "suche": "Apartament Poznań Jeżyce"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Malta",
+              "text": "Am Malta-See, ca. 5 km vom Zentrum, die Tram hält in der Nähe.",
+              "preis": 14,
+              "suche": "Camping Malta Krańcowa 98 Poznań"
             }
           ],
           "foto": "A079, Poznań, kamienica przy Starym Rynku 37 (1). Ysbail.jpg",
@@ -1555,6 +1582,13 @@
               "text": "Apartments im Zentrum oder in Praga.",
               "preis": 45,
               "suche": "Apartament Warszawa Śródmieście"
+            },
+            {
+              "art": "camping",
+              "name": "Camping WOK",
+              "text": "Im grünen Stadtteil Wawer, ca. 35 Min. mit der S-Bahn ins Zentrum.",
+              "preis": 18,
+              "suche": "Camping WOK Odrębna Warszawa"
             }
           ],
           "foto": "Old Town Market Square., 2026, Warsaw, Poland.jpg",
@@ -1645,8 +1679,8 @@
               "text": "Salzburgs Club für Indie, Punk und Alternative, in einem alten Gewölbe. Kleine Bühne, gute Bar.",
               "adresse": "Schallmooser Hauptstraße 46, Salzburg",
               "halt": "Bus bis Canavalstraße",
-              "foto": null,
-              "credit": "",
+              "foto": "Rockhouse salzburg.jpg",
+              "credit": "Arne Müseler, CC BY-SA 3.0 de",
               "suche": "Rockhouse Salzburg"
             },
             {
@@ -1701,8 +1735,8 @@
               "text": "Bunter Barockgarten mit Blick auf die Festung. Frei zugänglich, schön für eine Pause.",
               "adresse": "Mirabellplatz, Salzburg",
               "halt": "Bus bis Mirabellplatz",
-              "foto": null,
-              "credit": "",
+              "foto": "Salzburg Mirabellgarten-8098.jpg",
+              "credit": "Isiwal, CC BY-SA 4.0",
               "suche": "Mirabellgarten"
             }
           ],
@@ -1791,8 +1825,8 @@
               "text": "Bekanntes Kulturhaus für Indie, Alternative und Kabarett. Ein Blick ins Programm lohnt sich.",
               "adresse": "Posthofstraße 43, Linz",
               "halt": "Bus bis Posthof",
-              "foto": null,
-              "credit": "",
+              "foto": "Posthof Linz Lustenau, 2004.jpg",
+              "credit": "Posthof, CC BY-SA 3.0",
               "suche": "Posthof Linz"
             },
             {
@@ -1805,8 +1839,8 @@
               "text": "Riesige Graffiti an Hafenhallen und Silos, eine der größten Street-Art-Galerien Europas. Zu Fuß entdecken oder mit dem Boot.",
               "adresse": "Industriezeile, Linz",
               "halt": "Bus bis Industriezeile",
-              "foto": null,
-              "credit": "",
+              "foto": "Linz Mural Harbor translucent snake by Nychos 2016-2219-2.jpg",
+              "credit": "Isiwal, CC BY-SA 4.0",
               "suche": "Mural Harbor Linz"
             },
             {
@@ -1970,8 +2004,8 @@
               "text": "Eine schwimmende Muschel aus Stahl und Glas mitten im Fluss, mit kleinem Café. Schön am Abend, wenn sie leuchtet.",
               "adresse": "Murinsel, Graz",
               "halt": "Zwischen Altstadt und Lend",
-              "foto": null,
-              "credit": "",
+              "foto": "Graz Murinsel gangway-2478.jpg",
+              "credit": "Isiwal, CC BY-SA 4.0",
               "suche": "Murinsel Graz"
             }
           ],
@@ -2029,9 +2063,11 @@
               "text": "Der Bahnhof liegt auf der anderen Seeseite. Ein kleines Schiff bringt dich in wenigen Minuten hinüber, der schönste Weg anzukommen.",
               "adresse": "Bahnhof Hallstatt",
               "halt": "Schiff ab Bahnhof Hallstatt, passend zu den Zügen",
-              "foto": null,
-              "credit": "",
-              "suche": "Hallstatt Schiff Bahnhof Markt"
+              "foto": "Boat Stefanie going to Hallstatt Train Station.jpeg",
+              "credit": "Robot8A, CC BY-SA 4.0",
+              "suche": "Hallstatt Schiff Bahnhof Markt",
+              "lat": 47.5672,
+              "lon": 13.661
             },
             {
               "titel": "Fünf-Finger-Aussicht",
@@ -2069,8 +2105,8 @@
               "text": "Das älteste Salzbergwerk der Welt, mit Holzrutschen unter Tage. Hinauf geht es mit der Standseilbahn.",
               "adresse": "Salzbergstraße 21, Hallstatt",
               "halt": "Standseilbahn ab Hallstatt-Lahn",
-              "foto": null,
-              "credit": "",
+              "foto": "A-Hallstatt-salzw-eingang-stollen.jpg",
+              "credit": "Balou46, CC BY-SA 4.0",
               "suche": "Salzwelten Hallstatt"
             },
             {
@@ -2175,8 +2211,8 @@
               "text": "Das bekannteste vegane Restaurant der Stadt, mit wechselnder Karte aus Bio-Zutaten. Abends ist es oft voll, besser reservieren.",
               "adresse": "Leopoldstraße 36, Innsbruck",
               "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Wiltener Platzl 2.jpg",
+              "credit": "Luftschiffhafen, CC BY-SA 4.0",
               "suche": "Olive Leopoldstraße 36 Innsbruck",
               "lat": 47.25899,
               "lon": 11.39669
@@ -2189,8 +2225,8 @@
               "text": "Kulturzentrum mit Konzerten, Jazz, Kabarett und einem Café mit Innenhof. Seit Jahrzehnten der Treffpunkt der Szene.",
               "adresse": "Angerzellgasse 8, Innsbruck",
               "halt": "Ca. 5 Min. zu Fuß von der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "Treibhaus in Innsbruck, Eingang.jpg",
+              "credit": "Burkhard Mücke, CC BY-SA 4.0",
               "suche": "Treibhaus Innsbruck",
               "lat": 47.26762,
               "lon": 11.39637
@@ -2224,6 +2260,13 @@
               "text": "Pensionen in Wilten oder Pradl sind günstiger als in der Altstadt.",
               "preis": 75,
               "suche": "Pension Innsbruck Wilten"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Natterer See",
+              "text": "An einem kleinen Badesee über der Stadt, der Bus hält direkt am Platz, ca. 25 Min. ins Zentrum. Blick auf die Berge.",
+              "preis": 35,
+              "suche": "Camping Natterer See Innsbruck"
             }
           ],
           "foto": "Nordkette vom Innsbrucker Marktplatz gesehen.jpg",
@@ -2272,6 +2315,13 @@
               "text": "Buntes, junges Viertel mit vielen Cafés und Second-Hand-Läden.",
               "preis": 75,
               "suche": "Apartment Nørrebro Copenhagen"
+            },
+            {
+              "art": "camping",
+              "name": "Charlottenlund Fort Camping",
+              "text": "Zelten in einer alten Festung am Wasser, ca. 20 Min. mit Zug und Bus ins Zentrum. Nur im Sommer.",
+              "preis": 28,
+              "suche": "Charlottenlund Fort Camping"
             }
           ],
           "foto": "2018 - Nyhavn on sunset.jpg",
@@ -2313,8 +2363,8 @@
               "text": "Dänemarks große Kunstsammlung, von alten Meistern bis zur Moderne. Die Sammlung ist gratis, wegen Umbau sind 2027 manche Säle zu.",
               "adresse": "Sølvgade 48, 1307 København",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof Nørreport",
-              "foto": null,
-              "credit": "",
+              "foto": "Kopenhagen Statens Museum for Kunst.jpg",
+              "credit": "Martin Lindner, CC BY-SA 3.0",
               "suche": "Statens Museum for Kunst",
               "lat": 55.68852,
               "lon": 12.57839
@@ -2355,8 +2405,8 @@
               "text": "Alter Friedhof mitten in Nørrebro, der als Park genutzt wird. Ruhig, grün, hier liegt auch Hans Christian Andersen.",
               "adresse": "Kapelvej 2, 2200 København",
               "halt": "Ca. 15 Min. zu Fuß vom Bahnhof Nørreport",
-              "foto": null,
-              "credit": "",
+              "foto": "Graves at Assistens Kirkegård, Photo 1, 10.08.2016.jpg",
+              "credit": "Liberaler Humanist, CC BY-SA 3.0",
               "suche": "Assistens Kirkegård",
               "lat": 55.6894,
               "lon": 12.55298
@@ -2397,6 +2447,13 @@
               "text": "Kleine Gassen, Cafés und Läden direkt in der Altstadt.",
               "preis": 65,
               "suche": "Apartment Latinerkvarteret Aarhus"
+            },
+            {
+              "art": "camping",
+              "name": "Blommehaven Camping",
+              "text": "Im Wald von Marselisborg, ca. 15 Min. mit dem Bus ins Zentrum. Eher im Sommer.",
+              "preis": 25,
+              "suche": "Blommehaven Camping Aarhus"
             }
           ],
           "foto": "Your rainbow panorama på taget af ARoS Aarhus Kunstmuseum.jpg",
@@ -2438,8 +2495,8 @@
               "text": "Großes Kunstmuseum mit einem begehbaren Regenbogen auf dem Dach. Von dort sieht man die ganze Stadt in allen Farben.",
               "adresse": "Aros Allé 2, 8000 Aarhus",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "ARoS camera obscura correted.jpg",
+              "credit": "Villy Fink Isaksen, CC BY-SA 4.0",
               "suche": "ARoS Aarhus Kunstmuseum",
               "lat": 56.15391,
               "lon": 10.19962
@@ -2452,8 +2509,8 @@
               "text": "Alter Güterbahnhof, heute Kulturzentrum mit Werkstätten, Theater und Café. Drumherum das bunte Viertel Aarhus Ø und Bauwagen-Projekte.",
               "adresse": "Skovgaardsgade 3, 8000 Aarhus",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Godsbanen set fra Skovgaardsgade - panoramio.jpg",
+              "credit": "Hans Klysner, CC BY-SA 3.0",
               "suche": "Godsbanen Aarhus",
               "lat": 56.15422,
               "lon": 10.19468
@@ -2480,8 +2537,8 @@
               "text": "Buchenwald direkt an der Bucht, nur 20 Minuten vom Zentrum. Schön für einen Spaziergang am Wasser.",
               "adresse": "Riis Skov, 8000 Aarhus",
               "halt": "Ca. 30 Min. zu Fuß vom Zentrum",
-              "foto": null,
-              "credit": "",
+              "foto": "Riis Skov Forest Aarhus May 2019, Denmark.jpg",
+              "credit": "ThomasLendt, CC BY-SA 4.0",
               "suche": "Riis Skov Aarhus",
               "lat": 56.17205,
               "lon": 10.2225
@@ -2570,8 +2627,8 @@
               "text": "Kleiner Konzertclub mit dem Café The Raven: meist auch vegane Gerichte, oft kleine Konzerte und Lesungen.",
               "adresse": "Helligkorsvej 2, 4000 Roskilde",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Spillestedet Gimle i Roskilde.jpg",
+              "credit": "Toxophilus, CC BY-SA 4.0",
               "suche": "Gimle Roskilde Helligkorsvej",
               "lat": 55.64003,
               "lon": 12.07122
@@ -2598,8 +2655,8 @@
               "text": "Riesige Backstein-Kathedrale (UNESCO), in der fast alle dänischen Könige liegen. Innen überraschend bunt.",
               "adresse": "Domkirkepladsen 3, 4000 Roskilde",
               "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Facade Roskilde cathedral Denmark.jpg",
+              "credit": "Jebulon, CC0",
               "suche": "Roskilde Domkirke",
               "lat": 55.64246,
               "lon": 12.08006
@@ -2612,8 +2669,8 @@
               "text": "Ehemalige Betonfabrik, heute Viertel für Musik und Kreative. Skatepark, Graffiti und die Rock-Schule direkt am Rockmuseum.",
               "adresse": "Rabalderstræde, 4000 Roskilde",
               "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Musicon.jpg",
+              "credit": "Askeerbs, CC BY-SA 4.0",
               "suche": "Musicon Roskilde",
               "lat": 55.62802,
               "lon": 12.0847
@@ -2649,8 +2706,8 @@
               "text": "Kein verstaubtes Museum, sondern ein Märchenhaus zum Durchlaufen, gebaut von Kengo Kuma, mit Garten. Ein bis zwei Stunden einplanen.",
               "adresse": "Bangs Boder 29, Odense",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Hans Christian Andersen Museum 4.jpg",
+              "credit": "JakobHosp, CC BY 4.0",
               "suche": "H.C. Andersens Hus Odense",
               "lat": 55.39873,
               "lon": 10.39077
@@ -2663,8 +2720,8 @@
               "text": "Kunstmuseum und Fotokunst in einer alten Tuchfabrik. Rundherum kleine Läden und Cafés.",
               "adresse": "Brandts Torv 1, Odense",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Brandts Klædefabrik.JPG",
+              "credit": "Marco Kahlund, CC BY-SA 2.0 de",
               "suche": "Brandts Odense",
               "lat": 55.39605,
               "lon": 10.3808
@@ -2677,8 +2734,8 @@
               "text": "Konzerthalle in einem alten Postgebäude direkt am Bahnhof: Indie, Rock und Elektro aus ganz Skandinavien.",
               "adresse": "Østre Stationsvej 35, Odense",
               "halt": "Direkt am Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Musikhuset Posten 2012.JPG",
+              "credit": "Danand, CC0",
               "suche": "Posten Odense spillested",
               "lat": 55.40095,
               "lon": 10.38406
@@ -2740,6 +2797,13 @@
               "text": "Private Zimmer und kleine Apartments in der Innenstadt.",
               "preis": 80,
               "suche": "Apartment Odense centrum"
+            },
+            {
+              "art": "camping",
+              "name": "DCU Odense City Camp",
+              "text": "Grüner Platz ca. 4 km südlich am Wald Fruens Bøge, mit Bus oder Rad schnell in der Stadt.",
+              "preis": 22,
+              "suche": "DCU Odense City Camp"
             }
           ],
           "foto": "Sankt Knud cathedral side view Odense Denmark.jpg",
@@ -2831,7 +2895,9 @@
               "halt": "Direkt am Bahnhof",
               "foto": "170218 Scandlines Aurora Helsingborg Helsingor 0239 (32606712980).jpg",
               "credit": "Johan Wessman / News Oresund, CC BY 2.0",
-              "suche": "ForSea Helsingør Helsingborg"
+              "suche": "ForSea Helsingør Helsingborg",
+              "lat": 56.0329,
+              "lon": 12.6132
             },
             {
               "titel": "Altstadt",
@@ -2862,6 +2928,13 @@
               "text": "Kleine Pensionen und Zimmer in der Altstadt.",
               "preis": 85,
               "suche": "Bed and breakfast Helsingør"
+            },
+            {
+              "art": "camping",
+              "name": "Helsingør Camping",
+              "text": "Ruhiger Platz am Wasser ca. 1 km vom Zentrum, zu Fuß erreichbar. Blick auf Schloss Kronborg.",
+              "preis": 22,
+              "suche": "Helsingør Camping Grønnehave"
             }
           ],
           "foto": "Helsingør harbour.jpg",
@@ -2912,6 +2985,13 @@
               "text": "Lebendiges Viertel mit Markt und vielen Cafés, etwas ruhiger als die Innenstadt.",
               "preis": 95,
               "suche": "Apartment De Pijp Amsterdam"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Zeeburg",
+              "text": "Auf einer Insel im Osten der Stadt, mit Tram ca. 20 Min. ins Zentrum. Gemütlich und bei Jüngeren beliebt.",
+              "preis": 25,
+              "suche": "Camping Zeeburg Amsterdam"
             }
           ],
           "foto": "Canal houses on the Herengracht at dusk.jpg",
@@ -2967,8 +3047,8 @@
               "text": "Alte Schiffswerft in Noord mit Street Art, Ateliers und Cafés in Containern. Etwa alle drei Wochen großer Flohmarkt.",
               "adresse": "NDSM-Plein, 1033 Amsterdam",
               "halt": "Fähre ab Hauptbahnhof bis NDSM (gratis)",
-              "foto": null,
-              "credit": "",
+              "foto": "Amsterdam, Hafen, Kran, Werft 01.jpg",
+              "credit": "Janericloebe, gemeinfrei",
               "suche": "NDSM Werf Amsterdam",
               "lat": 52.40067,
               "lon": 4.89429
@@ -2981,8 +3061,8 @@
               "text": "Der grüne Treffpunkt der Stadt. Morgens joggen, mittags picknicken, abends auf der Wiese sitzen.",
               "adresse": "Vondelpark, Amsterdam",
               "halt": "Tram bis Leidseplein, ca. 5 Min. zu Fuß",
-              "foto": null,
-              "credit": "",
+              "foto": "Amsterdam, Vondelpark, at the pond-2.jpg",
+              "credit": "Dguendel, CC BY 4.0",
               "suche": "Vondelpark Amsterdam",
               "lat": 52.3572,
               "lon": 4.86412
@@ -2995,8 +3075,8 @@
               "text": "Das Versteck hinter dem Bücherregal. Sehr bewegend. Tickets gibt es nur online, am besten ein paar Tage vorher.",
               "adresse": "Westermarkt 20, 1016 GV Amsterdam",
               "halt": "Tram bis Westermarkt",
-              "foto": null,
-              "credit": "",
+              "foto": "Amsterdam (NL), Anne-Frank-Huis, 2022 (1).jpg",
+              "credit": "Lệ Xuân, CC BY-SA 4.0",
               "suche": "Anne Frank Huis",
               "lat": 52.37494,
               "lon": 4.88432
@@ -3037,6 +3117,13 @@
               "text": "Buntes Viertel mit kleinen Läden aus aller Welt, ruhig und nah am Bahnhof.",
               "preis": 80,
               "suche": "Apartment Lombok Utrecht"
+            },
+            {
+              "art": "camping",
+              "name": "City Camping Utrecht",
+              "text": "Kleiner, einfacher Platz auf einer Insel in einem Park, ca. 3 km vom Zentrum, mit dem Rad 10 Min. oder mit dem Bus. Nur im Sommer.",
+              "preis": 17,
+              "suche": "City Camping Utrecht"
             }
           ],
           "foto": "View of Oudegracht from Vollersbrug, Utrecht 2024-11-28.jpg",
@@ -3064,8 +3151,8 @@
               "text": "Riesiges Musikhaus mit fünf Sälen übereinander, von Indie bis Klassik. Fast jeden Abend ist etwas los.",
               "adresse": "Vredenburgkade 11, 3511 WC Utrecht",
               "halt": "Ca. 5 Min. zu Fuß vom Hauptbahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "TivoliVredenburg in Utrecht (33894441310).jpg",
+              "credit": "Sebastiaan ter Burg, CC BY 2.0",
               "suche": "TivoliVredenburg Utrecht",
               "lat": 52.09245,
               "lon": 5.11277
@@ -3092,8 +3179,8 @@
               "text": "Die Werftkeller unten an der Gracht sind heute Cafés und Bars. Abends draußen am Wasser sitzen ist typisch Utrecht.",
               "adresse": "Oudegracht, Utrecht",
               "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Utrecht, de Domtoren (RM36075) vanaf de Oudegracht 230 ongeveer foto5 2015-11-01 08.56.jpg",
+              "credit": "Michielverbeek, CC BY-SA 4.0",
               "suche": "Oudegracht werfkelders Utrecht",
               "lat": 52.08982,
               "lon": 5.12077
@@ -3106,8 +3193,8 @@
               "text": "Kunst, Mode und Design, dazu das Atelier von Dick Bruna. Gegenüber das Miffy-Museum. Das Rietveld-Schröder-Haus liegt ca. 20 Min. entfernt (Online-Ticket).",
               "adresse": "Agnietenstraat 1, 3512 XA Utrecht",
               "halt": "Ca. 20 Min. zu Fuß vom Hauptbahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Exterieur Centraal Museum.jpg",
+              "credit": "Vincent Zedelius / Centraal Museum, CC BY-SA 3.0",
               "suche": "Centraal Museum Utrecht",
               "lat": 52.08361,
               "lon": 5.12566
@@ -3120,8 +3207,8 @@
               "text": "Grüner Stadtpark mit Wiesen und Teichen im Norden der Altstadt. Gut zum Durchatmen zwischen zwei Museen.",
               "adresse": "Griftpark, Utrecht",
               "halt": "Ca. 20 Min. zu Fuß vom Hauptbahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Griftpark Utrecht.jpg",
+              "credit": "Jan dijkstra, CC BY-SA 4.0",
               "suche": "Griftpark Utrecht",
               "lat": 52.1009,
               "lon": 5.12649
@@ -3161,6 +3248,13 @@
               "text": "Grünes Viertel am See, ruhig und mit der Metro schnell im Zentrum.",
               "preis": 75,
               "suche": "Apartment Kralingen Rotterdam"
+            },
+            {
+              "art": "camping",
+              "name": "Stadscamping Rotterdam",
+              "text": "Grüner Platz ca. 2,5 km nördlich vom Zentrum, Bus hält in der Nähe. Eher im Sommer.",
+              "preis": 24,
+              "suche": "Stadscamping Rotterdam"
             }
           ],
           "foto": "Cube houses (DSC 3076).jpg",
@@ -3202,8 +3296,8 @@
               "text": "Wechselnde Ausstellungen von Fotografie bis Popkultur, oft mit einem Musik-Thema.",
               "adresse": "Westzeedijk 341, 3015 AA Rotterdam",
               "halt": "Tram bis Kievitslaan",
-              "foto": null,
-              "credit": "",
+              "foto": "Rotterdam kunsthal achterzijde.jpg",
+              "credit": "Wikifrits, gemeinfrei",
               "suche": "Kunsthal Rotterdam",
               "lat": 51.91067,
               "lon": 4.47339
@@ -3230,8 +3324,8 @@
               "text": "Die Kunst- und Kneipenstraße der Stadt. Galerien, kleine Bars und Leute auf den Terrassen.",
               "adresse": "Witte de Withstraat, Rotterdam",
               "halt": "Tram bis Museumpark, ca. 5 Min. zu Fuß",
-              "foto": null,
-              "credit": "",
+              "foto": "View of Witte De Withstraat, Rotterdam, The Netherlands.jpg",
+              "credit": "ChristofferItzakah, CC BY-SA 4.0",
               "suche": "Witte de Withstraat Rotterdam",
               "lat": 51.91552,
               "lon": 4.47678
@@ -3286,6 +3380,13 @@
               "text": "Ruhiges Viertel am schönsten Park der Stadt.",
               "preis": 70,
               "suche": "Apartment Noorderplantsoen Groningen"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Stadspark",
+              "text": "Im großen Stadtpark, ca. 3 km vom Zentrum, mit dem Rad 10 Min. Eher im Sommer.",
+              "preis": 18,
+              "suche": "Camping Stadspark Groningen"
             }
           ],
           "foto": "20100523 Grote Markt en Martinitoren Groningen NL.jpg",
@@ -3313,8 +3414,8 @@
               "text": "Kleiner, legendärer Club, in dem viele Bands spielten, bevor sie berühmt wurden. Postpunk und Indie, die Wände voller Konzertplakate.",
               "adresse": "Oosterstraat 44, 9711 NV Groningen",
               "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Vera-Groningen.JPG",
+              "credit": "Wenkbrauwalbatros, CC BY-SA 3.0",
               "suche": "Vera Groningen Oosterstraat",
               "lat": 53.21705,
               "lon": 6.57009
@@ -3369,8 +3470,8 @@
               "text": "Schmale Straße mit kleinen Läden, Plattenläden und Cafés, früher das jüdische Viertel. Mit Synagoge.",
               "adresse": "Folkingestraat, Groningen",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Groningen Folkingestraat 7.jpg",
+              "credit": "CWKramer, CC BY-SA 3.0 nl",
               "suche": "Folkingestraat Groningen",
               "lat": 53.21516,
               "lon": 6.56509
@@ -3475,8 +3576,8 @@
               "text": "Konzerthalle für Indie, Rock und Elektro in einer alten Industriehalle im neuen Viertel am Boschstraat.",
               "adresse": "Richie Backfireplein 10, Maastricht",
               "halt": "Ca. 10 Min. zu Fuß vom Vrijthof",
-              "foto": null,
-              "credit": "",
+              "foto": "2019 Maastricht, Muziekgieterij (5).jpg",
+              "credit": "Kleon3, CC BY-SA 4.0",
               "suche": "Muziekgieterij Maastricht",
               "lat": 50.85702,
               "lon": 5.69075
@@ -3496,6 +3597,13 @@
               "text": "Kleine B&Bs in der Altstadt und in Wyck.",
               "preis": 85,
               "suche": "Bed and breakfast Maastricht Wyck"
+            },
+            {
+              "art": "camping",
+              "name": "Camping De Oosterdriessen",
+              "text": "An der Maas ca. 5 km südlich der Stadt, am Badesee Pietersplas, mit dem Rad ca. 20 Min., Bus in der Nähe. Nur im Sommer.",
+              "preis": 22,
+              "suche": "Camping De Oosterdriessen"
             }
           ],
           "foto": "Maastricht, de Servaasbrug RM28026 en de Sint-Martinuskerk RM27823 IMG 0965 2022-04-03 12.44.jpg",
@@ -3586,8 +3694,8 @@
               "text": "Der wichtigste Konzertclub der Stadt: Indie, Rock, Hip-Hop und Club-Nächte.",
               "adresse": "Prinsegracht 12, Den Haag",
               "halt": "Ca. 15 Min. zu Fuß von Den Haag Centraal",
-              "foto": null,
-              "credit": "",
+              "foto": "LG prinsegracht 12.JPG",
+              "credit": "Effeietsanders, CC BY-SA 3.0 nl",
               "suche": "PAARD Den Haag",
               "lat": 52.07473,
               "lon": 4.30766
@@ -3621,6 +3729,13 @@
               "text": "B&Bs im Zeeheldenkwartier oder in Scheveningen.",
               "preis": 90,
               "suche": "Bed and breakfast Den Haag Zeeheldenkwartier"
+            },
+            {
+              "art": "camping",
+              "name": "Vakantiepark Kijkduin",
+              "text": "In den Dünen am Stadtrand, mit Bus 24 und ca. 15 Min. Fußweg rund 40 Min. ins Zentrum. Eher im Sommer.",
+              "preis": 35,
+              "suche": "Vakantiepark Kijkduin Den Haag"
             }
           ],
           "foto": "Den Haag, het Binnenhof diverse RM met de Hofvijver op de voorgrond foto8 2015-08-05 18.56.jpg",
@@ -3673,6 +3788,13 @@
               "text": "Jugendstil-Häuser, Cafés und ein entspannter Markt.",
               "preis": 70,
               "suche": "Apartment Saint-Gilles Bruxelles"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Grimbergen",
+              "text": "Kleiner, beliebter Platz im Vorort Grimbergen, mit dem Bus (etwa stündlich) ca. 50 Min. ins Zentrum. Nur im Sommer.",
+              "preis": 18,
+              "suche": "Camping Grimbergen"
             }
           ],
           "foto": "Grand Place 1-7 during civil twilight, Brussels (DSCF1982).jpg",
@@ -3700,8 +3822,8 @@
               "text": "Kult-Konzerthaus mitten in der Altstadt, hier spielen fast alle Indie-Bands auf Tour. Die AB ist bekannt für ihren guten Klang.",
               "adresse": "Boulevard Anspach 110, 1000 Bruxelles",
               "halt": "Metro bis Bourse",
-              "foto": null,
-              "credit": "",
+              "foto": "Ancienne Belgique 3.jpg",
+              "credit": "Nenea hartia, CC BY-SA 4.0",
               "suche": "Ancienne Belgique Brussels",
               "lat": 50.84725,
               "lon": 4.34876
@@ -3714,8 +3836,8 @@
               "text": "Über 200 Werke des Surrealisten René Magritte. Schräg, witzig und ein bisschen unheimlich.",
               "adresse": "Place Royale 1, 1000 Bruxelles",
               "halt": "Metro bis Gare Centrale, ca. 10 Min. zu Fuß",
-              "foto": null,
-              "credit": "",
+              "foto": "BRX-musée-magritte.2.JPG",
+              "credit": "Warburg, CC BY-SA 3.0",
               "suche": "Musée Magritte Museum",
               "lat": 50.84238,
               "lon": 4.35888
@@ -3730,7 +3852,9 @@
               "halt": "Überall in der Altstadt",
               "foto": null,
               "credit": "",
-              "suche": "Parcours BD Bruxelles"
+              "suche": "Parcours BD Bruxelles",
+              "lat": 50.8465,
+              "lon": 4.3493
             },
             {
               "titel": "Marollen & Flohmarkt",
@@ -3754,8 +3878,8 @@
               "text": "Großer Park mit See und Insel am Rand des Sonienwaldes. Am Wochenende sind die Wege autofrei.",
               "adresse": "Bois de la Cambre, 1000 Bruxelles",
               "halt": "Tram bis Legrand",
-              "foto": null,
-              "credit": "",
+              "foto": "Bois de la Cambre-Terkamerenbos - Avenue de Groenendael-Groenendaalselaan - 2025-04-28.jpg",
+              "credit": "Sjenghai, CC BY-SA 4.0",
               "suche": "Bois de la Cambre",
               "lat": 50.81223,
               "lon": 4.36822
@@ -3795,6 +3919,13 @@
               "text": "Altes Viertel mit kleinen Gassen hinter der Burg.",
               "preis": 75,
               "suche": "Apartment Patershol Gent"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Urban Gardens – Blaarmeersen",
+              "text": "Am Sport- und Erholungsgebiet Blaarmeersen, ca. 3 km vom Zentrum, mit Bus oder Rad. Eigene Zeltwiese ohne Autos.",
+              "preis": 22,
+              "suche": "Camping Urban Gardens – Blaarmeersen Gent"
             }
           ],
           "foto": "Graslei Ghent.jpg",
@@ -3822,8 +3953,8 @@
               "text": "Altes Arbeiter-Kulturhaus von 1914, heute Konzerte, Theater und ein großes Café. Ein Wohnzimmer für ganz Gent.",
               "adresse": "Sint-Pietersnieuwstraat 23, 9000 Gent",
               "halt": "Tram bis Verlorenkost",
-              "foto": null,
-              "credit": "",
+              "foto": "Mural Near Side Entrance to Vooruit in Gent - panoramio.jpg",
+              "credit": "agracier, CC BY-SA 3.0",
               "suche": "Viernulvier Vooruit Gent",
               "lat": 51.04758,
               "lon": 3.72795
@@ -3836,8 +3967,8 @@
               "text": "Eine kleine Gasse, in der Graffiti ausdrücklich erlaubt ist. Jede Woche sieht sie anders aus.",
               "adresse": "Werregarenstraat, 9000 Gent",
               "halt": "Tram bis Korenmarkt, ca. 5 Min. zu Fuß",
-              "foto": null,
-              "credit": "",
+              "foto": "Graffiti Street - panoramio.jpg",
+              "credit": "AwOiSoAk KaOsIoWa, CC BY-SA 3.0",
               "suche": "Werregarenstraatje Gent",
               "lat": 51.05542,
               "lon": 3.72463
@@ -3850,8 +3981,8 @@
               "text": "Museum für zeitgenössische Kunst im Citadelpark. Mutige, manchmal verrückte Ausstellungen.",
               "adresse": "Jan Hoetplein 1, 9000 Gent",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof Gent-Sint-Pieters",
-              "foto": null,
-              "credit": "",
+              "foto": "SMAK-Ghent.jpg",
+              "credit": "acediscovery, CC BY 4.0",
               "suche": "SMAK Gent",
               "lat": 51.03826,
               "lon": 3.72278
@@ -3864,8 +3995,8 @@
               "text": "Die schönste Uferpromenade der Stadt. Abends sitzen hier alle mit einem Getränk an der Kaimauer.",
               "adresse": "Graslei, 9000 Gent",
               "halt": "Tram bis Korenmarkt",
-              "foto": null,
-              "credit": "",
+              "foto": "Gent, de Graslei vanaf de Korenlei met oeg24758tm61 IMG 0407 2021-08-13 16.42.jpg",
+              "credit": "Michielverbeek, CC BY-SA 4.0",
               "suche": "Graslei Gent",
               "lat": 51.05481,
               "lon": 3.72077
@@ -3921,6 +4052,13 @@
               "text": "Ruhiges Viertel mit verspielten Jugendstil-Häusern und einem gemütlichen Platz.",
               "preis": 70,
               "suche": "Apartment Zurenborg Antwerpen"
+            },
+            {
+              "art": "camping",
+              "name": "City Camping Antwerp",
+              "text": "Einfacher Stadtplatz am Yachthafen Linkeroever, ca. 3 km vom Zentrum, Bus hält direkt davor. Nur im Sommer.",
+              "preis": 18,
+              "suche": "City Camping Antwerp Antwerpen"
             }
           ],
           "foto": "Antwerpen - Station Antwerpen-Centraal (7).jpg",
@@ -3976,8 +4114,8 @@
               "text": "Ausstellungen der Antwerpener Modeszene, die mit den „Antwerp Six“ weltberühmt wurde.",
               "adresse": "Nationalestraat 28, 2000 Antwerpen",
               "halt": "Tram bis Nationalestraat",
-              "foto": null,
-              "credit": "",
+              "foto": "MOMU building.jpg",
+              "credit": "Tim Stoops, CC BY-SA 4.0",
               "suche": "MoMu Antwerpen",
               "lat": 51.2173,
               "lon": 4.3996
@@ -3990,8 +4128,8 @@
               "text": "Straßen voller Jugendstil-Häuser mit Türmchen und bunten Fliesen. Am schönsten in der Cogels-Osylei.",
               "adresse": "Cogels-Osylei, 2600 Antwerpen",
               "halt": "Tram bis Draakplaats",
-              "foto": null,
-              "credit": "",
+              "foto": "Zurenborg Huize Zonnebloem3.JPG",
+              "credit": "Torsade de Pointes, gemeinfrei",
               "suche": "Cogels-Osylei Antwerpen",
               "lat": 51.20457,
               "lon": 4.43316
@@ -4071,8 +4209,8 @@
               "text": "Kleines, kostenloses Museum im Geburtshaus von Adolphe Sax. Vor der Tür sitzt er als Bronzefigur auf einer Bank.",
               "adresse": "Rue Adolphe Sax 37, 5500 Dinant",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Entrance to the Interpretive Center Mr. Saxe's House.jpg",
+              "credit": "Aleksa Aleksi, CC BY-SA 4.0",
               "suche": "Maison de Monsieur Sax Dinant",
               "lat": 50.26178,
               "lon": 4.91116
@@ -4127,8 +4265,8 @@
               "text": "Am Ufer entlang zur alten Abtei Leffe am Stadtrand. Ruhig, mit Blick auf die Felsen.",
               "adresse": "Place de l'Abbaye 1, 5500 Dinant",
               "halt": "Ca. 20 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "0 Dinant - Abbaye Notre-Dame de Leffe (3).JPG",
+              "credit": "Jean-Pol Grandmont, CC BY-SA 3.0",
               "suche": "Abbaye de Leffe Dinant",
               "lat": 50.26895,
               "lon": 4.90694
@@ -4255,6 +4393,13 @@
               "text": "Kleine B&Bs in den ruhigen Gassen im Osten der Altstadt.",
               "preis": 90,
               "suche": "Bed and breakfast Brugge"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Memling",
+              "text": "Ruhiger Platz ca. 2,5 km östlich der Altstadt, Bus hält in der Nähe.",
+              "preis": 25,
+              "suche": "Camping Memling Brugge"
             }
           ],
           "foto": "Brugge Rozenhoedkaai Winter R03.jpg",
@@ -4346,9 +4491,11 @@
               "text": "Jeden Sonntagvormittag einer der ältesten und längsten Märkte Belgiens, über einen Kilometer am Flussufer. Obst, Gemüse, Trubel.",
               "adresse": "La Batte, Liège",
               "halt": "Am Maasufer im Zentrum",
-              "foto": null,
-              "credit": "",
-              "suche": "Marché de la Batte Liège"
+              "foto": "Blick von Outremeuse auf die Lütticher Altstadt - panoramio.jpg",
+              "credit": "Ralf Houven, CC BY 3.0",
+              "suche": "Marché de la Batte Liège",
+              "lat": 50.6432,
+              "lon": 5.5778
             },
             {
               "titel": "Reflektor",
@@ -4429,6 +4576,13 @@
               "text": "Unten am Fluss, ruhig und mit dem Aufzug schnell in der Oberstadt.",
               "preis": 90,
               "suche": "Apartment Grund Luxembourg"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Kockelscheuer",
+              "text": "Im Wald südlich der Stadt, mit dem Bus ca. 20 Min. ins Zentrum. Nur im Sommer.",
+              "preis": 20,
+              "suche": "Camping Kockelscheuer Luxembourg"
             }
           ],
           "foto": "Luxembourg City - Grund from Corniche.jpg",
@@ -4456,8 +4610,8 @@
               "text": "Kilometerlange Gänge im Felsen unter der alten Festung, mit Fensterlöchern hoch über der Schlucht. Fast das ganze Jahr offen, Ticket mit Uhrzeit.",
               "adresse": "Montée de Clausen 10, 1343 Luxembourg",
               "halt": "Bus bis Hamilius, ca. 15 Min. zu Fuß",
-              "foto": null,
-              "credit": "",
+              "foto": "Dent Creuse photo 2.jpg",
+              "credit": "Alf van Beem, CC0",
               "suche": "Casemates du Bock",
               "lat": 49.61201,
               "lon": 6.13845
@@ -4498,8 +4652,8 @@
               "text": "Zwei alte runde Lokschuppen am Bahnhof, heute Konzerte, Kunst und ein Café mit großem Biergarten.",
               "adresse": "Place des Rotondes, 2448 Luxembourg",
               "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Rotonde sud.jpg",
+              "credit": "Robby at lb.wikipedia, CC BY-SA 3.0",
               "suche": "Rotondes Luxembourg",
               "lat": 49.60127,
               "lon": 6.13659
@@ -4512,8 +4666,8 @@
               "text": "Altes Viertel unten am Fluss Alzette, mit Kneipen in Steinhäusern. Mit dem Aufzug von oben herunterfahren.",
               "adresse": "Rue Münster, 2160 Luxembourg",
               "halt": "Aufzug Plateau du Saint-Esprit",
-              "foto": null,
-              "credit": "",
+              "foto": "Luxembourg (LU), Grund und Église Saint-Jean -- 2023 -- 8133.jpg",
+              "credit": "Dietmar Rabich, CC BY-SA 4.0",
               "suche": "Grund Luxembourg",
               "lat": 49.60964,
               "lon": 6.13576
@@ -4566,8 +4720,8 @@
               "text": "503 Fotos aus 68 Ländern über das Leben der Menschen, zusammengestellt 1955 für das MoMA in New York. UNESCO-Weltdokumentenerbe. Mi–So 12–18 Uhr, im Januar und Februar geschlossen.",
               "adresse": "Montée du Château, 9712 Clervaux",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "The Family of Man (Steichen exhibition).jpg",
+              "credit": "RG72, CC BY-SA 4.0",
               "suche": "The Family of Man Clervaux",
               "lat": 50.05422,
               "lon": 6.031
@@ -4630,8 +4784,8 @@
               "text": "Das weiße Schloss über dem Ort. Außer Family of Man gibt es Modelle aller Luxemburger Burgen.",
               "adresse": "Montée du Château, 9712 Clervaux",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Luxembourg-Clervaux-Castle-11ASD.jpg",
+              "credit": "Asurnipal, CC BY-SA 4.0",
               "suche": "Château de Clervaux",
               "lat": 50.05422,
               "lon": 6.031
@@ -4757,6 +4911,13 @@
               "text": "Apartments sind hier günstiger als in Luxemburg-Stadt.",
               "preis": 85,
               "suche": "Apartment Esch-sur-Alzette"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Gaalgebierg",
+              "text": "Auf einem Hügel im Wald über Esch, ca. 3 km von Belval, Bus hält vor dem Platz.",
+              "preis": 20,
+              "suche": "Camping Gaalgebierg Esch-sur-Alzette"
             }
           ],
           "foto": "Q3057893 Belval, Hauts-fourneaux.jpg",
@@ -4810,6 +4971,13 @@
               "text": "Bunter Hügel im Osten mit Street Art, Bars und Blick über die Stadt.",
               "preis": 95,
               "suche": "Apartment Belleville Paris"
+            },
+            {
+              "art": "camping",
+              "name": "Camping de Paris",
+              "text": "Im Bois de Boulogne an der Seine, Shuttle-Bus zur Metro. Teuer für Camping, aber günstiger als jedes Zimmer.",
+              "preis": 35,
+              "suche": "Camping de Paris Bois de Boulogne"
             }
           ],
           "foto": "2022-04-14-Passerelle de la Grange-aux-Belles-8590.jpg",
@@ -4934,6 +5102,13 @@
               "text": "Studentisches Viertel am Wasser, voller Cafés und Bars.",
               "preis": 75,
               "suche": "Appartement Krutenau Strasbourg"
+            },
+            {
+              "art": "camping",
+              "name": "Camping de Strasbourg",
+              "text": "Ca. 3 km vom Zentrum, 10 Min. zu Fuß zur Tram, dann ca. 10 Min. in die Altstadt.",
+              "preis": 25,
+              "suche": "Camping de Strasbourg"
             }
           ],
           "foto": "Strasbourg Ponts couverts au coucher du soleil.jpg",
@@ -5058,6 +5233,13 @@
               "text": "Altes Weberviertel auf dem Hügel, mit Markt, Cafés und Treppengassen.",
               "preis": 75,
               "suche": "Appartement Croix-Rousse Lyon"
+            },
+            {
+              "art": "camping",
+              "name": "CityKamp Lyon",
+              "text": "Im Grünen am Stadtrand von Dardilly, mit Bus und Metro ca. 40 Min. ins Zentrum.",
+              "preis": 22,
+              "suche": "CityKamp Camping de Lyon"
             }
           ],
           "foto": "Lyon - Saône - Quai Maréchal Joffre vu depuis le quai Fulchiron - Péniches - Panorama.jpg",
@@ -5127,8 +5309,8 @@
               "text": "Großer Konzertsaal in einer alten Industriehalle am Park Tête d'Or. Indie, Rock und Elektro.",
               "adresse": "3 Boulevard de Stalingrad, 69100 Villeurbanne",
               "halt": "📍 Am Nordrand des Parc de la Tête d'Or",
-              "foto": null,
-              "credit": "",
+              "foto": "Transbordeur (Lyon).JPG",
+              "credit": "Nouill, CC BY-SA 3.0",
               "suche": "Le Transbordeur Lyon",
               "lat": 45.78404,
               "lon": 4.86079
@@ -5246,7 +5428,9 @@
               "halt": "Start am Seeufer",
               "foto": null,
               "credit": "",
-              "suche": "Voie verte lac d'Annecy location vélo"
+              "suche": "Voie verte lac d'Annecy location vélo",
+              "lat": 45.8934,
+              "lon": 6.1361
             },
             {
               "titel": "Château d'Annecy",
@@ -5459,8 +5643,8 @@
               "text": "Hier gibt es Flammkuchen in vegan, dazu weitere klar gekennzeichnete vegane Gerichte. Nicht rein vegan, aber die beste Adresse dafür in Colmar. Öffnungszeiten vorher prüfen.",
               "adresse": "4 Place de l'Ancienne Douane, Colmar",
               "halt": "Mitten in der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "Intérieur de la cour des Anges.jpg",
+              "credit": "Zéphyrios, CC0",
               "suche": "La Cour des Anges Colmar",
               "lat": 48.07596,
               "lon": 7.36016
@@ -5487,8 +5671,8 @@
               "text": "Kleiner Konzertsaal für Rock, Indie und Elektro, der Treffpunkt für junge Leute aus der Gegend.",
               "adresse": "19 Rue des Jardins, Colmar",
               "halt": "Ca. 10 Min. zu Fuß von der Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "Salle de spectacle du Grillen (Colmar).jpg",
+              "credit": "Gzen92, CC BY-SA 4.0",
               "suche": "Le Grillen Colmar",
               "lat": 48.07567,
               "lon": 7.37103
@@ -5522,6 +5706,13 @@
               "text": "Gästezimmer in Fachwerkhäusern, früh buchen.",
               "preis": 85,
               "suche": "Chambre d'hôtes Colmar"
+            },
+            {
+              "art": "camping",
+              "name": "Camping de l'Ill",
+              "text": "Direkt am Fluss, ca. 2 km vom Zentrum, Bus hält in der Nähe. Eher im Sommer.",
+              "preis": 20,
+              "suche": "Camping de l'Ill Colmar"
             }
           ],
           "foto": "Maison Pfister Colmar 2011-04.jpg",
@@ -5572,6 +5763,13 @@
               "text": "Lebendiges Viertel am Rhein mit Bars, Kaserne und Rheinufer.",
               "preis": 110,
               "suche": "Apartment Kleinbasel Basel"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Waldhort",
+              "text": "In Reinach südlich von Basel, mit der Tram 11 ca. 20 Min. in die Stadt. Eher im Sommer.",
+              "preis": 25,
+              "suche": "Camping Waldhort Reinach"
             }
           ],
           "foto": "Basel Münster Georgsturm.jpg",
@@ -5643,7 +5841,9 @@
               "halt": "Ca. 10 Min. zu Fuß vom Marktplatz",
               "foto": "Basel - Rheinfähre - Wettsteinbrücke - Kleinbasel Rheinweg 2011-10-25 11-02-44.jpg",
               "credit": "Roland zh, CC BY-SA 3.0",
-              "suche": "Rheinfähre Basel"
+              "suche": "Rheinfähre Basel",
+              "lat": 47.5581,
+              "lon": 7.5944
             },
             {
               "titel": "Kaserne Basel",
@@ -5653,8 +5853,8 @@
               "text": "Altes Kasernengelände mit Konzerten, Theater und Bar mitten im Kleinbasel.",
               "adresse": "Klybeckstrasse 1b, 4057 Basel",
               "halt": "Tram 8 bis Kaserne",
-              "foto": null,
-              "credit": "",
+              "foto": "Kaserne Basel vom Rhein aus.jpg",
+              "credit": "Oporinus, CC BY-SA 4.0",
               "suche": "Kaserne Basel",
               "lat": 47.56344,
               "lon": 7.59009
@@ -5695,6 +5895,13 @@
               "text": "Bunt, laut, viele Lokale, nahe am Hauptbahnhof.",
               "preis": 120,
               "suche": "Apartment Kreis 4 Zürich"
+            },
+            {
+              "art": "camping",
+              "name": "Fischer's Fritz",
+              "text": "Am Zürichsee in Wollishofen, mit Bus ca. 20 Min. ins Zentrum. Nur im Sommer.",
+              "preis": 35,
+              "suche": "Fischer's Fritz Camping Zürich"
             }
           ],
           "foto": "Zürich view Quaibrücke 20200702.jpg",
@@ -5750,8 +5957,8 @@
               "text": "Alternatives Kulturzentrum in einer alten Fabrik direkt am See. Konzerte, Bar und Seeterrasse.",
               "adresse": "Seestrasse 395, 8038 Zürich",
               "halt": "Bus 161 oder 165 bis Rote Fabrik",
-              "foto": null,
-              "credit": "",
+              "foto": "Zürich - Wollishofen - Rote Fabrik IMG 1018.JPG",
+              "credit": "Roland zh, CC BY-SA 3.0",
               "suche": "Rote Fabrik Zürich",
               "lat": 47.34328,
               "lon": 8.53647
@@ -6000,8 +6207,8 @@
               "text": "Kunst von Menschen außerhalb des Kunstbetriebs, wild, eigen und berührend. Einzigartig in Europa.",
               "adresse": "Avenue des Bergières 11, 1004 Lausanne",
               "halt": "📍 Ca. 20 Min. zu Fuß vom Zentrum, beim Palais de Beaulieu",
-              "foto": null,
-              "credit": "",
+              "foto": "Losanna, collection de l'art brut, 01.JPG",
+              "credit": "Sailko, CC BY 3.0",
               "suche": "Collection de l'Art Brut Lausanne",
               "lat": 46.52732,
               "lon": 6.62469
@@ -6042,8 +6249,8 @@
               "text": "Konzerthalle im Industrieviertel Sévelin, für Indie, Rock und Elektro.",
               "adresse": "Avenue de Sévelin 34, 1004 Lausanne",
               "halt": "📍 Im Viertel Sévelin, ca. 15 Min. zu Fuß vom Flon",
-              "foto": null,
-              "credit": "",
+              "foto": "Les Docks, Lausanne.jpg",
+              "credit": "Eginhard, CC BY-SA 4.0",
               "suche": "Les Docks Lausanne",
               "lat": 46.52238,
               "lon": 6.61925
@@ -6167,6 +6374,13 @@
               "suche": "Youth Hostel Bern Weihergasse"
             },
             {
+              "art": "pension",
+              "name": "Zimmer in der Länggasse",
+              "text": "Ruhiges Uni-Viertel hinter dem Bahnhof, zu Fuß ins Zentrum.",
+              "preis": 100,
+              "suche": "Zimmer Länggasse Bern"
+            },
+            {
               "art": "camping",
               "name": "Camping Eichholz",
               "text": "Zeltplatz direkt an der Aare, Tram in die Stadt. Nur im Sommerhalbjahr.",
@@ -6262,8 +6476,8 @@
               "text": "Alternatives Kulturzentrum in einer alten Fabrik an der Rhône: Konzerte, Clubnächte, Kino und Theater.",
               "adresse": "4 Place des Volontaires, Genève",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Usine face hor.jpg",
+              "credit": "Julesusine, gemeinfrei",
               "suche": "L'Usine Genève",
               "lat": 46.20398,
               "lon": 6.136
@@ -6297,6 +6511,13 @@
               "text": "Genf ist teuer, günstiger wird es in den Vierteln Pâquis oder Eaux-Vives.",
               "preis": 110,
               "suche": "Chambre Genève Pâquis"
+            },
+            {
+              "art": "camping",
+              "name": "TCS Camping Genf-Vésenaz",
+              "text": "Am Seeufer in Vésenaz, mit dem Bus ca. 20 Min. ins Zentrum. Nur im Sommer.",
+              "preis": 30,
+              "suche": "TCS Camping Genève Vésenaz"
             }
           ],
           "foto": "Jet d'eau de Genève (swiss).jpg",
@@ -6348,6 +6569,13 @@
               "text": "Kleine Apartments rund um die Altstadt, oft günstig.",
               "preis": 45,
               "suche": "Apartment Bratislava Staré Mesto"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Zlaté Piesky",
+              "text": "An einem Badesee am Stadtrand, mit der Tram ca. 25 Min. ins Zentrum. Eher im Sommer.",
+              "preis": 15,
+              "suche": "Camping Zlaté Piesky Bratislava"
             }
           ],
           "foto": "Bratislava Novy most - panorama 1.jpg",
@@ -6595,6 +6823,13 @@
               "text": "Kleine Pensionen in der Altstadt, oft mit Frühstück.",
               "preis": 40,
               "suche": "penzión Trenčín centrum"
+            },
+            {
+              "art": "camping",
+              "name": "Autocamping na ostrove",
+              "text": "Auf der Insel in der Waag, zu Fuß ca. 10 Min. in die Altstadt. Nur im Sommer.",
+              "preis": 12,
+              "suche": "Autocamping na ostrove Trenčín"
             }
           ],
           "foto": "Panorama to Trenčín, Slovakia from the castle.jpg",
@@ -6688,8 +6923,8 @@
               "text": "Komplett veganes Bistro am Hauptplatz mit wechselndem Tagesmenü, Ramen, Burritos und Limonaden. Nur mittags unter der Woche.",
               "adresse": "Mierové námestie 11, Trenčín",
               "halt": "📍 Hauptplatz",
-              "foto": null,
-              "credit": "",
+              "foto": "Trenčín, Slovakia - panoramio (18).jpg",
+              "credit": "Marián Hubinský, CC BY-SA 3.0",
               "suche": "Roots vegan Trenčín",
               "lat": 48.89525,
               "lon": 18.04091
@@ -6768,8 +7003,8 @@
               "text": "Die erste Ruinenbar der Stadt: verwinkelter Altbau voller Krempel, Pflanzen und Lichterketten. Abends oft Live-Musik.",
               "adresse": "Kazinczy utca 14, Budapest",
               "halt": "📍 Jüdisches Viertel, nahe Astoria",
-              "foto": null,
-              "credit": "",
+              "foto": "Romkocsma Szimpla Kert Budapest.jpg",
+              "credit": "Yelkrokoyade, CC BY-SA 3.0",
               "suche": "Szimpla Kert",
               "lat": 47.49693,
               "lon": 19.06331
@@ -6870,6 +7105,13 @@
               "text": "Günstige Apartments in Laufweite zu allem.",
               "preis": 35,
               "suche": "Apartman Pécs belváros"
+            },
+            {
+              "art": "camping",
+              "name": "Familia Privát Camping",
+              "text": "Kleiner, ruhiger Platz unter Bäumen, ca. 3 km vom Zentrum, mit Bus Nr. 2 erreichbar. Nur im Sommer.",
+              "preis": 12,
+              "suche": "Familia Privát Camping Pécs"
             }
           ],
           "foto": "Pécs, Széchenyi tér 2022 02.jpg",
@@ -6987,6 +7229,13 @@
               "text": "Viele kleine Pensionen und Gästehäuser unter der Burg, günstig und familiär.",
               "preis": 40,
               "suche": "panzió Eger belváros"
+            },
+            {
+              "art": "camping",
+              "name": "Tulipán Camping",
+              "text": "Im Tal der schönen Frau zwischen Weinkellern, ca. 20 Min. zu Fuß ins Zentrum. Nur im Sommer.",
+              "preis": 12,
+              "suche": "Tulipán Kemping Eger"
             }
           ],
           "foto": "Panorama of Eger from the Castle - 2015.jpg",
@@ -7195,8 +7444,8 @@
               "text": "Großer Park am Stadtrand, der in einen Waldhügel übergeht. Oben gibt es ein Gasthaus und Ruhe.",
               "adresse": "Tivoli, Ljubljana",
               "halt": "📍 Ca. 15 Min. zu Fuß vom Zentrum",
-              "foto": null,
-              "credit": "",
+              "foto": "Ljubljana, im Tivolipark.jpg",
+              "credit": "Dguendel, CC BY 3.0",
               "suche": "Park Tivoli Ljubljana",
               "lat": 46.05515,
               "lon": 14.49573
@@ -7387,6 +7636,13 @@
               "text": "Kleine Apartments rund um Lent und den Hauptplatz.",
               "preis": 50,
               "suche": "apartma Maribor center"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Center Kekec",
+              "text": "Am Fuß des Pohorje, ca. 6 km vom Zentrum, Bus in der Nähe (ca. alle 20 Min.).",
+              "preis": 18,
+              "suche": "Camping Center Kekec Maribor"
             }
           ],
           "foto": "Maribor Lent.jpg",
@@ -7453,8 +7709,8 @@
               "text": "Das Waldgebirge am Stadtrand. Mit der Kabinenbahn (kostet extra) in wenigen Minuten auf über 1000 m, oben Wanderwege durch den Wald. An einzelnen Wartungstagen steht sie still.",
               "adresse": "Pohorska ulica 60, Maribor",
               "halt": "🚌 Stadtbus G6 bis Vzpenjača",
-              "foto": null,
-              "credit": "",
+              "foto": "Mariborsko pohorje panorama.jpg",
+              "credit": "Andrej Jakobčič, CC BY-SA 3.0",
               "suche": "Pohorska vzpenjača spodnja postaja",
               "lat": 46.5329,
               "lon": 15.5992
@@ -7525,6 +7781,13 @@
               "text": "Günstiger als die Altstadt, abends belebt.",
               "preis": 60,
               "suche": "B&B Bologna zona universitaria"
+            },
+            {
+              "art": "camping",
+              "name": "Centro Turistico Città di Bologna",
+              "text": "Großer Platz im Norden, mit dem Bus ca. 25 Min. ins Zentrum.",
+              "preis": 25,
+              "suche": "Centro Turistico Città di Bologna camping"
             }
           ],
           "foto": "Bologna Panorama.jpg",
@@ -7589,11 +7852,11 @@
               "text": "Der Asinelli-Turm ist bis auf Weiteres zu. Dafür: Uhrturm am Rathaus mit Rundblick über die roten Dächer. Ticket vorher online.",
               "adresse": "Palazzo d'Accursio, Piazza Maggiore 6, Bologna",
               "halt": "📍 Piazza Maggiore",
-              "credit": "",
+              "credit": "Raffacossa, CC BY-SA 4.0",
               "suche": "Torre dell'Orologio Palazzo d'Accursio Bologna",
               "lat": 44.49403,
               "lon": 11.34234,
-              "foto": null
+              "foto": "Torre dell'Orologio (Bologna).jpg"
             },
             {
               "titel": "Via del Pratello",
@@ -7649,6 +7912,13 @@
               "text": "Lebendiges Viertel nahe Bahnhof und Park.",
               "preis": 55,
               "suche": "B&B San Salvario Torino"
+            },
+            {
+              "art": "camping",
+              "name": "Grinto Urban Eco Village",
+              "text": "Kleiner Öko-Platz am Südrand der Stadt in Moncalieri, ca. 6 km vom Zentrum, Bushaltestelle direkt davor.",
+              "preis": 25,
+              "suche": "Grinto Urban Eco Village Torino"
             }
           ],
           "foto": "Mole Antonelliana 2016.jpg",
@@ -7846,8 +8116,8 @@
               "text": "Mit der Seilbahn auf den Ritten (kostet extra), oben Wege zu bizarren Erdsäulen und Blick in die Dolomiten.",
               "adresse": "Rittner Seilbahn, Bozen",
               "halt": "📍 Talstation ca. 5 Min. vom Bahnhof",
-              "foto": null,
-              "credit": "",
+              "foto": "Erdpyramiden bei Oberbozen in Südtirol.jpg",
+              "credit": "Uwelino, CC BY-SA 4.0",
               "suche": "Rittner Seilbahn Erdpyramiden",
               "lat": 46.50011,
               "lon": 11.36491
@@ -7860,8 +8130,8 @@
               "text": "Täglicher Markt mitten in der Altstadt. Brot, Obst und Gemüse für ein Picknick in den Bergen.",
               "adresse": "Obstplatz, Bozen",
               "halt": "📍 Altstadt",
-              "foto": null,
-              "credit": "",
+              "foto": "Obstmarkt 11.JPG",
+              "credit": "Vollmond11, CC BY-SA 3.0",
               "suche": "Obstmarkt Bozen",
               "lat": 46.5,
               "lon": 11.35284
@@ -7906,6 +8176,13 @@
               "text": "Kleine B&Bs in den jungen Vierteln, gut mit der Metro angebunden.",
               "preis": 85,
               "suche": "bed and breakfast Milano Isola"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Village Città di Milano",
+              "text": "Am Rand von Mailand beim Parco di Trenno, mit Bus und U-Bahn ca. 45 Min. ins Zentrum.",
+              "preis": 25,
+              "suche": "Camping Village Città di Milano Mailand"
             }
           ],
           "foto": "Skyline Milano (2).JPG",
@@ -8030,6 +8307,13 @@
               "text": "B&Bs im Studentenviertel auf der anderen Flussseite.",
               "preis": 75,
               "suche": "bed and breakfast Veronetta Verona"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Castel San Pietro",
+              "text": "Kleiner Platz im Grünen auf dem Hügel über der Altstadt, zu Fuß 15 Min. nach unten. Nur im Sommer.",
+              "preis": 22,
+              "suche": "Camping Castel San Pietro Verona"
             }
           ],
           "foto": "Ponte Pietra over the Adige, Verona - 2026-09-12 - 01.jpg",
@@ -8155,6 +8439,13 @@
               "text": "Kleine B&Bs im ruhigeren Norden, nah am Bahnhof.",
               "preis": 95,
               "suche": "bed and breakfast Cannaregio Venezia"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Venezia Village",
+              "text": "In Mestre auf dem Festland, mit dem Bus ca. 20 Min. nach Venedig.",
+              "preis": 25,
+              "suche": "Camping Venezia Village Mestre"
             }
           ],
           "foto": "Panorama of Canal Grande and Ponte di Rialto, Venice - September 2017.jpg",
@@ -8291,6 +8582,13 @@
               "text": "Lebendiges, günstiges Viertel mit Markt und Bars.",
               "preis": 70,
               "suche": "Möllevången Malmö rum"
+            },
+            {
+              "art": "camping",
+              "name": "First Camp Sibbarp",
+              "text": "Am Öresund mit Blick auf die Brücke, mit dem Bus ca. 25 Min. ins Zentrum.",
+              "preis": 25,
+              "suche": "First Camp Sibbarp Malmö"
             }
           ],
           "foto": "Malmo Skyline from Roof of Emporia Mall.jpg",
@@ -8328,8 +8626,8 @@
               "text": "Ältester Volkspark Schwedens, mit Konzerten, Bars und Spielplätzen für Große.",
               "adresse": "Amiralsgatan 35, Malmö",
               "halt": "📍 Nahe Möllevångstorget",
-              "foto": null,
-              "credit": "",
+              "foto": "Folkets park, Malmö, 2019-09-08 12.jpg",
+              "credit": "Johan Jönsson (Julle), CC BY-SA 4.0",
               "suche": "Folkets Park Malmö",
               "lat": 55.59337,
               "lon": 13.01386
@@ -8416,6 +8714,13 @@
               "text": "Altbauviertel mit Cafés, zu Fuß in die Stadt.",
               "preis": 70,
               "suche": "Linnéstaden Göteborg rum"
+            },
+            {
+              "art": "camping",
+              "name": "Lisebergsbyn Kärralund",
+              "text": "Ca. 3 km östlich vom Zentrum, mit der Tram 5 ca. 15 Min.",
+              "preis": 25,
+              "suche": "Lisebergsbyn Kärralund Göteborg"
             }
           ],
           "foto": "Harbor skyline (Explored 2018-03-07) - Flickr - blondinrikard.jpg",
@@ -8481,8 +8786,8 @@
               "text": "Altes Theater, heute einer der besten Konzertorte der Stadt für Indie und Punk.",
               "adresse": "Järntorgsgatan 12, Göteborg",
               "halt": "Straßenbahn bis Järntorget",
-              "foto": null,
-              "credit": "",
+              "foto": "Järntorgsgatan, Pustervik, 2024, S4025751.jpg",
+              "credit": "Andersreilund, CC BY-SA 4.0",
               "suche": "Pustervik Göteborg",
               "lat": 57.70146,
               "lon": 11.95388
@@ -8541,6 +8846,13 @@
               "text": "Kreatives Viertel mit Cafés und Ausblick.",
               "preis": 85,
               "suche": "Södermalm Stockholm rum"
+            },
+            {
+              "art": "camping",
+              "name": "Bredäng Camping",
+              "text": "Am See Mälaren im Süden, mit der U-Bahn ca. 20 Min. ins Zentrum. Nur im Sommer.",
+              "preis": 25,
+              "suche": "Bredäng Camping Stockholm"
             }
           ],
           "foto": "Stockholm City Panorama.jpg",
@@ -8666,6 +8978,13 @@
               "text": "Kleine Hotels und Zimmer nahe Fluss und Kathedrale.",
               "preis": 80,
               "suche": "Uppsala centrum rum"
+            },
+            {
+              "art": "camping",
+              "name": "Fyrishov Camping",
+              "text": "Am Fluss Fyris, ca. 2 km vom Zentrum, zu Fuß erreichbar.",
+              "preis": 20,
+              "suche": "Fyrishov Stugby Camping Uppsala"
             }
           ],
           "foto": "Fyrisån November 2025 01.jpg",
@@ -8991,8 +9310,8 @@
               "text": "Vier Etagen Indie-Läden, Vintage, Platten und Kuriositäten im Northern Quarter.",
               "adresse": "52 Church Street, Manchester M4 1PW",
               "halt": "📍 Northern Quarter",
-              "foto": null,
-              "credit": "",
+              "foto": "Afflecks market in Manchester.jpg",
+              "credit": "Olea, CC BY 4.0",
               "suche": "Afflecks Manchester",
               "lat": 53.48252,
               "lon": -2.23623
@@ -9019,8 +9338,8 @@
               "text": "Komplett vegane Sauerteig-Pizzeria im Northern Quarter.",
               "adresse": "75–77 High Street, Manchester M4 1FS",
               "halt": "📍 Northern Quarter",
-              "foto": null,
-              "credit": "",
+              "foto": "Purezza - geograph.org.uk - 7577059.jpg",
+              "credit": "N Chadwick, CC BY-SA 2.0",
               "suche": "Purezza Manchester",
               "lat": 53.48445,
               "lon": -2.23762
@@ -9051,6 +9370,13 @@
               "text": "B&Bs und Zimmer im Hafenviertel, mit der Tram schnell im Zentrum.",
               "preis": 95,
               "suche": "bed and breakfast Leith Edinburgh"
+            },
+            {
+              "art": "camping",
+              "name": "Mortonhall Caravan & Camping",
+              "text": "Im Grünen südlich der Stadt, mit dem Bus ca. 30 Min. ins Zentrum.",
+              "preis": 25,
+              "suche": "Mortonhall Caravan and Camping Park Edinburgh"
             }
           ],
           "foto": "The Old Town from the Calton Hill - geograph.org.uk - 3398040.jpg",
@@ -9313,6 +9639,13 @@
               "text": "Kleine Apartments und Zimmer zwischen Bahnhof und Hauptplatz.",
               "preis": 50,
               "suche": "apartman Zagreb centar"
+            },
+            {
+              "art": "camping",
+              "name": "Kamp Zagreb",
+              "text": "Am See in Rakitje westlich der Stadt (ca. 15 km). Zum Bahnhof ca. 30 Min. zu Fuß (einmal am Tag gratis Shuttle), dann mit dem Zug ca. 15 Min. ins Zentrum.",
+              "preis": 20,
+              "suche": "Kamp Zagreb Rakitje"
             }
           ],
           "foto": "Zagreb - Kula Lotrščak.jpg",
@@ -9349,8 +9682,8 @@
               "text": "Mit einer der kürzesten Standseilbahnen der Welt hinauf in die Oberstadt: Markuskirche mit buntem Ziegeldach, Lotrščak-Turm und Blick über die Dächer. Mittags knallt vom Turm ein Kanonenschuss.",
               "adresse": "Tomićeva ulica, Zagreb",
               "halt": "📍 Ca. 5 Min. vom Hauptplatz",
-              "foto": null,
-              "credit": "",
+              "foto": "Zagrebacka uspinjaca.jpg",
+              "credit": "Suradnik13, CC BY-SA 3.0",
               "suche": "Uspinjača Zagreb",
               "lat": 45.81422,
               "lon": 15.97307
@@ -9424,6 +9757,13 @@
           "einstieg": "Eine kleine Barockstadt nahe der ungarischen Grenze, im 18. Jahrhundert kurz die Hauptstadt Kroatiens. Pastellfarbene Paläste, eine weiße Burg im Park und ein Friedhof, der wie ein Garten aussieht. Im Herbst gibt es ein Festival für Barockmusik.",
           "anreise": "Ab Zagreb mit dem Regionalzug in ca. 2½–3 Std., im Pass ohne Reservierung. Busse sind schneller, aber nicht im Pass.",
           "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Stara Vaga Hostel",
+              "text": "Kleines Hostel mit Bar am Rand der Altstadt.",
+              "preis": 22,
+              "suche": "Stara Vaga Hostel Varaždin"
+            },
             {
               "art": "pension",
               "name": "Zimmer in der Altstadt",
@@ -9649,7 +9989,9 @@
               "halt": "📍 Ca. 5 Min. vom Korzo",
               "foto": null,
               "credit": "",
-              "suche": "Makrovega Rijeka"
+              "suche": "Klub Makrovega Matije Gupca 7 Rijeka",
+              "lat": 45.3252,
+              "lon": 14.4448
             }
           ]
         },
@@ -9677,6 +10019,13 @@
               "text": "„Sobe“ (Zimmer) und kleine Apartments in Varoš oder Veli Varoš, ruhig und nah an der Altstadt.",
               "preis": 60,
               "suche": "sobe Split Varoš"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Stobreč",
+              "text": "Ca. 7 km östlich von Split, mit dem Bus ca. 30 Min. in die Altstadt.",
+              "preis": 25,
+              "suche": "Camping Stobreč Split"
             }
           ],
           "foto": "Old Town, Split (P1080912).jpg",
@@ -9812,6 +10161,13 @@
               "text": "Kleine Apartments in alten Häusern, oft günstig.",
               "preis": 40,
               "suche": "apartamentai Vilnius senamiestis"
+            },
+            {
+              "art": "camping",
+              "name": "Downtown Forest Camping",
+              "text": "Hostel und Zeltwiese im Wald direkt neben Užupis, zu Fuß in die Altstadt. Eher im Sommer.",
+              "preis": 15,
+              "suche": "Downtown Forest Hostel Camping Vilnius"
             }
           ],
           "foto": "Vilnius - Panorama 02.jpg",
@@ -10044,7 +10400,7 @@
           "farbe": "--gruen-dunkel",
           "lat": 54.6378,
           "lon": 24.9343,
-          "einstieg": "Eine kleine Stadt zwischen Seen, 30 km von Vilnius. Die rote Inselburg steht mitten im Galvė-See. Hier leben auch die Karäer, eine kleine Gemeinschaft mit bunten Holzhäusern. Ruhe, Wasser und Wald.",
+          "einstieg": "Eine kleine Stadt zwischen Seen, 30 km von Vilnius. Die rote Inselburg steht mitten im Galvė-See. Hier leben auch die Karäer, eine kleine Gemeinschaft mit bunten Holzhäusern. Ruhe, Wasser und Wald. Geht auch gut als Tagesausflug ab Vilnius.",
           "anreise": "Ab Vilnius mit dem Regionalzug in ca. 35 Min., im Pass enthalten. Gut als Tagesausflug.",
           "schlafen": [
             {
@@ -10055,11 +10411,11 @@
               "suche": "svečių namai Trakai"
             },
             {
-              "art": "durch",
-              "name": "Tagesausflug ab Vilnius",
-              "text": "Morgens hin, abends zurück und in Vilnius schlafen.",
-              "preis": 0,
-              "suche": "Trakai"
+              "art": "camping",
+              "name": "Camping Slėnis",
+              "text": "Am See Galvė mit Blick auf die Burg, ca. 4 km vom Ortskern (ca. 30 Min. zu Fuß). Eher im Sommer.",
+              "preis": 15,
+              "suche": "Slėnis camping Trakai"
             }
           ],
           "foto": "Trakai-Troki.jpg",
@@ -10140,7 +10496,9 @@
               "halt": "📍 Ca. 1 Std. zu Fuß oder mit dem Rad",
               "foto": "Uzutrakis Palace 2015 01.jpg",
               "credit": "Vaido Otsar, CC BY-SA 4.0",
-              "suche": "Užutrakio dvaras"
+              "suche": "Užutrakio dvaras",
+              "lat": 54.6597,
+              "lon": 24.9437
             },
             {
               "titel": "Picknick am See",
@@ -10190,6 +10548,13 @@
               "text": "Norwegen ist teuer: günstige Zimmer gibt es eher in Grünerløkka oder Tøyen.",
               "preis": 90,
               "suche": "rom Oslo Grünerløkka"
+            },
+            {
+              "art": "camping",
+              "name": "Topcamp Bogstad",
+              "text": "Am Bogstad-See am Waldrand, mit dem Bus ca. 30 Min. ins Zentrum.",
+              "preis": 30,
+              "suche": "Topcamp Bogstad Oslo"
             }
           ],
           "foto": "Roof of the Oslo Opera House.jpg",
@@ -10315,6 +10680,13 @@
               "text": "Kleine Apartments in Nordnes oder Sandviken, ruhig und zu Fuß ins Zentrum.",
               "preis": 90,
               "suche": "rom Bergen sentrum"
+            },
+            {
+              "art": "camping",
+              "name": "Bratland Camping",
+              "text": "Ruhiger Platz am See, ca. 16 km südöstlich vom Zentrum. Mit der Stadtbahn bis Nesttun, dann mit dem Bus 90. Nur im Sommer.",
+              "preis": 20,
+              "suche": "Bratland Camping Bergen"
             }
           ],
           "foto": "Bryggen i Bergen - vinter 2025.jpg",
@@ -10434,6 +10806,13 @@
               "text": "Hostelzimmer, Hütten und Zeltplatz auf einem alten Hof, ca. 4 Min. zu Fuß vom Bahnhof. Mit Küche. Nur ca. Mai bis Oktober.",
               "preis": 50,
               "suche": "Flåm Camping & Hostel"
+            },
+            {
+              "art": "pension",
+              "name": "Ferienwohnung im Flåmtal",
+              "text": "Kleine Ferienwohnungen und Gästehäuser im Ort. Teuer, aber mit eigener Küche.",
+              "preis": 120,
+              "suche": "Ferienwohnung Flåm"
             },
             {
               "art": "camping",

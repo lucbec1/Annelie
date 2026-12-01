@@ -523,6 +523,9 @@ function angebotLaender() {
   weitere.filter(id => nah(id) <= 600).forEach(id => ids.push(id));
   // 3. damit es nie in eine Sackgasse geht: mindestens zwei andere Länder mit Zielen
   const mitZielen = () => ids.filter(id => id !== lid && naechstesZiel(id)).length;
+  // dabei zuerst Länder, die per Zug über einen Nachbarn erreichbar sind (Litauen → Polen → Tschechien, nicht übers Meer nach Schweden)
+  const ueberNachbarn = new Set(l.nachbarn.flatMap(n => (land(n) && land(n).nachbarn) || []));
+  weitere.sort((a, b) => (ueberNachbarn.has(b) - ueberNachbarn.has(a)) || (nah(a) - nah(b)));
   for (const id of weitere) { if (mitZielen() >= 2) break; if (!ids.includes(id)) ids.push(id); }
   return ids;
 }
