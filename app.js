@@ -1,4 +1,4 @@
-/* Annelies Reise – Sprint 3 (Reiseart, Musik, Packliste)
+/* Annelies Reise – Sprint 6 (Offline, Pass-Hilfe, Plan teilen)
    Ablauf: Ticket → So funktioniert's → Wann? → Wie lange? → Pass-Tipp → Karte:
    Land → Ziele (Pins) → Reiseführer → Schlafen → Zug fährt → Halt → weiter.
    Inhalte: daten/reise.json. Gespeichert wird nur im Browser (kein Konto). */
@@ -211,7 +211,7 @@ function wieZeigen(ausMenue) {
     <p class="unter">Mit den 500 € kaufst du dir einen Interrail-Pass und bezahlst deine Schlafplätze.</p>
     <ol class="schritte">
       <li><span class="nr" style="background:var(--sonne)">🗺️</span><span><b>Route planen</b>Hier in der App: Land für Land, Halt für Halt. Die Reisekasse rechnet mit.</span></li>
-      <li><span class="nr" style="background:#ffd6ea">🎫</span><span><b>Interrail-Pass kaufen</b>Kurz vor der Reise auf der <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">offiziellen Interrail-Seite</a>${p ? `. Dein Tipp: ${esc(p.text)}, ca. ${euro(p.preis)}` : '. Welcher Pass passt, zeigt dir die App'}.</span></li>
+      <li><span class="nr" style="background:#ffd6ea">🎫</span><span><b>Interrail-Pass kaufen</b>Kurz vor der Reise auf der <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">offiziellen Interrail-Seite</a>${p ? `. Dein Tipp: ${esc(p.text)}, ca. ${euro(p.preis)}` : '. Welcher Pass passt, zeigt dir die App'}. <button class="text-link" data-tun="pass-hilfe">So geht’s</button></span></li>
       <li><span class="nr" style="background:#dfe6ff">🚆</span><span><b>Losfahren</b>Mit dem Pass steigst du einfach in die Züge. Schlafplätze kannst du unterwegs spontan buchen.</span></li>
     </ol>
     <div class="knoepfe"><button class="knopf" data-tun="${ausMenue ? 'zur-karte' : 'wie-weiter'}">${ausMenue ? 'Zurück zur Karte' : 'Verstanden'}</button></div>
@@ -281,6 +281,8 @@ seite.addEventListener('click', e => {
     case 'wie-weiter': st.wie = true; speichern(); return st.plan ? zurKarte() : wannZeigen();
     case 'plan-aendern': return wannZeigen();
     case 'zur-karte': st.plan = true; speichern(); return zurKarte();
+    case 'pass-hilfe': return passHilfeZeigen(seite.dataset.zurueck || 'wie');
+    case 'pass-zurueck': return passHilfeZurueck();
   }
 });
 
@@ -759,6 +761,7 @@ async function losfahren() {
   kasseZeigen();
   await zeigeHalt();
   momenteNachHalt(neu);
+  fotosMerken();
 }
 
 /* Routen-Logik: alle Halte werden zur kürzesten Rundreise ab Leipzig und zurück sortiert */
@@ -801,6 +804,7 @@ async function zeigeHalt() {
     ${h ? `<div class="warnung info"><b>Ich habe deine Route sortiert</b>${[D.start, ...st.halte.map(ziel), D.start].map(p => esc(p.name)).join(' → ')}<br>So sparst du ca. ${h.std} Zugfahrt, ohne Zickzack.</div>` : ''}
     ${zuLangePlan ? `<div class="warnung"><b>Länger als geplant</b>Deine Route dauert jetzt ca. ${r.dauer} Tage, geplant waren ${st.wochen * 7}. Ist aber kein Problem, wenn du mehr Zeit hast.</div>` : ''}
     ${r.rest < 0 ? `<div class="warnung"><b>Die Kasse ist leer geschaut</b>Das sind nur Schätzwerte. Vielleicht eine Nacht weniger oder ein günstigerer Schlafplatz?</div>` : ''}
+    ${deHinweisHalt(x)}
     ${r.zuLang ? `<div class="warnung"><b>Sehr lange Reise</b>So lange gilt kein Pass am Stück. Für mehr als einen Monat bräuchtest du einen größeren Pass.</div>` : ''}
     <div class="knoepfe">
       ${nochHier ? `<button class="knopf" data-tun="noch-hier">Noch ein Ziel in ${esc(l.name)}</button>` : ''}
@@ -835,9 +839,15 @@ async function zeigeEnde(animieren) {
     <h2>Deine Reise</h2>
     <p class="unter">${st.halte.length} Halte · ${r.naechte} Nächte · ca. ${r.dauer} Tage · ${euro(Math.max(r.rest, 0))} übrig</p>
     <ul class="route-liste">${routenListe()}</ul>
-    <div class="warnung"><b>Dein Pass: ${esc(r.pass.text)}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise auf <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">interrail.eu</a></div>
-    <p class="hinweis">Alles bleibt gespeichert. Ändern kannst du es jederzeit.</p>
-    <div class="knoepfe"><button class="knopf" data-tun="packliste">🎒 Zur Packliste</button><button class="knopf knopf-hell" data-tun="weiterplanen">Weiterplanen</button></div>
+    <div class="pass-ende"><span>🎫</span><span><b>Dein Pass: ${esc(r.pass.text)}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise</span></div>
+    ${deExtra() ? `<div class="warnung"><b>Achtung, Deutschland</b>Deine Route fährt zwischendurch durch Deutschland. Dafür brauchst du vielleicht ein extra Ticket. <button class="text-link" data-tun="pass-hilfe">Mehr dazu</button></div>` : ''}
+    <div class="knoepfe">
+      <button class="knopf" data-tun="pass-hilfe">So kaufst du deinen Pass</button>
+      <button class="knopf knopf-whatsapp" data-tun="teilen">Plan an Luca schicken</button>
+      <button class="knopf knopf-hell" data-tun="packliste">🎒 Zur Packliste</button>
+      <button class="knopf knopf-hell" data-tun="weiterplanen">Weiterplanen</button>
+    </div>
+    <p class="hinweis">Alles bleibt gespeichert, auch ohne Internet. Ändern kannst du es jederzeit.</p>
     <div class="klein-reihe"><button class="klein" data-tun="neu">Ganz neu planen</button></div>`);
   await kartenBereit;
   markerWeg(); laenderMarkieren([]);
@@ -898,6 +908,8 @@ sheet.addEventListener('click', e => {
       });
     case 'weiterplanen': st.beendet = false; speichern(); karteAktualisieren(); return zeigeHalt();
     case 'neu': return neuFragen();
+    case 'pass-hilfe': return passHilfeZeigen('ende');
+    case 'teilen': return planTeilen();
     case 'wuerfeln': return ueberrasch(b.dataset.ids.split(','));
     case 'nochmal': return ueberrasch(wuerfelQuelle, aktZiel);
   }
@@ -964,7 +976,10 @@ $('dialog').addEventListener('click', e => {
     case 'm-wie': dialogZu(); return wieZeigen(true);
     case 'm-plan': dialogZu(); return wannZeigen(true);
     case 'm-reise':
-      return dialog(`<h2 id="dialog-titel">Meine Reise</h2><ul class="route-liste" style="--sheet-leise:var(--leise)">${routenListe()}</ul><button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+      return dialog(`<h2 id="dialog-titel">Meine Reise</h2><ul class="route-liste" style="--sheet-leise:var(--leise)">${routenListe()}</ul><button class="knopf knopf-whatsapp" data-tun="teilen">Plan an Luca schicken</button><button class="knopf knopf-leise" data-tun="pass-hilfe">So kaufst du deinen Pass</button><button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
+    case 'teilen': return planTeilen();
+    case 'pass-hilfe': dialogZu(); return passHilfeZeigen('karte');
+    case 'plan-ja': return planUebernehmen();
     case 'neu': return neuFragen();
     case 'neu-ja':
       dialogZu();
@@ -1218,6 +1233,159 @@ async function momenteNachHalt(neu) {
   if (rechnen().rest < 50) post('kasse-leer');
 }
 
+
+/* =========================================================
+   Sprint 6: Pass kaufen, Deutschland-Regel, Plan teilen, Offline
+   ========================================================= */
+// Deutschland: Der Global Pass gilt im Wohnsitzland nur für 1 Fahrt raus und 1 Fahrt zurück.
+let DE_RINGE = null;
+function deRinge() {
+  if (DE_RINGE) return DE_RINGE;
+  const f = GEO.features.find(x => (x.properties || {}).id === 'DE' || x.id === 'DE');
+  const g = f ? f.geometry : null;
+  DE_RINGE = !g ? [] : g.type === 'Polygon' ? [g.coordinates[0]] : g.coordinates.map(p => p[0]);
+  return DE_RINGE;
+}
+function inDE(lon, lat) {
+  return deRinge().some(r => {
+    let drin = false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const [xi, yi] = r[i], [xj, yj] = r[j];
+      if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) drin = !drin;
+    }
+    return drin;
+  });
+}
+// führt die Strecke A → B (beide im Ausland) vermutlich durch Deutschland?
+function durchDE(a, b) {
+  let n = 0; const N = 24;
+  for (let i = 1; i < N; i++) if (inDE(a.lon + (b.lon - a.lon) * i / N, a.lat + (b.lat - a.lat) * i / N)) n++;
+  return n >= 5;
+}
+// Strecken mitten in der Reise, die durch oder nach Deutschland gehen (Hin- und Rückfahrt ab Leipzig sind im Pass)
+function deStrecken(halte = st.halte) {
+  const z = halte.map(x => Object.assign({ land: x.land }, ziel(x))), out = [];
+  for (let i = 1; i < z.length; i++) {
+    const a = z[i - 1], b = z[i];
+    if (a.land === 'DE' || b.land === 'DE' || (a.land !== b.land && durchDE(a, b))) out.push([a, b]);
+  }
+  return out;
+}
+const deExtra = () => deStrecken().length;
+function deHinweisHalt(x) {
+  const z = ziel(x), s = deStrecken().find(([a, b]) => a.id === z.id || b.id === z.id);
+  if (!s) return '';
+  return `<div class="warnung"><b>Fahrt durch Deutschland</b>Von ${esc(s[0].name)} nach ${esc(s[1].name)} geht es wohl durch Deutschland. In Deutschland gilt dein Pass nur für die Hin- und Rückfahrt ab Leipzig. <button class="text-link" data-tun="pass-hilfe">Was heißt das?</button></div>`;
+}
+
+// Pass kaufen: welcher Pass, wo, wie (3 Schritte)
+let passHilfeVon = 'karte';
+function passHilfeZeigen(von) {
+  passHilfeVon = von || 'karte';
+  const r = st.halte.length ? rechnen() : null, p = r ? r.pass : planPass();
+  const extra = deExtra();
+  seiteZeigen(`<div class="seite-innen">
+    <h1>So kaufst du deinen Pass</h1>
+    ${p ? `<div class="pass-karte">
+        <span class="pass-preis">ca. ${euro(p.preis)}</span>
+        <span class="pass-name">${esc(D.pass.name)}: ${esc(p.text)}</span>
+        <p>${esc(D.pass.zusatz)}${r ? ` · passt zu deiner Route mit ${r.reiseTage} Reisetagen` : ''}. ${esc(D.pass.stand)}.</p>
+      </div>`
+    : `<p class="unter">Plan erst ein paar Halte, dann sagt dir die App, welcher Pass passt.</p>`}
+    <ol class="schritte">
+      <li><span class="nr" style="background:var(--sonne)">🎫</span><span><b>Pass kaufen</b>Auf der offiziellen Interrail-Seite: <i>Global Pass</i>${p ? `, <i>${esc(p.text)}</i>` : ''}, <i>Jugend</i>, <i>2. Klasse</i>, <i>Mobile Pass</i>. Geht bis 11 Monate vor der Reise. In den ersten 7 Tagen kannst du ihn kostenlos zurückgeben.</span></li>
+      <li><span class="nr" style="background:#ffd6ea">📱</span><span><b>App „Rail Planner“ laden</b>Dort die Passnummer aus der E-Mail eintragen. Dein Name muss so geschrieben sein wie im Ausweis.</span></li>
+      <li><span class="nr" style="background:#dfe6ff">🚆</span><span><b>Losfahren</b>Am ersten Reisetag den Pass in der App starten und jede Fahrt vor dem Einsteigen eintragen. Das Handy braucht etwa alle 3 Tage kurz Internet.</span></li>
+    </ol>
+    <div class="pass-tipps">
+      <p><b>💸 Rabatt-Tipp</b>Interrail hat ab und zu Rabatt-Wochen. Dann lohnt es sich, früher zu kaufen.</p>
+      <p><b>🪑 Platzreservierung</b>Manche Züge brauchen zusätzlich eine Reservierung (steht im Reiseführer bei „So kommst du hin“). Die kannst du oft direkt in der App buchen.</p>
+      <p><b>🇩🇪 Deutschland</b>Hier gilt dein Pass nur für die Hinfahrt ab Leipzig und die Rückfahrt.${extra ? ` <span class="achtung">Deine Route fährt zwischendurch ${['', 'einmal', 'zweimal', 'dreimal'][extra] || extra + '-mal'} durch Deutschland. Dafür brauchst du ein extra Ticket. In Regionalzügen reicht ein Deutschlandticket, zum Beispiel dein Semesterticket.</span>` : ' Deine Route passt dazu.'}</p>
+    </div>
+    <div class="knoepfe">
+      <a class="knopf" href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">Zur Interrail-Seite</a>
+      <button class="knopf knopf-hell" data-tun="pass-zurueck">Zurück</button>
+    </div>
+  </div>`);
+  seite.dataset.zurueck = 'pass';
+}
+function passHilfeZurueck() {
+  seite.dataset.zurueck = '';
+  if (passHilfeVon === 'wie') return wieZeigen(!!st.wie);
+  zurKarte();
+}
+
+// Plan an Luca schicken (WhatsApp) – mit Link, der die Planung wiederherstellt
+const B64 = { an: s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+  ab: s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))) };
+function planLink() {
+  const code = [st.wann || '', st.wochen || '', ...st.halte.map(x => [x.land, x.ziel, x.schlaf, x.naechte].join('.'))].join('_');
+  return location.origin + location.pathname + '#plan=' + B64.an(code);
+}
+function planText() {
+  const r = rechnen(), z = st.halte.map((x, i) => {
+    const n = x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'}, ${D.schlafArten[x.schlaf].name}` : 'Durchfahrt';
+    return `${i + 1}. ${ziel(x).name} (${n})`;
+  });
+  return ['🚆 Meine Reise', '', `Start: ${D.start.name}`, ...z, `🏠 zurück nach ${D.start.name}`, '',
+    `🎫 Pass: ${r.pass.text}, ca. ${euro(r.pass.preis)}`, `💰 übrig: ca. ${euro(Math.max(r.rest, 0))}`, '',
+    'Plan öffnen:', planLink()].join('\n');
+}
+function planTeilen() {
+  if (!st.halte.length) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent(planText()), '_blank', 'noopener');
+}
+let linkPlan = null;
+function linkPlanPruefen() {
+  const m = location.hash.match(/plan=([\w-]+)/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const [wann, wochen, ...teile] = B64.ab(m[1]).split('_');
+    const halte = teile.map((t, i) => { const [l, z, s, n] = t.split('.'); return { land: l, ziel: z, schlaf: s, naechte: +n || 0, nr: i + 1 }; })
+      .filter(x => land(x.land) && zielVon(x.land, x.ziel) && zielVon(x.land, x.ziel).schlafen.some(s => s.art === x.schlaf || x.schlaf === 'durch'));
+    if (!halte.length) return;
+    linkPlan = { wann: wann || null, wochen: +wochen || null, halte };
+  } catch (e) { return; }
+  const gleich = JSON.stringify(st.halte.map(x => [x.land, x.ziel])) === JSON.stringify(linkPlan.halte.map(x => [x.land, x.ziel]));
+  if (gleich) { linkPlan = null; return; }
+  dialog(`<h2 id="dialog-titel">Reise übernehmen?</h2>
+    <p>Dieser Link enthält eine geplante Reise mit ${linkPlan.halte.length} ${linkPlan.halte.length === 1 ? 'Halt' : 'Halten'}: ${linkPlan.halte.map(x => esc(zielVon(x.land, x.ziel).name)).join(' → ')}.</p>
+    ${st.halte.length ? '<p>Deine jetzige Planung wird dabei ersetzt.</p>' : ''}
+    <div class="knoepfe"><button class="knopf knopf-blau" data-tun="plan-ja">Ja, übernehmen</button><button class="knopf knopf-leise" data-tun="zu">Nein</button></div>`);
+}
+function planUebernehmen() {
+  if (!linkPlan) return dialogZu();
+  Object.assign(st, { ticket: true, wie: true, plan: true, wann: linkPlan.wann, wochen: linkPlan.wochen, halte: linkPlan.halte, beendet: true, hinweis: null });
+  st.anim = Object.assign({}, st.anim, { erster: true, laender: [...new Set(linkPlan.halte.map(x => x.land))] });
+  postMerken('ticket', true);
+  linkPlan = null; speichern(); dialogZu();
+  kasseZeigen(); zurKarte(); fotosMerken();
+}
+
+// Offline: Helfer anmelden, Fotos der geplanten Ziele vormerken, Hinweis ohne Netz
+function fotosMerken() {
+  if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller || !navigator.onLine) return;
+  const urls = new Set();
+  st.halte.forEach(x => {
+    const z = ziel(x);
+    if (z.foto) { urls.add(foto(z.foto, 800)); urls.add(foto(z.foto, 200)); }
+    (z.tipps || []).forEach(t => { if (t.foto) { urls.add(foto(t.foto, 160)); urls.add(foto(t.foto, 640)); } });
+  });
+  urls.forEach(u => fetch(u, { mode: 'no-cors' }).catch(() => {}));
+}
+function offlineStarten() {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(fotosMerken, 4000)).catch(() => {});
+  }
+  const el = document.createElement('div');
+  el.className = 'offline-hinweis'; el.setAttribute('role', 'status'); el.hidden = navigator.onLine;
+  el.innerHTML = '<b>Kein Internet</b> Deine Reise ist trotzdem da. Die Karte lädt wieder, sobald du online bist.';
+  document.body.appendChild(el);
+  addEventListener('offline', () => { el.hidden = false; });
+  addEventListener('online', () => { el.hidden = true; });
+}
+
 /* ---------- Start ---------- */
 Promise.all([fetch('daten/reise.json?v=' + Date.now()).then(r => r.json()), fetch('daten/laender.geojson').then(r => r.json())])
   .then(([daten, geo]) => {
@@ -1227,6 +1395,9 @@ Promise.all([fetch('daten/reise.json?v=' + Date.now()).then(r => r.json()), fetc
     postZaehler();
     karteStarten();
     start();
+    linkPlanPruefen();
+    addEventListener('hashchange', linkPlanPruefen);
+    offlineStarten();
   }, fehler => {
     console.error(fehler);
     document.body.innerHTML = '<p style="padding:24px;font:18px system-ui">Hoppla, die Reise konnte nicht geladen werden. Bitte prüf kurz das Internet und lade die Seite neu.</p>';

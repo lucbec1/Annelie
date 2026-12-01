@@ -379,3 +379,19 @@ h1,h2,h3{text-wrap:balance}
 
 /* Aufs Handy legen (B18) */
 .handy-schritte{margin:8px 0 14px;padding-left:22px;display:grid;gap:10px;font-size:17px}
+
+/* Sprint 6: Pass-Hilfe, Plan teilen, Offline */
+.text-link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--akzent);text-decoration:underline;cursor:pointer}
+.warnung .text-link{display:inline}
+.pass-ende{display:flex;gap:12px;align-items:center;background:#fff;color:var(--text);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;border-left:6px solid var(--akzent)}
+.pass-ende>span:first-child{font-size:26px}
+.pass-ende b{display:block;font-size:16px}
+.knopf-whatsapp{background:#25d366;color:#0b2e17}
+.pass-tipps{display:grid;gap:10px;margin:14px 0 0}
+.pass-tipps p{margin:0;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}
+.pass-tipps b{display:block;font-size:16px;margin-bottom:2px}
+.pass-tipps .achtung{display:block;margin-top:6px;background:#fff;color:var(--text);border-radius:10px;padding:8px 10px;font-weight:600}
+.seite .knoepfe a.knopf{box-sizing:border-box}
+.offline-hinweis{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--text);color:#fff;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}
+.offline-hinweis b{color:var(--sonne)}
+.offline-hinweis[hidden]{display:none}

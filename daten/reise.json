@@ -9,7 +9,7 @@
     "name": "Interrail Global Pass",
     "zusatz": "Jugend (unter 28), 2. Klasse",
     "stand": "Preise 2026",
-    "kaufen": "https://www.interrail.eu/de/interrail-passes/global-pass",
+    "kaufen": "https://www.interrail.com/de/interrail-passes/global-pass",
     "stufen": [
       {
         "art": "flex",
@@ -296,7 +296,7 @@
               "farbe": "--zweit",
               "lat": 50.88371,
               "lon": 14.28125,
-              "text": "Größtes Sandsteintor Europas. Von Hřensko ca. 1½ Std. bergauf. April bis Oktober täglich offen, im Winter nur Fr–So.",
+              "text": "Größtes Sandsteintor Europas. Von Hřensko ca. 1½ Std. bergauf. März bis Oktober täglich offen, im Winter nur Fr–So.",
               "adresse": "Pravčická brána, Hřensko",
               "halt": "Mit dem Bus von Děčín nach Hřensko, ca. 20 Min.",
               "foto": "Pravčická brána (Prebischtor) - by Pudelek.jpg",
@@ -577,7 +577,7 @@
               "farbe": "--lila",
               "lat": 48.81262,
               "lon": 14.31297,
-              "text": "Durch die Schlosshöfe und über die mehrstöckige Mantelbrücke bis in den Schlossgarten. Höfe und Brücke sind frei zugänglich.",
+              "text": "Durch die Schlosshöfe und über die mehrstöckige Mantelbrücke, frei zugänglich. Der Schlossgarten dahinter ist nur April bis Oktober offen.",
               "adresse": "Zámek 59, Český Krumlov",
               "halt": "Von der Altstadt über die Brücke",
               "foto": "05 2025 Český Krumlov IMG 2806.jpg",
@@ -631,7 +631,7 @@
             {
               "art": "hostel",
               "name": "Krumlov House",
-              "text": "Kleines Hostel mitten in der Altstadt.",
+              "text": "Kleines Hostel am Rand der Altstadt, wenige Minuten zu Fuß ins Zentrum.",
               "preis": 22,
               "suche": "Hostel Krumlov House"
             },
@@ -684,7 +684,7 @@
           "lat": 51.11,
           "lon": 17.032,
           "einstieg": "Breslau (Wrocław) ist jung, bunt und voller Brücken. Überall stehen kleine Bronze-Zwerge herum, und die Kneipen im alten jüdischen Viertel sind gemütlicher als jede Partymeile.",
-          "anreise": "Seit Dezember 2025 fährt zweimal am Tag ein direkter Eurocity Leipzig–Breslau (ca. 3½ Std.), sonst über Dresden und Görlitz. Im Pass enthalten; für den Eurocity kann in Polen eine Platzreservierung nötig sein (ein paar Euro). Achtung: Der „Kulturzug“ ab Berlin gilt nicht mit dem Pass.",
+          "anreise": "Direkt mit dem Eurocity ab Leipzig, zweimal am Tag (ca. 3½ Std.). Im Pass enthalten, in Polen eventuell Platzreservierung für ein paar Euro.",
           "schlafen": [
             {
               "art": "hostel",
@@ -860,7 +860,7 @@
               "farbe": "--zweit",
               "lat": 50.06607,
               "lon": 19.92967,
-              "text": "Schönes Bistro in einer alten Villa mit Garten: polnische Klassiker wie Pierogi und Gołąbki, vegan klar gekennzeichnet. Am Wochenende Frühstücksbuffet.",
+              "text": "Schönes Bistro in einer alten Villa mit Garten: polnische Klassiker wie Pierogi und Gołąbki, komplett vegan. Am Wochenende Brunch.",
               "adresse": "Karmelicka 34, Kraków",
               "halt": "Ca. 10 Min. zu Fuß vom Marktplatz",
               "foto": null,
@@ -918,7 +918,7 @@
               "lon": 19.95849,
               "text": "Ein uralter Grabhügel über Podgórze. Oben weiter Blick über die ganze Stadt, kaum Touristen.",
               "adresse": "Kopiec Krakusa, Kraków",
-              "halt": "Tram bis Kopiec Krakusa",
+              "halt": "Tram nach Podgórze, dann ca. 10 Min. zu Fuß bergauf",
               "foto": null,
               "credit": "",
               "suche": "Kopiec Krakusa"
@@ -1109,7 +1109,7 @@
               "farbe": "--akzent",
               "lat": 50.81356,
               "lon": 15.49667,
-              "text": "Wasserfall in einer engen Felsschlucht, ca. 30 Min. zu Fuß vom Ort. Im Winter ist die Schlucht oft gesperrt.",
+              "text": "Wasserfall in einer engen Felsschlucht, ca. 30 Min. zu Fuß vom Ort. Im Winter kürzer offen, bei Eis kann die Schlucht gesperrt sein.",
               "adresse": "Wodospad Kamieńczyka, Szklarska Poręba",
               "halt": "Ca. 30 Min. zu Fuß vom Bahnhof Szklarska Poręba Górna",
               "foto": "Zackelfall.jpg",
@@ -1220,7 +1220,7 @@
           "lat": 47.8,
           "lon": 13.044,
           "einstieg": "Barocke Altstadt zwischen zwei Stadtbergen, dahinter schon die Alpen. Wer den Mozart-Rummel meidet, findet moderne Kunst, Konzerte und stille Wege mit Blick über die Dächer.",
-          "anreise": "Mit dem Fernzug über München. Im Pass enthalten.",
+          "anreise": "Mit dem Fernzug über München. Im Pass enthalten. Vom 8.2. bis 9.7.2027 fahren die Züge wegen einer Baustelle über Mühldorf, ca. ½–1 Std. länger.",
           "schlafen": [
             {
               "art": "hostel",
@@ -1282,7 +1282,7 @@
               "farbe": "--zweit",
               "lat": 47.80655,
               "lon": 13.04669,
-              "text": "Winziges, ganz veganes Bistro, bunt eingerichtet: Frühstück, Sandwich des Monats und Kuchen. Nur Barzahlung.",
+              "text": "Winziges, ganz veganes Bistro, bunt eingerichtet: Frühstück, Sandwich und Kuchen. Nur an wenigen Tagen offen, vorher schauen. Nur Barzahlung.",
               "adresse": "Wolf-Dietrich-Straße 33, Salzburg",
               "halt": "Nahe Linzer Gasse",
               "foto": null,
@@ -1296,7 +1296,7 @@
               "farbe": "--sonne-dunkel",
               "lat": 47.79501,
               "lon": 13.05103,
-              "text": "Vegetarisch-veganes Restaurant in Nonntal mit Burgern, Tacos und veganem Eis. Fürs Abendessen gut.",
+              "text": "Veganes Restaurant in Nonntal mit Burgern, Bowls und Kuchen. Fürs Abendessen gut.",
               "adresse": "Nonntaler Hauptstraße 16, Salzburg",
               "halt": "Ca. 10 Min. zu Fuß von der Altstadt",
               "foto": null,
@@ -1462,7 +1462,7 @@
               "farbe": "--zweit",
               "lat": 48.30166,
               "lon": 14.29322,
-              "text": "Kleines persisches Café mit Innenhof: vegetarisch, vieles vegan, jeden Tag ein anderes Mittagsgericht. Nur Di–Sa, Barzahlung.",
+              "text": "Kleines persisches Café mit Innenhof: vegetarisch, vieles vegan, jeden Tag ein anderes Mittagsgericht. Nur Di–Sa, tagsüber.",
               "adresse": "Mozartstraße 19, Linz",
               "halt": "Bus bis Hessenplatz",
               "foto": null,
@@ -1545,18 +1545,18 @@
               "suche": "Grazer Schlossberg Uhrturm"
             },
             {
-              "titel": "Gerüchteküche",
+              "titel": "Ginko Greenhouse",
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "lat": 47.06974,
-              "lon": 15.45117,
-              "text": "Ganz veganes Lokal im skandinavischen Stil, mittags wechselnde Gerichte. Nur Montag bis Freitag.",
-              "adresse": "Gartengasse 28, Graz",
-              "halt": "Ca. 10 Min. zu Fuß vom Zentrum",
+              "lat": 47.07058,
+              "lon": 15.4396,
+              "text": "Kleines, ganz veganes Café in der Altstadt: Bowls, Kuchen, Kaffee. Mo–Sa.",
+              "adresse": "Herrengasse 7, Graz",
+              "halt": "Altstadt, nahe Hauptplatz",
               "foto": null,
               "credit": "",
-              "suche": "Gerüchteküche Graz"
+              "suche": "Ginko Greenhouse Herrengasse 7 Graz"
             },
             {
               "titel": "Ginko",
@@ -1565,7 +1565,7 @@
               "farbe": "--sonne-dunkel",
               "lat": 47.06554,
               "lon": 15.44428,
-              "text": "Vegetarisches Buffet-Lokal seit 1996, viele vegane Gerichte. Man zahlt nach Gewicht, also günstig.",
+              "text": "Buffet-Lokal seit 1996, heute ganz pflanzlich. Man zahlt nach Gewicht.",
               "adresse": "Grazbachgasse 33, Graz",
               "halt": "Nahe Jakominiplatz",
               "foto": null,
@@ -1624,10 +1624,10 @@
           "schlafen": [
             {
               "art": "hostel",
-              "name": "Jugendherberge Obertraun",
+              "name": "Jutel Obertraun",
               "text": "Einfache Zimmer und Schlafsäle, nah am See und an der Seilbahn.",
               "preis": 30,
-              "suche": "Jugendgästehaus Obertraun"
+              "suche": "Jutel Obertraun Winkl 26"
             },
             {
               "art": "pension",
@@ -1666,7 +1666,7 @@
               "farbe": "--gruen-dunkel",
               "lat": 47.53042,
               "lon": 13.69521,
-              "text": "Mit der Seilbahn auf den Krippenstein, dann ein kurzer Weg zu einer Plattform, die wie eine Hand über dem Abgrund schwebt. Meist Mai bis Oktober.",
+              "text": "Mit der Seilbahn auf den Krippenstein, dann zu einer Plattform, die wie eine Hand über dem Abgrund schwebt. Im Winter auf einem Schneeschuhweg (Leihe an der Bahn).",
               "adresse": "Dachstein Krippenstein, Obertraun",
               "halt": "Seilbahn ab Obertraun",
               "foto": null,
@@ -1718,12 +1718,14 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Gasthaus über dem Ortskern mit ein paar gekennzeichneten veganen Gerichten. Sonst lieber Picknick vom Supermarkt in Obertraun.",
-              "adresse": "Hallstatt",
-              "halt": "Im Ortskern",
+              "text": "Gasthaus am Marktplatz mit ein paar gekennzeichneten veganen Gerichten. Sonst lieber Picknick vom Supermarkt in Obertraun.",
+              "adresse": "Marktplatz 61, Hallstatt",
+              "halt": "Am Marktplatz",
               "foto": null,
               "credit": "",
-              "suche": "Café Derbl Hallstatt"
+              "suche": "Café Derbl Hallstatt",
+              "lat": 47.56255,
+              "lon": 13.64929
             }
           ],
           "std": 8.0,
@@ -1756,13 +1758,13 @@
           "lat": 55.6761,
           "lon": 12.5683,
           "einstieg": "Kopenhagen fährt Rad, sitzt am Wasser und hat mehr vegane Restaurants als jede andere Stadt im Norden. Teuer, aber man kann vieles einfach draußen genießen.",
-          "anreise": "Mit dem Zug über Hamburg (ca. 7–8 Std. ab Leipzig). Im Pass enthalten, eine Platzreservierung ist nicht Pflicht. S-Bahn-Züge (S-tog) in Kopenhagen gehen mit dem Pass, die Metro kostet extra.",
+          "anreise": "Mit dem Zug über Hamburg (ca. 7–8 Std. ab Leipzig). Im Pass enthalten, Platzreservierung nur im Hochsommer Pflicht. S-Bahn (S-tog) in Kopenhagen geht mit dem Pass, die Metro kostet extra.",
           "schlafen": [
             {
               "art": "hostel",
               "name": "Danhostel Copenhagen City",
               "text": "Großes, helles Hostel direkt am Wasser, mit Frauen-Schlafsälen. Zu Fuß zum Hauptbahnhof.",
-              "preis": 38,
+              "preis": 28,
               "suche": "Danhostel Copenhagen City H.C. Andersens Boulevard 50"
             },
             {
@@ -1777,18 +1779,18 @@
           "credit": "Moahim, CC BY-SA 4.0",
           "tipps": [
             {
-              "titel": "Souls",
+              "titel": "Bistro Lupa",
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Ganz veganes Lokal mit Bowls, Burgern und süßem Frühstück. Gemütlich, gut für einen langen Mittag.",
-              "adresse": "Melchiors Plads 3, 2100 København",
+              "text": "Ganz veganes Bistro mit saisonalen Tellern zum Teilen, vom Guide Michelin gelobt. Eher abends.",
+              "adresse": "Marstalsgade 8, 2100 København",
               "halt": "S-Bahn bis Nordhavn, dann ca. 10 Min. zu Fuß",
               "foto": null,
               "credit": "",
-              "suche": "Souls vegan Østerbro Copenhagen",
-              "lat": 55.70344,
-              "lon": 12.58521
+              "suche": "Bistro Lupa Marstalsgade 8 København",
+              "lat": 55.70351,
+              "lon": 12.58505
             },
             {
               "titel": "Vega",
@@ -1809,7 +1811,7 @@
               "typ": "Museum",
               "icon": "🎨",
               "farbe": "--akzent",
-              "text": "Dänemarks große Kunstsammlung, von alten Meistern bis zu moderner Kunst. Die Sammlung kostet keinen Eintritt.",
+              "text": "Dänemarks große Kunstsammlung, von alten Meistern bis zur Moderne. Die Sammlung ist gratis, wegen Umbau sind 2027 manche Säle zu.",
               "adresse": "Sølvgade 48, 1307 København",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof Nørreport",
               "foto": null,
@@ -1881,7 +1883,7 @@
           "lat": 56.1567,
           "lon": 10.2108,
           "einstieg": "Aarhus ist Dänemarks zweitgrößte Stadt und voller Studierender. Kurze Wege, ein Regenbogen über dem Kunstmuseum und ein gemütliches Altstadtviertel.",
-          "anreise": "Mit dem Zug über Hamburg und Fredericia (ca. 8 Std. ab Leipzig). Im Pass enthalten, Reservierung nicht Pflicht.",
+          "anreise": "Mit dem Zug über Hamburg und Fredericia (ca. 8 Std. ab Leipzig). Im Pass enthalten, Reservierung nur im Hochsommer Pflicht.",
           "schlafen": [
             {
               "art": "hostel",
@@ -2006,7 +2008,7 @@
           "lat": 55.6415,
           "lon": 12.0803,
           "einstieg": "Roskilde ist klein, nur 25 Minuten von Kopenhagen, und hat ein Rockmuseum, Wikingerschiffe und einen Fjord. Gut als ruhigere Alternative zur Hauptstadt.",
-          "anreise": "Mit dem Zug über Hamburg, Roskilde liegt direkt an der Strecke nach Kopenhagen. Im Pass enthalten.",
+          "anreise": "Mit dem Zug über Hamburg, Roskilde liegt direkt an der Strecke nach Kopenhagen. Im Pass enthalten, Reservierung nur im Hochsommer Pflicht.",
           "schlafen": [
             {
               "art": "hostel",
@@ -2048,24 +2050,26 @@
               "lon": 12.08301
             },
             {
-              "titel": "Café Satchmo",
+              "titel": "Café Korn",
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Gemütliches Café im Zentrum mit vielen veganen Gerichten: Brunch, Suppe, Toast und Kuchen, Hafermilch zum Kaffee. Nicht alles ist vegan, also kurz nachfragen.",
-              "adresse": "Roskilde",
+              "text": "Café mit mehreren veganen Gerichten, z. B. Sandwich mit veganem „Chicken“. Nicht alles ist vegan, kurz nachfragen.",
+              "adresse": "Skomagergade 42, 4000 Roskilde",
               "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
               "foto": null,
               "credit": "",
-              "suche": "Café Satchmo Roskilde"
+              "suche": "Café Korn Skomagergade 42 Roskilde",
+              "lat": 55.64077,
+              "lon": 12.07659
             },
             {
               "titel": "Gimle",
               "typ": "Café & Bar",
               "icon": "🍹",
               "farbe": "--lila",
-              "text": "Kleiner Konzertclub mit Café. Es gibt immer vegetarische und vegane Gerichte, oft kleine Konzerte und Lesungen.",
-              "adresse": "Helligkorsvej, 4000 Roskilde",
+              "text": "Kleiner Konzertclub mit dem Café The Raven: meist auch vegane Gerichte, oft kleine Konzerte und Lesungen.",
+              "adresse": "Helligkorsvej 2, 4000 Roskilde",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
               "foto": null,
               "credit": "",
@@ -2147,7 +2151,7 @@
           "lat": 52.373,
           "lon": 4.8924,
           "einstieg": "Grachten, Fahrräder und Museen, für die man eigentlich eine Woche bräuchte. Wer früh aufsteht oder ins Viertel Noord fährt, entgeht den Touristenmassen.",
-          "anreise": "Mit dem Zug über Hannover und Osnabrück (ca. 6–7 Std. ab Leipzig). Im Pass enthalten. Die kostenlose Fähre hinter dem Hauptbahnhof bringt dich nach Noord.",
+          "anreise": "Mit dem Zug über Hannover und Osnabrück (ca. 6–7 Std. ab Leipzig). Im Pass enthalten. Die kostenlose Fähre hinter dem Hauptbahnhof bringt dich nach Noord. Im Hochsommer (Ende Juni bis Mitte August) ist eine Platzreservierung Pflicht.",
           "schlafen": [
             {
               "art": "hostel",
@@ -2172,7 +2176,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Ganz veganes Restaurant in Oud-West. Von Frühstück bis Abendessen, mit Klassikern wie Bitterballen in vegan.",
+              "text": "Ganz veganes Restaurant in Oud-West, vor allem abends, am Wochenende auch mittags. Mit veganen Bitterballen.",
               "adresse": "Bilderdijkstraat 65, 1053 KM Amsterdam",
               "halt": "Tram bis Bilderdijkstraat",
               "foto": null,
@@ -2214,7 +2218,7 @@
               "typ": "Stadtviertel",
               "icon": "🏘️",
               "farbe": "--sonne-dunkel",
-              "text": "Alte Schiffswerft in Noord mit Street Art, Ateliers und Cafés in Containern. Am ersten Wochenende im Monat Flohmarkt.",
+              "text": "Alte Schiffswerft in Noord mit Street Art, Ateliers und Cafés in Containern. Etwa alle drei Wochen großer Flohmarkt.",
               "adresse": "NDSM-Plein, 1033 Amsterdam",
               "halt": "Fähre ab Hauptbahnhof bis NDSM (gratis)",
               "foto": null,
@@ -2272,7 +2276,7 @@
           "lat": 52.0907,
           "lon": 5.1214,
           "einstieg": "Utrecht ist wie Amsterdam in klein und entspannter. Die Grachten haben unten Werftkeller, in denen Cafés direkt am Wasser sitzen.",
-          "anreise": "Mit dem Zug über Frankfurt oder Hannover (ca. 6–7 Std. ab Leipzig). Im Pass enthalten. Nach Amsterdam sind es nur 30 Minuten.",
+          "anreise": "Mit dem Zug über Frankfurt oder Hannover (ca. 6–7 Std. ab Leipzig). Im Pass enthalten. Nach Amsterdam sind es nur 30 Minuten. Im Hochsommer (Ende Juni bis Mitte August) ist eine Platzreservierung Pflicht.",
           "schlafen": [
             {
               "art": "hostel",
@@ -2353,7 +2357,7 @@
               "typ": "Museum",
               "icon": "🎨",
               "farbe": "--akzent",
-              "text": "Kunst, Mode und Design, dazu das Atelier von Miffy-Zeichner Dick Bruna. Gegenüber das berühmte Rietveld-Schröder-Haus.",
+              "text": "Kunst, Mode und Design, dazu das Atelier von Dick Bruna. Gegenüber das Miffy-Museum. Das Rietveld-Schröder-Haus liegt ca. 20 Min. entfernt (Online-Ticket).",
               "adresse": "Agnietenstraat 1, 3512 XA Utrecht",
               "halt": "Ca. 20 Min. zu Fuß vom Hauptbahnhof",
               "foto": null,
@@ -2521,12 +2525,12 @@
           "lat": 53.2194,
           "lon": 6.5665,
           "einstieg": "Jeder vierte Mensch in Groningen studiert. Die Innenstadt ist fast autofrei, und mit dem Vera gibt es einen der besten kleinen Musikclubs Europas.",
-          "anreise": "Mit dem Zug über Bremen und Leer (ca. 7 Std. ab Leipzig). Im Pass enthalten, auch der Regionalzug ab Leer.",
+          "anreise": "Mit dem Zug über Bremen und Leer (ca. 7 Std. ab Leipzig). Im Pass enthalten, auch der Regionalzug ab Leer. Unter der Woche evtl. Umstieg in Winschoten.",
           "schlafen": [
             {
               "art": "hostel",
               "name": "Simplon Jongerenhotel",
-              "text": "Hostel direkt neben dem Konzertclub Simplon, mit Frauen-Schlafsaal. Ca. 15 Min. zu Fuß vom Bahnhof.",
+              "text": "Hostel direkt neben dem Konzertclub Simplon, Schlafsäle und kleine Zimmer.",
               "preis": 30,
               "suche": "Simplon Jongerenhotel Boterdiep 73 Groningen"
             },
@@ -2658,7 +2662,7 @@
           "lat": 50.8467,
           "lon": 4.3525,
           "einstieg": "Brüssel ist chaotisch, mehrsprachig und voller Überraschungen: Comic-Wände an Hauswänden, Jugendstil, Flohmarkt und Surrealismus.",
-          "anreise": "Mit dem Zug über Frankfurt oder Köln (ca. 7 Std. ab Leipzig). Der ICE ab Köln ist im Pass enthalten, Reservierung freiwillig. Der rote Eurostar (früher Thalys) kostet eine Reservierung extra.",
+          "anreise": "Mit dem Zug über Frankfurt oder Köln (ca. 7 Std. ab Leipzig). Der ICE ab Köln ist im Pass enthalten, Reservierung freiwillig, im Hochsommer Pflicht. Der rote Eurostar (früher Thalys) kostet eine Reservierung extra.",
           "schlafen": [
             {
               "art": "hostel",
@@ -3142,7 +3146,7 @@
           "musik": {
             "song": "Subterraneans",
             "von": "David Bowie",
-            "text": "Bowie spielt hier selbst Saxofon. Das Saxofon wurde in Dinant erfunden."
+            "text": "Bowie spielt hier selbst Saxofon. Sein Erfinder Adolphe Sax wurde in Dinant geboren."
           }
         }
       ],
@@ -3204,7 +3208,7 @@
               "typ": "Geschichte",
               "icon": "🏰",
               "farbe": "--akzent",
-              "text": "Kilometerlange Gänge im Felsen unter der alten Festung, mit Fensterlöchern hoch über der Schlucht. Nur von Frühling bis Herbst offen.",
+              "text": "Kilometerlange Gänge im Felsen unter der alten Festung, mit Fensterlöchern hoch über der Schlucht. Fast das ganze Jahr offen, Ticket mit Uhrzeit.",
               "adresse": "Montée de Clausen 10, 1343 Luxembourg",
               "halt": "Bus bis Hamilius, ca. 15 Min. zu Fuß",
               "foto": null,
@@ -3301,7 +3305,7 @@
             {
               "art": "camping",
               "name": "Camping Clervaux",
-              "text": "Zeltplatz direkt am Fluss, wenige Minuten vom Bahnhof. Nur im Sommerhalbjahr.",
+              "text": "Zeltplatz direkt am Fluss, wenige Minuten vom Bahnhof. Von März bis Dezember offen.",
               "preis": 20,
               "suche": "Camping Clervaux"
             }
@@ -3314,7 +3318,7 @@
               "typ": "Fotografie",
               "icon": "📷",
               "farbe": "--akzent",
-              "text": "503 Fotos aus 68 Ländern über das Leben der Menschen, zusammengestellt 1955 für das MoMA in New York. UNESCO-Weltdokumentenerbe. Mi–So 12–18 Uhr, im Winter bis etwa März geschlossen.",
+              "text": "503 Fotos aus 68 Ländern über das Leben der Menschen, zusammengestellt 1955 für das MoMA in New York. UNESCO-Weltdokumentenerbe. Mi–So 12–18 Uhr, im Januar und Februar geschlossen.",
               "adresse": "Montée du Château, 9712 Clervaux",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
               "foto": null,
@@ -3674,10 +3678,10 @@
           "schlafen": [
             {
               "art": "hostel",
-              "name": "HI Jugendherberge Vieux Lyon",
+              "name": "HI Jugendherberge Lyon Centre",
               "text": "Am Hang unter Fourvière, mit Terrasse und Blick über die ganze Stadt.",
               "preis": 32,
-              "suche": "HI Lyon Vieux Lyon Montée du Chemin Neuf"
+              "suche": "HI Lyon Centre Montée du Chemin Neuf"
             },
             {
               "art": "pension",
@@ -3799,7 +3803,7 @@
             {
               "art": "hostel",
               "name": "Jugendherberge Annecy",
-              "text": "Am Waldrand über der Stadt, ruhig und mit Bergblick. In die Stadt mit dem Bus oder ca. 25 Min. zu Fuß.",
+              "text": "Am Waldrand über der Stadt, ruhig und mit Bergblick. In die Stadt mit dem Bus oder ca. 25 Min. zu Fuß. Meist von Mitte Februar bis Ende Oktober offen.",
               "preis": 30,
               "suche": "Auberge de jeunesse Annecy Route du Semnoz"
             },
@@ -3826,7 +3830,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Kleines Bio-Lokal mit vegetarisch-veganer Küche und Mittagsmenü, etwas abseits vom Trubel. Vegan einfach kurz nachfragen.",
+              "text": "Kleines, komplett pflanzliches Bio-Lokal mit wechselndem Mittagsmenü, etwas abseits vom Trubel. Eher mittags offen.",
               "adresse": "4 Rue Louis Revon, 74000 Annecy",
               "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
               "foto": null,
@@ -4196,7 +4200,7 @@
             {
               "art": "camping",
               "name": "Camping Lido",
-              "text": "Zeltplatz direkt am See, ca. 25 Min. zu Fuß zur Altstadt. Nur im Sommerhalbjahr.",
+              "text": "Zeltplatz direkt am See, ca. 25 Min. zu Fuß zur Altstadt. Ganzjährig offen, am schönsten im Sommer.",
               "preis": 30,
               "suche": "Camping Lido Luzern"
             },
@@ -4328,7 +4332,7 @@
             {
               "art": "camping",
               "name": "Camping de Vidy",
-              "text": "Zeltplatz direkt am See, mit Blick auf die Berge. Nur im Sommerhalbjahr.",
+              "text": "Zeltplatz direkt am See, mit Blick auf die Berge. Ganzjährig offen, am schönsten im Sommer.",
               "preis": 30,
               "suche": "Camping de Vidy Lausanne"
             },
@@ -4362,7 +4366,7 @@
               "typ": "Museum",
               "icon": "🎨",
               "farbe": "--akzent",
-              "text": "Drei Museen direkt am Bahnhof: Kunst, Design und Fotografie. Die Foto-Sammlung ist gratis, am ersten Samstag im Monat alles.",
+              "text": "Drei Museen direkt am Bahnhof: Kunst, Design und Fotografie. Die Foto-Sammlung ist gratis.",
               "adresse": "Place de la Gare 16, 1003 Lausanne",
               "halt": "Ca. 3 Min. zu Fuß vom Bahnhof",
               "foto": "Plateforme 10, Lausanne - MCBA et mudac.jpg",
@@ -4466,7 +4470,7 @@
             {
               "art": "hostel",
               "name": "Hostel Blues",
-              "text": "Bunt und zentral am Rand der Altstadt, mit Schlafsälen, auch nur für Frauen.",
+              "text": "Bunt und zentral am Rand der Altstadt, mit Schlafsälen und Privatzimmern.",
               "preis": 18,
               "suche": "Hostel Blues Bratislava"
             },
@@ -4586,7 +4590,7 @@
           "lat": 49.1393,
           "lon": 20.2205,
           "einstieg": "Das kleinste Hochgebirge der Welt: Granitgipfel, Bergseen und Wälder, mitten in der Slowakei. Eine kleine Elektrobahn verbindet die Bergdörfer, du brauchst also kein Auto.",
-          "anreise": "Über Prag bis Poprad-Tatry (ca. 7–8 Std. ab Prag). Reservierung Pflicht, meist kostenlos oder ca. 2 €. Oben fährt die Tatra-Elektrobahn der Staatsbahn ZSSK bis Štrbské Pleso und Tatranská Lomnica, falls der Pass dort nicht gilt, kostet sie ca. 4 €.",
+          "anreise": "Über Prag bis Poprad-Tatry (ca. 7–8 Std. ab Prag), Platzreservierung nötig (ca. 1–3 €). Oben fährt die kleine Tatra-Bahn, auch sie ist im Pass enthalten.",
           "schlafen": [
             {
               "art": "hostel",
@@ -4641,7 +4645,7 @@
               "typ": "Wanderung",
               "icon": "🥾",
               "farbe": "--zweit",
-              "text": "Ca. 1 Std. durch den Wald zu einem See mit Berghütte. Der Weg ist ganzjährig offen. Hohe Wege sind vom 1. November bis 15. Juni gesperrt.",
+              "text": "Ca. 1 Std. durch den Wald zu einem See mit Berghütte. Der Weg ist ganzjährig offen, hohe Wege sind vom 1. November bis 31. Mai gesperrt.",
               "adresse": "Popradské pleso",
               "halt": "Tatra-Bahn bis Popradské pleso, dann zu Fuß",
               "foto": "Popradzki Staw, Popradské pleso.jpg",
@@ -4789,9 +4793,9 @@
               "typ": "Musik",
               "icon": "🎻",
               "farbe": "--akzent",
-              "text": "Das letzte Wohnhaus von Béla Bartók, mit seinen Möbeln und kleinen Konzerten im Salon.",
+              "text": "Bartóks letztes Wohnhaus in den grünen Budaer Hügeln. Kleine Ausstellung und Kammerkonzerte im Salon (Di–So).",
               "adresse": "Csalán út 29, Budapest",
-              "halt": "📍 Bus in die Budaer Hügel, ca. 30 Min. ab Zentrum",
+              "halt": "📍 Bus 5 bis Pasaréti tér, dann ca. 8 Min. zu Fuß",
               "foto": "Bartók Béla emlékház.jpg",
               "credit": "Petru suciu, CC BY-SA 3.0",
               "suche": "Bartók Béla Emlékház",
@@ -4845,7 +4849,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Hof mit veganen Streetfood-Ständen: Burger, Gyros, Bowls. Alles vegan, große Portionen.",
+              "text": "Komplett veganes Restaurant mitten im Zentrum: Burger, Bowls und ungarische Klassiker wie Gulasch, alles pflanzlich.",
               "adresse": "Király utca 8–10, Budapest",
               "halt": "📍 Nahe Deák Ferenc tér",
               "foto": null,
@@ -4969,7 +4973,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Komplett veganes Café mit Küche: Frühstück, Bowls, Burger, Kuchen. Täglich offen.",
+              "text": "Komplett veganes Café mit Küche: Frühstück, Bowls, Burger, Kuchen. Montag zu.",
               "adresse": "Ferencesek utcája 4, Pécs",
               "halt": "📍 Fußgängerzone im Zentrum",
               "foto": null,
@@ -5001,7 +5005,7 @@
           "lat": 46.0569,
           "lon": 14.5058,
           "einstieg": "Klein, grün und entspannt: Ljubljana hat eine autofreie Altstadt am Fluss, ein besetztes Kulturviertel mit Clubs und Galerien und eine Burg mit Blick auf die Alpen.",
-          "anreise": "Ab München mit dem Eurocity über Salzburg und Villach direkt, ca. 6½ Std. Im Pass enthalten.",
+          "anreise": "Ab München mit dem Eurocity über Salzburg und Villach direkt, ca. 6½ Std. Im Pass enthalten. Achtung: Vom 8.2. bis 9.7.2027 ist der Tauerntunnel gesperrt, ein Stück fährt dann ein Ersatzbus und es dauert länger. Alternative: über Prag, Wien und Graz, auch im Pass.",
           "schlafen": [
             {
               "art": "hostel",
@@ -5132,7 +5136,7 @@
           "lat": 46.3683,
           "lon": 14.1146,
           "einstieg": "Zwei Alpenseen in den Julischen Alpen: Bled mit Insel und Burg, Bohinj größer, wilder und viel ruhiger. Wanderwege, Klammen und Wasserfälle direkt vor der Tür.",
-          "anreise": "Der Eurocity München–Ljubljana hält in Lesce-Bled, von dort Bus nach Bled (ca. 10 Min., kostet extra). Die Bohinjbahn ab Jesenice hält in Bled Jezero und Bohinjska Bistrica (im Pass).",
+          "anreise": "Der Eurocity München–Ljubljana hält in Lesce-Bled, von dort Bus nach Bled (ca. 10 Min., kostet extra). Die Bohinjbahn ab Jesenice hält in Bled Jezero und Bohinjska Bistrica (im Pass). Achtung: Vom 8.2. bis 9.7.2027 ist der Tauerntunnel gesperrt, ein Stück fährt dann ein Ersatzbus und es dauert länger. Alternative: über Prag, Wien und Graz, auch im Pass.",
           "schlafen": [
             {
               "art": "hostel",
@@ -5230,14 +5234,14 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Großes veganes Restaurant mit Kuchen und Cremeschnitten, ca. 10 Min. vom Bahnhof Lesce-Bled.",
-              "adresse": "Alpska cesta 19, Lesce",
+              "text": "Großes veganes Restaurant mit Kuchen und Cremeschnitten, ca. 10 Min. vom Bahnhof Lesce-Bled. Dienstag Ruhetag.",
+              "adresse": "Alpska cesta 43c, Lesce",
               "halt": "📍 Zu Fuß vom Bahnhof Lesce-Bled",
               "foto": null,
               "credit": "",
-              "suche": "Tavči vegan Lesce",
-              "lat": 46.3591,
-              "lon": 14.16191
+              "suche": "Tavči Kuhna Lesce",
+              "lat": 46.36085,
+              "lon": 14.15593
             },
             {
               "titel": "Public & Vegan Kitchen",
@@ -5348,18 +5352,18 @@
               "lon": 11.30657
             },
             {
-              "titel": "Torre degli Asinelli",
+              "titel": "Torre dell'Orologio",
               "typ": "Ausblick",
               "icon": "🗼",
               "farbe": "--sonne-dunkel",
-              "text": "498 Stufen auf den schiefen Turm, oben liegen alle roten Dächer vor dir. Ticket vorher online.",
-              "adresse": "Piazza di Porta Ravegnana, Bologna",
-              "halt": "📍 Altstadt",
-              "foto": "Torre degli Asinelli e Torre della Garisenda a Bologna.jpg",
-              "credit": "Didier Descouens, CC BY-SA 4.0",
-              "suche": "Torre degli Asinelli",
-              "lat": 44.4942,
-              "lon": 11.34677
+              "text": "Der Asinelli-Turm ist bis auf Weiteres zu. Dafür: Uhrturm am Rathaus mit Rundblick über die roten Dächer. Ticket vorher online.",
+              "adresse": "Palazzo d'Accursio, Piazza Maggiore 6, Bologna",
+              "halt": "📍 Piazza Maggiore",
+              "credit": "",
+              "suche": "Torre dell'Orologio Palazzo d'Accursio Bologna",
+              "lat": 44.49403,
+              "lon": 11.34234,
+              "foto": null
             },
             {
               "titel": "Via del Pratello",
@@ -5637,7 +5641,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Rein veganes Bio-Restaurant, eher fein und nicht billig. Zum Gönnen an einem besonderen Abend.",
+              "text": "Rein veganes Feinschmecker-Restaurant im Glashaus des Parkhotels Laurin. Menü ab ca. 70 €, nur für einen ganz besonderen Abend.",
               "adresse": "Laurinstraße 4, Bozen",
               "halt": "📍 Nahe Waltherplatz",
               "foto": null,
@@ -5673,7 +5677,7 @@
             {
               "art": "hostel",
               "name": "STF Malmö City",
-              "text": "Großes Hostel nahe dem Bahnhof.",
+              "text": "Großes Hostel im Zentrum, nahe Bahnhof Triangeln.",
               "preis": 35,
               "suche": "STF Malmö City vandrarhem"
             },
@@ -5703,7 +5707,7 @@
               "typ": "Museum",
               "icon": "🎨",
               "farbe": "--akzent",
-              "text": "Moderne Kunst in einem alten Elektrizitätswerk mit knallorangem Anbau. Meist kostenlos.",
+              "text": "Moderne Kunst in einem alten Elektrizitätswerk mit knallorangem Anbau. Eintritt günstig (ca. 5 €).",
               "adresse": "Ola Billgrens plats 2–4, Malmö",
               "halt": "📍 Ca. 10 Min. vom Hauptbahnhof",
               "foto": "Moderna Museet i Malmö.jpg",
@@ -5773,12 +5777,14 @@
               "typ": "Vegan essen",
               "icon": "🍛",
               "farbe": "--akzent",
-              "text": "Familienrestaurant, komplett vegan, mit afghanischen und asiatischen Gerichten.",
-              "adresse": "Södervärn, Malmö",
+              "text": "Familienrestaurant, komplett vegan, mit afghanischen und asiatischen Gerichten. Nur abends, So/Mo zu.",
+              "adresse": "Nobelvägen 4, Malmö",
               "halt": "📍 Södervärn",
               "foto": null,
               "credit": "",
-              "suche": "Manto vegan Malmö"
+              "suche": "Manto vegan Malmö",
+              "lat": 55.58499,
+              "lon": 13.00762
             }
           ]
         },
@@ -5915,7 +5921,7 @@
           "farbe": "--zweit",
           "lat": 59.3293,
           "lon": 18.0686,
-          "einstieg": "Hauptstadt auf 14 Inseln: Altstadtgassen, Fotokunst, kostenlose Museen und überall Wasser. Teuer, aber Södermalm ist entspannt und kreativ.",
+          "einstieg": "Hauptstadt auf 14 Inseln: Altstadtgassen, Fotokunst und überall Wasser. Teuer, aber Södermalm ist entspannt und kreativ.",
           "anreise": "Ab Malmö mit dem SJ-Schnellzug, ca. 4½ Std., Reservierung Pflicht (ca. 7 €). Oder mit dem Nachtzug ab Berlin (Reservierung Pflicht).",
           "schlafen": [
             {
@@ -5965,7 +5971,7 @@
               "typ": "Museum",
               "icon": "🎨",
               "farbe": "--lila",
-              "text": "Moderne Kunst auf der Insel Skeppsholmen, die Sammlung ist kostenlos.",
+              "text": "Moderne Kunst auf der Insel Skeppsholmen. Eintritt ca. 15 €, freitags 18–20 Uhr gratis.",
               "adresse": "Exercisplan 4, Stockholm",
               "halt": "📍 Zu Fuß über die Brücke nach Skeppsholmen",
               "foto": "Moderna museet, 2006.jpg",
@@ -6052,14 +6058,14 @@
           "lat": 51.5074,
           "lon": -0.1278,
           "einstieg": "Riesig, laut und voller Musikgeschichte. Viele große Museen kosten nichts, Camden und Brixton erzählen von Punk und Bowie, und vegan essen ist hier einfach.",
-          "anreise": "Über Köln und Brüssel, dann mit dem Eurostar durch den Tunnel (ca. 2 Std.). Eurostar braucht eine Reservierung (ca. 35 €, früh buchen, Plätze begrenzt). Du brauchst einen Reisepass und vorab eine ETA (elektronische Einreiseerlaubnis, 20 £, ca. 23 €).",
+          "anreise": "Über Köln und Brüssel, dann mit dem Eurostar (ca. 2 Std., Reservierung ca. 35 €, früh buchen). Nötig: Reisepass und vorab eine ETA (20 £, ca. 23 €).",
           "schlafen": [
             {
               "art": "hostel",
-              "name": "YHA London St Pancras",
-              "text": "Großes Jugendhostel gegenüber dem Eurostar-Bahnhof.",
+              "name": "Kabannas St Pancras",
+              "text": "Großes Hostel gegenüber dem Eurostar-Bahnhof, auch Frauen-Schlafsäle.",
               "preis": 40,
-              "suche": "YHA London St Pancras"
+              "suche": "Kabannas London St Pancras"
             },
             {
               "art": "pension",
@@ -6152,18 +6158,18 @@
               "lon": -0.16156
             },
             {
-              "titel": "The Black Heart",
-              "typ": "Bar & vegan essen",
-              "icon": "🖤",
-              "farbe": "--lila",
-              "text": "Rockbar in Camden mit Konzerten, die Küche kocht vegan.",
-              "adresse": "2–3 Greenland Place, London NW1 0AP",
+              "titel": "Mildreds Camden",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant in Camden, Küche aus aller Welt, am Wochenende Brunch.",
+              "adresse": "9 Jamestown Road, London NW1 7BW",
               "halt": "U-Bahn bis Camden Town",
               "foto": null,
               "credit": "",
-              "suche": "The Black Heart Camden",
-              "lat": 51.53892,
-              "lon": -0.14187
+              "suche": "Mildreds Camden Jamestown Road",
+              "lat": 51.54038,
+              "lon": -0.14487
             }
           ]
         },
@@ -6211,7 +6217,7 @@
               "typ": "Musik",
               "icon": "🎸",
               "farbe": "--lila",
-              "text": "Vor diesem Clubhaus entstand das Bandfoto im Album „The Queen Is Dead“ von The Smiths. Innen ein Raum voller Fan-Zettel, meist samstags offen.",
+              "text": "Vor diesem Clubhaus entstand das Bandfoto im Album „The Queen Is Dead“ von The Smiths. Innen ein Raum voller Fan-Zettel, offen Mi und Sa 11–14 Uhr.",
               "adresse": "St Ignatius Walk, Salford M5 3RX",
               "halt": "📍 Bus nach Salford, dann zu Fuß",
               "foto": "Salford Lads' Club, Manchester in April 2023 01.jpg",
