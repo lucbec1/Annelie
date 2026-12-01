@@ -662,6 +662,130 @@
             "text": "Die Moldau macht in Krumlov eine Schleife mitten durch die Altstadt."
           },
           "anschluss": 1.0
+        },
+        {
+          "id": "olmuetz",
+          "name": "Olmütz",
+          "art": "Studentenstadt & Barock",
+          "icon": "🎓",
+          "farbe": "--lila",
+          "lat": 49.5938,
+          "lon": 17.2509,
+          "einstieg": "Olmütz hat die zweitälteste Uni Tschechiens, ein barockes Zentrum voller Brunnen und kaum Touristen. Abends gehört die Stadt den Studierenden.",
+          "anreise": "Mit dem Fernzug über Prag (ab Prag ca. 2–2½ Std.). Im Pass enthalten sind die Züge der ČD. Die gelben RegioJet- und die Leo-Express-Züge gelten nicht.",
+          "tipps": [
+            {
+              "titel": "Dreifaltigkeitssäule",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Riesige Barocksäule mit eigener kleiner Kapelle drin, UNESCO-Welterbe. Steht mitten auf dem Hauptplatz, abends schön beleuchtet.",
+              "adresse": "Horní náměstí, Olomouc",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Holy Trinity Column - top.jpg",
+              "credit": "Jan Kameníček, gemeinfrei",
+              "suche": "Sloup Nejsvětější Trojice Olomouc",
+              "lat": 49.59392,
+              "lon": 17.25044
+            },
+            {
+              "titel": "Astronomische Uhr",
+              "typ": "Kuriosität",
+              "icon": "🕰️",
+              "farbe": "--sonne-dunkel",
+              "text": "Nach dem Krieg im sozialistischen Stil neu gebaut: Statt Heiligen drehen sich Arbeiterinnen und Chemiker. Mittags spielt sie ihr Figurenspiel.",
+              "adresse": "Horní náměstí, Olomouc",
+              "halt": "Am Rathaus",
+              "foto": "Olomouc 08.jpg",
+              "credit": "Scotch Mist, CC BY-SA 4.0",
+              "suche": "Orloj Olomouc",
+              "lat": 49.59403,
+              "lon": 17.25142
+            },
+            {
+              "titel": "Museum der modernen Kunst",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Wechselnde Ausstellungen mit mitteleuropäischer Kunst der Moderne und Gegenwart. Ruhig, gut für einen Regentag. Mi–So offen.",
+              "adresse": "Denisova 47, Olomouc",
+              "halt": "Ca. 5 Min. zu Fuß vom Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Muzeum umění Olomouc Denisova",
+              "lat": 49.59628,
+              "lon": 17.25621
+            },
+            {
+              "titel": "Jazz Tibet Club",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Gemütlicher Musikclub mit Jazz, Weltmusik und Singer-Songwritern, oft für wenige Euro. Ins Monatsprogramm schauen lohnt sich.",
+              "adresse": "Sokolská 48, Olomouc",
+              "halt": "Ca. 5 Min. zu Fuß vom Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Jazz Tibet Club Olomouc",
+              "lat": 49.59609,
+              "lon": 17.25218
+            },
+            {
+              "titel": "Koza zůstala celá",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegetarisches Bistro in der alten Wasserkaserne der Festung, mit Büfett und vielen veganen Gerichten. Nur werktags mittags offen, am Wochenende zu.",
+              "adresse": "Mlýnská 2, Olomouc",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Koza zůstala celá Olomouc",
+              "lat": 49.59154,
+              "lon": 17.25063
+            },
+            {
+              "titel": "Bezručovy sady",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Langer Park entlang der alten Stadtmauer, mit Bach, Bänken und Blick auf die Türme. Perfekt für einen Spaziergang am Abend.",
+              "adresse": "Bezručovy sady, Olomouc",
+              "halt": "Am Rand der Altstadt",
+              "foto": "Olomouc - Park Bezručovy sady 1898.jpg",
+              "credit": "Txllxt TxllxT, CC BY-SA 4.0",
+              "suche": "Bezručovy sady Olomouc",
+              "lat": 49.59251,
+              "lon": 17.25585
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Kleine, familiäre Hostels mitten in der Stadt, oft mit Küche.",
+              "preis": 18,
+              "suche": "Hostel Olomouc centrum"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Olmütz",
+              "text": "Privatzimmer und Apartments sind hier günstig.",
+              "preis": 40,
+              "suche": "Apartmán Olomouc centrum"
+            }
+          ],
+          "foto": "Olomouc, Horní náměstí (2017).jpg",
+          "credit": "Pudelek, CC BY-SA 4.0",
+          "std": 7.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Sinfonie Nr. 1 „Titan“",
+            "von": "Gustav Mahler",
+            "text": "Mahler war 1883 ein paar Monate Kapellmeister am Theater in Olmütz. Groß, wild, für Kopfhörer im Zug."
+          }
         }
       ],
       "sprache": "cs"
@@ -1195,6 +1319,256 @@
             "text": "„In the pines“: passt zum Wald auf dem Weg nach oben. Unplugged-Version."
           },
           "anschluss": 1.5
+        },
+        {
+          "id": "posen",
+          "name": "Posen",
+          "art": "Stadt & Studentenleben",
+          "icon": "🐐",
+          "farbe": "--akzent",
+          "lat": 52.4083,
+          "lon": 16.9335,
+          "einstieg": "Posen ist jung, bunt und entspannt: ein Marktplatz wie aus dem Bilderbuch, viele Studierende und mehr vegane Lokale als fast jede andere Stadt in Polen.",
+          "anreise": "Mit dem Eurocity ab Berlin (ca. 2¾ Std.). Im Pass enthalten. In polnischen Fernzügen brauchst du eine Platzreservierung, die kostet ein paar Euro extra.",
+          "tipps": [
+            {
+              "titel": "Alter Markt & Ziegenböckchen",
+              "typ": "Kuriosität",
+              "icon": "🐐",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunte Kaufmannshäuser und ein Renaissance-Rathaus. Jeden Mittag um 12 Uhr kommen oben zwei kleine Ziegenböcke heraus und stoßen zwölfmal die Köpfe zusammen.",
+              "adresse": "Stary Rynek, Poznań",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Ayuntamiento, Poznan, Polonia, 2019-12-18, DD 07-09 HDR.jpg",
+              "credit": "Diego Delso, CC BY-SA 4.0",
+              "suche": "Ratusz Stary Rynek Poznań",
+              "lat": 52.40858,
+              "lon": 16.93402
+            },
+            {
+              "titel": "Kaiserschloss – Zamek",
+              "typ": "Kultur",
+              "icon": "🎬",
+              "farbe": "--akzent",
+              "text": "Das wuchtige Schloss von Kaiser Wilhelm II. ist heute ein Kulturzentrum mit Kino, Ausstellungen und Konzerten. Drinnen steckt mehr Leben, als die Fassade vermuten lässt.",
+              "adresse": "ul. Święty Marcin 80/82, Poznań",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "Castillo Imperial, Poznan, Polonia, 2014-09-18, DD 47.jpg",
+              "credit": "Diego Delso, CC BY-SA 4.0",
+              "suche": "Centrum Kultury Zamek Poznań",
+              "lat": 52.40778,
+              "lon": 16.91919
+            },
+            {
+              "titel": "Blue Note",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Musikclub im Kaiserschloss: Jazz, Indie und Elektro. Offen an Konzertabenden, also vorher ins Programm schauen.",
+              "adresse": "ul. Kościuszki 79, Poznań",
+              "halt": "Im Kaiserschloss",
+              "foto": null,
+              "credit": "",
+              "suche": "Blue Note Poznań",
+              "lat": 52.40811,
+              "lon": 16.9194
+            },
+            {
+              "titel": "Roswell & Soup Culture",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett vegan: Suppen in essbaren Brotschalen und viel Kuchen, mitten im Studentenviertel Jeżyce. Nur tagsüber offen.",
+              "adresse": "ul. Dąbrowskiego 15, Poznań",
+              "halt": "Tram bis Rynek Jeżycki, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Roswell Soup Culture Poznań",
+              "lat": 52.41127,
+              "lon": 16.91103
+            },
+            {
+              "titel": "Dominsel Ostrów Tumski",
+              "typ": "Geschichte",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Hier fing Polen an: Dom auf einer Insel zwischen zwei Flussarmen, ruhige Wege am Wasser. Ein schöner, stiller Kontrast zum Marktplatz.",
+              "adresse": "Ostrów Tumski, Poznań",
+              "halt": "Ca. 15 Min. zu Fuß von der Altstadt",
+              "foto": "Ostrów Tumski Poznań RB1.JPG",
+              "credit": "Radomil, CC BY-SA 3.0",
+              "suche": "Katedra Poznańska Ostrów Tumski",
+              "lat": 52.41134,
+              "lon": 16.94762
+            },
+            {
+              "titel": "Malta-See",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "See mitten in der Stadt mit einem Rundweg von gut 5 km. Gut zum Spazieren, Joggen oder einfach auf einer Bank sitzen.",
+              "adresse": "Jezioro Maltańskie, Poznań",
+              "halt": "Ca. 20 Min. zu Fuß von der Dominsel",
+              "foto": null,
+              "credit": "",
+              "suche": "Jezioro Maltańskie Poznań",
+              "lat": 52.40387,
+              "lon": 16.96203
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Viele kleine Hostels rund um den Alten Markt.",
+              "preis": 17,
+              "suche": "Hostel Stary Rynek Poznań"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Posen",
+              "text": "Apartments sind hier günstig, Jeżyce ist ein schönes Viertel.",
+              "preis": 40,
+              "suche": "Apartament Poznań Jeżyce"
+            }
+          ],
+          "foto": "A079, Poznań, kamienica przy Starym Rynku 37 (1). Ysbail.jpg",
+          "credit": "Ysbail, CC BY-SA 3.0 pl",
+          "std": 5.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Galanteria",
+            "von": "Muchy",
+            "text": "Muchy sind eine Indie-Band aus Posen. Gitarren, gute Laune, passt zum Bummeln."
+          }
+        },
+        {
+          "id": "warschau",
+          "name": "Warschau",
+          "art": "Stadt & Geschichte",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 52.2297,
+          "lon": 21.0122,
+          "einstieg": "Warschau wurde im Krieg fast komplett zerstört und hat sich neu erfunden: wiederaufgebaute Altstadt, starke Museen, Bars am Weichselufer und eine riesige vegane Szene.",
+          "anreise": "Mit dem Eurocity ab Berlin (ca. 5½ Std.) oder über Breslau. Im Pass enthalten. In polnischen Fernzügen brauchst du eine Platzreservierung, die kostet ein paar Euro extra.",
+          "tipps": [
+            {
+              "titel": "Museum des Warschauer Aufstands",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Erzählt den Aufstand von 1944 mit Tönen, Fotos und Nachbauten, sehr bewegend. Etwa zwei Stunden einplanen.",
+              "adresse": "ul. Grzybowska 79, Warszawa",
+              "halt": "Tram bis Muzeum Powstania Warszawskiego",
+              "foto": "Muzeum Powstania Warszawskiego 2023.jpg",
+              "credit": "Adrian Grycuk, CC BY 3.0 pl",
+              "suche": "Muzeum Powstania Warszawskiego",
+              "lat": 52.2321,
+              "lon": 20.98138
+            },
+            {
+              "titel": "POLIN",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Museum der Geschichte der polnischen Juden in einem spektakulären Neubau. Eines der besten Museen Europas.",
+              "adresse": "ul. Anielewicza 6, Warszawa",
+              "halt": "Tram bis Muranów",
+              "foto": "Polin Museum Warsaw 2018 1.jpg",
+              "credit": "Steven Lek, CC BY-SA 4.0",
+              "suche": "POLIN Museum Warszawa",
+              "lat": 52.24937,
+              "lon": 20.99316
+            },
+            {
+              "titel": "Altstadt",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Nach 1945 Stein für Stein nach alten Bildern wieder aufgebaut, heute UNESCO-Welterbe. Am schönsten früh morgens oder abends.",
+              "adresse": "Rynek Starego Miasta, Warszawa",
+              "halt": "Tram bis Stare Miasto oder Bus bis Plac Zamkowy",
+              "foto": "Castle Square (22346p).jpg",
+              "credit": "Rhododendrites, CC BY-SA 4.0",
+              "suche": "Rynek Starego Miasta Warszawa",
+              "lat": 52.2498,
+              "lon": 21.01217
+            },
+            {
+              "titel": "Neon-Museum",
+              "typ": "Design",
+              "icon": "🎨",
+              "farbe": "--lila",
+              "text": "Alte Leuchtreklamen aus den Jahrzehnten nach dem Krieg, liebevoll gerettet. Seit 2025 im 4. Stock des Kulturpalasts, Eingang von der Marszałkowska.",
+              "adresse": "Plac Defilad 1, Warszawa",
+              "halt": "Metro bis Centrum",
+              "foto": "Neon Museum Warsaw 015.JPG",
+              "credit": "Adrian Grycuk, CC BY-SA 3.0 pl",
+              "suche": "Neon Muzeum Pałac Kultury Warszawa",
+              "lat": 52.23188,
+              "lon": 21.00611
+            },
+            {
+              "titel": "Vegan Ramen Shop",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett vegane Ramen-Bar, scharf und wärmend, keine Reservierung. Liegt im hübschen Viertel Saska Kępa auf der anderen Flussseite.",
+              "adresse": "ul. Finlandzka 12a, Warszawa",
+              "halt": "Bus bis Saska Kępa, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegan Ramen Shop Finlandzka Warszawa",
+              "lat": 52.2372,
+              "lon": 21.05031
+            },
+            {
+              "titel": "Łazienki-Park & Chopin",
+              "typ": "Natur & Musik",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Großer Park mit Schlösschen am Wasser und Chopin-Denkmal. Im Sommer gibt es dort sonntags kostenlose Chopin-Konzerte unter freiem Himmel.",
+              "adresse": "Łazienki Królewskie, Warszawa",
+              "halt": "Bus bis Łazienki Królewskie",
+              "foto": "The Chopin Monument in Łazienki Park.jpg",
+              "credit": "Ethan Doyle White, CC BY-SA 4.0",
+              "suche": "Pomnik Chopina Łazienki",
+              "lat": 52.21262,
+              "lon": 21.03395
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel im Zentrum",
+              "text": "Große Auswahl an Hostels zwischen Altstadt und Hauptbahnhof.",
+              "preis": 18,
+              "suche": "Hostel Warszawa centrum"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Warschau",
+              "text": "Apartments im Zentrum oder in Praga.",
+              "preis": 45,
+              "suche": "Apartament Warszawa Śródmieście"
+            }
+          ],
+          "foto": "Old Town Market Square., 2026, Warsaw, Poland.jpg",
+          "credit": "Igor123121, CC BY 4.0",
+          "std": 7.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Warszawa",
+            "von": "David Bowie",
+            "text": "Bowie und Brian Eno haben das Stück nach einem Zughalt in Warschau geschrieben. Düster, schön, perfekt fürs Zugfenster."
+          }
         }
       ],
       "sprache": "pl"
@@ -1739,6 +2113,131 @@
             "text": "Unter zwei Minuten, genau richtig für den Blick über den See."
           },
           "anschluss": 0.5
+        },
+        {
+          "id": "innsbruck",
+          "name": "Innsbruck",
+          "art": "Stadt & Berge",
+          "icon": "⛰️",
+          "farbe": "--zweit",
+          "lat": 47.2692,
+          "lon": 11.4041,
+          "einstieg": "In Innsbruck stehen die Berge direkt hinter den Häusern. Morgens Altstadt, mittags auf 2.000 Meter, abends in eine Studentenbar.",
+          "anreise": "Mit dem Fernzug über München (ab München ca. 1¾ Std.) oder von Salzburg. Im Pass enthalten. Von Februar bis Juli 2027 fahren Züge ab Salzburg wegen einer Baustelle am Deutschen Eck länger.",
+          "tipps": [
+            {
+              "titel": "Nordkette",
+              "typ": "Natur & Ausblick",
+              "icon": "🏔️",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit Standseilbahn und Seilbahnen aus der Stadt bis fast auf den Gipfel. Oben Schnee, unten die ganze Stadt. Nicht billig, nur bei klarem Wetter fahren; bis zur Hungerburg ist es günstiger.",
+              "adresse": "Rennweg 3, Innsbruck",
+              "halt": "Talstation am Congress, ca. 5 Min. von der Altstadt",
+              "foto": "Snowboarders at the Seegrube, Nordkette, Innsbruck.jpg",
+              "credit": "Wilfredor, CC0",
+              "suche": "Hungerburgbahn Congress Innsbruck",
+              "lat": 47.27052,
+              "lon": 11.39512
+            },
+            {
+              "titel": "Goldenes Dachl & Altstadt",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Erker mit 2.657 vergoldeten Kupferschindeln, rundherum enge Gassen und bunte Häuser. Kurz, aber schön.",
+              "adresse": "Herzog-Friedrich-Straße 15, Innsbruck",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "Goldenes Dachl from Innsbruck 2.jpg",
+              "credit": "Wilfredor, CC0",
+              "suche": "Goldenes Dachl Innsbruck",
+              "lat": 47.26857,
+              "lon": 11.39328
+            },
+            {
+              "titel": "Bergisel",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Die Skisprungschanze von Zaha Hadid sieht aus wie ein Raumschiff. Mit dem Aufzug nach oben, von dort Blick über die Stadt.",
+              "adresse": "Bergiselweg 3, Innsbruck",
+              "halt": "Tram bis Bergisel",
+              "foto": "Sprungschanze am Bergisel 03.jpg",
+              "credit": "IngolfBLN, CC BY-SA 2.0",
+              "suche": "Bergisel Sprungschanze Innsbruck",
+              "lat": 47.24719,
+              "lon": 11.39977
+            },
+            {
+              "titel": "Olive",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Das bekannteste vegane Restaurant der Stadt, mit wechselnder Karte aus Bio-Zutaten. Abends ist es oft voll, besser reservieren.",
+              "adresse": "Leopoldstraße 36, Innsbruck",
+              "halt": "Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Olive Leopoldstraße 36 Innsbruck",
+              "lat": 47.25899,
+              "lon": 11.39669
+            },
+            {
+              "titel": "Treibhaus",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kulturzentrum mit Konzerten, Jazz, Kabarett und einem Café mit Innenhof. Seit Jahrzehnten der Treffpunkt der Szene.",
+              "adresse": "Angerzellgasse 8, Innsbruck",
+              "halt": "Ca. 5 Min. zu Fuß von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Treibhaus Innsbruck",
+              "lat": 47.26762,
+              "lon": 11.39637
+            },
+            {
+              "titel": "Bunte Häuser am Inn",
+              "typ": "Foto-Spaziergang",
+              "icon": "📷",
+              "farbe": "--akzent",
+              "text": "Über die Innbrücke ins Viertel Mariahilf: Die farbigen Häuser am Fluss mit den Bergen dahinter sind das Postkartenmotiv der Stadt.",
+              "adresse": "Mariahilfstraße, Innsbruck",
+              "halt": "Ca. 5 Min. zu Fuß von der Altstadt",
+              "foto": "Innsbruck (25038759325).jpg",
+              "credit": "Bernd Thaller, CC BY 2.0",
+              "suche": "Mariahilf Innsbruck Innufer",
+              "lat": 47.26804,
+              "lon": 11.38887
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Innsbruck",
+              "text": "Mehrere Hostels in Laufweite von Bahnhof und Altstadt.",
+              "preis": 32,
+              "suche": "Hostel Innsbruck"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Innsbruck",
+              "text": "Pensionen in Wilten oder Pradl sind günstiger als in der Altstadt.",
+              "preis": 75,
+              "suche": "Pension Innsbruck Wilten"
+            }
+          ],
+          "foto": "Nordkette vom Innsbrucker Marktplatz gesehen.jpg",
+          "credit": "Weissbier1328, CC BY-SA 3.0",
+          "std": 5.5,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Innsbruck, ich muss dich lassen",
+            "von": "Heinrich Isaac",
+            "text": "Eines der ältesten Lieder über den Abschied von einer Stadt, um 1500. Ruhig und schön."
+          }
         }
       ]
     },
@@ -2129,6 +2628,253 @@
             "song": "Lithium",
             "von": "Nirvana",
             "text": "Nirvana haben 1992 beim Roskilde Festival gespielt, am Abend, als Dänemark Europameister wurde."
+          }
+        },
+        {
+          "id": "odense",
+          "name": "Odense",
+          "art": "Märchen & Musik",
+          "icon": "📖",
+          "farbe": "--sonne-dunkel",
+          "lat": 55.3959,
+          "lon": 10.3883,
+          "einstieg": "Hans Christian Andersen ist hier geboren, und die Stadt erzählt das mit viel Fantasie. Dazu eine große Studentenszene, Kunst und kleine Gassen.",
+          "anreise": "Mit dem Zug über Hamburg (ca. 6½ Std. ab Leipzig), Odense liegt an der Strecke nach Kopenhagen. Im Pass enthalten. Reservierung im Sommer Pflicht, sonst empfohlen, weil die Züge oft voll sind.",
+          "tipps": [
+            {
+              "titel": "H. C. Andersens Hus",
+              "typ": "Museum",
+              "icon": "📖",
+              "farbe": "--akzent",
+              "text": "Kein verstaubtes Museum, sondern ein Märchenhaus zum Durchlaufen, gebaut von Kengo Kuma, mit Garten. Ein bis zwei Stunden einplanen.",
+              "adresse": "Bangs Boder 29, Odense",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "H.C. Andersens Hus Odense",
+              "lat": 55.39873,
+              "lon": 10.39077
+            },
+            {
+              "titel": "Brandts",
+              "typ": "Kunst & Foto",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunstmuseum und Fotokunst in einer alten Tuchfabrik. Rundherum kleine Läden und Cafés.",
+              "adresse": "Brandts Torv 1, Odense",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Brandts Odense",
+              "lat": 55.39605,
+              "lon": 10.3808
+            },
+            {
+              "titel": "Posten",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzerthalle in einem alten Postgebäude direkt am Bahnhof: Indie, Rock und Elektro aus ganz Skandinavien.",
+              "adresse": "Østre Stationsvej 35, Odense",
+              "halt": "Direkt am Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Posten Odense spillested",
+              "lat": 55.40095,
+              "lon": 10.38406
+            },
+            {
+              "titel": "Café Ojo",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Café mitten in der Altstadt: Burger, Toasts, Salate und Kuchen. Sonntags und montags zu.",
+              "adresse": "Lottrups Gård 1, Odense",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Café Ojo Odense",
+              "lat": 55.39438,
+              "lon": 10.38323
+            },
+            {
+              "titel": "Am Fluss Odense Å",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Spazierweg am kleinen Fluss vom Märchengarten durch den Park Munke Mose. Im Sommer fahren kleine Boote.",
+              "adresse": "Munke Mose, Odense",
+              "halt": "Ca. 10 Min. zu Fuß von der Altstadt",
+              "foto": "Odense-Munke Mose-new bridge.jpg",
+              "credit": "Kåre Thor Olsen, CC BY-SA 3.0",
+              "suche": "Munke Mose Odense",
+              "lat": 55.39077,
+              "lon": 10.38328
+            },
+            {
+              "titel": "Altes Odense",
+              "typ": "Foto-Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Kopfsteinpflaster und schiefe bunte Häuschen rund um Andersens Geburtshaus. Am schönsten am frühen Abend.",
+              "adresse": "Hans Jensens Stræde, Odense",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Hans Jensens Stræde, Odense 1.jpg",
+              "credit": "JakobHosp, CC BY 4.0",
+              "suche": "Hans Jensens Stræde Odense",
+              "lat": 55.39865,
+              "lon": 10.39032
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Danhostel Odense City",
+              "text": "Jugendherberge direkt neben dem Bahnhof.",
+              "preis": 40,
+              "suche": "Danhostel Odense City"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Odense",
+              "text": "Private Zimmer und kleine Apartments in der Innenstadt.",
+              "preis": 80,
+              "suche": "Apartment Odense centrum"
+            }
+          ],
+          "foto": "Sankt Knud cathedral side view Odense Denmark.jpg",
+          "credit": "Jebulon, CC0",
+          "std": 6.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Fynsk Forår",
+            "von": "Carl Nielsen",
+            "text": "Dänemarks berühmtester Komponist ist auf Fünen aufgewachsen. „Frühling auf Fünen“, hell und freundlich."
+          }
+        },
+        {
+          "id": "helsingoer",
+          "name": "Helsingør",
+          "art": "Schloss & Meer",
+          "icon": "🏰",
+          "farbe": "--akzent",
+          "lat": 56.0361,
+          "lon": 12.6136,
+          "einstieg": "Hier spielt Shakespeares Hamlet. Ein Schloss am Meer, ein Museum unter der Erde und gegenüber, nur 4 km übers Wasser, liegt schon Schweden.",
+          "anreise": "Über Kopenhagen, dann ca. 45 Min. mit dem Regionalzug an der Küste entlang. Im Pass enthalten.",
+          "tipps": [
+            {
+              "titel": "Schloss Kronborg",
+              "typ": "Schloss",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Hamlets Schloss, UNESCO-Welterbe, mit Kasematten im Keller und Blick über den Öresund. Im Sommer spielen Schauspieler Szenen aus dem Stück.",
+              "adresse": "Kronborg 2C, Helsingør",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Kronborg April 2026 06.jpg",
+              "credit": "ArildV, CC BY-SA 4.0",
+              "suche": "Kronborg Slot Helsingør",
+              "lat": 56.03905,
+              "lon": 12.62121
+            },
+            {
+              "titel": "M/S Museet for Søfart",
+              "typ": "Museum & Architektur",
+              "icon": "⚓",
+              "farbe": "--akzent",
+              "text": "Seefahrtsmuseum, das unsichtbar in ein altes Trockendock gebaut wurde. Schon die Architektur lohnt den Besuch.",
+              "adresse": "Ny Kronborgvej 1, Helsingør",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Maritime Museum of Denmark April 2026 03.jpg",
+              "credit": "ArildV, CC BY-SA 4.0",
+              "suche": "M/S Museet for Søfart",
+              "lat": 56.03894,
+              "lon": 12.61627
+            },
+            {
+              "titel": "Kulturværftet",
+              "typ": "Kultur & Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kulturhaus in der alten Werft mit Bibliothek, Konzerten und Café. Drinnen warm sitzen und aufs Wasser schauen.",
+              "adresse": "Allégade 2, Helsingør",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": "Kulturværftet Helsingør (55208586).jpeg",
+              "credit": "Kobolt, CC BY-SA 3.0",
+              "suche": "Kulturværftet Helsingør",
+              "lat": 56.03816,
+              "lon": 12.61503
+            },
+            {
+              "titel": "Kafe Kruse",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines Café mit klar gekennzeichneten veganen Gerichten: Suppe, Toast, Bowl und Kuchen. Nur tagsüber offen.",
+              "adresse": "Kampergade 7, Helsingør",
+              "halt": "In der Innenstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Kafe Kruse Kampergade Helsingør",
+              "lat": 56.03652,
+              "lon": 12.61004
+            },
+            {
+              "titel": "Fähre nach Schweden",
+              "typ": "Ausflug",
+              "icon": "⛴️",
+              "farbe": "--zweit",
+              "text": "In 20 Minuten nach Helsingborg und zurück, mit Blick auf das Schloss. Kostet extra, ist aber ein kleines Abenteuer.",
+              "adresse": "Færgevej, Helsingør",
+              "halt": "Direkt am Bahnhof",
+              "foto": "170218 Scandlines Aurora Helsingborg Helsingor 0239 (32606712980).jpg",
+              "credit": "Johan Wessman / News Oresund, CC BY 2.0",
+              "suche": "ForSea Helsingør Helsingborg"
+            },
+            {
+              "titel": "Altstadt",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Schiefe Fachwerkhäuser, ein altes Kloster und kleine Gassen zwischen Bahnhof und Stengade. Ruhig und ohne Hektik.",
+              "adresse": "Stengade, Helsingør",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": "Stengade April 2026 01.jpg",
+              "credit": "ArildV, CC BY-SA 4.0",
+              "suche": "Stengade Helsingør",
+              "lat": 56.03365,
+              "lon": 12.61066
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Danhostel Helsingør",
+              "text": "Jugendherberge am Strand nördlich der Stadt.",
+              "preis": 40,
+              "suche": "Danhostel Helsingør"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Helsingør",
+              "text": "Kleine Pensionen und Zimmer in der Altstadt.",
+              "preis": 85,
+              "suche": "Bed and breakfast Helsingør"
+            }
+          ],
+          "foto": "Helsingør harbour.jpg",
+          "credit": "TEkman73, CC BY-SA 4.0",
+          "std": 8.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Hamlet, Fantasie-Ouvertüre",
+            "von": "Pjotr Tschaikowsky",
+            "text": "Shakespeares Drama in 20 Minuten Musik. Am besten auf der Mauer von Kronborg hören."
           }
         }
       ],
@@ -2639,6 +3385,256 @@
             "von": "The Smiths",
             "text": "Studentenstadt, Fahrräder, gute Laune."
           }
+        },
+        {
+          "id": "maastricht",
+          "name": "Maastricht",
+          "art": "Stadt & Bücher",
+          "icon": "📚",
+          "farbe": "--lila",
+          "lat": 50.8514,
+          "lon": 5.691,
+          "einstieg": "Maastricht fühlt sich fast französisch an: Plätze mit Cafés, Hügel, Höhlen und eine Buchhandlung in einer Kirche. Belgien und Deutschland sind gleich nebenan.",
+          "anreise": "Mit dem Zug über Köln und Aachen, ab Aachen ca. 50 Min. mit dem Dreiländerzug. Im Pass enthalten.",
+          "tipps": [
+            {
+              "titel": "Boekhandel Dominicanen",
+              "typ": "Bücher",
+              "icon": "📚",
+              "farbe": "--akzent",
+              "text": "Buchhandlung in einer 700 Jahre alten gotischen Kirche, mit Café im ehemaligen Chor. Einer der schönsten Buchläden der Welt.",
+              "adresse": "Dominicanerkerkstraat 1, Maastricht",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Maastricht - Boekhandel Dominicanen 2025 3.jpg",
+              "credit": "Jorge Franganillo, CC BY 4.0",
+              "suche": "Boekhandel Dominicanen Maastricht",
+              "lat": 50.85012,
+              "lon": 5.68964
+            },
+            {
+              "titel": "Bonnefanten",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunstmuseum mit markantem Turm direkt an der Maas: alte Meister und zeitgenössische Kunst.",
+              "adresse": "Avenue Céramique 250, Maastricht",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "20130504 Maastricht Céramique seen from West bank of the Meuse 01 Bonnefantenmuseum.JPG",
+              "credit": "Mark Ahsmann, CC BY-SA 3.0",
+              "suche": "Bonnefanten Maastricht",
+              "lat": 50.84248,
+              "lon": 5.70134
+            },
+            {
+              "titel": "Vrijthof",
+              "typ": "Platz & Leute",
+              "icon": "🏛️",
+              "farbe": "--sonne-dunkel",
+              "text": "Großer Platz mit Cafés, der Servatiusbasilika und roter Kirche. Hier sitzt halb Maastricht, sobald die Sonne scheint.",
+              "adresse": "Vrijthof, Maastricht",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Maastricht Vrijthof 15 BW 2017-08-19 12-06-24.jpg",
+              "credit": "Berthold Werner, CC BY-SA 4.0",
+              "suche": "Vrijthof Maastricht",
+              "lat": 50.84907,
+              "lon": 5.68863
+            },
+            {
+              "titel": "Avant Garden",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant voller Pflanzen in einer der hübschesten Gassen: Frühstück, Lunch und Abendessen.",
+              "adresse": "Koestraat 9, Maastricht",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Avant Garden Koestraat Maastricht",
+              "lat": 50.8468,
+              "lon": 5.69284
+            },
+            {
+              "titel": "Sint-Pietersberg",
+              "typ": "Natur & Höhlen",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Hügel am Stadtrand mit Fort, Aussicht und kilometerlangen Mergelgängen. Die Höhlen gibt es nur mit Führung (kostet extra).",
+              "adresse": "Luikerweg 80, Maastricht",
+              "halt": "Ca. 30 Min. zu Fuß vom Zentrum, an der Maas entlang",
+              "foto": "View from Sint Pietersberg Maastricht-6238.jpg",
+              "credit": "Elke Wetzig, CC BY-SA 4.0",
+              "suche": "Fort Sint Pieter Maastricht",
+              "lat": 50.836,
+              "lon": 5.68402
+            },
+            {
+              "titel": "Muziekgieterij",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzerthalle für Indie, Rock und Elektro in einer alten Industriehalle im neuen Viertel am Boschstraat.",
+              "adresse": "Richie Backfireplein 10, Maastricht",
+              "halt": "Ca. 10 Min. zu Fuß vom Vrijthof",
+              "foto": null,
+              "credit": "",
+              "suche": "Muziekgieterij Maastricht",
+              "lat": 50.85702,
+              "lon": 5.69075
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Stayokay Maastricht",
+              "text": "Jugendherberge direkt an der Maas, mit Terrasse am Wasser.",
+              "preis": 35,
+              "suche": "Stayokay Maastricht"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Maastricht",
+              "text": "Kleine B&Bs in der Altstadt und in Wyck.",
+              "preis": 85,
+              "suche": "Bed and breakfast Maastricht Wyck"
+            }
+          ],
+          "foto": "Maastricht, de Servaasbrug RM28026 en de Sint-Martinuskerk RM27823 IMG 0965 2022-04-03 12.44.jpg",
+          "credit": "Michielverbeek, CC BY-SA 4.0",
+          "std": 7.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Walzer Nr. 2",
+            "von": "Dmitri Schostakowitsch, gespielt von André Rieu",
+            "text": "André Rieu kommt aus Maastricht und spielt jeden Sommer auf dem Vrijthof. Ein bisschen kitschig, aber zum Mitschunkeln."
+          }
+        },
+        {
+          "id": "den-haag",
+          "name": "Den Haag",
+          "art": "Kunst & Meer",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 52.0705,
+          "lon": 4.3007,
+          "einstieg": "Den Haag ist ruhiger als Amsterdam, hat aber das Mädchen mit dem Perlenohrring, die größte Mondrian-Sammlung der Welt und das Meer gleich hinter der Stadt.",
+          "anreise": "Mit dem Zug über Utrecht oder Amsterdam (ca. 7½ Std. ab Leipzig). Im Pass enthalten. Im Sommer (26. Juni bis 31. August) ist auf dem deutschen Teil eine Platzreservierung Pflicht.",
+          "tipps": [
+            {
+              "titel": "Mauritshuis",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Kleines Schlossmuseum mit Vermeers „Mädchen mit dem Perlenohrring“ und Rembrandt. Übersichtlich, in zwei Stunden gut zu schaffen.",
+              "adresse": "Plein 29, Den Haag",
+              "halt": "Ca. 10 Min. zu Fuß von Den Haag Centraal",
+              "foto": "Mauritshuis - Den Haag-1780.jpg",
+              "credit": "Hubertl, CC BY-SA 4.0",
+              "suche": "Mauritshuis Den Haag",
+              "lat": 52.08044,
+              "lon": 4.31446
+            },
+            {
+              "titel": "Kunstmuseum Den Haag",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Die größte Mondrian-Sammlung der Welt, dazu Mode und Design in einem Art-déco-Bau.",
+              "adresse": "Stadhouderslaan 41, Den Haag",
+              "halt": "Tram 17 bis Kunstmuseum",
+              "foto": "2025-07-18 Kunstmuseum Den Haag 02.jpg",
+              "credit": "Szilas, CC BY 4.0",
+              "suche": "Kunstmuseum Den Haag",
+              "lat": 52.08972,
+              "lon": 4.28073
+            },
+            {
+              "titel": "Escher in het Paleis",
+              "typ": "Kunst",
+              "icon": "🌀",
+              "farbe": "--lila",
+              "text": "Unmögliche Treppen und Bilder, die das Auge austricksen, in einem alten Stadtpalast.",
+              "adresse": "Lange Voorhout 74, Den Haag",
+              "halt": "Ca. 15 Min. zu Fuß von Den Haag Centraal",
+              "foto": "Escher in het Paleis, The Hague (2015-08-13).jpg",
+              "credit": "Guilhem Vellut, CC BY 2.0",
+              "suche": "Escher in het Paleis",
+              "lat": 52.08342,
+              "lon": 4.31426
+            },
+            {
+              "titel": "De Vegetarische Toko",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Indonesische Küche, komplett pflanzlich: Rendang, Saté und Reisgerichte. Passt zu Den Haag, wo viele indonesische Familien leben.",
+              "adresse": "Prins Hendrikstraat 150A, Den Haag",
+              "halt": "Tram bis Zeeheldenkwartier, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "De Vegetarische Toko Den Haag",
+              "lat": 52.08065,
+              "lon": 4.29064
+            },
+            {
+              "titel": "PAARD",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Der wichtigste Konzertclub der Stadt: Indie, Rock, Hip-Hop und Club-Nächte.",
+              "adresse": "Prinsegracht 12, Den Haag",
+              "halt": "Ca. 15 Min. zu Fuß von Den Haag Centraal",
+              "foto": null,
+              "credit": "",
+              "suche": "PAARD Den Haag",
+              "lat": 52.07473,
+              "lon": 4.30766
+            },
+            {
+              "titel": "Scheveningen",
+              "typ": "Am Meer",
+              "icon": "🌊",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit der Tram in 20 Minuten an die Nordsee: Spaziergang am Wasser, Wind im Gesicht, Seebrücke. Kein Badeurlaub, sondern frische Luft.",
+              "adresse": "Strandweg, Den Haag",
+              "halt": "Tram 1 oder 9 bis Scheveningen",
+              "foto": ".00 1091 Seebad Scheveningen - Niederlande.jpg",
+              "credit": "W. Bulach, CC BY-SA 4.0",
+              "suche": "Pier Scheveningen",
+              "lat": 52.1153,
+              "lon": 4.28343
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Stayokay Den Haag",
+              "text": "Jugendherberge nah am Bahnhof Hollands Spoor.",
+              "preis": 35,
+              "suche": "Stayokay Den Haag"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Den Haag",
+              "text": "B&Bs im Zeeheldenkwartier oder in Scheveningen.",
+              "preis": 90,
+              "suche": "Bed and breakfast Den Haag Zeeheldenkwartier"
+            }
+          ],
+          "foto": "Den Haag, het Binnenhof diverse RM met de Hofvijver op de voorgrond foto8 2015-08-05 18.56.jpg",
+          "credit": "Michielverbeek, CC BY-SA 4.0",
+          "std": 7.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Radar Love",
+            "von": "Golden Earring",
+            "text": "Golden Earring kommen aus Den Haag. Der Song über eine Nachtfahrt ist ein Klassiker zum Lautdrehen."
+          }
         }
       ],
       "sprache": "nl"
@@ -3148,6 +4144,255 @@
             "von": "David Bowie",
             "text": "Bowie spielt hier selbst Saxofon. Sein Erfinder Adolphe Sax wurde in Dinant geboren."
           }
+        },
+        {
+          "id": "bruegge",
+          "name": "Brügge",
+          "art": "Mittelalter & Kanäle",
+          "icon": "🛶",
+          "farbe": "--zweit",
+          "lat": 51.2093,
+          "lon": 3.2247,
+          "einstieg": "Brügge sieht aus, als wäre die Zeit vor 500 Jahren stehen geblieben: Kanäle, Backsteinhäuser, Windmühlen. Tagsüber voll, abends wunderbar still.",
+          "anreise": "Mit dem Zug über Brüssel oder Gent (ca. 8½ Std. ab Leipzig). Im Pass enthalten. Vom Bahnhof ca. 15 Min. zu Fuß in die Altstadt.",
+          "tipps": [
+            {
+              "titel": "Belfried",
+              "typ": "Ausblick",
+              "icon": "🔔",
+              "farbe": "--akzent",
+              "text": "366 Stufen hinauf in den Glockenturm, oben Blick über alle Dächer. Zeitfenster vorher online buchen, sonst lange Schlange.",
+              "adresse": "Markt 7, Brugge",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Bruges Belgium Belfry-02.jpg",
+              "credit": "CEphoto, Uwe Aranas, CC BY-SA 3.0",
+              "suche": "Belfort Brugge",
+              "lat": 51.20823,
+              "lon": 3.22479
+            },
+            {
+              "titel": "Groeningemuseum & BRUSK",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Flämische Meister wie Jan van Eyck, Farben, die nach 600 Jahren noch leuchten. Das Museum wird ab 2027 renoviert, die Hauptwerke zeigt dann die neue Halle BRUSK gleich daneben.",
+              "adresse": "Dijver 12, Brugge",
+              "halt": "Ca. 5 Min. zu Fuß vom Markt",
+              "foto": null,
+              "credit": "",
+              "suche": "BRUSK Brugge Dijver",
+              "lat": 51.20558,
+              "lon": 3.22782
+            },
+            {
+              "titel": "Kosmopoliet",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant mit kreativen Gerichten, nur abends offen (Di–Sa). Oft voll, also reservieren.",
+              "adresse": "Hoogstraat 32, Brugge",
+              "halt": "Ca. 5 Min. zu Fuß vom Markt",
+              "foto": null,
+              "credit": "",
+              "suche": "Kosmopoliet Hoogstraat Brugge",
+              "lat": 51.20978,
+              "lon": 3.23027
+            },
+            {
+              "titel": "Minnewater & Beginenhof",
+              "typ": "Stille",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Weißer Beginenhof mit Bäumen und Schwänen auf dem See daneben. Am frühen Morgen fast menschenleer.",
+              "adresse": "Begijnhof, Brugge",
+              "halt": "Auf dem Weg vom Bahnhof in die Altstadt",
+              "foto": "Brugge Begijnhof R01.jpg",
+              "credit": "Marc Ryckaert, CC BY-SA 4.0",
+              "suche": "Begijnhof Brugge",
+              "lat": 51.20135,
+              "lon": 3.22288
+            },
+            {
+              "titel": "Cactus Club",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Neues Musikzentrum der Stadt mit Konzertsaal und Café: Indie, Rock und Alternative. Ein Gegenpol zu all dem Mittelalter.",
+              "adresse": "Bargeweg 10, Brugge",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Cactus Club Bargeweg Brugge",
+              "lat": 51.19658,
+              "lon": 3.22574
+            },
+            {
+              "titel": "Windmühlen am Kruisvest",
+              "typ": "Foto-Spaziergang",
+              "icon": "📷",
+              "farbe": "--sonne-dunkel",
+              "text": "Am grünen Stadtwall stehen noch vier Windmühlen. Schöner Weg am Wasser entlang, vor allem bei Sonnenuntergang.",
+              "adresse": "Kruisvest, Brugge",
+              "halt": "Ca. 15 Min. zu Fuß vom Markt",
+              "foto": "Bruges Belgium Windmill- Sint-Janshuismolen-01.jpg",
+              "credit": "CEphoto, Uwe Aranas, CC BY-SA 3.0",
+              "suche": "Sint-Janshuismolen Brugge",
+              "lat": 51.21548,
+              "lon": 3.23811
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Brügge",
+              "text": "Mehrere Hostels in der Altstadt, früh buchen.",
+              "preis": 30,
+              "suche": "Hostel Brugge"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Brügge",
+              "text": "Kleine B&Bs in den ruhigen Gassen im Osten der Altstadt.",
+              "preis": 90,
+              "suche": "Bed and breakfast Brugge"
+            }
+          ],
+          "foto": "Brugge Rozenhoedkaai Winter R03.jpg",
+          "credit": "Marc Ryckaert, CC BY 3.0",
+          "std": 8.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Le Plat Pays",
+            "von": "Jacques Brel",
+            "text": "Brels Liebeslied an das flache Land Flandern, mit Kanälen, Wind und grauem Himmel."
+          },
+          "sprache": "nl"
+        },
+        {
+          "id": "luettich",
+          "name": "Lüttich",
+          "art": "Stadt der Treppen",
+          "icon": "🏭",
+          "farbe": "--sonne-dunkel",
+          "lat": 50.6326,
+          "lon": 5.5797,
+          "einstieg": "Lüttich ist rau, ehrlich und herzlich: alte Industriestadt an der Maas, mit einem Bahnhof wie aus der Zukunft, steilen Treppen und einer lebendigen Kneipenszene.",
+          "anreise": "Mit dem ICE über Frankfurt (ca. 6 Std. ab Leipzig), er hält in Liège-Guillemins. Im Pass enthalten, Reservierung freiwillig, im Hochsommer Pflicht. Von Maastricht mit dem Dreiländerzug in ca. 30 Min.",
+          "tipps": [
+            {
+              "titel": "Bahnhof Liège-Guillemins",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Riesiges weißes Glasdach von Santiago Calatrava. Schon beim Aussteigen merkst du, dass diese Stadt anders ist.",
+              "adresse": "Place des Guillemins 2, Liège",
+              "halt": "Hier kommst du an",
+              "foto": "Liège, station Liège-Guillemins foto11 2017-03-26 13.45.jpg",
+              "credit": "Michielverbeek, CC BY-SA 4.0",
+              "suche": "Gare de Liège-Guillemins",
+              "lat": 50.62473,
+              "lon": 5.56707
+            },
+            {
+              "titel": "Montagne de Bueren",
+              "typ": "Ausblick",
+              "icon": "📷",
+              "farbe": "--sonne-dunkel",
+              "text": "374 Stufen, steil wie eine Leiter, mitten in der Stadt. Oben Blick über die Dächer und die Maas.",
+              "adresse": "Montagne de Bueren, Liège",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Liège, uitzicht vanaf Montagne de Bueren foto11 2017-03-26 19.41.jpg",
+              "credit": "Michielverbeek, CC BY-SA 4.0",
+              "suche": "Montagne de Bueren Liège",
+              "lat": 50.64824,
+              "lon": 5.57726
+            },
+            {
+              "titel": "La Boverie",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunstmuseum in einem Park auf einer Insel in der Maas, mit großen Wechselausstellungen. Vom Bahnhof über eine Fußgängerbrücke erreichbar.",
+              "adresse": "Parc de la Boverie 3, Liège",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Liege, huisje achter het glas in Parc de la Boverie bij de nieuwe brug foto2 2017-03-26 13.19.jpg",
+              "credit": "Michielverbeek, CC BY-SA 4.0",
+              "suche": "La Boverie Liège",
+              "lat": 50.62747,
+              "lon": 5.57747
+            },
+            {
+              "titel": "Ventre Content",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines, komplett veganes Bio-Restaurant mit Karte, die jeden Monat wechselt. Gemütlich, mit vielen Kochbüchern im Regal.",
+              "adresse": "Rue de la Régence 23B, Liège",
+              "halt": "Mitten im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Ventre Content Liège",
+              "lat": 50.64282,
+              "lon": 5.57351
+            },
+            {
+              "titel": "La Batte",
+              "typ": "Markt",
+              "icon": "🧺",
+              "farbe": "--zweit",
+              "text": "Jeden Sonntagvormittag einer der ältesten und längsten Märkte Belgiens, über einen Kilometer am Flussufer. Obst, Gemüse, Trubel.",
+              "adresse": "La Batte, Liège",
+              "halt": "Am Maasufer im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Marché de la Batte Liège"
+            },
+            {
+              "titel": "Reflektor",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Konzertclub im Zentrum: Indie, Rock, Rap und Elektro, oft mit belgischen Bands.",
+              "adresse": "Place Xavier Neujean 24, Liège",
+              "halt": "Mitten im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Reflektor Liège",
+              "lat": 50.64326,
+              "lon": 5.56795
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Lüttich",
+              "text": "Auberge de Jeunesse in Outremeuse, ca. 15 Min. zu Fuß vom Zentrum.",
+              "preis": 30,
+              "suche": "Auberge de jeunesse Liège Georges Simenon"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Lüttich",
+              "text": "Zimmer und Apartments sind hier günstiger als in Brüssel.",
+              "preis": 70,
+              "suche": "Chambre d'hôtes Liège centre"
+            }
+          ],
+          "foto": "Liège-Citadelle de Liège (14).jpg",
+          "credit": "Romaine, CC0",
+          "std": 6.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Violinsonate A-Dur",
+            "von": "César Franck",
+            "text": "Franck kam aus Lüttich und schrieb die Sonate als Hochzeitsgeschenk für den Geiger Eugène Ysaÿe, auch aus Lüttich."
+          }
         }
       ],
       "sprache": "fr"
@@ -3400,6 +4645,130 @@
             "song": "Heroes",
             "von": "David Bowie",
             "text": "Passt zu „The Family of Man“: Menschen aus aller Welt in einer Ausstellung."
+          }
+        },
+        {
+          "id": "esch-belval",
+          "name": "Esch-Belval",
+          "art": "Industrie & Konzerte",
+          "icon": "🏭",
+          "farbe": "--lila",
+          "lat": 49.5008,
+          "lon": 5.9469,
+          "einstieg": "Wo früher Stahl gekocht wurde, steht heute ein neues Stadtviertel mit Uni, Konzerthalle und rostigen Hochöfen. Esch war 2022 Kulturhauptstadt Europas.",
+          "anreise": "Über Luxemburg-Stadt, dann ca. 20 Min. mit dem Regionalzug bis Belval-Université. Im Pass enthalten, in Luxemburg sowieso gratis.",
+          "tipps": [
+            {
+              "titel": "Hochöfen Belval",
+              "typ": "Industrie & Ausblick",
+              "icon": "🏭",
+              "farbe": "--akzent",
+              "text": "Zwei riesige Hochöfen sind stehen geblieben, einen kannst du über Treppen hochsteigen. Öffnungszeiten vorher prüfen, im Winter kürzer.",
+              "adresse": "Avenue du Rock'n'Roll, Esch-sur-Alzette",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof Belval-Université",
+              "foto": "Vue d’ensemble du haut fourneau B de Belval depuis le haut fourneau A, avril 2026.jpg",
+              "credit": "Yuliia Koval, CC BY-SA 4.0",
+              "suche": "Hauts fourneaux Belval",
+              "lat": 49.5012,
+              "lon": 5.94886
+            },
+            {
+              "titel": "Rockhal",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Die größte Konzerthalle Luxemburgs, direkt neben den Hochöfen. Internationale Bands, oft günstiger als in Deutschland.",
+              "adresse": "5 Avenue du Rock'n'Roll, Esch-sur-Alzette",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof Belval-Université",
+              "foto": "Rockhal, Esch Belval, rear (railwards) side 2025-03 ---2.jpg",
+              "credit": "Zinneke, CC BY-SA 4.0",
+              "suche": "Rockhal Esch-sur-Alzette",
+              "lat": 49.49984,
+              "lon": 5.94749
+            },
+            {
+              "titel": "Beet Belval",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett vegan: Burger, Falafel und Desserts, dazu ein kleiner Laden. Gleiche Kette wie Beet in Luxemburg-Stadt.",
+              "adresse": "5 Avenue des Hauts-Fourneaux, Esch-sur-Alzette",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof Belval-Université",
+              "foto": null,
+              "credit": "",
+              "suche": "Beet Belval Esch",
+              "lat": 49.50172,
+              "lon": 5.94882
+            },
+            {
+              "titel": "Kulturfabrik",
+              "typ": "Kultur & Konzerte",
+              "icon": "🎛️",
+              "farbe": "--lila",
+              "text": "Alternatives Kulturzentrum in einem alten Schlachthof: Konzerte, Kino, Theater und eine Kneipe im Hof.",
+              "adresse": "116 Rue de Luxembourg, Esch-sur-Alzette",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof Esch",
+              "foto": "Kulturfabrik Esch.jpg",
+              "credit": "Cornischong, CC BY-SA 3.0",
+              "suche": "Kulturfabrik Esch",
+              "lat": 49.5038,
+              "lon": 5.98818
+            },
+            {
+              "titel": "Ellergronn",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Wald und Wiesen auf altem Bergbaugebiet, mit Wanderwegen und Infos zur roten Erde der Region.",
+              "adresse": "Ellergronn, Esch-sur-Alzette",
+              "halt": "Bus oder ca. 30 Min. zu Fuß vom Bahnhof Esch",
+              "foto": null,
+              "credit": "",
+              "suche": "Ellergronn Esch-sur-Alzette",
+              "lat": 49.46797,
+              "lon": 5.98041
+            },
+            {
+              "titel": "Museum des Widerstands",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Neu gestaltetes Museum über Widerstand und Menschenrechte, ehrlich und modern erzählt.",
+              "adresse": "Place de la Résistance, Esch-sur-Alzette",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof Esch",
+              "foto": "Musée national de la résistance Esch Alzette 01.jpg",
+              "credit": "Cayambe, CC BY-SA 4.0",
+              "suche": "Musée national de la Résistance Esch",
+              "lat": 49.49237,
+              "lon": 5.97589
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Esch",
+              "text": "Moderne Jugendherberge im Zentrum von Esch, mit Restaurant.",
+              "preis": 35,
+              "suche": "Auberge de jeunesse Esch-sur-Alzette"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Esch",
+              "text": "Apartments sind hier günstiger als in Luxemburg-Stadt.",
+              "preis": 85,
+              "suche": "Apartment Esch-sur-Alzette"
+            }
+          ],
+          "foto": "Q3057893 Belval, Hauts-fourneaux.jpg",
+          "credit": "Olivier Teyssandier, CC BY-SA 4.0",
+          "std": 8.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Metall auf Metall",
+            "von": "Kraftwerk",
+            "text": "Klingt wie die alten Hochöfen von Belval. Perfekt für den Weg vom Bahnhof zur Rockhal."
           }
         }
       ],
@@ -3917,6 +5286,254 @@
             "song": "Ask",
             "von": "The Smiths",
             "text": "Sonnig und leicht, für einen Tag am See."
+          }
+        },
+        {
+          "id": "lille",
+          "name": "Lille",
+          "art": "Kunst & Flandern",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 50.6292,
+          "lon": 3.0573,
+          "einstieg": "Lille ist französisch und flämisch zugleich: barocke Plätze, große Museen, viele Studierende und abends volle Kneipen in der Altstadt.",
+          "anreise": "Über Brüssel, dann mit dem Regionalzug über Tournai (ca. 1½–2 Std., im Pass, ohne Reservierung). Schneller mit TGV oder Eurostar ab Brüssel, dann ist eine Reservierung Pflicht.",
+          "tipps": [
+            {
+              "titel": "Palais des Beaux-Arts",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Eines der größten Kunstmuseen Frankreichs, mit Goya, Rubens und einem Keller voller alter Stadtmodelle.",
+              "adresse": "Place de la République, Lille",
+              "halt": "Metro bis République Beaux-Arts",
+              "foto": "Lille palais des beaux arts.jpg",
+              "credit": "Velvet, CC BY-SA 3.0",
+              "suche": "Palais des Beaux-Arts Lille",
+              "lat": 50.63046,
+              "lon": 3.06281
+            },
+            {
+              "titel": "Vieux-Lille & Alte Börse",
+              "typ": "Spaziergang",
+              "icon": "📚",
+              "farbe": "--sonne-dunkel",
+              "text": "Gassen mit flämischen Häusern. Im Innenhof der Alten Börse verkaufen Händler nachmittags alte Bücher und Postkarten, dazwischen spielen Leute Schach.",
+              "adresse": "Place du Général de Gaulle, Lille",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof Lille-Flandres",
+              "foto": "Portique \"L'Industrie reconnaissante\" \" .- Cour intérieure de la Vieille Bourse (Lille).jpg",
+              "credit": "Pierre André Leclercq, CC BY-SA 4.0",
+              "suche": "Vieille Bourse Lille",
+              "lat": 50.63705,
+              "lon": 3.06402
+            },
+            {
+              "titel": "La Piscine",
+              "typ": "Museum",
+              "icon": "🏊",
+              "farbe": "--lila",
+              "text": "Kunstmuseum in einem Art-déco-Schwimmbad in Roubaix, das Becken ist noch da. Mit der Metro ca. 25 Min. (kostet extra).",
+              "adresse": "23 Rue de l'Espérance, Roubaix",
+              "halt": "Metro 2 bis Gare Jean Lebas",
+              "foto": "Roubaix piscine 1 bis.jpg",
+              "credit": "Velvet, CC BY-SA 3.0",
+              "suche": "La Piscine Roubaix",
+              "lat": 50.69251,
+              "lon": 3.16795
+            },
+            {
+              "titel": "Albedo Kitchen",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett vegan und bio, 2026 von PETA als bestes veganes Restaurant Frankreichs ausgezeichnet. Nur an wenigen Tagen offen, vorher prüfen und reservieren.",
+              "adresse": "Rue Léon Gambetta, Lille",
+              "halt": "Metro bis Gambetta",
+              "foto": null,
+              "credit": "",
+              "suche": "Albedo Kitchen Lille",
+              "lat": 50.62877,
+              "lon": 3.05266
+            },
+            {
+              "titel": "L'Aéronef",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Großer Konzertclub für Indie, Rock und Elektro, direkt am Bahnhof Lille-Europe.",
+              "adresse": "168 Avenue Willy Brandt, Lille",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof Lille-Europe",
+              "foto": null,
+              "credit": "",
+              "suche": "L'Aéronef Lille",
+              "lat": 50.63681,
+              "lon": 3.07374
+            },
+            {
+              "titel": "Zitadelle & Park",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Sternförmige Festung von Vauban, rundherum ein großer Park mit Kanal. Zum Durchatmen nach der Stadt.",
+              "adresse": "Avenue du 43e Régiment d'Infanterie, Lille",
+              "halt": "Ca. 20 Min. zu Fuß von der Altstadt",
+              "foto": "Jielbeaumadier citadelle lille 2006.jpg",
+              "credit": "Jiel Beaumadier, CC BY-SA 3.0",
+              "suche": "Citadelle de Lille",
+              "lat": 50.64136,
+              "lon": 3.04439
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in Lille",
+              "text": "Hostels im Zentrum und in der Nähe der Bahnhöfe.",
+              "preis": 28,
+              "suche": "Hostel Lille centre"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Lille",
+              "text": "Apartments in Vieux-Lille oder Wazemmes.",
+              "preis": 75,
+              "suche": "Appartement Vieux-Lille"
+            }
+          ],
+          "foto": "Lille gd place colonne.jpg",
+          "credit": "Velvet, CC BY-SA 3.0",
+          "std": 9.0,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Le P'tit Quinquin",
+            "von": "Alexandre Desrousseaux",
+            "text": "Das Wiegenlied von Lille aus dem 19. Jahrhundert, hier kennt es fast jede und jeder."
+          }
+        },
+        {
+          "id": "colmar",
+          "name": "Colmar",
+          "art": "Fachwerk & Kunst",
+          "icon": "🏘️",
+          "farbe": "--sonne-dunkel",
+          "lat": 48.0794,
+          "lon": 7.3585,
+          "einstieg": "Colmar ist das Elsass wie gemalt: bunte Fachwerkhäuser an kleinen Kanälen, Weinberge vor der Stadt und eines der berühmtesten Altarbilder der Welt.",
+          "anreise": "Über Straßburg (ohne Reservierung über Offenburg und Kehl), dann ca. 30 Min. mit dem Regionalzug. Im Pass enthalten.",
+          "tipps": [
+            {
+              "titel": "Musée Unterlinden",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "In einem alten Kloster hängt der Isenheimer Altar von Grünewald: wuchtig, farbig, unvergesslich. Dazu moderne Kunst im Neubau.",
+              "adresse": "Place Unterlinden, Colmar",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Musée Unterlinden - Henri Lebert - Couvent des Unterlinden (1838).jpg",
+              "credit": "Gzen92, CC BY-SA 4.0",
+              "suche": "Musée Unterlinden Colmar",
+              "lat": 48.07986,
+              "lon": 7.35556
+            },
+            {
+              "titel": "Petite Venise",
+              "typ": "Foto-Spaziergang",
+              "icon": "📷",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunte Häuser am Wasser, kleine Brücken, Blumen an den Fenstern. Früh morgens kommen, bevor die Reisegruppen da sind.",
+              "adresse": "Quai de la Poissonnerie, Colmar",
+              "halt": "Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Petite Venise depuis le pont de la rue des Écoles (Colmar) (8).jpg",
+              "credit": "Gzen92, CC BY-SA 4.0",
+              "suche": "Petite Venise Colmar",
+              "lat": 48.07432,
+              "lon": 7.35971
+            },
+            {
+              "titel": "La Cour des Anges",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Hier gibt es Flammkuchen in vegan, dazu weitere klar gekennzeichnete vegane Gerichte. Nicht rein vegan, aber die beste Adresse dafür in Colmar. Öffnungszeiten vorher prüfen.",
+              "adresse": "4 Place de l'Ancienne Douane, Colmar",
+              "halt": "Mitten in der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "La Cour des Anges Colmar",
+              "lat": 48.07596,
+              "lon": 7.36016
+            },
+            {
+              "titel": "Musée Bartholdi",
+              "typ": "Museum",
+              "icon": "🗽",
+              "farbe": "--akzent",
+              "text": "Geburtshaus des Bildhauers, der die Freiheitsstatue entworfen hat. Mit Modellen und Skizzen.",
+              "adresse": "30 Rue des Marchands, Colmar",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Bartoldi-Museum.JPG",
+              "credit": "Manecke, CC BY-SA 3.0",
+              "suche": "Musée Bartholdi Colmar",
+              "lat": 48.07661,
+              "lon": 7.35748
+            },
+            {
+              "titel": "Le Grillen",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner Konzertsaal für Rock, Indie und Elektro, der Treffpunkt für junge Leute aus der Gegend.",
+              "adresse": "19 Rue des Jardins, Colmar",
+              "halt": "Ca. 10 Min. zu Fuß von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Le Grillen Colmar",
+              "lat": 48.07567,
+              "lon": 7.37103
+            },
+            {
+              "titel": "Weindorf Turckheim",
+              "typ": "Natur & Ausflug",
+              "icon": "🍇",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit dem Regionalzug 10 Minuten (im Pass) in ein Weindorf mit Stadttoren, dann zu Fuß durch die Weinberge.",
+              "adresse": "Turckheim",
+              "halt": "Regionalzug ab Colmar Richtung Munster",
+              "foto": "96 Grand Rue in Turckheim (1).jpg",
+              "credit": "Tournasol7, CC BY 4.0",
+              "suche": "Gare de Turckheim",
+              "lat": 48.08557,
+              "lon": 7.27838
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Colmar",
+              "text": "Auberge de Jeunesse ca. 1 km vom Zentrum, 20 Min. zu Fuß vom Bahnhof oder mit dem Bus. Im Januar meist zu.",
+              "preis": 30,
+              "suche": "Auberge de jeunesse Colmar Mittelharth"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Colmar",
+              "text": "Gästezimmer in Fachwerkhäusern, früh buchen.",
+              "preis": 85,
+              "suche": "Chambre d'hôtes Colmar"
+            }
+          ],
+          "foto": "Maison Pfister Colmar 2011-04.jpg",
+          "credit": "Eric Gaba, CC BY-SA 3.0",
+          "std": 7.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Statue of Liberty",
+            "von": "XTC",
+            "text": "New Wave aus England über die Freiheitsstatue, deren Bildhauer aus Colmar kam."
           }
         }
       ],
@@ -4442,6 +6059,257 @@
             "song": "Favourite",
             "von": "Fontaines D.C.",
             "text": "Für den Spaziergang durch die Weinberge von Lavaux."
+          },
+          "sprache": "fr"
+        },
+        {
+          "id": "bern",
+          "name": "Bern",
+          "art": "Altstadt & Aare",
+          "icon": "🐻",
+          "farbe": "--zweit",
+          "lat": 46.948,
+          "lon": 7.4474,
+          "einstieg": "Die Hauptstadt der Schweiz ist erstaunlich gemütlich: Laubengänge, Brunnen, ein türkiser Fluss rund um die Altstadt und eine junge Kulturszene.",
+          "anreise": "Mit dem ICE über Frankfurt und Basel, ab Basel ca. 1 Std. (ca. 8 Std. ab Leipzig). Im Pass enthalten, keine Reservierung. Wer in Bern übernachtet, fährt mit dem Bern Ticket gratis Bus und Tram.",
+          "tipps": [
+            {
+              "titel": "Zentrum Paul Klee",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Wellenförmiger Bau von Renzo Piano mit der größten Klee-Sammlung der Welt. Farben, Humor und viel Ruhe.",
+              "adresse": "Monument im Fruchtland 3, Bern",
+              "halt": "Bus 12 bis Zentrum Paul Klee",
+              "foto": "Zentrum Paul Klee Bern 15.JPG",
+              "credit": "Norbert Aepli, CC BY 2.5",
+              "suche": "Zentrum Paul Klee Bern",
+              "lat": 46.94907,
+              "lon": 7.47429
+            },
+            {
+              "titel": "Aare & Marzili",
+              "typ": "Am Wasser",
+              "icon": "🌊",
+              "farbe": "--gruen-dunkel",
+              "text": "Im Sommer lassen sich die Berner im Fluss durch die Stadt treiben. Sonst ein schöner Spaziergang am türkisen Wasser.",
+              "adresse": "Marzilistrasse, Bern",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Aare Gurten.jpg",
+              "credit": "Jakob0000, CC BY-SA 4.0",
+              "suche": "Marzili Bern",
+              "lat": 46.94191,
+              "lon": 7.44403
+            },
+            {
+              "titel": "Einsteinhaus",
+              "typ": "Geschichte",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "In dieser kleinen Wohnung hat Einstein 1905 die Relativitätstheorie entwickelt. Klein, aber spannend. Im Januar geschlossen.",
+              "adresse": "Kramgasse 49, Bern",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Albert einstein house bern.JPG",
+              "credit": "Dsmntl, CC BY-SA 3.0",
+              "suche": "Einsteinhaus Bern",
+              "lat": 46.94767,
+              "lon": 7.44997
+            },
+            {
+              "titel": "Rosengarten",
+              "typ": "Ausblick",
+              "icon": "📷",
+              "farbe": "--sonne-dunkel",
+              "text": "Park auf dem Hügel mit dem schönsten Blick über die roten Dächer und die Aareschleife.",
+              "adresse": "Alter Aargauerstalden 31b, Bern",
+              "halt": "Bus 10 bis Rosengarten",
+              "foto": "Bern Panorama von Rosengarten 20211007.jpg",
+              "credit": "Daniel Kraft, CC BY-SA 3.0",
+              "suche": "Rosengarten Bern",
+              "lat": 46.95197,
+              "lon": 7.4603
+            },
+            {
+              "titel": "Veganitas",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Veganer Imbiss mit Pitas zum Mitnehmen, im Untergeschoss des Bahnhofs. Gut für Ankommen oder Weiterfahren, gleiche Familie wie in Zürich.",
+              "adresse": "Bahnhofplatz 10, Bern (Untergeschoss)",
+              "halt": "Im Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Veganitas Bern Bahnhof",
+              "lat": 46.9486,
+              "lon": 7.44035
+            },
+            {
+              "titel": "Reitschule",
+              "typ": "Kultur & Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Bunt bemaltes autonomes Kulturzentrum mit Konzertsaal Dachstock, Kino und Bar. Politisch, laut, lebendig.",
+              "adresse": "Neubrückstrasse 8, Bern",
+              "halt": "Ca. 5 Min. zu Fuß vom Bahnhof",
+              "foto": "Reitschule DSC04014.jpg",
+              "credit": "Krol:k, CC BY-SA 3.0",
+              "suche": "Reitschule Bern",
+              "lat": 46.95296,
+              "lon": 7.44069
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Bern",
+              "text": "Unten an der Aare, ca. 10 Min. von Bahnhof und Parlament.",
+              "preis": 50,
+              "suche": "Youth Hostel Bern Weihergasse"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Eichholz",
+              "text": "Zeltplatz direkt an der Aare, Tram in die Stadt. Nur im Sommerhalbjahr.",
+              "preis": 25,
+              "suche": "Camping Eichholz Bern"
+            }
+          ],
+          "foto": "Altstadt Bern (Südostseite).jpg",
+          "credit": "August Geyler, CC BY-SA 4.0",
+          "std": 8.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "I schänke dir mis Härz",
+            "von": "Züri West",
+            "text": "Trotz des Namens kommen Züri West aus Bern. Der Song ist hier eine Hymne, gesungen auf Berndeutsch."
+          }
+        },
+        {
+          "id": "genf",
+          "name": "Genf",
+          "art": "See & Weltstadt",
+          "icon": "⛲",
+          "farbe": "--akzent",
+          "lat": 46.2044,
+          "lon": 6.1432,
+          "einstieg": "Genf ist international und überraschend entspannt: Fontäne im See, Altstadt auf dem Hügel, das CERN vor der Tür und Berge am Horizont.",
+          "anreise": "Mit dem Zug über Basel und Bern oder Biel (ca. 10 Std. ab Leipzig). Im Pass enthalten, keine Reservierung. Wer übernachtet, bekommt die Geneva Transport Card: Bus, Tram und die gelben Boote gratis.",
+          "tipps": [
+            {
+              "titel": "Jet d'Eau & Bains des Pâquis",
+              "typ": "Am Wasser",
+              "icon": "⛲",
+              "farbe": "--gruen-dunkel",
+              "text": "Die 140 Meter hohe Fontäne ist das Wahrzeichen. Gleich daneben das Seebad Bains des Pâquis, ein Treffpunkt der Genfer, auch im Winter mit Sauna.",
+              "adresse": "Quai du Mont-Blanc 30, Genève",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Bains des Pâquis le soir.JPG",
+              "credit": "Babsy, CC BY-SA 4.0",
+              "suche": "Bains des Pâquis Genève",
+              "lat": 46.20993,
+              "lon": 6.15653
+            },
+            {
+              "titel": "CERN Science Gateway",
+              "typ": "Wissenschaft",
+              "icon": "🔬",
+              "farbe": "--lila",
+              "text": "Hier wurde das World Wide Web erfunden. Die Ausstellung über Teilchen und Urknall ist kostenlos und zum Anfassen.",
+              "adresse": "Esplanade des Particules 1, Meyrin",
+              "halt": "Tram 18 bis CERN",
+              "foto": "At Geneva 2024 207.jpg",
+              "credit": "Mike Peel, CC BY-SA 4.0",
+              "suche": "CERN Science Gateway",
+              "lat": 46.23367,
+              "lon": 6.05664
+            },
+            {
+              "titel": "Parc des Bastions & Reformationsmauer",
+              "typ": "Park & Geschichte",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Großer Park am Rand der Altstadt mit der 100 Meter langen Mauer der Reformatoren. Im Winter spielen die Genfer hier Riesenschach.",
+              "adresse": "Promenade des Bastions, Genève",
+              "halt": "Tram bis Place de Neuve",
+              "foto": "Le Mur des Réformateurs (Genève, Suisse) (37598711455).jpg",
+              "credit": "Jean-Pierre Dalbéra, CC BY 2.0",
+              "suche": "Mur des Réformateurs Genève",
+              "lat": 46.20015,
+              "lon": 6.14591
+            },
+            {
+              "titel": "EnVie Vegan",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant in der hübschen Altstadt von Carouge: Burger, Wraps, Bowls und viele Kuchen. Di–Sa mittags und abends.",
+              "adresse": "Rue Ancienne 19, Carouge",
+              "halt": "Tram bis Carouge-Marché, ca. 5 Min. zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "EnVie Vegan Carouge",
+              "lat": 46.18237,
+              "lon": 6.14128
+            },
+            {
+              "titel": "L'Usine",
+              "typ": "Kultur & Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Alternatives Kulturzentrum in einer alten Fabrik an der Rhône: Konzerte, Clubnächte, Kino und Theater.",
+              "adresse": "4 Place des Volontaires, Genève",
+              "halt": "Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "L'Usine Genève",
+              "lat": 46.20398,
+              "lon": 6.136
+            },
+            {
+              "titel": "Kathedrale St-Pierre",
+              "typ": "Ausblick",
+              "icon": "📷",
+              "farbe": "--sonne-dunkel",
+              "text": "Oben auf dem Hügel der Altstadt. Über enge Treppen auf den Turm, von dort Blick über See und Berge.",
+              "adresse": "Cour de Saint-Pierre, Genève",
+              "halt": "Mitten in der Altstadt",
+              "foto": "Façade de la cathédrale Saint-Pierre de Genève 2009-07-11.jpg",
+              "credit": "Yann, CC BY-SA 4.0",
+              "suche": "Cathédrale Saint-Pierre Genève",
+              "lat": 46.20109,
+              "lon": 6.1485
+            }
+          ],
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Genf",
+              "text": "Große Jugendherberge nahe Bahnhof und See.",
+              "preis": 45,
+              "suche": "Geneva Hostel Rue Rothschild"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Genf",
+              "text": "Genf ist teuer, günstiger wird es in den Vierteln Pâquis oder Eaux-Vives.",
+              "preis": 110,
+              "suche": "Chambre Genève Pâquis"
+            }
+          ],
+          "foto": "Jet d'eau de Genève (swiss).jpg",
+          "credit": "Wikibusters, CC BY-SA 4.0",
+          "std": 10.0,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Collider",
+            "von": "Les Horribles Cernettes",
+            "text": "Eine Band aus Mitarbeiterinnen des CERN. Ihr Foto war 1992 eines der ersten Bilder im World Wide Web."
           },
           "sprache": "fr"
         }
