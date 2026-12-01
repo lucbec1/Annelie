@@ -9278,6 +9278,1269 @@
         }
       ],
       "sprache": "en"
+    },
+    "HR": {
+      "name": "Kroatien",
+      "nachbarn": [
+        "SI",
+        "HU",
+        "BA",
+        "RS"
+      ],
+      "sprache": "hr",
+      "ziele": [
+        {
+          "id": "zagreb",
+          "name": "Zagreb",
+          "art": "Hauptstadt & Museen",
+          "icon": "🎭",
+          "farbe": "--akzent",
+          "lat": 45.8131,
+          "lon": 15.9775,
+          "einstieg": "Kroatiens Hauptstadt liegt nicht am Meer, sondern zwischen Hügeln: eine grüne Kaffeehaus-Stadt mit Oberstadt, winziger Standseilbahn, schrägen Museen und Märkten. Günstiger und ruhiger als die Küste.",
+          "anreise": "Ab München mit dem Eurocity über Salzburg, Villach und Ljubljana in ca. 8½–9 Std., oder ab Ljubljana in ca. 2½ Std. Im Pass enthalten, Reservierung freiwillig. Wegen Bauarbeiten in Slowenien fährt manchmal ein Ersatzbus: vorher in der App prüfen.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Swanky Mint Hostel",
+              "text": "Hostel in einer alten Textilfärberei an der Einkaufsstraße Ilica, mit Bar im Hof. 10 Min. zu Fuß zum Hauptplatz.",
+              "preis": 25,
+              "suche": "Swanky Mint Hostel Zagreb"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment in der Unterstadt",
+              "text": "Kleine Apartments und Zimmer zwischen Bahnhof und Hauptplatz.",
+              "preis": 50,
+              "suche": "apartman Zagreb centar"
+            }
+          ],
+          "foto": "Zagreb - Kula Lotrščak.jpg",
+          "credit": "Fred Romero, CC BY 2.0",
+          "std": 11,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Balkan",
+            "von": "Azra",
+            "text": "Azra um Johnny Štulić war die große New-Wave-Band aus Zagreb: rau, politisch und ganz nah am Post-Punk."
+          },
+          "tipps": [
+            {
+              "titel": "Museum der zerbrochenen Beziehungen",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Ein Museum voller Dinge, die nach einer Trennung übrig blieben, jedes mit seiner kurzen Geschichte. Witzig, traurig und sehr menschlich.",
+              "adresse": "Ćirilometodska 2, Zagreb",
+              "halt": "📍 Oberstadt, neben der Standseilbahn",
+              "foto": "Museum of Broken Relationships Zagreb 2012.jpg",
+              "credit": "Waerfelu, CC BY 3.0",
+              "suche": "Museum of Broken Relationships Zagreb",
+              "lat": 45.81497,
+              "lon": 15.97353
+            },
+            {
+              "titel": "Oberstadt & Standseilbahn",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Mit einer der kürzesten Standseilbahnen der Welt hinauf in die Oberstadt: Markuskirche mit buntem Ziegeldach, Lotrščak-Turm und Blick über die Dächer. Mittags knallt vom Turm ein Kanonenschuss.",
+              "adresse": "Tomićeva ulica, Zagreb",
+              "halt": "📍 Ca. 5 Min. vom Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Uspinjača Zagreb",
+              "lat": 45.81422,
+              "lon": 15.97307
+            },
+            {
+              "titel": "Museum für zeitgenössische Kunst",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Großes, modernes Kunstmuseum jenseits der Save, mit kroatischer Kunst seit den 1950ern und einer langen Rutsche von Carsten Höller.",
+              "adresse": "Avenija Dubrovnik 17, Zagreb",
+              "halt": "📍 Mit der Tram nach Novi Zagreb",
+              "foto": "Msu-museum-contemporary-art-zagreb-2.jpg",
+              "credit": "Myriam Thyes, CC BY-SA 3.0",
+              "suche": "Muzej suvremene umjetnosti Zagreb",
+              "lat": 45.77877,
+              "lon": 15.98186
+            },
+            {
+              "titel": "Maksimir-Park",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Riesiger alter Landschaftspark mit Eichenwald, Seen und Pavillons. Ein ruhiger Morgen fühlt sich hier wie auf dem Land an.",
+              "adresse": "Maksimirski perivoj, Zagreb",
+              "halt": "📍 Mit der Tram bis Bukovačka",
+              "foto": "Maksimir park, V. jezero.jpg",
+              "credit": "Hidratična, CC BY-SA 4.0",
+              "suche": "Park Maksimir",
+              "lat": 45.81875,
+              "lon": 16.0124
+            },
+            {
+              "titel": "Tvornica kulture",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Die „Kulturfabrik“ ist Zagrebs bekannteste Konzerthalle für Indie, Rock und Punk. Ins Programm schauen lohnt sich.",
+              "adresse": "Šubićeva 2, Zagreb",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptplatz",
+              "foto": "Tvornica kulture west entrance, Zagreb, 2025.jpg",
+              "credit": "Runolist, CC BY-SA 4.0",
+              "suche": "Tvornica kulture Zagreb",
+              "lat": 45.80873,
+              "lon": 15.99219
+            },
+            {
+              "titel": "Vegehop",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Seit über 20 Jahren eine feste Adresse, seit 2020 komplett vegan: günstiges Tagesmenü und gute Kuchen. Schicker und teurer: BioMania in der Tkalčićeva.",
+              "adresse": "Vlaška 79, Zagreb",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegehop Zagreb",
+              "lat": 45.81428,
+              "lon": 15.98829
+            }
+          ]
+        },
+        {
+          "id": "varazdin",
+          "name": "Varaždin",
+          "art": "Barock & Musik",
+          "icon": "🎻",
+          "farbe": "--lila",
+          "lat": 46.3057,
+          "lon": 16.3366,
+          "einstieg": "Eine kleine Barockstadt nahe der ungarischen Grenze, im 18. Jahrhundert kurz die Hauptstadt Kroatiens. Pastellfarbene Paläste, eine weiße Burg im Park und ein Friedhof, der wie ein Garten aussieht. Im Herbst gibt es ein Festival für Barockmusik.",
+          "anreise": "Ab Zagreb mit dem Regionalzug in ca. 2–2½ Std., im Pass ohne Reservierung. Busse sind schneller, aber nicht im Pass.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Zimmer in der Altstadt",
+              "text": "Kleine Pensionen und Apartments zwischen Burg und Hauptplatz.",
+              "preis": 40,
+              "suche": "sobe Varaždin centar"
+            }
+          ],
+          "foto": "Trg Kralja Tomislava (2021).jpg",
+          "credit": "Vojtěch Dočkal, CC BY-SA 4.0",
+          "std": 13,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Die vier Jahreszeiten: Der Herbst",
+            "von": "Antonio Vivaldi",
+            "text": "Bei den Varaždiner Barockabenden spielen jeden Herbst Ensembles alte Musik in Kirchen und Palästen. Dazu passt Vivaldi."
+          },
+          "tipps": [
+            {
+              "titel": "Altes Schloss",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Weiße Wasserburg mit Erdwällen und Park drumherum, heute Stadtmuseum mit alten Zimmern und Waffen.",
+              "adresse": "Strossmayerovo šetalište 3, Varaždin",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Hauptplatz",
+              "foto": "Castle of Varazdin (17).jpg",
+              "credit": "Krzysztof Golik, CC BY-SA 4.0",
+              "suche": "Stari grad Varaždin",
+              "lat": 46.31016,
+              "lon": 16.33389
+            },
+            {
+              "titel": "Friedhof Varaždin",
+              "typ": "Spaziergang",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Einer der schönsten Friedhöfe Europas: Gärtner Hermann Haller legte ihn ab 1905 wie einen Park an, mit hohen Hecken-Alleen. Sehr still.",
+              "adresse": "Hallerova aleja, Varaždin",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Zentrum",
+              "foto": "Varazdin Cementry1, Croatia.JPG",
+              "credit": "Modzzak, gemeinfrei",
+              "suche": "Varaždinsko groblje",
+              "lat": 46.30898,
+              "lon": 16.32264
+            },
+            {
+              "titel": "Welt der Insekten",
+              "typ": "Museum",
+              "icon": "🦋",
+              "farbe": "--akzent",
+              "text": "Kleine, liebevolle Insekten-Sammlung in einem Barockpalais. Passt zu allen, die Biologie mögen.",
+              "adresse": "Franjevački trg 10, Varaždin",
+              "halt": "📍 Altstadt",
+              "foto": "Herzer Palace in Varazdin (1).jpg",
+              "credit": "Krzysztof Golik, CC BY-SA 4.0",
+              "suche": "Svijet kukaca Varaždin",
+              "lat": 46.30787,
+              "lon": 16.33586
+            },
+            {
+              "titel": "Hauptplatz & Rathaus",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Platz mit Barockpalästen und einem der ältesten Rathäuser Europas, seit dem 16. Jahrhundert im Dienst. Rundherum Cafés und Kirchen.",
+              "adresse": "Trg kralja Tomislava, Varaždin",
+              "halt": "📍 Mitten in der Altstadt",
+              "foto": "Trg kralja Tomislava Varazdin.jpg",
+              "credit": "HappyV (Wikivoyage), CC BY-SA 4.0",
+              "suche": "Trg kralja Tomislava Varaždin",
+              "lat": 46.30809,
+              "lon": 16.33783
+            },
+            {
+              "titel": "Varaždiner Barockabende",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Festival für Barockmusik jeden Herbst (meist Ende September bis Oktober), mit Konzerten in der Kathedrale und in Palästen. Außerhalb gibt es oft Orgel- und Kammerkonzerte.",
+              "adresse": "Pavlinska ulica 4, Varaždin",
+              "halt": "📍 Kathedrale in der Altstadt",
+              "foto": "Cathedral of Varazdin (1).jpg",
+              "credit": "Krzysztof Golik, CC BY-SA 4.0",
+              "suche": "Katedrala Uznesenja Marijina Varaždin",
+              "lat": 46.30755,
+              "lon": 16.33869
+            },
+            {
+              "titel": "Restoran Nobel",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegan ist in Varaždin nicht leicht. Hier gibt es eine vegetarische Karte mit gekennzeichneten veganen Gerichten (nicht rein vegan, vorher nachfragen).",
+              "adresse": "Aleja kralja Zvonimira 1, Varaždin",
+              "halt": "📍 Im Hotel Turist, ca. 10 Min. vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Hotel Turist Varaždin",
+              "lat": 46.30322,
+              "lon": 16.33723
+            }
+          ]
+        },
+        {
+          "id": "rijeka",
+          "name": "Rijeka",
+          "art": "Hafen & Punk",
+          "icon": "⚓",
+          "farbe": "--zweit",
+          "lat": 45.3271,
+          "lon": 14.4422,
+          "einstieg": "Eine raue, kreative Hafenstadt an der Kvarner-Bucht, 2020 Kulturhauptstadt Europas. Alte Fabriken sind heute Museen, und hier spielte 1977 die erste Punkband Kroatiens. Über der Stadt thront die Burg Trsat.",
+          "anreise": "Ab Zagreb in ca. 4 Std., oder direkt ab Ljubljana mit wenigen Zügen am Tag (ca. 3 Std.). Im Pass enthalten. Auf der Strecke über Slowenien gibt es öfter Ersatzbusse: vorher prüfen.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Rijeka",
+              "text": "Jugendherberge in einer alten Villa im Viertel Pećine, mit Blick aufs Meer. Ca. 10 Min. mit dem Bus ins Zentrum.",
+              "preis": 25,
+              "suche": "Youth Hostel Rijeka Pećine"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment in der Innenstadt",
+              "text": "Kleine Apartments rund um den Korzo.",
+              "preis": 50,
+              "suche": "apartman Rijeka centar"
+            }
+          ],
+          "foto": "Panorama of Rijeka (52829644470).jpg",
+          "credit": "Jernej Furman, CC BY 2.0",
+          "std": 13.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Rijeka",
+            "von": "Paraf",
+            "text": "Die erste Single der ersten Punkband Kroatiens, 1979. Frech: Die Melodie ist „Chinese Rocks“ von den Ramones."
+          },
+          "tipps": [
+            {
+              "titel": "Museum für moderne Kunst (MMSU)",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne und zeitgenössische Kunst in einer alten Fabrikhalle im Benčić-Areal, das zur Kulturhauptstadt umgebaut wurde.",
+              "adresse": "Krešimirova 26c, Rijeka",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "MMSU Rijeka",
+              "lat": 45.33052,
+              "lon": 14.43183
+            },
+            {
+              "titel": "Burg Trsat",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Burg hoch über der Schlucht der Rječina. Zu Fuß geht es über die lange Treppe von Petar Kružić hinauf, oben Blick über Hafen und Inseln.",
+              "adresse": "Ulica Petra Zrinskog, Rijeka",
+              "halt": "📍 Treppe beginnt ca. 10 Min. vom Korzo",
+              "foto": "Croatia Trsat Castle BW 2014-10-14 12-26-29.jpg",
+              "credit": "Berthold Werner, CC BY-SA 3.0",
+              "suche": "Trsatska gradina",
+              "lat": 45.3316,
+              "lon": 14.457
+            },
+            {
+              "titel": "Korzo & Stadtturm",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Die Flaniermeile der Stadt mit Cafés, alten Häusern und dem gelben Stadtturm mit Uhr. Von hier sind es nur ein paar Schritte zum Hafen.",
+              "adresse": "Korzo, Rijeka",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Rijeka City Tower, Croatia.jpg",
+              "credit": "Viktar Palstsiuk, CC BY-SA 4.0",
+              "suche": "Gradski toranj Rijeka",
+              "lat": 45.32656,
+              "lon": 14.44305
+            },
+            {
+              "titel": "Paraf-Punk-Graffiti",
+              "typ": "Geschichte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Die Band Paraf malte 1977 „Paraf Punk“ auf eine Treppe. Die Stadt hat das Graffiti unter Denkmalschutz gestellt. Ein kleiner, schräger Pilgerort.",
+              "adresse": "Park Nikole Hosta, Rijeka",
+              "halt": "📍 Treppe von Kozala hinunter zum Park",
+              "foto": null,
+              "credit": "",
+              "suche": "Park Nikole Hosta Rijeka",
+              "lat": 45.32913,
+              "lon": 14.44423
+            },
+            {
+              "titel": "Klub Palach",
+              "typ": "Konzerte & Bar",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Legendärer kleiner Club für alternative Musik in der Altstadt, seit den 80ern Herz der Rijeka-Szene.",
+              "adresse": "Kružna 6, Rijeka",
+              "halt": "📍 Altstadt",
+              "foto": "OKC Palach, Rijeka, Croatia.jpg",
+              "credit": "Mara Prpić / Molekula, CC BY-SA 3.0",
+              "suche": "Palach Rijeka",
+              "lat": 45.3281,
+              "lon": 14.43969
+            },
+            {
+              "titel": "Makrovega",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines makrobiotisches Lokal mit wechselndem Tagesmenü, laut veganen Guides rein pflanzlich. Nur Mo–Fr tagsüber.",
+              "adresse": "Matije Gupca 7, Rijeka",
+              "halt": "📍 Ca. 5 Min. vom Korzo",
+              "foto": null,
+              "credit": "",
+              "suche": "Makrovega Rijeka"
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "name": "Split",
+          "art": "Altstadt im Palast",
+          "icon": "🏛️",
+          "farbe": "--sonne-dunkel",
+          "lat": 43.5081,
+          "lon": 16.4402,
+          "einstieg": "Die Altstadt steckt in einem 1700 Jahre alten römischen Kaiserpalast: Gassen, Cafés und Wäscheleinen zwischen antiken Mauern. Daneben liegt der Waldhügel Marjan. Am schönsten im Frühling oder Herbst, im Sommer sehr voll.",
+          "anreise": "Ab Zagreb mit dem Intercity durch die Berge in ca. 6½–7 Std. (Reservierung Pflicht, wenige Euro). In manchen Monaten fährt auch ein Nachtzug (Liegewagen kostet extra). Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Mehrere kleine Hostels in und um den Palast. Lieber eins am Rand nehmen, die Altstadt ist abends laut.",
+              "preis": 30,
+              "suche": "hostel Split old town"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer bei Familien",
+              "text": "„Sobe“ (Zimmer) und kleine Apartments in Varoš oder Veli Varoš, ruhig und nah an der Altstadt.",
+              "preis": 60,
+              "suche": "sobe Split Varoš"
+            }
+          ],
+          "foto": "Old Town, Split (P1080912).jpg",
+          "credit": "Matti Blume, CC BY-SA 4.0",
+          "std": 18,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Cesarica",
+            "von": "Oliver Dragojević",
+            "text": "Oliver ist die Stimme Dalmatiens. Wenn abends an der Uferpromenade jemand singt, dann oft dieses Lied."
+          },
+          "tipps": [
+            {
+              "titel": "Diokletianpalast & Peristyl",
+              "typ": "Geschichte",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Mitten im römischen Palast: der Säulenhof Peristyl und der Glockenturm der Kathedrale. Der Aufstieg auf den Turm kostet extra, der Blick lohnt sich.",
+              "adresse": "Peristil, Split",
+              "halt": "📍 Mitten in der Altstadt",
+              "foto": "Split - Peristil (49019342187).jpg",
+              "credit": "Fred Romero, CC BY 2.0",
+              "suche": "Peristil Split",
+              "lat": 43.50824,
+              "lon": 16.44017
+            },
+            {
+              "titel": "Galerie Meštrović",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Villa des Bildhauers Ivan Meštrović am Meer, mit großen Skulpturen im Garten und in hellen Sälen.",
+              "adresse": "Šetalište Ivana Meštrovića 46, Split",
+              "halt": "📍 Ca. 30 Min. zu Fuß oder mit dem Bus",
+              "foto": "Ivan Meštrović Gallery, Split 01.jpg",
+              "credit": "Bgag, CC BY-SA 4.0",
+              "suche": "Galerija Meštrović",
+              "lat": 43.50492,
+              "lon": 16.41794
+            },
+            {
+              "titel": "Marjan",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Bewaldeter Hügel direkt hinter der Altstadt, mit Pinien, Kapellen und Aussichtspunkten. Über Treppen vom Viertel Varoš in 20 Minuten oben am Café Vidilica.",
+              "adresse": "Park šuma Marjan, Split",
+              "halt": "📍 Ca. 10 Min. zu Fuß von der Altstadt",
+              "foto": "Cross on Marjan hill, Split.jpg",
+              "credit": "Bernard Gagnon, CC BY-SA 4.0",
+              "suche": "Vidilica Marjan Split",
+              "lat": 43.50831,
+              "lon": 16.41722
+            },
+            {
+              "titel": "Varoš",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Altes Fischer- und Bauernviertel mit Steinhäusern, steilen Gassen und kleinen Konobas. Ruhiger als die Palast-Altstadt.",
+              "adresse": "Varoš, Split",
+              "halt": "📍 Westlich der Altstadt",
+              "foto": "Veli Varoš 2.jpg",
+              "credit": "Zrno, gemeinfrei",
+              "suche": "Varoš Split",
+              "lat": 43.50969,
+              "lon": 16.4338
+            },
+            {
+              "titel": "Klapa im Vestibül",
+              "typ": "Musik",
+              "icon": "🎶",
+              "farbe": "--lila",
+              "text": "Im runden Vestibül des Palastes singen oft Klapa-Gruppen: mehrstimmiger Gesang ohne Instrumente, UNESCO-Kulturerbe. Die Akustik ist magisch.",
+              "adresse": "Vestibul, Split",
+              "halt": "📍 Mitten im Palast",
+              "foto": "Split-Diokletianpalast-4-Vestibül.jpg",
+              "credit": "SchiDD, CC BY-SA 4.0",
+              "suche": "Vestibul Split",
+              "lat": 43.50794,
+              "lon": 16.43993
+            },
+            {
+              "titel": "VEG",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett pflanzliches Bistro nahe dem Nationaltheater, mit Bowls, Currys und guten Süßkartoffel-Pommes.",
+              "adresse": "Poljana Tina Ujevića 5, Split",
+              "halt": "📍 Ca. 5 Min. von der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "VEG Split",
+              "lat": 43.51122,
+              "lon": 16.43652
+            }
+          ]
+        }
+      ]
+    },
+    "LT": {
+      "name": "Litauen",
+      "nachbarn": [
+        "PL",
+        "LV"
+      ],
+      "sprache": "lt",
+      "ziele": [
+        {
+          "id": "vilnius",
+          "name": "Vilnius",
+          "art": "Barock & Bohème",
+          "icon": "⛪",
+          "farbe": "--lila",
+          "lat": 54.6872,
+          "lon": 25.2797,
+          "einstieg": "Litauens Hauptstadt hat eine der größten barocken Altstädte Osteuropas, mit vielen Kirchtürmen, Hinterhöfen und Studis. Mittendrin liegt die „Republik Užupis“ mit eigener Verfassung. Günstig, entspannt und gut vegan.",
+          "anreise": "Über Berlin nach Warschau (ca. 6 Std.), dann in ca. 7½ Std. nach Vilnius, mit Umstieg in Mockava an der Grenze, 2 Verbindungen am Tag. Im Pass, Reservierung Pflicht (ca. 3–5 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Mehrere kleine Hostels in der Altstadt, viele mit Frauen-Schlafsaal und Küche.",
+              "preis": 18,
+              "suche": "hostel Vilnius old town"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment in der Altstadt",
+              "text": "Kleine Apartments in alten Häusern, oft günstig.",
+              "preis": 40,
+              "suche": "apartamentai Vilnius senamiestis"
+            }
+          ],
+          "foto": "Vilnius - Panorama 02.jpg",
+          "credit": "Lestat (Jan Mehlich), CC BY-SA 3.0",
+          "std": 15,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Peaches en Regalia",
+            "von": "Frank Zappa",
+            "text": "In Vilnius steht seit 1995 ein Frank-Zappa-Denkmal, ein Spaß-Protest von Fans kurz nach der Unabhängigkeit."
+          },
+          "tipps": [
+            {
+              "titel": "Užupis",
+              "typ": "Stadtviertel",
+              "icon": "🎨",
+              "farbe": "--sonne-dunkel",
+              "text": "Künstlerviertel jenseits des Flüsschens Vilnia, das sich 1997 zur „Republik“ erklärte. Die Verfassung hängt an einer Wand in vielen Sprachen, auch auf Deutsch („Jeder hat das Recht, glücklich zu sein“).",
+              "adresse": "Užupio gatvė, Vilnius",
+              "halt": "📍 Ca. 10 Min. zu Fuß von der Kathedrale",
+              "foto": "Užupis constitution.jpg",
+              "credit": "Sdkb, CC BY-SA 4.0",
+              "suche": "Užupio konstitucija",
+              "lat": 54.68011,
+              "lon": 25.29568
+            },
+            {
+              "titel": "MO Museum",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Modernes Museum für litauische Kunst seit den 1960ern, in einem hellen Bau von Daniel Libeskind.",
+              "adresse": "Pylimo g. 17, Vilnius",
+              "halt": "📍 Rand der Altstadt",
+              "foto": "Mo Museum, Vilnius.jpg",
+              "credit": "Felix Winkelnkemper, CC BY 2.0",
+              "suche": "MO muziejus",
+              "lat": 54.67935,
+              "lon": 25.2775
+            },
+            {
+              "titel": "Drei-Kreuze-Hügel",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Grüner Hügel mit drei weißen Kreuzen und dem schönsten Blick über die Türme der Altstadt. Eintritt frei, am besten zum Sonnenuntergang.",
+              "adresse": "Kalnų parkas, Vilnius",
+              "halt": "📍 Ca. 15 Min. zu Fuß von der Kathedrale",
+              "foto": "Three Crosses monument, Vilnius 20180810-1.jpg",
+              "credit": "Suicasmo, CC BY-SA 4.0",
+              "suche": "Trijų kryžių kalnas",
+              "lat": 54.68674,
+              "lon": 25.29755
+            },
+            {
+              "titel": "Literatenstraße",
+              "typ": "Spaziergang",
+              "icon": "📚",
+              "farbe": "--sonne-dunkel",
+              "text": "Kleine Gasse, an deren Wand Künstler Hunderte Tafeln für Schriftsteller angebracht haben, die mit Litauen verbunden sind.",
+              "adresse": "Literatų g., Vilnius",
+              "halt": "📍 Altstadt",
+              "foto": "Literatų gatvė Vilniuje 2.jpg",
+              "credit": "Jodkovska, CC BY-SA 4.0",
+              "suche": "Literatų gatvė",
+              "lat": 54.68208,
+              "lon": 25.28952
+            },
+            {
+              "titel": "Loftas",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kulturfabrik in einer alten Industriehalle, mit Konzerten, Festivals und Märkten. Ins Programm schauen.",
+              "adresse": "Švitrigailos g. 29, Vilnius",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Loftas Vilnius",
+              "lat": 54.67118,
+              "lon": 25.2694
+            },
+            {
+              "titel": "Vieta",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines, rustikales Café, alles hausgemacht und komplett vegan. Keine Reservierung, einfach vorbeigehen.",
+              "adresse": "Šv. Ignoto g. 12, Vilnius",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Vieta Vilnius",
+              "lat": 54.68153,
+              "lon": 25.28465
+            }
+          ]
+        },
+        {
+          "id": "kaunas",
+          "name": "Kaunas",
+          "art": "Moderne & Kunst",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 54.8985,
+          "lon": 23.9036,
+          "einstieg": "Litauens zweite Stadt war zwischen den Weltkriegen Hauptstadt. Daraus stammen Hunderte moderne Bauten, seit 2023 UNESCO-Welterbe. 2022 war Kaunas Kulturhauptstadt Europas, es gibt viel Street Art und eine lange Fußgängerallee.",
+          "anreise": "Liegt auf dem Weg Warschau–Vilnius: ca. 1½ Std. vor Vilnius im selben Zug (Umstieg in Mockava, Reservierung Pflicht, ca. 3–5 €). Ab Vilnius ca. 1¼ Std.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Kleine Hostels zwischen Altstadt und Laisvės alėja.",
+              "preis": 18,
+              "suche": "hostel Kaunas"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment im Zentrum",
+              "text": "Günstige Apartments in alten Bauten rund um die Fußgängerallee.",
+              "preis": 38,
+              "suche": "apartamentai Kaunas centras"
+            }
+          ],
+          "foto": "Kaunas, Lithuania Old Town - 1.jpg",
+          "credit": "Wiki Asmah, CC BY 4.0",
+          "std": 13.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Zombiai",
+            "von": "Antis",
+            "text": "Antis aus Kaunas war in den 80ern die Band der Unabhängigkeitsbewegung: schräger New Wave mit Spott über das Sowjetsystem."
+          },
+          "tipps": [
+            {
+              "titel": "Čiurlionis-Kunstmuseum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum für M. K. Čiurlionis, der Maler und Komponist zugleich war. Seine Bilder heißen Sonaten und Präludien.",
+              "adresse": "V. Putvinskio g. 55, Kaunas",
+              "halt": "📍 Neustadt, nahe der Fußgängerallee",
+              "foto": "M. K. Ciurlionis National Art Museum (2018).jpg",
+              "credit": "Pofka, CC BY-SA 4.0",
+              "suche": "Nacionalinis M. K. Čiurlionio dailės muziejus",
+              "lat": 54.90026,
+              "lon": 23.91202
+            },
+            {
+              "titel": "Teufelsmuseum",
+              "typ": "Museum",
+              "icon": "😈",
+              "farbe": "--lila",
+              "text": "Über 3.000 Teufelsfiguren aus aller Welt. Schräg und lustig.",
+              "adresse": "V. Putvinskio g. 64, Kaunas",
+              "halt": "📍 Gegenüber dem Čiurlionis-Museum",
+              "foto": "A. Žmuidzinavičiaus memorialiniai namai, Velnių muziejus.jpg",
+              "credit": "Andrijana F, CC BY-SA 4.0",
+              "suche": "Velnių muziejus",
+              "lat": 54.90088,
+              "lon": 23.91056
+            },
+            {
+              "titel": "Auferstehungskirche",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Weiße Kirche der 1930er-Moderne auf dem Hügel Žaliakalnis. Von der Dachterrasse sieht man über die ganze Stadt.",
+              "adresse": "Žemaičių g. 31B, Kaunas",
+              "halt": "📍 Standseilbahn Žaliakalnis von der Neustadt",
+              "foto": "Church of Christ's Resurrection, Kaunas, side view.jpg",
+              "credit": "Bdx, CC0",
+              "suche": "Kristaus Prisikėlimo bažnyčia",
+              "lat": 54.90264,
+              "lon": 23.91701
+            },
+            {
+              "titel": "Altstadt & Rathaus",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Weißes Rathaus, das „Weißer Schwan“ heißt, alte Kirchen und eine Burg am Zusammenfluss von Memel und Neris.",
+              "adresse": "Rotušės aikštė, Kaunas",
+              "halt": "📍 Ende der Fußgängerallee",
+              "foto": "Kaunas Town Hall 1, Kaunas, Lithuania - Diliff.jpg",
+              "credit": "Diliff, CC BY-SA 3.0",
+              "suche": "Kauno rotušė",
+              "lat": 54.89686,
+              "lon": 23.8859
+            },
+            {
+              "titel": "Philharmonie Kaunas",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Klassische Konzerte in einem schönen Saal, oft günstig. Ins Programm schauen.",
+              "adresse": "L. Sapiegos g. 5, Kaunas",
+              "halt": "📍 Neustadt",
+              "foto": "Kaunas Philharmonic.jpg",
+              "credit": "Zirzi (Wikivoyage), CC BY-SA 4.0",
+              "suche": "Kauno valstybinė filharmonija",
+              "lat": 54.89894,
+              "lon": 23.90557
+            },
+            {
+              "titel": "Vilties vaistinės arbatinė",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Lokal in einer alten Apotheke an der Fußgängerallee, mit litauischen Gerichten in veganer Form. Günstig und herzlich.",
+              "adresse": "Laisvės al. 100, Kaunas",
+              "halt": "📍 Fußgängerallee",
+              "foto": null,
+              "credit": "",
+              "suche": "Vilties vaistinė Kaunas",
+              "lat": 54.89787,
+              "lon": 23.90496
+            }
+          ]
+        },
+        {
+          "id": "trakai",
+          "name": "Trakai",
+          "art": "Wasserburg & Seen",
+          "icon": "🏰",
+          "farbe": "--gruen-dunkel",
+          "lat": 54.6378,
+          "lon": 24.9343,
+          "einstieg": "Eine kleine Stadt zwischen Seen, 30 km von Vilnius. Die rote Inselburg steht mitten im Galvė-See. Hier leben auch die Karäer, eine kleine Gemeinschaft mit bunten Holzhäusern. Ruhe, Wasser und Wald.",
+          "anreise": "Ab Vilnius mit dem Regionalzug in ca. 35 Min., im Pass enthalten. Gut als Tagesausflug.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Gästehaus am See",
+              "text": "Kleine Gästehäuser an der Karäer-Straße, einige mit Blick aufs Wasser.",
+              "preis": 40,
+              "suche": "svečių namai Trakai"
+            },
+            {
+              "art": "durch",
+              "name": "Tagesausflug ab Vilnius",
+              "text": "Morgens hin, abends zurück und in Vilnius schlafen.",
+              "preis": 0,
+              "suche": "Trakai"
+            }
+          ],
+          "foto": "Trakai-Troki.jpg",
+          "credit": "Julo, CC BY-SA 3.0",
+          "std": 15.5,
+          "arten": [
+            "wasser"
+          ],
+          "musik": {
+            "song": "Miške (Im Wald)",
+            "von": "M. K. Čiurlionis",
+            "text": "Litauens großer Maler und Komponist schrieb diese sinfonische Dichtung über Wald und Stille. Passt zum Spaziergang um die Seen."
+          },
+          "tipps": [
+            {
+              "titel": "Inselburg Trakai",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Rote Backsteinburg aus dem 14. und 15. Jahrhundert auf einer Insel, über Holzbrücken erreichbar. Innen ein Museum, außen das Postkartenmotiv.",
+              "adresse": "Karaimų g. 43A, Trakai",
+              "halt": "📍 Ca. 30 Min. zu Fuß vom Bahnhof",
+              "foto": "Trakai Island Castle Courtyard, Lithuania - Diliff.jpg",
+              "credit": "Diliff, CC BY-SA 3.0",
+              "suche": "Trakų salos pilis",
+              "lat": 54.65273,
+              "lon": 24.93392
+            },
+            {
+              "titel": "Halbinselburg",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Ruinen der älteren Burg auf der Halbinsel, mit Park und Mauern. Frei zugänglich.",
+              "adresse": "Kęstučio g. 4, Trakai",
+              "halt": "📍 Am Weg zur Inselburg",
+              "foto": "Trakai Peninsula Castle.jpg",
+              "credit": "Arz, CC BY-SA 3.0",
+              "suche": "Trakų pusiasalio pilis",
+              "lat": 54.64629,
+              "lon": 24.93692
+            },
+            {
+              "titel": "Karäer-Straße",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunte Holzhäuser mit jeweils drei Fenstern zur Straße und das kleine Gebetshaus der Karäer. Ein Stück lebendige Geschichte.",
+              "adresse": "Karaimų g., Trakai",
+              "halt": "📍 Zwischen Zentrum und Inselburg",
+              "foto": "Karaim-house-42.jpg",
+              "credit": "WiseWoman, CC BY-SA 4.0",
+              "suche": "Karaimų gatvė Trakai",
+              "lat": 54.64733,
+              "lon": 24.93374
+            },
+            {
+              "titel": "Auf dem Galvė-See",
+              "typ": "Natur",
+              "icon": "🛶",
+              "farbe": "--akzent",
+              "text": "Im Sommer Tretboote, Kajaks oder kleine Ausflugsboote rund um die Burg. Vom Wasser sieht sie am schönsten aus.",
+              "adresse": "Karaimų g., Trakai",
+              "halt": "📍 Bootsverleihe am Ufer",
+              "foto": "Trakai Galve 13.jpg",
+              "credit": "Zairon, CC BY-SA 4.0",
+              "suche": "Galvės ežeras",
+              "lat": 54.65975,
+              "lon": 24.93638
+            },
+            {
+              "titel": "Gutshof Užutrakis",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Gutshaus mit großem Park auf der anderen Seeseite, mit Blick auf die Burg. Ruhiger als die Burg-Ufer.",
+              "adresse": "Užutrakio g. 17, Trakai",
+              "halt": "📍 Ca. 1 Std. zu Fuß oder mit dem Rad",
+              "foto": "Uzutrakis Palace 2015 01.jpg",
+              "credit": "Vaido Otsar, CC BY-SA 4.0",
+              "suche": "Užutrakio dvaras"
+            },
+            {
+              "titel": "Picknick am See",
+              "typ": "Vegan essen",
+              "icon": "🥪",
+              "farbe": "--sonne-dunkel",
+              "text": "Vegan essen ist in Trakai schwierig, die Karäer-Teigtaschen (Kibinai) sind meist mit Fleisch oder Käse. Am besten Proviant aus Vilnius mitnehmen und am Ufer picknicken.",
+              "adresse": "Trakai",
+              "halt": "📍 Am Ufer des Galvė-Sees",
+              "foto": null,
+              "credit": "",
+              "suche": "Trakai"
+            }
+          ]
+        }
+      ]
+    },
+    "NO": {
+      "name": "Norwegen",
+      "nachbarn": [
+        "SE",
+        "FI"
+      ],
+      "sprache": "no",
+      "ziele": [
+        {
+          "id": "oslo",
+          "name": "Oslo",
+          "art": "Kunst & Oper",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 59.9111,
+          "lon": 10.7528,
+          "einstieg": "Norwegens Hauptstadt am Fjord: übers Dach der Oper laufen, Munch und Vigeland sehen, abends am Fluss durch Grünerløkka. Oslo ist teuer, aber vieles ist gratis.",
+          "anreise": "Über Hamburg, Kopenhagen und Göteborg in ca. 15–17 Std., am besten mit einer Nacht in Kopenhagen oder Göteborg. Göteborg–Oslo ca. 4 Std. Im Pass, Reservierung je nach Zug wenige Euro.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Anker Hostel",
+              "text": "Großes, einfaches Hostel nahe Grünerløkka, ca. 10 Min. zu Fuß vom Hauptbahnhof.",
+              "preis": 40,
+              "suche": "Anker Hostel Oslo"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer oder Apartment",
+              "text": "Norwegen ist teuer: günstige Zimmer gibt es eher in Grünerløkka oder Tøyen.",
+              "preis": 90,
+              "suche": "rom Oslo Grünerløkka"
+            }
+          ],
+          "foto": "Roof of the Oslo Opera House.jpg",
+          "credit": "Guy Delsaut, CC BY-SA 4.0",
+          "std": 15.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Take On Me",
+            "von": "a-ha",
+            "text": "Die drei von a-ha kommen aus der Gegend um Oslo. Ein Song für die Zugfahrt in den Norden."
+          },
+          "tipps": [
+            {
+              "titel": "Opernhaus",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Weißes Opernhaus wie ein Eisberg im Fjord. Man darf übers schräge Dach bis ganz nach oben laufen, gratis und zu jeder Zeit.",
+              "adresse": "Kirsten Flagstads plass 1, Oslo",
+              "halt": "📍 Ca. 5 Min. vom Hauptbahnhof",
+              "foto": "Oslo opera house roof view to harbour.jpg",
+              "credit": "kallerna, CC BY-SA 4.0",
+              "suche": "Operahuset Oslo",
+              "lat": 59.90752,
+              "lon": 10.75268
+            },
+            {
+              "titel": "MUNCH",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Hohes Museum am Wasser mit der größten Munch-Sammlung der Welt, inklusive einer Version des „Schrei“. Oben Blick über den Fjord.",
+              "adresse": "Edvard Munchs plass 1, Oslo",
+              "halt": "📍 Neben der Oper",
+              "foto": null,
+              "credit": "",
+              "suche": "MUNCH Oslo",
+              "lat": 59.90562,
+              "lon": 10.75516
+            },
+            {
+              "titel": "Nationalmuseum",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Das größte Kunstmuseum Skandinaviens, mit Munchs bekanntem „Schrei“ von 1893 und viel Design.",
+              "adresse": "Brynjulf Bulls plass 3, Oslo",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "Nasjonalmuseet Oslo 2022-08-17 01.jpg",
+              "credit": "Leonhard Lenz, CC0",
+              "suche": "Nasjonalmuseet Oslo",
+              "lat": 59.91163,
+              "lon": 10.72842
+            },
+            {
+              "titel": "Vigelandpark",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Park mit über 200 Skulpturen von Gustav Vigeland, rund um die Uhr offen und gratis.",
+              "adresse": "Frognerparken, Oslo",
+              "halt": "📍 Mit der Tram bis Vigelandsparken",
+              "foto": "NOR-2016-Frogner Park-Vigeland Installation-View from the monolith.jpg",
+              "credit": "Godot13, CC BY-SA 4.0",
+              "suche": "Vigelandsparken",
+              "lat": 59.92474,
+              "lon": 10.70844
+            },
+            {
+              "titel": "Akerselva & Grünerløkka",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Am kleinen Fluss Akerselva entlang mit Wasserfällen und alten Fabriken nach Grünerløkka: Second-Hand-Läden, Cafés, Bars.",
+              "adresse": "Grünerløkka, Oslo",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "Nedre Foss park sett fra syd.jpg",
+              "credit": "Helge Høifødt, CC BY-SA 4.0",
+              "suche": "Grünerløkka",
+              "lat": 59.92386,
+              "lon": 10.75789
+            },
+            {
+              "titel": "Nordvegan",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Lokal im Zentrum: an der Theke bestellen, große Portionen, viele Gerichte aus aller Welt. Für Oslo fair.",
+              "adresse": "Kristian IVs gate 15, Oslo",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Nordvegan Oslo",
+              "lat": 59.91563,
+              "lon": 10.73794
+            }
+          ]
+        },
+        {
+          "id": "bergen",
+          "name": "Bergen",
+          "art": "Fjordstadt & Grieg",
+          "icon": "⛰️",
+          "farbe": "--zweit",
+          "lat": 60.3913,
+          "lon": 5.3221,
+          "einstieg": "Bunte Holzhäuser am Hafen, sieben Berge rundherum und viel Regen. Heimat von Edvard Grieg und einer großen Indie-Szene. Hierher fährt die berühmte Bergenbahn über das Hochgebirge.",
+          "anreise": "Ab Oslo mit der Bergenbahn in ca. 7 Std. über das Hochgebirge, eine der schönsten Zugstrecken Europas. Im Pass, Reservierung Pflicht (wenige Euro, z. B. über entur.no). Es gibt auch einen Nachtzug.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Bergen YMCA Hostel",
+              "text": "Zentrales Hostel nahe Hafen und Fischmarkt, mit Dachterrasse. Ca. 10 Min. vom Bahnhof.",
+              "preis": 40,
+              "suche": "Bergen YMCA Hostel"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer oder Apartment",
+              "text": "Kleine Apartments in Nordnes oder Sandviken, ruhig und zu Fuß ins Zentrum.",
+              "preis": 90,
+              "suche": "rom Bergen sentrum"
+            }
+          ],
+          "foto": "Bryggen i Bergen - vinter 2025.jpg",
+          "credit": "Svend-Eirik H. Pedersen, CC BY 4.0",
+          "std": 22.5,
+          "arten": [
+            "stadt",
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Misread",
+            "von": "Kings of Convenience",
+            "text": "Leises Gitarren-Duo aus Bergen. Perfekt für einen Regentag am Hafen."
+          },
+          "tipps": [
+            {
+              "titel": "Bryggen",
+              "typ": "Geschichte",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Die schiefen Holzhäuser der alten Hanse-Kaufleute, UNESCO-Welterbe. Hinten in den engen Gängen ist es ruhiger.",
+              "adresse": "Bryggen, Bergen",
+              "halt": "📍 Am Hafen",
+              "foto": "Fassaden in Bryggen, Bergen N.jpg",
+              "credit": "JoachimKohler-HB, CC BY-SA 4.0",
+              "suche": "Bryggen",
+              "lat": 60.39744,
+              "lon": 5.32354
+            },
+            {
+              "titel": "KODE",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Vier Kunstmuseen am kleinen See im Zentrum, mit einer großen Munch-Sammlung.",
+              "adresse": "Rasmus Meyers allé, Bergen",
+              "halt": "📍 Ca. 5 Min. vom Bahnhof",
+              "foto": "KODE 1, Bergen, 2019 (01).jpg",
+              "credit": "Bahnfrend, CC BY-SA 4.0",
+              "suche": "KODE Bergen",
+              "lat": 60.38948,
+              "lon": 5.32744
+            },
+            {
+              "titel": "Troldhaugen",
+              "typ": "Musik",
+              "icon": "🎹",
+              "farbe": "--lila",
+              "text": "Edvard Griegs Sommerhaus am See, mit Museum und kleinem Konzertsaal. Im Sommer Klavierkonzerte mit Blick aufs Wasser.",
+              "adresse": "Troldhaugvegen 65, Bergen",
+              "halt": "📍 Mit der Stadtbahn bis Hop, dann ca. 20 Min. zu Fuß",
+              "foto": "Troldhaugen in Bergen.jpg",
+              "credit": "Andreas Sandberg, CC BY-SA 3.0",
+              "suche": "Troldhaugen",
+              "lat": 60.31962,
+              "lon": 5.32946
+            },
+            {
+              "titel": "Fløyen",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Hausberg mit Blick über Stadt und Fjord. Zu Fuß in ca. 45 Min. gratis, oder mit der Standseilbahn Fløibanen (kostet extra). Oben Wanderwege und Seen.",
+              "adresse": "Fløyen, Bergen",
+              "halt": "📍 Talstation ca. 5 Min. vom Hafen",
+              "foto": "Vista de Bergen desde la montaña Fløyen, Noruega, 2019-09-08, DD 27-31 PAN.jpg",
+              "credit": "Diego Delso, CC BY-SA 4.0",
+              "suche": "Fløyen",
+              "lat": 60.39445,
+              "lon": 5.34283
+            },
+            {
+              "titel": "USF Verftet",
+              "typ": "Kultur",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kulturhaus in einer alten Sardinenfabrik am Wasser, mit Konzerten, Kunst und Café.",
+              "adresse": "Georgernes Verft 12, Bergen",
+              "halt": "📍 Nordnes, ca. 20 Min. zu Fuß vom Zentrum",
+              "foto": "USF Verftet.JPG",
+              "credit": "Reinhardheydt, gemeinfrei",
+              "suche": "USF Verftet",
+              "lat": 60.39547,
+              "lon": 5.30888
+            },
+            {
+              "titel": "Dirty V",
+              "typ": "Vegan essen",
+              "icon": "🍔",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Burger-Lokal, gegründet von veganen Freund:innen aus Bergen. Öffnet meist erst nachmittags, Zeiten vorher prüfen.",
+              "adresse": "Nøstegaten 81, Bergen",
+              "halt": "📍 Nøstet, ca. 15 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Dirty V Bergen",
+              "lat": 60.39371,
+              "lon": 5.3138
+            }
+          ]
+        },
+        {
+          "id": "flaam",
+          "name": "Flåm",
+          "art": "Fjord & Bergbahn",
+          "icon": "🚂",
+          "farbe": "--gruen-dunkel",
+          "lat": 60.8628,
+          "lon": 7.1137,
+          "einstieg": "Ein winziges Dorf am Ende des Aurlandsfjords, umgeben von steilen Felswänden und Wasserfällen. Die Flåmsbana schnauft von hier 20 km hinauf zur Bergstation Myrdal. Natur pur, aber teuer und im Sommer voller Kreuzfahrt-Gäste.",
+          "anreise": "Mit der Bergenbahn bis Myrdal (ab Oslo ca. 4¾ Std., ab Bergen ca. 2 Std., Reservierung Pflicht), dann mit der Flåmsbana ca. 1 Std. hinunter. Die Flåmsbana ist nicht im Pass: mit Pass gibt es 30 % Rabatt (ca. 20–35 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Flåm Camping & Hostel",
+              "text": "Hostelzimmer, Hütten und Zeltplatz auf einem alten Hof, ca. 4 Min. zu Fuß vom Bahnhof. Mit Küche. Nur ca. Mai bis Oktober.",
+              "preis": 50,
+              "suche": "Flåm Camping & Hostel"
+            },
+            {
+              "art": "camping",
+              "name": "Zelten im Flåmtal",
+              "text": "Zeltplatz auf demselben Hof, Gemeinschaftsküche und saubere Bäder. Nur ca. Mai bis Oktober.",
+              "preis": 25,
+              "suche": "Flåm Camping"
+            }
+          ],
+          "foto": "Flåm - Aurlandsfjord.jpg",
+          "credit": "Фалкон, CC BY 4.0",
+          "std": 21,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "In der Halle des Bergkönigs",
+            "von": "Edvard Grieg",
+            "text": "Aus Griegs Musik zu „Peer Gynt“: Trolle im Berg. Genau so klingen die Felswände um Flåm."
+          },
+          "tipps": [
+            {
+              "titel": "Flåmsbana",
+              "typ": "Ausblick",
+              "icon": "🚂",
+              "farbe": "--akzent",
+              "text": "Eine der steilsten normalen Bahnstrecken der Welt, durch Tunnel und an Wasserfällen vorbei. Am Kjosfossen hält der Zug kurz zum Aussteigen.",
+              "adresse": "Flåm stasjon",
+              "halt": "📍 Am Hafen",
+              "foto": "Flåmsbana train at Flåm Station.jpg",
+              "credit": "Alasdair McLellan, gemeinfrei",
+              "suche": "Flåm stasjon",
+              "lat": 60.86295,
+              "lon": 7.11318
+            },
+            {
+              "titel": "Zu Fuß ins Flåmtal",
+              "typ": "Wanderung",
+              "icon": "🥾",
+              "farbe": "--zweit",
+              "text": "Statt mit der Bahn bergab: von Myrdal den alten Bauarbeiterweg hinunter nach Flåm, ca. 20 km und 5–6 Std., fast nur bergab. Nur im Sommer ohne Schnee.",
+              "adresse": "Myrdal stasjon",
+              "halt": "📍 Start am Bahnhof Myrdal",
+              "foto": "Myrdal Rallarvegen 2018 (180039).jpg",
+              "credit": "Tore Sætre, CC BY-SA 4.0",
+              "suche": "Myrdal stasjon",
+              "lat": 60.73517,
+              "lon": 7.12283
+            },
+            {
+              "titel": "Aussichtspunkt Stegastein",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Holzsteg, der 650 m über dem Aurlandsfjord in die Luft ragt. Mit dem Bus ab Flåm (kostet extra).",
+              "adresse": "Stegastein, Aurland",
+              "halt": "📍 Bus ab Flåm, ca. 30 Min.",
+              "foto": "Stegastein viewpoint.jpg",
+              "credit": "Guttorm Flatabø, CC BY 3.0",
+              "suche": "Stegastein",
+              "lat": 60.90863,
+              "lon": 7.21177
+            },
+            {
+              "titel": "Flåmsbana-Museum",
+              "typ": "Museum",
+              "icon": "🚂",
+              "farbe": "--akzent",
+              "text": "Kleines Museum am Bahnhof über den Bau der Bergbahn, Eintritt frei.",
+              "adresse": "Flåm stasjon",
+              "halt": "📍 Am Bahnhof",
+              "foto": "Flåmsbana museum.jpg",
+              "credit": "Bernt Rostad, CC BY 2.0",
+              "suche": "Flåmsbana Museet",
+              "lat": 60.8633,
+              "lon": 7.114
+            },
+            {
+              "titel": "Brekkefossen",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Kurze, steile Wanderung zu einem Wasserfall mit Blick ins Tal, ca. 1 Std. hin und zurück.",
+              "adresse": "Brekkefossen, Flåm",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Bahnhof bis zum Start",
+              "foto": "Brekkefossen.JPG",
+              "credit": "Hoppedal, CC BY-SA 3.0",
+              "suche": "Brekkefossen",
+              "lat": 60.85229,
+              "lon": 7.09929
+            },
+            {
+              "titel": "Selbst kochen",
+              "typ": "Vegan essen",
+              "icon": "🥪",
+              "farbe": "--sonne-dunkel",
+              "text": "Vegan essen ist in Flåm schwierig und teuer. Am besten im Supermarkt im Ort einkaufen und in der Hostel-Küche kochen.",
+              "adresse": "Flåm",
+              "halt": "📍 Nahe dem Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Flåm"
+            }
+          ]
+        }
+      ]
     }
   },
   "reisearten": [
@@ -9811,6 +11074,96 @@
         ]
       ],
       "hinweis": "In Luxemburg klappt Französisch (oder Deutsch) fast überall. Auf Luxemburgisch heißt Hallo „Moien“."
+    },
+    "hr": {
+      "name": "Kroatisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Bok",
+          "bok"
+        ],
+        [
+          "Danke",
+          "Hvala",
+          "chwa-la"
+        ],
+        [
+          "Ist das vegan?",
+          "Je li ovo vegansko?",
+          "je li o-wo we-gan-sko"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Bez mesa, mlijeka i jaja, molim.",
+          "bes me-sa, mli-je-ka i ja-ja, mo-lim"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Gdje je željeznički kolodvor?",
+          "gdje je sche-ljes-nitsch-ki ko-lod-wor"
+        ]
+      ]
+    },
+    "lt": {
+      "name": "Litauisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Labas",
+          "la-bas"
+        ],
+        [
+          "Danke",
+          "Ačiū",
+          "a-tschu"
+        ],
+        [
+          "Ist das vegan?",
+          "Ar tai veganiška?",
+          "ar tai we-ga-nisch-ka"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Be mėsos, pieno ir kiaušinių, prašau.",
+          "be mee-sos, pje-no ir kjau-schi-njuu, pra-schau"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Kur yra geležinkelio stotis?",
+          "kur i-ra ge-le-schin-ke-ljo sto-tis"
+        ]
+      ]
+    },
+    "no": {
+      "name": "Norwegisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Hei",
+          "hei"
+        ],
+        [
+          "Danke",
+          "Takk",
+          "tack"
+        ],
+        [
+          "Ist das vegan?",
+          "Er dette vegansk?",
+          "är de-te we-gansk"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Uten kjøtt, melk og egg, takk.",
+          "u-ten schött, melk o eg, tack"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Hvor er togstasjonen?",
+          "wur är tog-sta-schu-nen"
+        ]
+      ]
     }
   }
 }
