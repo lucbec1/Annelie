@@ -6577,6 +6577,124 @@
               "suche": "Supermarket Poprad"
             }
           ]
+        },
+        {
+          "id": "trencin",
+          "name": "Trenčín",
+          "art": "Burg & Kultur",
+          "icon": "🏰",
+          "farbe": "--lila",
+          "lat": 48.8945,
+          "lon": 18.0444,
+          "einstieg": "Eine kleine Stadt unter einer mächtigen Burg am Fluss Waag. 2026 war Trenčín Kulturhauptstadt Europas, davon sind neue Kulturorte geblieben. Ruhig, günstig und von Hügeln umgeben.",
+          "anreise": "Über Prag nach Bratislava (siehe dort), dann mit dem Schnellzug in ca. 1½ Std. nach Trenčín. Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Pension unter der Burg",
+              "text": "Kleine Pensionen in der Altstadt, oft mit Frühstück.",
+              "preis": 40,
+              "suche": "penzión Trenčín centrum"
+            }
+          ],
+          "foto": "Panorama to Trenčín, Slovakia from the castle.jpg",
+          "credit": "Tumi-1983, CC0",
+          "std": 9,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Well I Wonder",
+            "von": "The Smiths",
+            "text": "Auf der Burg gibt es einen „Brunnen der Liebe“ mit einer alten Sage. Dazu passt dieser leise Smiths-Song."
+          },
+          "tipps": [
+            {
+              "titel": "Burg Trenčín",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Riesige Burg hoch über der Stadt, mit Turm und Blick ins Waagtal. Am Burgfelsen ist eine römische Inschrift von 179 n. Chr. erhalten. Eintritt kostet extra.",
+              "adresse": "Matúšova 75, Trenčín",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptplatz bergauf",
+              "foto": "Trencin Castle 030.jpg",
+              "credit": "Ingo Mehling, CC BY-SA 4.0",
+              "suche": "Trenčiansky hrad",
+              "lat": 48.89461,
+              "lon": 18.04507
+            },
+            {
+              "titel": "Galerie M. A. Bazovského",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Kunstmuseum mit slowakischer Moderne und wechselnden Ausstellungen, ein Hauptort der Kulturhauptstadt.",
+              "adresse": "Palackého 27, Trenčín",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Galéria Miloša Alexandra Bazovského",
+              "lat": 48.89606,
+              "lon": 18.04214
+            },
+            {
+              "titel": "Synagoge",
+              "typ": "Geschichte",
+              "icon": "🕍",
+              "farbe": "--akzent",
+              "text": "Prachtvolle Kuppelsynagoge von 1913, aufwendig restauriert und seit Ende 2025 wieder geöffnet, als Ort für Dialog mit Ausstellung und Kulturprogramm. Öffnungszeiten vorher prüfen.",
+              "adresse": "Hviezdová, Trenčín",
+              "halt": "📍 Altstadt",
+              "foto": "Trenčín synagóga ZJZ.jpg",
+              "credit": "Motacilla, CC BY-SA 4.0",
+              "suche": "Synagóga Trenčín",
+              "lat": 48.89446,
+              "lon": 18.03966
+            },
+            {
+              "titel": "Kulturzentrum Hviezda",
+              "typ": "Kultur",
+              "icon": "🎬",
+              "farbe": "--lila",
+              "text": "Altes Kino aus den 1940ern, heute ein kreatives Kulturzentrum mit Kino, Konzerten und Café.",
+              "adresse": "Kniežaťa Pribinu 3, Trenčín",
+              "halt": "📍 Am Rand der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Kultúrno-kreatívne centrum Hviezda Trenčín",
+              "lat": 48.89419,
+              "lon": 18.03689
+            },
+            {
+              "titel": "Brezina",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Waldpark auf dem Hügel direkt hinter der Stadt, mit Wegen, Aussichtspunkten und Ruhe. In 15 Minuten ist man drin.",
+              "adresse": "Brezina, Trenčín",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Lesopark Brezina Trenčín",
+              "lat": 48.88601,
+              "lon": 18.05453
+            },
+            {
+              "titel": "Roots",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Bistro am Hauptplatz mit wechselndem Tagesmenü, Suppen, Burritos und Limonaden. Nur mittags unter der Woche.",
+              "adresse": "Mierové námestie 11, Trenčín",
+              "halt": "📍 Hauptplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Roots vegan Trenčín",
+              "lat": 48.89525,
+              "lon": 18.04091
+            }
+          ]
         }
       ],
       "sprache": "sk"
@@ -6849,6 +6967,124 @@
               "suche": "LYR Speciality Coffee and Food Pécs",
               "lat": 46.07568,
               "lon": 18.22686
+            }
+          ]
+        },
+        {
+          "id": "eger",
+          "name": "Eger",
+          "art": "Burg & Thermen",
+          "icon": "🏰",
+          "farbe": "--sonne-dunkel",
+          "lat": 47.9025,
+          "lon": 20.3772,
+          "einstieg": "Eine barocke Kleinstadt zwischen Weinbergen: Burg, ein Minarett aus der Türkenzeit, ein Sternwarten-Turm mit uraltem Periskop und warmes Thermalwasser.",
+          "anreise": "Erst nach Budapest (siehe dort), dann ab Budapest-Keleti direkt mit dem Zug nach Eger, ca. 2 Std. Im Pass enthalten, für ungarische Intercitys kostet die Platzreservierung wenige Euro.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Pension in der Altstadt",
+              "text": "Viele kleine Pensionen und Gästehäuser unter der Burg, günstig und familiär.",
+              "preis": 40,
+              "suche": "panzió Eger belváros"
+            }
+          ],
+          "foto": "Panorama of Eger from the Castle - 2015.jpg",
+          "credit": "Armagan, CC BY-SA 4.0",
+          "std": 12,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Space Oddity",
+            "von": "David Bowie",
+            "text": "Für den Sternwarten-Turm im Lyzeum, in dem schon im 18. Jahrhundert in die Sterne geschaut wurde."
+          },
+          "tipps": [
+            {
+              "titel": "Burg Eger",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--sonne-dunkel",
+              "text": "Hier hielten 1552 wenige Verteidiger gegen ein riesiges osmanisches Heer stand, die bekannteste Heldengeschichte Ungarns. Mauern mit Blick über die Stadt, Museen kosten extra.",
+              "adresse": "Vár 1, Eger",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Dobó-Platz bergauf",
+              "foto": "Eger Castle - panoramio.jpg",
+              "credit": "Mister No, CC BY 3.0",
+              "suche": "Egri vár",
+              "lat": 47.90411,
+              "lon": 20.37949
+            },
+            {
+              "titel": "Minarett",
+              "typ": "Ausblick",
+              "icon": "🕌",
+              "farbe": "--akzent",
+              "text": "Das nördlichste Minarett aus der Türkenzeit in Europa. Eine sehr enge Wendeltreppe führt zum Balkon, nichts für Platzangst. Kostet ein paar Euro.",
+              "adresse": "Knézich Károly utca, Eger",
+              "halt": "📍 Altstadt, nahe Dobó-Platz",
+              "foto": "Eger minaret DK.jpg",
+              "credit": "Motacilla, CC BY-SA 4.0",
+              "suche": "Egri minaret",
+              "lat": 47.90465,
+              "lon": 20.37642
+            },
+            {
+              "titel": "Lyzeum mit Camera Obscura",
+              "typ": "Wissenschaft",
+              "icon": "🔭",
+              "farbe": "--lila",
+              "text": "Prachtbau mit alter Bibliothek und einer Sternwarte. Ganz oben wirft ein Periskop aus dem 18. Jahrhundert die Stadt live auf einen Tisch. Über 300 Stufen.",
+              "adresse": "Eszterházy tér 1, Eger",
+              "halt": "📍 Gegenüber der Basilika",
+              "foto": "Lyceum, Eger 2014.JPG",
+              "credit": "Rakás, CC BY-SA 4.0",
+              "suche": "Líceum Csillagvizsgáló Camera Obscura Eger",
+              "lat": 47.90011,
+              "lon": 20.37619
+            },
+            {
+              "titel": "Thermal- und Türkisches Bad",
+              "typ": "Baden",
+              "icon": "♨️",
+              "farbe": "--zweit",
+              "text": "Großes Thermalbad im Park und daneben ein echtes türkisches Bad mit Kuppel, auch im Winter warm. Eintritt kostet extra.",
+              "adresse": "Petőfi Sándor tér 2, Eger",
+              "halt": "📍 Ca. 5 Min. zu Fuß von der Altstadt",
+              "foto": "Listed Turkish bath portal in Eger, 2016 Hungary.jpg",
+              "credit": "Globetrotter19, CC BY-SA 3.0",
+              "suche": "Egri Termálfürdő Török fürdő",
+              "lat": 47.89715,
+              "lon": 20.38283
+            },
+            {
+              "titel": "Tal der schönen Frauen",
+              "typ": "Abends",
+              "icon": "🍷",
+              "farbe": "--sonne-dunkel",
+              "text": "Ein Tal mit Dutzenden kleiner Weinkeller im Hang, wo Winzer ihr „Erlauer Stierblut“ ausschenken. Gemütlich und günstig, ca. 20 Min. zu Fuß vom Zentrum.",
+              "adresse": "Szépasszony-völgy, Eger",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Zentrum",
+              "foto": "Cellars, No. 9. (right) is listed in Szépasszonyvölgy, Eger, 2016 Hungary.jpg",
+              "credit": "Globetrotter19, CC BY-SA 3.0",
+              "suche": "Szépasszony-völgy Eger",
+              "lat": 47.89024,
+              "lon": 20.35892
+            },
+            {
+              "titel": "Govinda",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ältestes vegetarisches Restaurant Ungarns. Nicht ganz vegan, aber jeden Tag mit veganem Tagesgericht und veganem Dessert. Nur mittags unter der Woche.",
+              "adresse": "Tűzoltó tér 5, Eger",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Govinda Eger Tűzoltó tér 5",
+              "lat": 47.90695,
+              "lon": 20.37277
             }
           ]
         }
@@ -7124,6 +7360,132 @@
               "suche": "Public Vegan Kitchen Bled",
               "lat": 46.36669,
               "lon": 14.10962
+            }
+          ]
+        },
+        {
+          "id": "maribor",
+          "name": "Maribor",
+          "art": "Fluss & Weinberge",
+          "icon": "🍇",
+          "farbe": "--zweit",
+          "lat": 46.5547,
+          "lon": 15.6459,
+          "einstieg": "Sloweniens zweite Stadt liegt an der Drau zwischen Weinbergen und einem Waldgebirge. Klein, entspannt, mit der ältesten Weinrebe der Welt und einer lebendigen alternativen Szene.",
+          "anreise": "Über Prag und Wien oder Salzburg nach Graz, dann mit dem Zug in ca. 1 Std. nach Maribor. Ab Wien direkt ca. 3½ Std. Im Pass enthalten.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Pekarna",
+              "text": "Hostel in einer alten Militärbäckerei, Teil eines alternativen Kulturzentrums, ca. 10 Min. zu Fuß in die Altstadt.",
+              "preis": 25,
+              "suche": "Hostel Pekarna Maribor"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Altstadt",
+              "text": "Kleine Apartments rund um Lent und den Hauptplatz.",
+              "preis": 50,
+              "suche": "apartma Maribor center"
+            }
+          ],
+          "foto": "Maribor Lent.jpg",
+          "credit": "Andrej Jakobčič, CC BY-SA 3.0",
+          "std": 10.5,
+          "arten": [
+            "stadt",
+            "berge",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Naj ti poljub nariše ustnice",
+            "von": "Lačni Franz",
+            "text": "Lačni Franz wurden 1979 in Maribor gegründet und waren eine der großen New-Wave-Bands Jugoslawiens."
+          },
+          "tipps": [
+            {
+              "titel": "Lent und die Alte Rebe",
+              "typ": "Altstadt",
+              "icon": "🍇",
+              "farbe": "--sonne-dunkel",
+              "text": "Uferpromenade an der Drau. An einem Haus wächst die älteste noch tragende Weinrebe der Welt, über 400 Jahre alt. Daneben ein kleines Museum.",
+              "adresse": "Vojašniška ulica 8, Maribor",
+              "halt": "📍 Altstadt, am Fluss",
+              "foto": "Maribor Zametovka vine and daughter.png",
+              "credit": "Kay Adams, Agne2, CC BY 2.0",
+              "suche": "Hiša Stare trte Maribor",
+              "lat": 46.55674,
+              "lon": 15.64437
+            },
+            {
+              "titel": "Kalvarienberg",
+              "typ": "Ausblick",
+              "icon": "🌅",
+              "farbe": "--gruen-dunkel",
+              "text": "Kurzer Spaziergang durch die Weinberge hinauf zu einer kleinen Kapelle. Oben Blick über die ganze Stadt und den Fluss.",
+              "adresse": "Kalvarija, Maribor",
+              "halt": "📍 Ca. 25 Min. zu Fuß vom Zentrum",
+              "foto": "Maribor from Kalvarija Hill 05.JPG",
+              "credit": "Janezdrilc, CC0",
+              "suche": "Kalvarija Maribor",
+              "lat": 46.56908,
+              "lon": 15.63971
+            },
+            {
+              "titel": "Synagoge",
+              "typ": "Geschichte",
+              "icon": "🕍",
+              "farbe": "--akzent",
+              "text": "Eine der ältesten erhaltenen Synagogen Europas, heute ein Zentrum für jüdische Kultur mit Ausstellungen und Konzerten.",
+              "adresse": "Židovska ulica 4, Maribor",
+              "halt": "📍 Altstadt, nahe Lent",
+              "foto": "Exterior of Maribor Synagogue, Slovenia (2026).jpg",
+              "credit": "Max263, CC BY-SA 4.0",
+              "suche": "Sinagoga Maribor",
+              "lat": 46.55679,
+              "lon": 15.64767
+            },
+            {
+              "titel": "Pohorje",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Das Waldgebirge am Stadtrand. Mit der Kabinenbahn (kostet extra) in wenigen Minuten auf über 1000 m, oben Wanderwege durch den Wald. Hin mit Stadtbus 6.",
+              "adresse": "Pohorska vzpenjača, Maribor",
+              "halt": "🚌 Bus 6 bis Vzpenjača",
+              "foto": null,
+              "credit": "",
+              "suche": "Pohorska vzpenjača spodnja postaja",
+              "lat": 46.52445,
+              "lon": 15.58932
+            },
+            {
+              "titel": "Pekarna",
+              "typ": "Kultur & Bars",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Alternatives Kulturzentrum in einer alten Kaserne: Konzerte, Ausstellungen, kleine Bars, Graffiti. Am Abend schauen, was gerade läuft.",
+              "adresse": "Ob železnici 16, Maribor",
+              "halt": "📍 Südlich der Drau, ca. 10 Min. vom Zentrum",
+              "foto": "Pekarna - panoramio.jpg",
+              "credit": "Miha Kukovec, CC BY-SA 3.0",
+              "suche": "Pekarna Magdalenske mreže Maribor",
+              "lat": 46.55177,
+              "lon": 15.644
+            },
+            {
+              "titel": "Loving Hut",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant mit Burgern, Wok-Gerichten und Kuchen. Sonntags zu.",
+              "adresse": "Gosposvetska cesta 43a, Maribor",
+              "halt": "📍 Ca. 15 Min. zu Fuß westlich der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Loving Hut Maribor",
+              "lat": 46.56146,
+              "lon": 15.63406
             }
           ]
         }
@@ -7519,6 +7881,380 @@
               "lon": 11.35693
             }
           ]
+        },
+        {
+          "id": "mailand",
+          "name": "Mailand",
+          "art": "Kunst & Design",
+          "icon": "🎨",
+          "farbe": "--akzent",
+          "lat": 45.4642,
+          "lon": 9.19,
+          "einstieg": "Mailand ist schneller und moderner als der Rest Italiens: Design, große Kunst, die Scala und abends die Kanäle der Navigli, wo die halbe Stadt draußen sitzt.",
+          "anreise": "Am schnellsten über Zürich mit dem Eurocity (ab Zürich ca. 3½ Std.). Für ihn ist eine Platzreservierung Pflicht (ca. 13–17 €). Ohne Aufpreis: erst nach Verona (siehe dort), dann mit dem Regionalzug weiter, ca. 2 Std.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Ostello Bello Duomo",
+              "text": "Bekanntes, buntes Hostel nahe dem Dom, mit Küche und Terrasse.",
+              "preis": 45,
+              "suche": "Ostello Bello Milano Duomo"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Isola oder NoLo",
+              "text": "Kleine B&Bs in den jungen Vierteln, gut mit der Metro angebunden.",
+              "preis": 85,
+              "suche": "bed and breakfast Milano Isola"
+            }
+          ],
+          "foto": "Skyline Milano (2).JPG",
+          "credit": "Setafano Stabile, CC BY-SA 3.0",
+          "std": 11,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Male di miele",
+            "von": "Afterhours",
+            "text": "Afterhours sind die wichtigste Alternative-Rock-Band aus Mailand. Laut, rau, ein Klassiker der 90er."
+          },
+          "tipps": [
+            {
+              "titel": "Domdächer",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--zweit",
+              "text": "Auf das Dach des Doms zwischen Hunderten Marmorfiguren spazieren, mit Blick über die Stadt bis zu den Alpen. Eintritt kostet extra, mit Treppe günstiger als mit Aufzug.",
+              "adresse": "Piazza del Duomo, Milano",
+              "halt": "🚇 M1/M3 Duomo",
+              "foto": "Terrazze del Duomo di Milano (30821676795).jpg",
+              "credit": "Dimitris Kamaras, CC BY 2.0",
+              "suche": "Duomo di Milano terrazze",
+              "lat": 45.46417,
+              "lon": 9.19161
+            },
+            {
+              "titel": "Pinacoteca di Brera",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Große Gemäldesammlung in einem alten Palast, mit Caravaggio und Raffael. Drumherum liegt das hübsche Künstlerviertel Brera.",
+              "adresse": "Via Brera 28, Milano",
+              "halt": "🚇 M2 Lanza",
+              "foto": "Pinacoteca di Brera 0100 01.jpg",
+              "credit": "FrDr, CC BY-SA 4.0",
+              "suche": "Pinacoteca di Brera",
+              "lat": 45.47224,
+              "lon": 9.18841
+            },
+            {
+              "titel": "Teatro alla Scala",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Das berühmteste Opernhaus der Welt. Im Museum siehst du oft auch in den Saal. Für Vorstellungen gibt es kurz vorher günstige Stehplätze ganz oben.",
+              "adresse": "Via Filodrammatici 2, Milano",
+              "halt": "🚇 M1/M3 Duomo",
+              "foto": "20110725 Milano La Scala 5507.jpg",
+              "credit": "Jakub Hałun, CC BY-SA 4.0",
+              "suche": "Museo Teatrale alla Scala",
+              "lat": 45.4676,
+              "lon": 9.18911
+            },
+            {
+              "titel": "Fondazione Prada",
+              "typ": "Moderne Kunst",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Zeitgenössische Kunst in einer alten Brennerei, dazu ein Turm und ein ganz mit Blattgold überzogenes Haus. Eintritt kostet extra.",
+              "adresse": "Largo Isarco 2, Milano",
+              "halt": "🚇 M3 Lodi T.I.B.B.",
+              "foto": "Fondazione PRADA, Via Ripamonti - Largo Isarco area, Golden Tower Rem Koolhass design.jpg",
+              "credit": "DesignerToparchitect, CC BY-SA 4.0",
+              "suche": "Fondazione Prada Milano",
+              "lat": 45.44392,
+              "lon": 9.20432
+            },
+            {
+              "titel": "Navigli",
+              "typ": "Abends",
+              "icon": "🌙",
+              "farbe": "--sonne-dunkel",
+              "text": "Die alten Kanäle im Süden: kleine Bars, Aperitivo am Wasser, sonntags oft Flohmarkt. Schön zum Bummeln, wenn es dunkel wird.",
+              "adresse": "Alzaia Naviglio Grande, Milano",
+              "halt": "🚇 M2 Porta Genova",
+              "foto": "Naviglio Grande - Milano - Canals in Milan.jpg",
+              "credit": "Stefano Stabile, CC BY-SA 3.0",
+              "suche": "Naviglio Grande Milano",
+              "lat": 45.45291,
+              "lon": 9.17857
+            },
+            {
+              "titel": "La Colubrina",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Restaurant nahe Porta Venezia, seit Jahrzehnten von Mutter und Tochter geführt. Pizza, Pasta und Käse aus Nüssen.",
+              "adresse": "Via Felice Casati 5, Milano",
+              "halt": "🚇 M1 Porta Venezia",
+              "foto": null,
+              "credit": "",
+              "suche": "La Colubrina Via Felice Casati 5 Milano",
+              "lat": 45.47743,
+              "lon": 9.2063
+            }
+          ]
+        },
+        {
+          "id": "verona",
+          "name": "Verona",
+          "art": "Oper & Altstadt",
+          "icon": "🎭",
+          "farbe": "--lila",
+          "lat": 45.4384,
+          "lon": 10.9916,
+          "einstieg": "Verona ist klein, rosa-golden und voller Musik: eine Römerarena, in der im Sommer Opern gespielt werden, eine Altstadt in einer Flussschleife und Hügel mit Blick über die Dächer.",
+          "anreise": "Ab München mit dem Eurocity über den Brenner direkt, ca. 5½ Std. Im Pass enthalten, in Italien kostet ein Zuschlag einige Euro. Ohne Aufpreis: Regionalzüge über Innsbruck, Brenner und Bozen (länger).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "The Hostello",
+              "text": "Kleines, ruhiges Hostel mit Garten, ca. 15 Min. zu Fuß zur Arena. Es gibt auch Zimmer nur für Frauen.",
+              "preis": 40,
+              "suche": "The Hostello Verona"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Veronetta",
+              "text": "B&Bs im Studentenviertel auf der anderen Flussseite.",
+              "preis": 75,
+              "suche": "bed and breakfast Veronetta Verona"
+            }
+          ],
+          "foto": "Ponte Pietra over the Adige, Verona - 2026-09-12 - 01.jpg",
+          "credit": "NorbertNagel, CC BY-SA 4.0",
+          "std": 9,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Romeo and Juliet",
+            "von": "Dire Straits",
+            "text": "Verona ist die Stadt von Romeo und Julia. Dieser Song ist die schönste Version der Geschichte."
+          },
+          "tipps": [
+            {
+              "titel": "Arena di Verona",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Römisches Amphitheater mitten in der Stadt. Von Juni bis September ist hier Opernfestival, mit günstigen Plätzen auf den Steinstufen. Sonst kann man hineingehen und staunen.",
+              "adresse": "Piazza Bra 1, Verona",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof Porta Nuova",
+              "foto": "Verona Arena (Arena di Verona).jpg",
+              "credit": "Kevin Poh, CC BY 2.0",
+              "suche": "Arena di Verona",
+              "lat": 45.43902,
+              "lon": 10.99493
+            },
+            {
+              "titel": "Castelvecchio",
+              "typ": "Museum",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Mittelalterliche Burg am Fluss, innen ein Kunstmuseum, das der Architekt Carlo Scarpa wunderbar umgebaut hat. Dazu die Zinnenbrücke über die Etsch.",
+              "adresse": "Corso Castelvecchio 2, Verona",
+              "halt": "📍 Altstadt, am Fluss",
+              "foto": "Castelvecchio - Verona - Italy - 2026 - 02.jpg",
+              "credit": "NorbertNagel, CC BY-SA 4.0",
+              "suche": "Museo di Castelvecchio Verona",
+              "lat": 45.43995,
+              "lon": 10.98786
+            },
+            {
+              "titel": "Castel San Pietro",
+              "typ": "Ausblick",
+              "icon": "🌅",
+              "farbe": "--sonne-dunkel",
+              "text": "Über Treppen (oder die kleine Standseilbahn, kostet extra) auf den Hügel. Oben der schönste Blick über Verona, besonders bei Sonnenuntergang.",
+              "adresse": "Castel San Pietro, Verona",
+              "halt": "📍 Über die Ponte Pietra, dann bergauf",
+              "foto": "Duomo di Verona. View from Castel San Pietro. Italy.jpg",
+              "credit": "Ввласенко, CC BY-SA 3.0",
+              "suche": "Castel San Pietro Verona",
+              "lat": 45.44802,
+              "lon": 11.00297
+            },
+            {
+              "titel": "Giardino Giusti",
+              "typ": "Garten",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Renaissance-Garten mit Zypressenallee, Heckenlabyrinth und Aussichtsturm. Ruhig und fast immer wenig besucht. Eintritt kostet extra.",
+              "adresse": "Via Giardino Giusti 2, Verona",
+              "halt": "📍 Veronetta, ca. 10 Min. von der Ponte Pietra",
+              "foto": "Giardino Giusti 2016 2.jpg",
+              "credit": "Dependability, CC BY-SA 4.0",
+              "suche": "Giardino Giusti Verona",
+              "lat": 45.44368,
+              "lon": 11.00758
+            },
+            {
+              "titel": "Piazza delle Erbe und Torre dei Lamberti",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Der bunte Marktplatz auf dem alten römischen Forum. Auf den Turm daneben kommst du mit Treppe oder Aufzug (kostet extra).",
+              "adresse": "Piazza delle Erbe, Verona",
+              "halt": "📍 Mitten in der Altstadt",
+              "foto": "Piazza delle Erbe - Palazzo Maffei (Verona).jpg",
+              "credit": "Didier Descouens, CC BY-SA 4.0",
+              "suche": "Torre dei Lamberti Verona",
+              "lat": 45.44306,
+              "lon": 10.99717
+            },
+            {
+              "titel": "La Lanterna",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Bio-Restaurant seit 2012, italienische Klassiker wie Carbonara und Tiramisu in vegan. Abends besser reservieren.",
+              "adresse": "Via Rosa 11, Verona",
+              "halt": "📍 Altstadt, nahe Piazza delle Erbe",
+              "foto": null,
+              "credit": "",
+              "suche": "Ristorante Vegano La Lanterna Verona",
+              "lat": 45.4443,
+              "lon": 10.9971
+            }
+          ]
+        },
+        {
+          "id": "venedig",
+          "name": "Venedig",
+          "art": "Kanäle & Kunst",
+          "icon": "🛶",
+          "farbe": "--zweit",
+          "lat": 45.4375,
+          "lon": 12.3358,
+          "einstieg": "Eine Stadt ohne Autos, nur Wasser, Brücken und Gassen. Tagsüber voll, aber abends und in den Seitenvierteln still und magisch, mit viel Kunst und Musik.",
+          "anreise": "Ab München mit dem Eurocity über den Brenner und Verona direkt, ca. 7 Std. (Zuschlag einige Euro). Ab Verona mit dem Regionalzug ca. 1½ Std. ohne Aufpreis. Wer in Venedig übernachtet, zahlt keinen Eintritt für die Stadt. An manchen Frühlings- und Sommertagen braucht man dafür aber eine kostenlose Befreiung im Internet (die Unterkunft hilft).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Generator Venice",
+              "text": "Hostel in einem alten Speicher auf der Insel Giudecca, mit Blick aufs Wasser. Vaporetto kostet extra.",
+              "preis": 40,
+              "suche": "Generator Venice"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Cannaregio",
+              "text": "Kleine B&Bs im ruhigeren Norden, nah am Bahnhof.",
+              "preis": 95,
+              "suche": "bed and breakfast Cannaregio Venezia"
+            }
+          ],
+          "foto": "Panorama of Canal Grande and Ponte di Rialto, Venice - September 2017.jpg",
+          "credit": "Martin Falbisoner, CC BY-SA 4.0",
+          "std": 10.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Die vier Jahreszeiten: Der Winter",
+            "von": "Antonio Vivaldi",
+            "text": "Vivaldi war Venezianer und Geiger. Der Winter passt genau zur Reisezeit im Februar und März."
+          },
+          "tipps": [
+            {
+              "titel": "Canal Grande mit Linie 1",
+              "typ": "Bootsfahrt",
+              "icon": "🛶",
+              "farbe": "--zweit",
+              "text": "Das Wasserbus-Boot Nr. 1 fährt langsam den ganzen Canal Grande entlang, vorbei an Palästen und unter der Rialtobrücke durch. Kostet extra, ein Tagesticket lohnt sich.",
+              "adresse": "Ferrovia, Venezia",
+              "halt": "⛴️ Vaporetto 1 ab Ferrovia",
+              "foto": "Pontile Vaporetto San Stae Canal Grande Venezia.jpg",
+              "credit": "Wolfgang Moroder, CC BY-SA 3.0",
+              "suche": "Vaporetto linea 1 Ferrovia Venezia",
+              "lat": 45.44102,
+              "lon": 12.32217
+            },
+            {
+              "titel": "Peggy Guggenheim Collection",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Moderne Kunst (Pollock, Kandinsky, Magritte) in einem Palazzo direkt am Canal Grande, mit Skulpturengarten. Dienstags zu.",
+              "adresse": "Dorsoduro 701, Venezia",
+              "halt": "⛴️ Vaporetto 1 Accademia",
+              "foto": "Guggenheim Collection Venezia.jpg",
+              "credit": "Maspez, CC0",
+              "suche": "Peggy Guggenheim Collection",
+              "lat": 45.4308,
+              "lon": 12.33154
+            },
+            {
+              "titel": "Teatro La Fenice",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Prächtiges Opernhaus, das zweimal abgebrannt und wieder aufgebaut wurde. Mit dem Audioguide kannst du tagsüber hinein, abends gibt es Konzerte.",
+              "adresse": "Campo San Fantin 1965, Venezia",
+              "halt": "📍 Ca. 5 Min. vom Markusplatz",
+              "foto": "Teatro La Fenice (Venice) - Facade.jpg",
+              "credit": "Didier Descouens, CC BY-SA 4.0",
+              "suche": "Teatro La Fenice",
+              "lat": 45.43371,
+              "lon": 12.33386
+            },
+            {
+              "titel": "Fondamenta della Misericordia",
+              "typ": "Abends",
+              "icon": "🌙",
+              "farbe": "--sonne-dunkel",
+              "text": "Lange Uferstraße in Cannaregio, wo die Venezianer selbst ausgehen: kleine Bars, Cicchetti und Spritz am Kanal.",
+              "adresse": "Fondamenta della Misericordia, Venezia",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Fondamenta della Misericordia (Venice).jpg",
+              "credit": "Didier Descouens, CC BY-SA 4.0",
+              "suche": "Fondamenta della Misericordia Venezia",
+              "lat": 45.44437,
+              "lon": 12.33237
+            },
+            {
+              "titel": "Burano",
+              "typ": "Insel",
+              "icon": "🏝️",
+              "farbe": "--zweit",
+              "text": "Die Insel mit den knallbunten Fischerhäusern. Die Fahrt durch die Lagune ist schon ein Ausflug. Vaporetto kostet extra.",
+              "adresse": "Burano, Venezia",
+              "halt": "⛴️ Linie 12 ab Fondamente Nove, ca. 45 Min.",
+              "foto": "Houses of Burano painted with complementary colours.jpg",
+              "credit": "Marco Ober, CC BY-SA 4.0",
+              "suche": "Burano Venezia",
+              "lat": 45.48536,
+              "lon": 12.41754
+            },
+            {
+              "titel": "La Tecia Vegana",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Das einzige komplett vegane Restaurant in Venedig, in einer ruhigen Ecke von Dorsoduro. Montags zu, unbedingt reservieren.",
+              "adresse": "Calle dei Secchi 2104, Dorsoduro, Venezia",
+              "halt": "📍 Dorsoduro, ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "La Tecia Vegana Venezia",
+              "lat": 45.433,
+              "lon": 12.31353
+            }
+          ]
         }
       ],
       "sprache": "it"
@@ -7905,6 +8641,131 @@
               "lon": 18.08357
             }
           ]
+        },
+        {
+          "id": "uppsala",
+          "name": "Uppsala",
+          "art": "Studentenstadt & Wissen",
+          "icon": "🎓",
+          "farbe": "--akzent",
+          "lat": 59.8586,
+          "lon": 17.6389,
+          "einstieg": "Die älteste Universitätsstadt Skandinaviens, nur 40 Minuten von Stockholm: ein Fluss, eine riesige Kathedrale, alte Hörsäle, Wikinger-Hügel und viele Studis. 2027 feiert die Uni ihr 550. Jubiläum.",
+          "anreise": "Erst nach Stockholm (siehe dort), dann mit SJ-Zügen in ca. 40 Min. nach Uppsala. Im Pass enthalten, je nach Zug kostet eine Reservierung wenige Euro. Die Stockholmer Pendelzüge (SL) gelten nicht.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Vandrarhem Kvarntorget",
+              "text": "Einfaches Hostel ca. 15 Min. zu Fuß vom Bahnhof, mit Küche.",
+              "preis": 35,
+              "suche": "Uppsala Vandrarhem Kvarntorget"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in der Innenstadt",
+              "text": "Kleine Hotels und Zimmer nahe Fluss und Kathedrale.",
+              "preis": 80,
+              "suche": "Uppsala centrum rum"
+            }
+          ],
+          "foto": "Fyrisån November 2025 01.jpg",
+          "credit": "ArildV, CC BY-SA 4.0",
+          "std": 14,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Midsommarvaka",
+            "von": "Hugo Alfvén",
+            "text": "Alfvén war jahrzehntelang Musikdirektor der Uni Uppsala und Leiter des berühmten Studentenchors. Sein bekanntestes Stück."
+          },
+          "tipps": [
+            {
+              "titel": "Domkyrka",
+              "typ": "Kirche",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Die größte Kirche Skandinaviens, mit 119 m hohen Türmen. Innen Gräber von Königen und vom Botaniker Linné. Eintritt frei.",
+              "adresse": "Domkyrkoplan, Uppsala",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Uppsala domkyrka February 2026 02.jpg",
+              "credit": "ArildV, CC BY-SA 4.0",
+              "suche": "Uppsala domkyrka",
+              "lat": 59.85816,
+              "lon": 17.63363
+            },
+            {
+              "titel": "Gustavianum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Das Unimuseum mit einem Anatomie-Theater aus dem 17. Jahrhundert unter einer Kuppel, dazu Wikinger-Funde und eine Wunderkammer. Montags zu.",
+              "adresse": "Akademigatan 3, Uppsala",
+              "halt": "📍 Gegenüber der Kathedrale",
+              "foto": "GUSTAVIANUM 1.jpg",
+              "credit": "Jarvis, CC BY-SA 3.0",
+              "suche": "Gustavianum Uppsala",
+              "lat": 59.85794,
+              "lon": 17.63172
+            },
+            {
+              "titel": "Carolina Rediviva",
+              "typ": "Bücher",
+              "icon": "📚",
+              "farbe": "--lila",
+              "text": "Die alte Unibibliothek. In der Ausstellung liegt die Silberbibel, eine prachtvolle Handschrift von ca. 520. Eintritt frei, meist nur nachmittags offen.",
+              "adresse": "Dag Hammarskjölds väg 1, Uppsala",
+              "halt": "📍 Ca. 5 Min. von der Kathedrale",
+              "foto": "Carolina Rediviva in summer.jpg",
+              "credit": "Dr. Mirko Junge, CC BY-SA 3.0",
+              "suche": "Carolina Rediviva Uppsala",
+              "lat": 59.85501,
+              "lon": 17.63111
+            },
+            {
+              "titel": "Gamla Uppsala",
+              "typ": "Geschichte",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Riesige Grabhügel aus der Zeit vor den Wikingern auf einer weiten Wiese, dazu ein kleines Museum. Schöner Spaziergang oder kurze Busfahrt (kostet extra).",
+              "adresse": "Disavägen, Gamla Uppsala",
+              "halt": "🚌 Stadtbus ab Zentrum, ca. 15 Min.",
+              "foto": "Royal Mounds of Gamla Uppsala (by Pudelek).JPG",
+              "credit": "Pudelek, CC BY-SA 4.0",
+              "suche": "Gamla Uppsala högar",
+              "lat": 59.89691,
+              "lon": 17.63606
+            },
+            {
+              "titel": "Botanischer Garten",
+              "typ": "Garten",
+              "icon": "🌿",
+              "farbe": "--gruen-dunkel",
+              "text": "Der Garten der Uni, mit einem Tropenhaus, das auch im Winter warm und grün ist (kostet wenig extra).",
+              "adresse": "Villavägen 8, Uppsala",
+              "halt": "📍 Ca. 10 Min. zu Fuß südlich vom Schloss",
+              "foto": "Botaniska trädgården i Uppsala 4.jpg",
+              "credit": "Jarvis, CC BY-SA 3.0",
+              "suche": "Botaniska trädgården Uppsala",
+              "lat": 59.85155,
+              "lon": 17.62728
+            },
+            {
+              "titel": "Queen Beans",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines, komplett veganes und queerfreundliches Café: Waffeln, Ofenkartoffeln, Eintöpfe und Kuchen, alles selbst gemacht.",
+              "adresse": "Svartbäcksgatan 19, Uppsala",
+              "halt": "📍 Innenstadt, nahe Fluss",
+              "foto": null,
+              "credit": "",
+              "suche": "Queen Beans Uppsala",
+              "lat": 59.86099,
+              "lon": 17.63482
+            }
+          ]
         }
       ],
       "sprache": "sv"
@@ -8163,6 +9024,255 @@
               "suche": "Purezza Manchester",
               "lat": 53.48445,
               "lon": -2.23762
+            }
+          ]
+        },
+        {
+          "id": "edinburgh",
+          "name": "Edinburgh",
+          "art": "Altstadt & Hügel",
+          "icon": "🏰",
+          "farbe": "--lila",
+          "lat": 55.9533,
+          "lon": -3.1883,
+          "einstieg": "Edinburgh sieht aus wie gemalt: eine Burg auf dem Felsen, dunkle Gassen, viele Gratis-Museen und mitten in der Stadt ein echter Berg, den man in einer Stunde besteigt.",
+          "anreise": "Nach London wie dort beschrieben (Eurostar mit Reservierung ca. 35 €, Reisepass und ETA). Dann ab London King's Cross mit dem Schnellzug, ca. 4½ Std., im Pass ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel in der Altstadt",
+              "text": "Mehrere große Hostels direkt unter der Burg, rund um Grassmarket und Royal Mile.",
+              "preis": 35,
+              "suche": "hostel Edinburgh Old Town"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Leith",
+              "text": "B&Bs und Zimmer im Hafenviertel, mit der Tram schnell im Zentrum.",
+              "preis": 95,
+              "suche": "bed and breakfast Leith Edinburgh"
+            }
+          ],
+          "foto": "The Old Town from the Calton Hill - geograph.org.uk - 3398040.jpg",
+          "credit": "Kim Traynor, CC BY-SA 2.0",
+          "std": 15,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Sunshine on Leith",
+            "von": "The Proclaimers",
+            "text": "Die Zwillinge der Proclaimers kommen aus Leith, dem Hafenviertel von Edinburgh. Ihr Liebeslied auf die Stadt."
+          },
+          "tipps": [
+            {
+              "titel": "Arthur's Seat",
+              "typ": "Natur",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Alter Vulkan mitten in der Stadt. In ca. 45 Min. bist du oben, mit Blick über Edinburgh und das Meer. Feste Schuhe, oben ist es windig.",
+              "adresse": "Holyrood Park, Edinburgh",
+              "halt": "📍 Ca. 20 Min. zu Fuß von der Royal Mile",
+              "foto": "Arthur's Seat 2023.jpg",
+              "credit": "Kitjank, CC0",
+              "suche": "Arthur's Seat Edinburgh",
+              "lat": 55.94407,
+              "lon": -3.1616
+            },
+            {
+              "titel": "National Museum of Scotland",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Riesiges, schönes Museum über Schottland, Natur und Technik, Eintritt frei. Oben auf der Dachterrasse ein Blick auf die Burg.",
+              "adresse": "Chambers Street, Edinburgh",
+              "halt": "📍 Ca. 10 Min. zu Fuß von Waverley",
+              "foto": "National Museum of Scotland, interior. Edinburgh, Scotland, UK.jpg",
+              "credit": "Osama Shukir Muhammed Amin, CC BY-SA 4.0",
+              "suche": "National Museum of Scotland",
+              "lat": 55.94707,
+              "lon": -3.18934
+            },
+            {
+              "titel": "Scottish National Gallery",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Gemälde von Rembrandt bis Monet in einem Tempel mitten im Park, Eintritt frei.",
+              "adresse": "The Mound, Edinburgh",
+              "halt": "📍 Ca. 5 Min. zu Fuß von Waverley",
+              "foto": "Edinburgh - Scottish National Gallery - 20140421190114.jpg",
+              "credit": "Enric, CC BY-SA 4.0",
+              "suche": "Scottish National Gallery",
+              "lat": 55.95088,
+              "lon": -3.19561
+            },
+            {
+              "titel": "Calton Hill",
+              "typ": "Ausblick",
+              "icon": "🌅",
+              "farbe": "--sonne-dunkel",
+              "text": "Kleiner Hügel mit Säulen und Denkmälern. Der beste Platz für den Sonnenuntergang über der Altstadt, in 10 Minuten oben.",
+              "adresse": "Calton Hill, Edinburgh",
+              "halt": "📍 Ca. 10 Min. zu Fuß von Waverley",
+              "foto": "Edinburgh Calton Hill.jpg",
+              "credit": "Saffron Blaze, CC BY 3.0",
+              "suche": "Calton Hill Edinburgh",
+              "lat": 55.95525,
+              "lon": -3.1828
+            },
+            {
+              "titel": "Dean Village und Water of Leith",
+              "typ": "Spaziergang",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ein altes Mühlendorf im Flusstal, mitten in der Stadt und doch ganz still. Von dort führt ein Weg am Fluss entlang bis Stockbridge.",
+              "adresse": "Dean Path, Edinburgh",
+              "halt": "📍 Ca. 15 Min. zu Fuß von der Princes Street",
+              "foto": "Dean Village - geograph.org.uk - 680403.jpg",
+              "credit": "Richard Webb, CC BY-SA 2.0",
+              "suche": "Dean Village Edinburgh",
+              "lat": 55.95226,
+              "lon": -3.21822
+            },
+            {
+              "titel": "Novapizza Vegan Kitchen",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines, komplett veganes italienisches Restaurant, mehrfach ausgezeichnet. Pizza und Pasta, abends besser reservieren.",
+              "adresse": "42 Howe Street, Edinburgh",
+              "halt": "📍 New Town, ca. 15 Min. zu Fuß von Waverley",
+              "foto": null,
+              "credit": "",
+              "suche": "Novapizza Vegan Kitchen Edinburgh",
+              "lat": 55.95666,
+              "lon": -3.20271
+            }
+          ]
+        },
+        {
+          "id": "glasgow",
+          "name": "Glasgow",
+          "art": "Musik & Kunst",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 55.8617,
+          "lon": -4.2583,
+          "einstieg": "Glasgow ist rauer als Edinburgh, aber die Musikstadt Schottlands: Clubs, Plattenläden, Kunsthochschule und Museen, die fast alle nichts kosten.",
+          "anreise": "Nach London wie dort beschrieben (Eurostar mit Reservierung ca. 35 €, Reisepass und ETA). Dann ab London Euston mit dem Schnellzug, ca. 4½ Std., oder ab Edinburgh in ca. 50 Min. Im Pass ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel im West End",
+              "text": "Hostels nahe Kelvingrove-Park und Universität, ruhige Gegend mit vielen Cafés.",
+              "preis": 30,
+              "suche": "hostel Glasgow West End"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Finnieston",
+              "text": "Zimmer und Apartments im Ausgehviertel zwischen Zentrum und West End.",
+              "preis": 80,
+              "suche": "bed and breakfast Finnieston Glasgow"
+            }
+          ],
+          "foto": "University of Glasgow and Kelvingrove Park - geograph.org.uk - 6486467.jpg",
+          "credit": "Colin Park, CC BY-SA 2.0",
+          "std": 15.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Take Me Out",
+            "von": "Franz Ferdinand",
+            "text": "Franz Ferdinand haben sich an der Glasgower Kunsthochschule gegründet. Post-Punk zum Tanzen."
+          },
+          "tipps": [
+            {
+              "titel": "Kelvingrove Art Gallery and Museum",
+              "typ": "Museum",
+              "icon": "🖼️",
+              "farbe": "--akzent",
+              "text": "Prachtvolles Museum mit Dalís Christus, Mackintosh-Möbeln und einer großen Orgel, die oft mittags spielt. Eintritt frei.",
+              "adresse": "Argyle Street, Glasgow",
+              "halt": "🚇 Subway Kelvinhall",
+              "foto": "Kelvingrove Art Gallery and Museum - geograph.org.uk - 7207748.jpg",
+              "credit": "Alex McGregor, CC BY-SA 2.0",
+              "suche": "Kelvingrove Art Gallery and Museum",
+              "lat": 55.86858,
+              "lon": -4.29063
+            },
+            {
+              "titel": "King Tut's Wah Wah Hut",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner, legendärer Club: Hier wurden Oasis entdeckt. Fast jeden Abend spielen neue Bands, Tickets oft günstig.",
+              "adresse": "272a St Vincent Street, Glasgow",
+              "halt": "📍 Ca. 10 Min. zu Fuß von Central Station",
+              "foto": "King Tut's Wah Wah Hut 1.jpg",
+              "credit": "Stuart1000, gemeinfrei",
+              "suche": "King Tut's Wah Wah Hut",
+              "lat": 55.86262,
+              "lon": -4.26496
+            },
+            {
+              "titel": "Necropolis",
+              "typ": "Spaziergang",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Viktorianischer Friedhof auf einem Hügel hinter der Kathedrale, mit Engeln, Gruften und Blick über die Stadt. Eintritt frei.",
+              "adresse": "Castle Street, Glasgow",
+              "halt": "📍 Neben der Kathedrale",
+              "foto": "Glasgow Necropolis Marcok 2018-08-23 02.jpg",
+              "credit": "Marcok, CC BY-SA 4.0",
+              "suche": "Glasgow Necropolis",
+              "lat": 55.86271,
+              "lon": -4.23076
+            },
+            {
+              "titel": "Riverside Museum",
+              "typ": "Museum",
+              "icon": "🚂",
+              "farbe": "--akzent",
+              "text": "Verkehrsmuseum in einem Zickzack-Bau von Zaha Hadid, mit alten Trams, Loks und einer nachgebauten Straße. Eintritt frei.",
+              "adresse": "100 Pointhouse Place, Glasgow",
+              "halt": "📍 Am Fluss Clyde, Bus ab Zentrum",
+              "foto": "Riverside Museum Glasgow EC2018.jpg",
+              "credit": "Cutkiller2018, CC BY-SA 4.0",
+              "suche": "Riverside Museum Glasgow",
+              "lat": 55.86523,
+              "lon": -4.30617
+            },
+            {
+              "titel": "Botanic Gardens und Kibble Palace",
+              "typ": "Garten",
+              "icon": "🌿",
+              "farbe": "--gruen-dunkel",
+              "text": "Großer Park mit einem Glaspalast voller Baumfarne, schön warm an grauen Tagen. Eintritt frei.",
+              "adresse": "730 Great Western Road, Glasgow",
+              "halt": "🚇 Subway Hillhead",
+              "foto": "Kibble Palace - Glasgow Botanic Gardens.jpg",
+              "credit": "Wiki.cullin, CC0",
+              "suche": "Glasgow Botanic Gardens",
+              "lat": 55.87989,
+              "lon": -4.29202
+            },
+            {
+              "titel": "Mono",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Café, Bar und Restaurant, mit dem Plattenladen Monorail Music im selben Raum. Ein Klassiker der Glasgower Musikszene.",
+              "adresse": "12 Kings Court, Glasgow",
+              "halt": "📍 Merchant City, ca. 10 Min. von Central Station",
+              "foto": null,
+              "credit": "",
+              "suche": "Mono Cafe Bar Glasgow",
+              "lat": 55.85567,
+              "lon": -4.24613
             }
           ]
         }
