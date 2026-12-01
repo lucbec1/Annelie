@@ -9302,10 +9302,10 @@
           "schlafen": [
             {
               "art": "hostel",
-              "name": "Swanky Mint Hostel",
+              "name": "Stay Swanky (früher Swanky Mint)",
               "text": "Hostel in einer alten Textilfärberei an der Einkaufsstraße Ilica, mit Bar im Hof. 10 Min. zu Fuß zum Hauptplatz.",
               "preis": 25,
-              "suche": "Swanky Mint Hostel Zagreb"
+              "suche": "Stay Swanky Zagreb"
             },
             {
               "art": "pension",
@@ -9402,7 +9402,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Seit über 20 Jahren eine feste Adresse, seit 2020 komplett vegan: günstiges Tagesmenü und gute Kuchen. Schicker und teurer: BioMania in der Tkalčićeva.",
+              "text": "Seit über 20 Jahren eine feste Adresse, seit 2020 komplett vegan: günstiges Tagesmenü und gute Kuchen. Nur Barzahlung, ca. 12–20 Uhr, Eingang hinten im Hof. Abends und schicker: BioMania in der Tkalčićeva.",
               "adresse": "Vlaška 79, Zagreb",
               "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptplatz",
               "foto": null,
@@ -9422,7 +9422,7 @@
           "lat": 46.3057,
           "lon": 16.3366,
           "einstieg": "Eine kleine Barockstadt nahe der ungarischen Grenze, im 18. Jahrhundert kurz die Hauptstadt Kroatiens. Pastellfarbene Paläste, eine weiße Burg im Park und ein Friedhof, der wie ein Garten aussieht. Im Herbst gibt es ein Festival für Barockmusik.",
-          "anreise": "Ab Zagreb mit dem Regionalzug in ca. 2–2½ Std., im Pass ohne Reservierung. Busse sind schneller, aber nicht im Pass.",
+          "anreise": "Ab Zagreb mit dem Regionalzug in ca. 2½–3 Std., im Pass ohne Reservierung. Busse sind schneller, aber nicht im Pass.",
           "schlafen": [
             {
               "art": "pension",
@@ -9441,7 +9441,7 @@
           "musik": {
             "song": "Die vier Jahreszeiten: Der Herbst",
             "von": "Antonio Vivaldi",
-            "text": "Bei den Varaždiner Barockabenden spielen jeden Herbst Ensembles alte Musik in Kirchen und Palästen. Dazu passt Vivaldi."
+            "text": "Bei den Varaždiner Barockabenden spielen jedes Jahr im September Ensembles alte Musik in Kirchen und Palästen. Dazu passt Vivaldi."
           },
           "tipps": [
             {
@@ -9450,7 +9450,7 @@
               "icon": "🏰",
               "farbe": "--lila",
               "text": "Weiße Wasserburg mit Erdwällen und Park drumherum, heute Stadtmuseum mit alten Zimmern und Waffen.",
-              "adresse": "Strossmayerovo šetalište 3, Varaždin",
+              "adresse": "Strossmayerovo šetalište 1, Varaždin",
               "halt": "📍 Ca. 5 Min. zu Fuß vom Hauptplatz",
               "foto": "Castle of Varazdin (17).jpg",
               "credit": "Krzysztof Golik, CC BY-SA 4.0",
@@ -9477,7 +9477,7 @@
               "typ": "Museum",
               "icon": "🦋",
               "farbe": "--akzent",
-              "text": "Kleine, liebevolle Insekten-Sammlung in einem Barockpalais. Passt zu allen, die Biologie mögen.",
+              "text": "Kleine, liebevolle Insekten-Sammlung in einem klassizistischen Stadtpalast. Passt zu allen, die Biologie mögen.",
               "adresse": "Franjevački trg 10, Varaždin",
               "halt": "📍 Altstadt",
               "foto": "Herzer Palace in Varazdin (1).jpg",
@@ -9505,7 +9505,7 @@
               "typ": "Musik",
               "icon": "🎻",
               "farbe": "--lila",
-              "text": "Festival für Barockmusik jeden Herbst (meist Ende September bis Oktober), mit Konzerten in der Kathedrale und in Palästen. Außerhalb gibt es oft Orgel- und Kammerkonzerte.",
+              "text": "Festival für Barockmusik jedes Jahr in der zweiten Septemberhälfte, mit Konzerten in der Kathedrale und in Palästen. Außerhalb gibt es oft Orgel- und Kammerkonzerte.",
               "adresse": "Pavlinska ulica 4, Varaždin",
               "halt": "📍 Kathedrale in der Altstadt",
               "foto": "Cathedral of Varazdin (1).jpg",
@@ -9515,18 +9515,18 @@
               "lon": 16.33869
             },
             {
-              "titel": "Restoran Nobel",
+              "titel": "Domenico",
               "typ": "Vegan essen",
-              "icon": "🥗",
+              "icon": "🍕",
               "farbe": "--zweit",
-              "text": "Vegan ist in Varaždin nicht leicht. Hier gibt es eine vegetarische Karte mit gekennzeichneten veganen Gerichten (nicht rein vegan, vorher nachfragen).",
-              "adresse": "Aleja kralja Zvonimira 1, Varaždin",
-              "halt": "📍 Im Hotel Turist, ca. 10 Min. vom Zentrum",
+              "text": "Vegan ist in Varaždin nicht leicht. Hier gibt es gekennzeichnete vegane Burger, Pasta und Pizza mit veganem Käse (nicht rein vegan, vorher nachfragen).",
+              "adresse": "Trg slobode 7, Varaždin",
+              "halt": "📍 Altstadt",
               "foto": null,
               "credit": "",
-              "suche": "Hotel Turist Varaždin",
-              "lat": 46.30322,
-              "lon": 16.33723
+              "suche": "Domenico Varaždin",
+              "lat": 46.30637,
+              "lon": 16.33731
             }
           ]
         },
@@ -9543,10 +9543,10 @@
           "schlafen": [
             {
               "art": "hostel",
-              "name": "Jugendherberge Rijeka",
-              "text": "Jugendherberge in einer alten Villa im Viertel Pećine, mit Blick aufs Meer. Ca. 10 Min. mit dem Bus ins Zentrum.",
+              "name": "HI Hostel Rijeka",
+              "text": "Jugendherberge in einer alten Villa im Viertel Pećine, mit Blick aufs Meer, ca. 10 Min. mit dem Bus ins Zentrum. Ankunft am besten zwischen 14 und 20 Uhr (Rezeption).",
               "preis": 25,
-              "suche": "Youth Hostel Rijeka Pećine"
+              "suche": "HI Hostel Rijeka"
             },
             {
               "art": "pension",
@@ -9566,7 +9566,7 @@
           "musik": {
             "song": "Rijeka",
             "von": "Paraf",
-            "text": "Die erste Single der ersten Punkband Kroatiens, 1979. Frech: Die Melodie ist „Chinese Rocks“ von den Ramones."
+            "text": "Die erste Single der ersten Punkband Kroatiens, 1979. Frech: Die Melodie ist eigentlich „Chinese Rocks“ aus dem Umfeld der Ramones."
           },
           "tipps": [
             {
@@ -9644,7 +9644,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Kleines makrobiotisches Lokal mit wechselndem Tagesmenü, laut veganen Guides rein pflanzlich. Nur Mo–Fr tagsüber.",
+              "text": "Kleines makrobiotisches Lokal mit wechselndem Tagesmenü. Fast alles ist vegan, aber nicht alles: kurz nachfragen. Nur Mo–Fr 10–17 Uhr.",
               "adresse": "Matije Gupca 7, Rijeka",
               "halt": "📍 Ca. 5 Min. vom Korzo",
               "foto": null,
@@ -9662,7 +9662,7 @@
           "lat": 43.5081,
           "lon": 16.4402,
           "einstieg": "Die Altstadt steckt in einem 1700 Jahre alten römischen Kaiserpalast: Gassen, Cafés und Wäscheleinen zwischen antiken Mauern. Daneben liegt der Waldhügel Marjan. Am schönsten im Frühling oder Herbst, im Sommer sehr voll.",
-          "anreise": "Ab Zagreb mit dem Intercity durch die Berge in ca. 6½–7 Std. (Reservierung Pflicht, wenige Euro). In manchen Monaten fährt auch ein Nachtzug (Liegewagen kostet extra). Im Pass enthalten.",
+          "anreise": "Ab Zagreb mit dem Intercity durch die Berge in ca. 6½–7 Std., im Pass enthalten. Platzreservierung Pflicht (ca. 1 €): die gibt es nur am Schalter in Kroatien, z. B. in Zagreb, oder per E-Mail an die kroatische Bahn. An manchen Tagen fährt auch ein Nachtzug (Liegewagen extra).",
           "schlafen": [
             {
               "art": "hostel",
@@ -9834,8 +9834,8 @@
               "text": "Künstlerviertel jenseits des Flüsschens Vilnia, das sich 1997 zur „Republik“ erklärte. Die Verfassung hängt an einer Wand in vielen Sprachen, auch auf Deutsch („Jeder hat das Recht, glücklich zu sein“).",
               "adresse": "Užupio gatvė, Vilnius",
               "halt": "📍 Ca. 10 Min. zu Fuß von der Kathedrale",
-              "foto": "Užupis constitution.jpg",
-              "credit": "Sdkb, CC BY-SA 4.0",
+              "foto": null,
+              "credit": "",
               "suche": "Užupio konstitucija",
               "lat": 54.68011,
               "lon": 25.29568
@@ -9848,8 +9848,8 @@
               "text": "Modernes Museum für litauische Kunst seit den 1960ern, in einem hellen Bau von Daniel Libeskind.",
               "adresse": "Pylimo g. 17, Vilnius",
               "halt": "📍 Rand der Altstadt",
-              "foto": "Mo Museum, Vilnius.jpg",
-              "credit": "Felix Winkelnkemper, CC BY 2.0",
+              "foto": null,
+              "credit": "",
               "suche": "MO muziejus",
               "lat": 54.67935,
               "lon": 25.2775
@@ -9901,7 +9901,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Kleines, rustikales Café, alles hausgemacht und komplett vegan. Keine Reservierung, einfach vorbeigehen.",
+              "text": "Kleines, rustikales Café mit fast nur veganen, hausgemachten Gerichten. Meist nur werktags mittags offen, Zeiten vorher prüfen.",
               "adresse": "Šv. Ignoto g. 12, Vilnius",
               "halt": "📍 Altstadt",
               "foto": null,
@@ -9921,7 +9921,7 @@
           "lat": 54.8985,
           "lon": 23.9036,
           "einstieg": "Litauens zweite Stadt war zwischen den Weltkriegen Hauptstadt. Daraus stammen Hunderte moderne Bauten, seit 2023 UNESCO-Welterbe. 2022 war Kaunas Kulturhauptstadt Europas, es gibt viel Street Art und eine lange Fußgängerallee.",
-          "anreise": "Liegt auf dem Weg Warschau–Vilnius: ca. 1½ Std. vor Vilnius im selben Zug (Umstieg in Mockava, Reservierung Pflicht, ca. 3–5 €). Ab Vilnius ca. 1¼ Std.",
+          "anreise": "Liegt auf dem Weg Warschau–Vilnius: ca. 1¼ Std. vor Vilnius im selben Zug (Umstieg in Mockava, Reservierung Pflicht, ca. 3–5 €). Ab Vilnius ca. 1¼ Std.",
           "schlafen": [
             {
               "art": "hostel",
@@ -9947,7 +9947,7 @@
           "musik": {
             "song": "Zombiai",
             "von": "Antis",
-            "text": "Antis aus Kaunas war in den 80ern die Band der Unabhängigkeitsbewegung: schräger New Wave mit Spott über das Sowjetsystem."
+            "text": "Antis aus Kaunas war in den 80ern die Band der Unabhängigkeitsbewegung, mit Spott über das Sowjetsystem. „Zombiai“ ist ihre freche litauische Version von „Down Under“."
           },
           "tipps": [
             {
@@ -9983,9 +9983,9 @@
               "typ": "Ausblick",
               "icon": "⛪",
               "farbe": "--akzent",
-              "text": "Weiße Kirche der 1930er-Moderne auf dem Hügel Žaliakalnis. Von der Dachterrasse sieht man über die ganze Stadt.",
+              "text": "Weiße Kirche der 1930er-Moderne auf dem Hügel Žaliakalnis. Von der Dachterrasse (kostet ein paar Euro extra) sieht man über die ganze Stadt.",
               "adresse": "Žemaičių g. 31B, Kaunas",
-              "halt": "📍 Standseilbahn Žaliakalnis von der Neustadt",
+              "halt": "📍 Zu Fuß über die Treppen ab Neustadt, ca. 15 Min. (die alte Standseilbahn fährt derzeit oft nicht)",
               "foto": "Church of Christ's Resurrection, Kaunas, side view.jpg",
               "credit": "Bdx, CC0",
               "suche": "Kristaus Prisikėlimo bažnyčia",
@@ -10012,7 +10012,7 @@
               "icon": "🎻",
               "farbe": "--lila",
               "text": "Klassische Konzerte in einem schönen Saal, oft günstig. Ins Programm schauen.",
-              "adresse": "L. Sapiegos g. 5, Kaunas",
+              "adresse": "E. Ožeškienės g. 12, Kaunas",
               "halt": "📍 Neustadt",
               "foto": "Kaunas Philharmonic.jpg",
               "credit": "Zirzi (Wikivoyage), CC BY-SA 4.0",
@@ -10025,7 +10025,7 @@
               "typ": "Vegan essen",
               "icon": "🥗",
               "farbe": "--zweit",
-              "text": "Komplett veganes Lokal in einer alten Apotheke an der Fußgängerallee, mit litauischen Gerichten in veganer Form. Günstig und herzlich.",
+              "text": "Komplett veganes Lokal in einer alten Apotheke an der Fußgängerallee, mit litauischen Gerichten in veganer Form. Günstig und herzlich. Am Wochenende oft geschlossen, Zeiten vorher prüfen.",
               "adresse": "Laisvės al. 100, Kaunas",
               "halt": "📍 Fußgängerallee",
               "foto": null,
@@ -10080,7 +10080,7 @@
               "icon": "🏰",
               "farbe": "--lila",
               "text": "Rote Backsteinburg aus dem 14. und 15. Jahrhundert auf einer Insel, über Holzbrücken erreichbar. Innen ein Museum, außen das Postkartenmotiv.",
-              "adresse": "Karaimų g. 43A, Trakai",
+              "adresse": "Karaimų g. 43C, Trakai",
               "halt": "📍 Ca. 30 Min. zu Fuß vom Bahnhof",
               "foto": "Trakai Island Castle Courtyard, Lithuania - Diliff.jpg",
               "credit": "Diliff, CC BY-SA 3.0",
@@ -10175,7 +10175,7 @@
           "lat": 59.9111,
           "lon": 10.7528,
           "einstieg": "Norwegens Hauptstadt am Fjord: übers Dach der Oper laufen, Munch und Vigeland sehen, abends am Fluss durch Grünerløkka. Oslo ist teuer, aber vieles ist gratis.",
-          "anreise": "Über Hamburg, Kopenhagen und Göteborg in ca. 15–17 Std., am besten mit einer Nacht in Kopenhagen oder Göteborg. Göteborg–Oslo ca. 4 Std. Im Pass, Reservierung je nach Zug wenige Euro.",
+          "anreise": "Über Hamburg, Kopenhagen und Göteborg in ca. 15–17 Std., am besten mit einer Nacht in Kopenhagen oder Göteborg. Göteborg–Oslo ca. 3½ Std., im Pass ohne Reservierung.",
           "schlafen": [
             {
               "art": "hostel",
