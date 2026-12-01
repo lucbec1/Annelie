@@ -1461,13 +1461,18 @@ async function zeigeWunschSuche(von, behalten) {
       <button class="knopf" type="submit">Suchen</button>
     </form>
     <div id="wunsch-treffer" aria-live="polite"></div>
-    <p class="quelle">Suche: © OpenStreetMap-Mitwirkende</p>`);
+    <p class="quelle">Suche: Photon (komoot) · © OpenStreetMap-Mitwirkende</p>`);
   $('wunsch-form').addEventListener('submit', e => { e.preventDefault(); wunschSuchen(); });
   if (wunschTreffer.length) trefferMalen(); else if (!behalten) setTimeout(() => { const i = $('wunsch-eingabe'); if (i) i.focus(); }, 300);
   await kartenBereit;
   laenderMarkieren([]); markerWeg(); karteAktualisieren();
 }
 
+// nur echte Orte und Ausflugsziele, keine Straßen, Läden oder Bahnhöfe
+const ORT_OK = { place: /^(city|town|village|hamlet|municipality|locality|island|islet|archipelago|region|county|suburb|quarter)$/, boundary: /^(national_park|protected_area|administrative)$/,
+  leisure: /^(nature_reserve|park|garden)$/, natural: /^(peak|volcano|water|lake|bay|cape|glacier|valley|gorge|cliff|cave_entrance|ridge|wood|heath|spring|beach)$/,
+  waterway: /^waterfall$/, tourism: /^(attraction|viewpoint|museum|theme_park|zoo)$/, historic: /^(castle|monument|ruins|fort|archaeological_site|city_gate)$/, mountain_pass: /./ };
+const ortTyp = (k, v) => !!(ORT_OK[k] && ORT_OK[k].test(v || ''));
 async function wunschSuchen() {
   const eingabe = $('wunsch-eingabe'), feld = $('wunsch-treffer');
   const q = (eingabe.value || '').trim();
@@ -1476,25 +1481,22 @@ async function wunschSuchen() {
   if (!navigator.onLine) { feld.innerHTML = '<p class="wunsch-info">Für die Suche brauchst du Internet. Probier es gleich nochmal.</p>'; return; }
   wunschText = q; wunschLaeuft = true;
   feld.innerHTML = '<p class="wunsch-info">Ich suche …</p>';
-  const warten = 1100 - (Date.now() - wunschZuletzt); // OpenStreetMap: höchstens 1 Suche pro Sekunde
+  const warten = 1100 - (Date.now() - wunschZuletzt); // fair bleiben: höchstens 1 Suche pro Sekunde
   if (warten > 0) await warte(warten);
   wunschZuletzt = Date.now();
   try {
-    const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({
-      q, format: 'jsonv2', addressdetails: '1', limit: '8', 'accept-language': 'de', viewbox: '-25,72,45,34', bounded: '1' });
-    const r = await fetch(u, { headers: { Accept: 'application/json' } });
+    const u = 'https://photon.komoot.io/api/?' + new URLSearchParams({ q, lang: 'de', limit: '15', bbox: '-25,34,45,72' });
+    const r = await fetch(u);
     if (!r.ok) throw new Error(r.status);
-    const daten = await r.json(), gesehen = new Set();
-    wunschTreffer = daten.map(t => {
-      const a = t.address || {}, cc = (a.country_code || '').toUpperCase();
-      const name = t.name || (t.display_name || '').split(',')[0];
-      const region = a.state || a.county || a.region || '';
-      return { name, region, cc, landName: a.country || cc, lat: +t.lat, lon: +t.lon };
-    }).filter(t => {
-      const k = t.name + '|' + t.region + '|' + t.cc;
-      if (!t.name || !t.cc || gesehen.has(k)) return false;
-      gesehen.add(k); return true;
-    }).slice(0, 6);
+    const daten = ((await r.json()).features || []), gute = [];
+    daten.forEach(f => {
+      const x = f.properties || {}, [lon, lat] = (f.geometry || {}).coordinates || [];
+      if (!ortTyp(x.osm_key, x.osm_value) || !x.name || !x.countrycode || !isFinite(lat)) return;
+      const t = { name: x.name, region: x.state || x.county || '', cc: x.countrycode.toUpperCase(), landName: x.country || x.countrycode, lat: +lat, lon: +lon };
+      if (gute.some(g => g.name === t.name && g.cc === t.cc && luftKm(g, t) < 40)) return; // doppelte (Stadt + Stadtgrenze)
+      gute.push(t);
+    });
+    wunschTreffer = gute.slice(0, 6);
   } catch (e) {
     wunschTreffer = [];
     if ($('wunsch-treffer')) $('wunsch-treffer').innerHTML = '<p class="wunsch-info">Das hat gerade nicht geklappt. Versuch es gleich nochmal.</p>';
@@ -1555,11 +1557,13 @@ async function umgebungLaden(z) {
   const r = await fetch(u);
   if (!r.ok) throw new Error(r.status);
   const seiten = Object.values(((await r.json()).query || {}).pages || {});
-  const raus = /bahnhof|haltepunkt|haltestelle|straße|strasse|platz in|schule|gymnasium|unternehmen|gemeinde|ortsteil|stadtteil|stadtbezirk|ortschaft|dorf in|wahlkreis|verein|fußball|sportler|politiker|bistum|pfarrei|krankenhaus|gefängnis|kaserne|flughafen|autobahn|bundesstraße|straßenbahn|buslinie|bahnstrecke|brücke über|asteroid|person|band\b/i;
+  const raus = /bahnhof|kolodvor|haltepunkt|haltestelle|straße|strasse|schule|gymnasium|universität|akademie|unternehmen|gemeinde|ortsteil|stadtteil|stadtbezirk|ortschaft|dorf in|wahlkreis|verein|fußball|basketball|eishockey|stadion|sportler|politiker|politisch|botschaft|vertretung|ministerium|regierung|parlament|behörde|organisation|bistum|pfarrei|krankenhaus|gefängnis|kaserne|flughafen|autobahn|bundesstraße|straßenbahn|buslinie|bahnstrecke|tunnel|rallye|unfall|anschlag|asteroid|person|liste/i;
+  const gut = /museum|kirche|dom\b|kathedrale|basilika|kloster|kapelle|synagoge|moschee|park|garten|schloss|burg|festung|ruine|palast|see\b|wasserfall|berg|gipfel|altstadt|theater|oper|konzert|philharmonie|kunst|galerie|denkmal|turm|markt|seilbahn|nationalpark|natur|aussicht|insel|höhle|schlucht|zoo|brücke|musik|club/i;
   const liste = seiten.filter(p => p.coordinates && p.title !== z.name && !raus.test(p.description || '') && !raus.test(p.title))
     .map(p => ({ titel: p.title, text: p.description || '', bild: p.thumbnail && p.thumbnail.source, lat: p.coordinates[0].lat, lon: p.coordinates[0].lon }))
-    .map(p => Object.assign(p, { km: luftKm(z, p) }))
-    .sort((a, b) => (!!b.bild - !!a.bild) || a.km - b.km)
+    .map(p => Object.assign(p, { km: luftKm(z, p), punkte: (gut.test(p.titel + ' ' + p.text) ? 2 : 0) + (p.bild ? 1 : 0) }))
+    .filter(p => p.punkte > 0)
+    .sort((a, b) => b.punkte - a.punkte || a.km - b.km)
     .slice(0, 6);
   return (WIKI[z.id] = liste);
 }
