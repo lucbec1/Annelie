@@ -528,6 +528,7 @@ const sheet = $('sheet');
 let ansicht = null, aktLand = null, aktZiel = null, entwurf = null;
 function sheetSetzen(html) { sheet.innerHTML = `<div class="griff"></div>${html}`; sheet.scrollTop = 0; }
 
+const BALTIKUM = ['LT', 'LV', 'EE'];
 function angebotLaender() {
   if (!st.halte.length) return D.startLaender;
   const lid = letzter().land, l = land(lid);
@@ -537,11 +538,13 @@ function angebotLaender() {
   // 2. „über Deutschland“ nur, was wirklich in der Nähe liegt (bis ca. 8 Std Zug)
   const weitere = Object.keys(D.laender).filter(id => !ids.includes(id) && id !== 'DE' && land(id).ziele.length)
     .sort((a, b) => nah(a) - nah(b));
-  weitere.filter(id => nah(id) <= 600).forEach(id => ids.push(id));
-  // 3. damit es nie in eine Sackgasse geht: mindestens zwei andere Länder mit Zielen
-  const mitZielen = () => ids.filter(id => id !== lid && naechstesZiel(id)).length;
   // dabei zuerst Länder, die per Zug über einen Nachbarn erreichbar sind (Litauen → Polen → Tschechien, nicht übers Meer nach Schweden)
   const ueberNachbarn = new Set(l.nachbarn.flatMap(n => (land(n) && land(n).nachbarn) || []));
+  // im Baltikum nur, was ohne Fähre erreichbar ist (von Riga oder Tallinn nicht übers Meer nach Schweden)
+  const perZug = id => !BALTIKUM.includes(lid) || ueberNachbarn.has(id);
+  weitere.filter(id => nah(id) <= 600 && perZug(id)).forEach(id => ids.push(id));
+  // 3. damit es nie in eine Sackgasse geht: mindestens zwei andere Länder mit Zielen
+  const mitZielen = () => ids.filter(id => id !== lid && naechstesZiel(id)).length;
   weitere.sort((a, b) => (ueberNachbarn.has(b) - ueberNachbarn.has(a)) || (nah(a) - nah(b)));
   for (const id of weitere) { if (mitZielen() >= 2) break; if (!ids.includes(id)) ids.push(id); }
   return ids;

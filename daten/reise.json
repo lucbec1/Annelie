@@ -12199,6 +12199,783 @@
           ]
         }
       ]
+    },
+    "LV": {
+      "name": "Lettland",
+      "nachbarn": [
+        "LT",
+        "EE"
+      ],
+      "sprache": "lv",
+      "ziele": [
+        {
+          "id": "riga",
+          "name": "Riga",
+          "art": "Jugendstil & Musik",
+          "icon": "🏛️",
+          "farbe": "--lila",
+          "lat": 56.9496,
+          "lon": 24.1052,
+          "einstieg": "Die größte Stadt im Baltikum: eine mittelalterliche Altstadt und ganze Straßen voller Jugendstil-Häuser mit Gesichtern und Fabelwesen an den Fassaden. Abends gibt es Orgel, Oper und kleine Bars.",
+          "anreise": "Über Warschau und Vilnius, am besten mit einer Nacht in Vilnius. Vilnius–Riga direkt in ca. 4 Std. (morgens über Šiauliai, Reservierung Pflicht, ca. 5 €) oder ab 13.12.2026 abends über Daugavpils in ca. 5 Std. (ob der Pass dort gilt, vorher kurz am Schalter fragen) Ab Tartu und Tallinn direkt mit Elron, im Pass ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Blue Bird Hostel",
+              "text": "Ruhiges Hostel mitten in der Altstadt mit Kapsel-Betten und Vorhang, also viel Privatsphäre. Rezeption nur tagsüber, viele Treppen. Ca. 15 Min. zu Fuß vom Bahnhof.",
+              "preis": 25,
+              "suche": "Blue Bird Hostel Riga Old Town"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment im Zentrum",
+              "text": "Günstige Zimmer und Apartments rund um die Altstadt und das Jugendstilviertel.",
+              "preis": 45,
+              "suche": "apartamenti Rīga centrs"
+            },
+            {
+              "art": "camping",
+              "name": "Riga City Camping",
+              "text": "Auf der Insel Ķīpsala gegenüber der Altstadt, ca. 25 Min. zu Fuß ins Zentrum. Nur im Sommer.",
+              "preis": 20,
+              "suche": "Riga City Camping Ķīpsala"
+            }
+          ],
+          "foto": "Rigas skyline (8229121857).jpg",
+          "credit": "Guillaume Speurt, CC BY-SA 2.0",
+          "std": 21,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "My Star",
+            "von": "Brainstorm (Prāta Vētra)",
+            "text": "Lettlands bekannteste Band. Mit diesem Lied wurden sie 2000 beim ESC Dritte."
+          },
+          "tipps": [
+            {
+              "titel": "Jugendstilviertel",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "In der Alberta iela und der Elizabetes iela hat fast jedes Haus Gesichter, Drachen oder Pfauen an der Fassade. Im Jugendstil-Zentrum siehst du eine Wohnung von damals von innen.",
+              "adresse": "Alberta iela 12, Rīga",
+              "halt": "📍 Ca. 25 Min. zu Fuß vom Bahnhof",
+              "foto": "Immeuble art nouveau (Riga) (7561269256).jpg",
+              "credit": "Jean-Pierre Dalbéra, CC BY 2.0",
+              "suche": "Rīgas Jūgendstila centrs",
+              "lat": 56.95961,
+              "lon": 24.10852
+            },
+            {
+              "titel": "Lettisches Nationales Kunstmuseum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Prachtbau am Park mit lettischer Malerei vom 19. Jh. bis heute. Die Landschaften von Vilhelms Purvītis zeigen Schnee und Frühling in Lettland.",
+              "adresse": "Jaņa Rozentāla laukums 1, Rīga",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "Riga 14 (31511514541).jpg",
+              "credit": "Егор Журавлёв, CC BY-SA 2.0",
+              "suche": "Latvijas Nacionālais mākslas muzejs",
+              "lat": 56.95578,
+              "lon": 24.11307
+            },
+            {
+              "titel": "Orgelkonzert im Dom",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Die riesige Orgel im Rigaer Dom war bei ihrem Bau 1884 die größte der Welt. Fast täglich um 12 Uhr gibt es ein kurzes Konzert (ca. 20 Min.), freitags abends ein längeres.",
+              "adresse": "Doma laukums 1, Rīga",
+              "halt": "📍 Altstadt",
+              "foto": "Riga Cathedral Nave, Riga, Latvia - Diliff.jpg",
+              "credit": "Diliff, CC BY-SA 3.0",
+              "suche": "Rīgas Doms",
+              "lat": 56.94911,
+              "lon": 24.10474
+            },
+            {
+              "titel": "Zentralmarkt",
+              "typ": "Markt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Ein riesiger Markt in fünf alten Zeppelin-Hallen: Obst, Gemüse, Brot, Pilze und Beeren. Gut für ein günstiges Picknick.",
+              "adresse": "Nēģu iela 7, Rīga",
+              "halt": "📍 Direkt neben dem Bahnhof",
+              "foto": "Riga Central Market.01.jpg",
+              "credit": "Nenea hartia, CC BY-SA 4.0",
+              "suche": "Rīgas Centrāltirgus",
+              "lat": 56.94401,
+              "lon": 24.11735
+            },
+            {
+              "titel": "Kalnciema-Viertel",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Restaurierte Holzhäuser auf der anderen Seite der Daugava. Samstags 10–16 Uhr ist Markt mit Handwerk und Essen, im Winter manchmal seltener.",
+              "adresse": "Kalnciema iela 35, Rīga",
+              "halt": "🚋 Mit der Tram über die Steinbrücke, ca. 15 Min.",
+              "foto": "Kalnciema iela 33 front.jpg",
+              "credit": "Ymblanter, CC BY-SA 4.0",
+              "suche": "Kalnciema kvartāls",
+              "lat": 56.94313,
+              "lon": 24.0667
+            },
+            {
+              "titel": "Kozy Eats",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Rein veganes Lokal mit Burgern, Bowls, Frühstück und Kuchen. Gemütlich und nicht teuer.",
+              "adresse": "Blaumaņa iela 34, Rīga",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Kozy Eats Rīga",
+              "lat": 56.95199,
+              "lon": 24.12558
+            }
+          ]
+        },
+        {
+          "id": "sigulda",
+          "name": "Sigulda",
+          "art": "Burgen & Flusstal",
+          "icon": "🏰",
+          "farbe": "--gruen-dunkel",
+          "lat": 57.1537,
+          "lon": 24.853,
+          "einstieg": "Die „Schweiz Lettlands“: ein grünes Flusstal mit roten Sandsteinfelsen, Höhlen und drei Burgen im Gauja-Nationalpark. Im Winter liegt oft Schnee, dann ist es still und märchenhaft. Geht auch gut als Tagesausflug ab Riga.",
+          "anreise": "Ab Riga mit dem Regionalzug Richtung Valmiera oder Valga in ca. 1–1¼ Std., im Pass ohne Reservierung. Auch der direkte Zug Riga–Tartu–Tallinn hält hier.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Krimuldas Muiža",
+              "text": "Hostel in einem alten Gutshaus auf der anderen Seite des Flusses, mitten im Nationalpark. Schlafsäle und Zimmer. Mit der Seilbahn (im Winter nur bis ca. 17 Uhr) oder ca. 45 Min. zu Fuß vom Bahnhof.",
+              "preis": 15,
+              "suche": "Krimuldas Muiža"
+            },
+            {
+              "art": "pension",
+              "name": "Hostel Livonija",
+              "text": "Einfache Privatzimmer mit Garten, Bad auf dem Flur, ca. 10 Min. zu Fuß vom Bahnhof. Nur Barzahlung.",
+              "preis": 40,
+              "suche": "Hostel Livonija Sigulda"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Siguldas Pludmale",
+              "text": "Zeltplatz direkt am Ufer der Gauja, ca. 25 Min. zu Fuß vom Bahnhof. Nur ca. Mai bis Oktober.",
+              "preis": 13,
+              "suche": "Siguldas Pludmale kempings"
+            }
+          ],
+          "foto": "Turaida Castle - panoramio (1).jpg",
+          "credit": "Ainars Brūvelis, CC BY-SA 3.0",
+          "std": 22.5,
+          "arten": [
+            "wasser"
+          ],
+          "musik": {
+            "song": "Distant Light",
+            "von": "Pēteris Vasks",
+            "text": "Der lettische Komponist schreibt Musik über Natur und Licht. Passt zu einem Abend über dem Gauja-Tal."
+          },
+          "tipps": [
+            {
+              "titel": "Burg Turaida",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Rote Backsteinburg über dem Tal, mit Turm zum Hochsteigen, einem Park mit Skulpturen zu lettischen Volksliedern und einer kleinen Holzkirche. Ganzjährig offen.",
+              "adresse": "Turaidas iela 10, Sigulda",
+              "halt": "🚌 Bus ab Bahnhof Sigulda ca. 10 Min., oder ca. 1¼ Std. zu Fuß",
+              "foto": "Turaida Castle (4).JPG",
+              "credit": "Pierre André Leclercq, CC BY-SA 4.0",
+              "suche": "Turaidas muzejrezervāts",
+              "lat": 57.1866,
+              "lon": 24.8517
+            },
+            {
+              "titel": "Gutmannshöhle",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Die größte Höhle im Baltikum: roter Sandstein voller eingeritzter Namen, manche über 300 Jahre alt. Liegt am Weg nach Turaida.",
+              "adresse": "Gūtmaņa ala, Sigulda",
+              "halt": "🚶 Am Wanderweg nach Turaida",
+              "foto": "Gutmana ala3 8sep07.jpg",
+              "credit": "Gatis Pāvils, gemeinfrei",
+              "suche": "Gūtmaņa ala",
+              "lat": 57.1762,
+              "lon": 24.84236
+            },
+            {
+              "titel": "Seilbahn über die Gauja",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Eine alte Gondel schwebt hoch über den Fluss nach Krimulda, mit Blick auf die Burgen. Fährt auch im Winter (ca. 10–17 Uhr), fällt bei Tauwetter oder Sturm aber manchmal aus. Auf der Krimulda-Seite nur Barzahlung.",
+              "adresse": "Jāņa Poruka iela 14, Sigulda",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Bahnhof",
+              "foto": "2023 Sigulda cable car.jpg",
+              "credit": "Qasinka, CC0",
+              "suche": "Siguldas gaisa trošu ceļš",
+              "lat": 57.16451,
+              "lon": 24.84568
+            },
+            {
+              "titel": "Ordensburg Sigulda",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Ruine einer Burg aus dem 13. Jh. mit Blick ins Tal, daneben das Neue Schloss und kleine Handwerks-Werkstätten. Im Sommer gibt es Konzerte auf der Burgbühne.",
+              "adresse": "Pils iela 18, Sigulda",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Siguldas pilsdrupas 01 2014-03-22.jpg",
+              "credit": "Voll, CC BY-SA 4.0",
+              "suche": "Siguldas viduslaiku pils",
+              "lat": 57.16662,
+              "lon": 24.84927
+            },
+            {
+              "titel": "Wanderung durchs Gauja-Tal",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Ein Rundweg führt über die Gauja-Brücke an der Gutmannshöhle vorbei nach Turaida und zurück, ca. 12–14 km. Feste Schuhe, im Winter kann es glatt sein.",
+              "adresse": "Gaujas tilts, Sigulda",
+              "halt": "🚶 Start am Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Gaujas tilts Sigulda"
+            },
+            {
+              "titel": "Café Doma",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Sigulda nicht. Dieses gemütliche Gartencafé hat klar gekennzeichnete vegane Gerichte, z. B. einen Falafel-Wrap. Nicht rein vegan.",
+              "adresse": "Leona Paegles iela 15A, Sigulda",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Doma Sigulda",
+              "lat": 57.15998,
+              "lon": 24.84588
+            }
+          ]
+        },
+        {
+          "id": "cesis",
+          "name": "Cēsis",
+          "art": "Mittelalter & Kunst",
+          "icon": "🕯️",
+          "farbe": "--akzent",
+          "lat": 57.3122,
+          "lon": 25.2697,
+          "einstieg": "Eine der ältesten Städte Lettlands: kleine Altstadt mit Kopfsteinpflaster, eine große Ordensburg und ein Park mit Teich. Kultur wird hier großgeschrieben, mit Konzerthalle, Künstlercafé und im Sommer einem Kunstfestival.",
+          "anreise": "Ab Riga ca. 1½–2 Std. mit dem Regionalzug Richtung Valmiera oder Valga, ab Sigulda ca. 40 Min. Im Pass ohne Reservierung. Auch der direkte Zug Riga–Tartu–Tallinn hält hier.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Gästehaus in der Altstadt",
+              "text": "Kleine Gästehäuser und Apartments rund um die Altstadt. Cēsis geht auch als Tagesausflug ab Sigulda.",
+              "preis": 40,
+              "suche": "viesu nams Cēsis"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Žagarkalns",
+              "text": "Zeltplatz am Ufer der Gauja, ca. 5 km vom Zentrum (ca. 1 Std. zu Fuß). Nur Mitte Mai bis Mitte September.",
+              "preis": 15,
+              "suche": "Žagarkalns kempings Cēsis"
+            }
+          ],
+          "foto": "Cēsis Castle west tower in 2014.jpg",
+          "credit": "AgrisR, CC BY-SA 4.0",
+          "std": 23,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Dāvāja Māriņa",
+            "von": "Raimonds Pauls",
+            "text": "Ein lettisches Lied von 1981. Die Melodie wurde später als „Millionen Rosen“ in ganz Osteuropa bekannt."
+          },
+          "tipps": [
+            {
+              "titel": "Burg Cēsis",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Mächtige Ordensburg aus dem 13. Jh. Den Westturm erkundest du mit einer Kerzenlaterne, oben hast du Aussicht über die Dächer. Daneben das Neue Schloss mit Museum. Im Winter montags oft zu.",
+              "adresse": "Pils laukums 11, Cēsis",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Cēsu pils",
+              "lat": 57.31307,
+              "lon": 25.27045
+            },
+            {
+              "titel": "Konzerthalle Cēsis",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Konzertsaal in einem umgebauten historischen Haus mitten in der Stadt, mit Klassik, Jazz und lettischer Musik.",
+              "adresse": "Raunas iela 12, Cēsis",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Vidzemes koncertzāle Cēsis",
+              "lat": 57.31348,
+              "lon": 25.2765
+            },
+            {
+              "titel": "Altstadt und Johanniskirche",
+              "typ": "Altstadt",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Gemütliche Gassen mit Holz- und Steinhäusern rund um die große, alte Johanniskirche.",
+              "adresse": "Lielā Skolas iela 8, Cēsis",
+              "halt": "📍 Altstadt",
+              "foto": "Cēsise Jaani kirik 02.JPG",
+              "credit": "Ivo Kruusamägi, CC BY-SA 4.0",
+              "suche": "Cēsu Svētā Jāņa baznīca",
+              "lat": 57.31219,
+              "lon": 25.27185
+            },
+            {
+              "titel": "Schlosspark",
+              "typ": "Spaziergang",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Park mit Teich, Brücken und alten Bäumen direkt unter der Burg. Schön für einen ruhigen Spaziergang, auch im Schnee.",
+              "adresse": "Pils parks, Cēsis",
+              "halt": "📍 Neben der Burg",
+              "foto": "Cēsu pils parks - panoramio.jpg",
+              "credit": "aldonis, CC BY-SA 3.0",
+              "suche": "Cēsu pils parks",
+              "lat": 57.31494,
+              "lon": 25.26814
+            },
+            {
+              "titel": "Adlerfelsen an der Gauja",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Rote Sandsteinfelsen hoch über der Gauja, mit Holzsteg und Aussichtsplattform. Ein schöner Ausflug in den Nationalpark, im Winter kann die Holztreppe rutschig sein.",
+              "adresse": "Ērgļu klintis, Cēsu novads",
+              "halt": "🚶 Ca. 7 km nördlich, ca. 1½ Std. zu Fuß",
+              "foto": "Ērgļu klintis 15.jpg",
+              "credit": "AgrisR, CC BY-SA 4.0",
+              "suche": "Ērgļu klintis",
+              "lat": 57.36081,
+              "lon": 25.26051
+            },
+            {
+              "titel": "Mākslas telpa Mala",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegetarisches Künstlercafé mit veganen Gerichten und Kuchen, vielen Teesorten und Garten. Manchmal Live-Musik und Lesungen. Nicht rein vegan.",
+              "adresse": "Lenču iela 11, Cēsis",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Mākslas telpa Mala Cēsis",
+              "lat": 57.31468,
+              "lon": 25.27123
+            }
+          ]
+        }
+      ]
+    },
+    "EE": {
+      "name": "Estland",
+      "nachbarn": [
+        "LV",
+        "FI"
+      ],
+      "sprache": "et",
+      "ziele": [
+        {
+          "id": "tallinn",
+          "name": "Tallinn",
+          "art": "Altstadt & Liederfest",
+          "icon": "🎼",
+          "farbe": "--lila",
+          "lat": 59.437,
+          "lon": 24.7536,
+          "einstieg": "Eine der besterhaltenen mittelalterlichen Altstädte Europas, mit Stadtmauer, Türmen und dem Domberg. Dazu bunte Holzhausviertel, ein großes Kunstmuseum und die Wiese, auf der Estland singend für seine Freiheit eingetreten ist.",
+          "anreise": "Ab Riga direkt mit Elron in ca. 6¼ Std. (einmal am Tag, sonst Umstieg in Valga), ab Tartu ca. 2 Std. Im Pass, in der 2. Klasse ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Fat Margaret's",
+              "text": "Hostel direkt am Altstadttor mit Sauna und Frauen-Schlafsaal, ca. 15 Min. zu Fuß vom Bahnhof.",
+              "preis": 22,
+              "suche": "Fat Margaret's Hostel Tallinn"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer in Kalamaja",
+              "text": "Zimmer und Apartments im ruhigen Holzhausviertel Kalamaja, nah am Bahnhof.",
+              "preis": 55,
+              "suche": "apartment Kalamaja Tallinn"
+            }
+          ],
+          "foto": "View of Tallinn old town 1.jpg",
+          "credit": "kallerna, CC BY-SA 3.0",
+          "std": 27,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Spiegel im Spiegel",
+            "von": "Arvo Pärt",
+            "text": "Arvo Pärt ist Estlands berühmtester Komponist. Seine ruhige Musik passt zu einem Winterabend in der Altstadt."
+          },
+          "tipps": [
+            {
+              "titel": "Altstadt und Domberg",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Vom Rathausplatz durch die Gassen hinauf zum Domberg. Von der Plattform Kohtuotsa siehst du über rote Dächer bis zum Meer.",
+              "adresse": "Kohtu 12, Tallinn",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof Balti jaam",
+              "foto": "Views from Kohtuotsa viewing platform 20180806-3.jpg",
+              "credit": "Suicasmo, CC BY-SA 4.0",
+              "suche": "Kohtuotsa vaateplatvorm",
+              "lat": 59.43773,
+              "lon": 24.74221
+            },
+            {
+              "titel": "Kunstmuseum KUMU",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Estlands größtes Kunstmuseum in einem modernen Bau am Kadriorg-Park, mit Kunst aus der Sowjetzeit bis heute. Danach durch den Park zum Barockschloss.",
+              "adresse": "A. Weizenbergi 34, Tallinn",
+              "halt": "🚋 Tram bis Kadriorg, dann ca. 10 Min. durch den Park",
+              "foto": null,
+              "credit": "",
+              "suche": "Kumu kunstimuuseum",
+              "lat": 59.43634,
+              "lon": 24.79583
+            },
+            {
+              "titel": "Sängerfestwiese",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Hier sangen 1988 Hunderttausende verbotene Lieder, die „Singende Revolution“. Die große Muschelbühne kannst du besuchen, alle paar Jahre singen hier über 20.000 Menschen gemeinsam.",
+              "adresse": "Narva mnt 95, Tallinn",
+              "halt": "🚌 Bus bis Lauluväljak",
+              "foto": null,
+              "credit": "",
+              "suche": "Tallinna lauluväljak",
+              "lat": 59.44459,
+              "lon": 24.80643
+            },
+            {
+              "titel": "Telliskivi-Kreativstadt",
+              "typ": "Stadtviertel",
+              "icon": "🎨",
+              "farbe": "--sonne-dunkel",
+              "text": "Alte Fabrikhallen mit Street Art, kleinen Läden, Ateliers und Cafés, direkt hinter dem Bahnhof. Samstags manchmal Flohmarkt.",
+              "adresse": "Telliskivi 60a, Tallinn",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Bahnhof Balti jaam",
+              "foto": null,
+              "credit": "",
+              "suche": "Telliskivi Loomelinnak",
+              "lat": 59.43893,
+              "lon": 24.72873
+            },
+            {
+              "titel": "Kalamaja und Markthalle",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Ruhiges Viertel mit bunten Holzhäusern und Gärten. Am Bahnhof liegt die Markthalle Balti Jaama Turg mit günstigem Essen, z. B. veganen Burgern von Veg Machine.",
+              "adresse": "Kopli 1, Tallinn",
+              "halt": "📍 Am Bahnhof Balti jaam",
+              "foto": "Wooden houses- Tallinn - panoramio.jpg",
+              "credit": "Raki_Man, CC BY 3.0",
+              "suche": "Balti Jaama Turg",
+              "lat": 59.44109,
+              "lon": 24.73528
+            },
+            {
+              "titel": "Vegan Restoran V",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Estlands erstes rein veganes Restaurant, klein und gemütlich mitten in der Altstadt. Es ist oft voll, am besten am Tag vorher kurz einen Tisch reservieren.",
+              "adresse": "Rataskaevu 12, Tallinn",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegan Restoran V Tallinn",
+              "lat": 59.43711,
+              "lon": 24.74275
+            }
+          ]
+        },
+        {
+          "id": "tartu",
+          "name": "Tartu",
+          "art": "Uni-Stadt & Museen",
+          "icon": "🎓",
+          "farbe": "--akzent",
+          "lat": 58.378,
+          "lon": 26.729,
+          "einstieg": "Estlands Studentenstadt: jung, entspannt und voller Cafés. 2024 war Tartu Kulturhauptstadt Europas. Das Nationalmuseum gehört zu den spannendsten Museen im Baltikum.",
+          "anreise": "Ab Riga direkt mit Elron in ca. 3¾ Std. (über Sigulda, Cēsis und Valga), ab Tallinn ca. 2 Std. Im Pass, in der 2. Klasse ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Looming Hostel",
+              "text": "Buntes, ruhiges Öko-Hostel neben dem Kreativviertel Aparaaditehas, ca. 10 Min. zu Fuß vom Bahnhof. Frühstück oft inklusive.",
+              "preis": 25,
+              "suche": "Looming Hostel Tartu"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment in Tartu",
+              "text": "Günstige Apartments in der Altstadt oder im Holzhausviertel Supilinn.",
+              "preis": 45,
+              "suche": "korter Tartu kesklinn"
+            }
+          ],
+          "foto": "Tartu Town Hall 2015.jpg",
+          "credit": "Cayambe, CC BY-SA 4.0",
+          "std": 24.5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Mu isamaa on minu arm",
+            "von": "Gustav Ernesaks, Text: Lydia Koidula",
+            "text": "Die Dichterin Lydia Koidula lebte in Tartu, beim ersten estnischen Liederfest 1869 hier wurde ihr Gedicht gesungen. In der Vertonung von 1944 ist es heute Estlands heimliche Hymne."
+          },
+          "tipps": [
+            {
+              "titel": "Estnisches Nationalmuseum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Riesiger, flacher Neubau, der wie eine Startbahn aus einem alten Flugfeld wächst. Drinnen geht es lebendig um Alltag, Sprache und Geschichte Estlands.",
+              "adresse": "Muuseumi tee 2, Tartu",
+              "halt": "🚌 Stadtbus ca. 15 Min. vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Eesti Rahva Muuseum",
+              "lat": 58.3958,
+              "lon": 26.74641
+            },
+            {
+              "titel": "Domberg",
+              "typ": "Spaziergang",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Hügel mitten in der Stadt mit Park, Brücken und der Ruine des alten Doms. Hier treffen sich die Studierenden.",
+              "adresse": "Toomemägi, Tartu",
+              "halt": "📍 Neben dem Rathausplatz",
+              "foto": "Ruins of Tartu Dome Cathedral - Toomemagi (Cathedral Hill) - Tartu - Estonia (35961979372).jpg",
+              "credit": "Adam Jones, CC BY-SA 2.0",
+              "suche": "Toomemägi",
+              "lat": 58.3789,
+              "lon": 26.71906
+            },
+            {
+              "titel": "Rathausplatz und schiefes Haus",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Auf dem Rathausplatz steht der Brunnen der küssenden Studenten. Am Ende des Platzes ist das Kunstmuseum in einem Haus, das wirklich schief steht.",
+              "adresse": "Raekoja plats 18, Tartu",
+              "halt": "📍 Zentrum",
+              "foto": "Leaning House, Tartu (3538447611).jpg",
+              "credit": "Alastair Rae, CC BY-SA 2.0",
+              "suche": "Tartu Kunstimuuseum",
+              "lat": 58.38067,
+              "lon": 26.72433
+            },
+            {
+              "titel": "Theater Vanemuine",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Seit 1870 das erste Theater in estnischer Sprache, heute mit Oper, Ballett, Musicals und Konzerten.",
+              "adresse": "Vanemuise 6, Tartu",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Vanemuine Tartu",
+              "lat": 58.3763,
+              "lon": 26.72401
+            },
+            {
+              "titel": "Supilinn",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Die „Suppenstadt“: ein altes Holzhausviertel am Fluss, dessen Straßen nach Gemüse benannt sind, etwa Erbsen-, Kartoffel- und Bohnenstraße.",
+              "adresse": "Supilinn, Tartu",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Rathausplatz",
+              "foto": "Tartu (34723415440).jpg",
+              "credit": "Sergei Gussev, CC BY 2.0",
+              "suche": "Supilinn Tartu",
+              "lat": 58.38748,
+              "lon": 26.71313
+            },
+            {
+              "titel": "Veg Machine",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Rein vegane Burger, Pommes und Wraps im Kreativviertel Aparaaditehas, einer alten Fabrik mit Ateliers, Läden und Bars. Günstig und macht satt.",
+              "adresse": "Kastani 42, Tartu",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Veg Machine Tartu",
+              "lat": 58.37057,
+              "lon": 26.71556
+            }
+          ]
+        },
+        {
+          "id": "viljandi",
+          "name": "Viljandi",
+          "art": "Volksmusik & See",
+          "icon": "🎻",
+          "farbe": "--lila",
+          "lat": 58.3639,
+          "lon": 25.597,
+          "einstieg": "Eine kleine Stadt auf Hügeln über einem See, mit Burgruinen und Holzhäusern. Hier schlägt das Herz der estnischen Volksmusik: Im Sommer feiert ein großes Folk-Festival, das ganze Jahr gibt es Konzerte im Musikzentrum.",
+          "anreise": "Ab Tallinn mit Elron in ca. 2¼ Std. (Endstation), im Pass ohne Reservierung. Der Bahnhof liegt ca. 25 Min. zu Fuß vom Zentrum. Ab Tartu fährt kein Zug: Bus in ca. 1 Std., nicht im Pass (ca. 5–7 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Ingeri",
+              "text": "Kleines, ruhiges Haus im Zentrum nah an Burgruinen und See, mit Sauna. Keine Schlafsäle, nur Privatzimmer mit eigenem Bad (zu zweit günstiger).",
+              "preis": 40,
+              "suche": "Hostel Ingeri Viljandi"
+            },
+            {
+              "art": "pension",
+              "name": "Männimäe Gästehaus",
+              "text": "Ruhiges Gästehaus mit Frühstück am Stadtrand, ca. 25–30 Min. zu Fuß ins Zentrum.",
+              "preis": 45,
+              "suche": "Männimäe Guesthouse Viljandi"
+            }
+          ],
+          "foto": "Ruins of Viljandi Castle - panoramio.jpg",
+          "credit": "Modris Putns, CC BY-SA 3.0",
+          "std": 29,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Kauges külas",
+            "von": "Curly Strings",
+            "text": "Estnische Folk-Band mit Geige, Mandoline und Kontrabass. So klingt ein Abend beim Folk-Festival in Viljandi."
+          },
+          "tipps": [
+            {
+              "titel": "Zentrum für traditionelle Musik",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Modernes Konzerthaus am Burgberg für estnische und internationale Volksmusik, mit Konzerten und Tanzabenden.",
+              "adresse": "Tasuja pst 6, Viljandi",
+              "halt": "📍 Am Burgberg",
+              "foto": null,
+              "credit": "",
+              "suche": "Eesti Pärimusmuusika Keskus",
+              "lat": 58.36108,
+              "lon": 25.5961
+            },
+            {
+              "titel": "Burgruinen und Hängebrücke",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Reste einer großen Ordensburg auf grünen Hügeln, mit Blick auf den See und einer roten Hängebrücke.",
+              "adresse": "Lossimäed, Viljandi",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Zentrum",
+              "foto": "Viljandi Castle Park suspension bridge.jpg",
+              "credit": "Evakonpoika, CC BY-SA 3.0",
+              "suche": "Viljandi lossimäed",
+              "lat": 58.36039,
+              "lon": 25.59528
+            },
+            {
+              "titel": "Viljandi-See",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Langer See im Tal unterhalb der Stadt. Ein Weg führt einmal ganz herum, ca. 13 km. Im Winter ist er eine Langlauf-Loipe, dann lieber nur ein Stück am Ufer gehen.",
+              "adresse": "Viljandi järv",
+              "halt": "📍 Ca. 10 Min. zu Fuß bergab",
+              "foto": "Lake Viljandi panorama 2008.jpg",
+              "credit": "Martin Valgur, CC BY 3.0",
+              "suche": "Viljandi järv",
+              "lat": 58.34759,
+              "lon": 25.59177
+            },
+            {
+              "titel": "Kondas-Zentrum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kleines, buntes Museum für naive Kunst in einem alten Holzhaus, benannt nach dem Maler Paul Kondas. Im Winter nur Mi–Sa geöffnet.",
+              "adresse": "Pikk 8, Viljandi",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Kondase Keskus",
+              "lat": 58.36189,
+              "lon": 25.59745
+            },
+            {
+              "titel": "Altstadt-Spaziergang",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Ruhige Straßen mit Holzhäusern, kleinen Läden und Cafés rund um die Lossi-Straße. In einer Stunde zu Fuß entdeckt.",
+              "adresse": "Lossi, Viljandi",
+              "halt": "📍 Zentrum",
+              "foto": "Elamu Lossi 11.JPG",
+              "credit": "Fellin nerdfighter, CC BY-SA 3.0 EE",
+              "suche": "Lossi tänav Viljandi",
+              "lat": 58.36247,
+              "lon": 25.59881
+            },
+            {
+              "titel": "Kodukohvik",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Viljandi nicht. Dieses Café hat mehrere klar gekennzeichnete vegane Gerichte. Nicht rein vegan.",
+              "adresse": "Tartu 1, Viljandi",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "koduKOHVIK Viljandi",
+              "lat": 58.36529,
+              "lon": 25.59696
+            }
+          ]
+        }
+      ]
     }
   },
   "reisearten": [
@@ -12820,6 +13597,66 @@
           "Wo ist der Bahnhof?",
           "Hvor er togstasjonen?",
           "wur är tog-sta-schu-nen"
+        ]
+      ]
+    },
+    "lv": {
+      "name": "Lettisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Sveiki",
+          "swej-ki"
+        ],
+        [
+          "Danke",
+          "Paldies",
+          "pal-di-es"
+        ],
+        [
+          "Ist das vegan?",
+          "Vai tas ir vegānisks?",
+          "wai tas ir we-gaa-nisks"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Bez gaļas, piena un olām, lūdzu.",
+          "bes ga-ljas, pi-e-na un o-laam, luu-dsu"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Kur ir stacija?",
+          "kur ir sta-tsi-ja"
+        ]
+      ]
+    },
+    "et": {
+      "name": "Estnisch",
+      "saetze": [
+        [
+          "Hallo",
+          "Tere",
+          "te-re"
+        ],
+        [
+          "Danke",
+          "Aitäh",
+          "ai-täh"
+        ],
+        [
+          "Ist das vegan?",
+          "Kas see on vegan?",
+          "kas see on we-gan"
+        ],
+        [
+          "Ohne Fleisch, Milch und Ei, bitte.",
+          "Ilma liha, piima ja munata, palun.",
+          "il-ma li-ha, pii-ma ja mu-na-ta, pa-lun"
+        ],
+        [
+          "Wo ist der Bahnhof?",
+          "Kus on rongijaam?",
+          "kus on ron-gi-jaam"
         ]
       ]
     }
