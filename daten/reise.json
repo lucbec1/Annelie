@@ -4931,6 +4931,270 @@
             "von": "Kraftwerk",
             "text": "Klingt wie die alten Hochöfen von Belval. Perfekt für den Weg vom Bahnhof zur Rockhal."
           }
+        },
+        {
+          "id": "vianden",
+          "name": "Vianden",
+          "art": "Burg & Flusstal",
+          "icon": "🏰",
+          "farbe": "--lila",
+          "lat": 49.9337,
+          "lon": 6.2067,
+          "einstieg": "Ein kleines Städtchen an der Our mit einer der schönsten Burgen Europas hoch über den Dächern. Victor Hugo hat hier gewohnt. Rundherum Wälder, Wanderwege und viel Ruhe.",
+          "anreise": "Über Luxemburg-Stadt mit dem Zug bis Ettelbruck (ca. 30 Min.), dann mit dem Bus 181 in ca. 30 Min. nach Vianden. Busse und Bahnen sind in Luxemburg für alle gratis.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Vianden",
+              "text": "Kleine Jugendherberge direkt unter der Burg. Ein Umzug in ein neues Haus ist geplant, Adresse vor der Anreise prüfen. Im Dezember und Januar geschlossen.",
+              "preis": 32,
+              "suche": "Auberge de jeunesse Vianden"
+            },
+            {
+              "art": "pension",
+              "name": "Gästezimmer im Ort",
+              "text": "Kleine Hotels und Pensionen an der Grand-Rue und am Fluss, alles zu Fuß.",
+              "preis": 80,
+              "suche": "chambre d'hôtes Vianden"
+            },
+            {
+              "art": "camping",
+              "name": "Camping de l'Our",
+              "text": "Zeltplatz direkt an der Our, ca. 10 Min. zu Fuß in den Ort. Nur von April bis Oktober.",
+              "preis": 15,
+              "suche": "Camping de l'Our Vianden"
+            }
+          ],
+          "foto": "Vianden Castle - Flickr - enneafive.jpg",
+          "credit": "Johan Neven, CC BY 2.0",
+          "std": 8.5,
+          "arten": [
+            "berge",
+            "wasser"
+          ],
+          "anschluss": 0.5,
+          "musik": {
+            "song": "Do You Hear the People Sing?",
+            "von": "aus „Les Misérables“",
+            "text": "Victor Hugo, der Autor von „Les Misérables“, hat 1871 in Vianden gewohnt. Sein Haus am Fluss ist heute ein Museum."
+          },
+          "tipps": [
+            {
+              "titel": "Burg Vianden",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Riesige Burg aus dem 11. bis 14. Jahrhundert, liebevoll wieder aufgebaut. Drinnen Rittersäle, Kapelle und Ausblicke ins Tal. Fast das ganze Jahr täglich offen, Eintritt kostet extra.",
+              "adresse": "Montée du Château, 9408 Vianden",
+              "halt": "📍 Ca. 15 Min. zu Fuß bergauf vom Ort",
+              "foto": "Vianden, die Burg, Teilansicht-2.jpg",
+              "credit": "Dguendel, CC BY 4.0",
+              "suche": "Château de Vianden",
+              "lat": 49.93488,
+              "lon": 6.2028
+            },
+            {
+              "titel": "Victor-Hugo-Haus",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kleines Museum im Haus, in dem Victor Hugo 1871 lebte. Briefe, Zeichnungen und sein Zimmer mit Blick auf die Burg. Montags geschlossen, Eintritt kostet extra.",
+              "adresse": "37 Rue de la Gare, 9420 Vianden",
+              "halt": "📍 An der Brücke über die Our",
+              "foto": "Victor Hugo Museum Vianden.jpg",
+              "credit": "Ymblanter, CC BY-SA 4.0",
+              "suche": "Maison de Victor Hugo Vianden",
+              "lat": 49.93385,
+              "lon": 6.208
+            },
+            {
+              "titel": "Sessellift",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Der Sessellift schwebt vom Flussufer auf den Hügel gegenüber der Burg. Oben der beste Blick aufs Tal. Nur von Ostern bis Mitte Oktober, kostet extra.",
+              "adresse": "Rue du Sanatorium, 9425 Vianden",
+              "halt": "📍 Talstation am Fluss",
+              "foto": null,
+              "credit": "",
+              "suche": "Télésiège Vianden",
+              "lat": 49.93643,
+              "lon": 6.20623
+            },
+            {
+              "titel": "Wanderweg Vianden",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Gut markierte Rundwege durch Buchenwälder und über Aussichtsfelsen rund um den Ort. Wer weiter will: Der Fernwanderweg Escapardenne führt bis Clervaux.",
+              "adresse": "Vianden",
+              "halt": "📍 Start im Ort",
+              "foto": null,
+              "credit": "",
+              "suche": "Vianden hiking trails"
+            },
+            {
+              "titel": "Restaurant Petry",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Vianden nicht. Hier gibt es Holzofen-Pizza, die ohne Käse vegan geht (z. B. Primavera). Die Nudeln sind nicht vegan. Beim Bestellen dazusagen. Dienstags Ruhetag.",
+              "adresse": "15 Rue de la Gare, 9420 Vianden",
+              "halt": "📍 Unten am Fluss",
+              "foto": null,
+              "credit": "",
+              "suche": "Restaurant Petry Vianden",
+              "lat": 49.93397,
+              "lon": 6.20929
+            },
+            {
+              "titel": "Brücke und Altstadt",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Schmale Grand-Rue mit Schieferhäusern, die vom Fluss hinauf zur Burg führt. Abends ist die Burg angestrahlt, am schönsten von der Brücke aus.",
+              "adresse": "Grand-Rue, 9410 Vianden",
+              "halt": "📍 Mitten im Ort",
+              "foto": "Vianden Grand Rue R01.jpg",
+              "credit": "Marc Ryckaert, CC BY 3.0",
+              "suche": "Grand-Rue Vianden",
+              "lat": 49.93332,
+              "lon": 6.20681
+            }
+          ]
+        },
+        {
+          "id": "echternach",
+          "name": "Echternach",
+          "art": "Felsen & Abtei",
+          "icon": "🌲",
+          "farbe": "--zweit",
+          "lat": 49.8121,
+          "lon": 6.4215,
+          "einstieg": "Die älteste Stadt Luxemburgs mit einer großen Abtei an der Sauer. Gleich hinter der Stadt beginnt die „Kleine Luxemburger Schweiz“ mit Felsschluchten, Moos und Wald.",
+          "anreise": "Über Luxemburg-Stadt, dann mit der Tram bis Kirchberg (Luxexpo) und weiter mit dem Bus 201 in ca. 45 Min. nach Echternach. Bus und Tram sind in Luxemburg für alle gratis.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Echternach",
+              "text": "Moderne Jugendherberge am See, ca. 15 Min. zu Fuß vom Zentrum, mit Fahrradverleih.",
+              "preis": 32,
+              "suche": "Auberge de jeunesse Echternach"
+            },
+            {
+              "art": "pension",
+              "name": "Gästezimmer in der Altstadt",
+              "text": "Kleine Hotels und Pensionen rund um den Marktplatz.",
+              "preis": 80,
+              "suche": "chambre d'hôtes Echternach"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Officiel Wollefsschlucht",
+              "text": "Zeltplatz auf Terrassen am Waldrand, ca. 10 Min. zu Fuß ins Zentrum, nah an der Wolfsschlucht. Ganzjährig offen.",
+              "preis": 16,
+              "suche": "Camping Officiel Wollefsschlucht Echternach"
+            }
+          ],
+          "foto": "St. Willibrord Basilika, Echternach-3713.jpg",
+          "credit": "Raimond Spekking, CC BY-SA 4.0",
+          "std": 8.5,
+          "arten": [
+            "berge",
+            "stadt"
+          ],
+          "anschluss": 0.5,
+          "musik": {
+            "song": "Jump",
+            "von": "Van Halen",
+            "text": "In Echternach hüpfen jedes Jahr am Pfingstdienstag tausende Menschen in einer Prozession durch die Stadt. Die „Springprozession“ ist UNESCO-Kulturerbe."
+          },
+          "tipps": [
+            {
+              "titel": "Wolfsschlucht",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Enge Schlucht zwischen hohen Sandsteinfelsen, nur ca. 30 Min. zu Fuß von der Stadt. Teil des Müllerthal-Trails, einer der schönsten Wanderwege Europas. Gute Schuhe, die Wege können rutschig sein.",
+              "adresse": "Wolfsschlucht, 6450 Echternach",
+              "halt": "📍 Ca. 30 Min. zu Fuß vom Marktplatz",
+              "foto": "Gorge du Loup (Echternach) 05.jpg",
+              "credit": "Donarreiskoffer, CC BY-SA 4.0",
+              "suche": "Wolfsschlucht Echternach",
+              "lat": 49.81624,
+              "lon": 6.40131
+            },
+            {
+              "titel": "Basilika und Abtei",
+              "typ": "Geschichte",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Die Abtei wurde um 698 vom heiligen Willibrord gegründet. In der Krypta der Basilika liegt sein Grab, im Abteimuseum alte Buchmalereien.",
+              "adresse": "Parvis de la Basilique, 6486 Echternach",
+              "halt": "📍 Altstadt",
+              "foto": "Echternach, St. Willibrord Basilika, die Krypta.jpg",
+              "credit": "Dguendel, CC BY 4.0",
+              "suche": "Basilique Saint-Willibrord Echternach",
+              "lat": 49.8134,
+              "lon": 6.42172
+            },
+            {
+              "titel": "Trifolion",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kultur- und Konzerthaus der Stadt mit Klassik, Jazz und Pop. Hier läuft auch das Echternach-Festival. Programm vorher anschauen.",
+              "adresse": "2 Porte Saint-Willibrord, 6486 Echternach",
+              "halt": "📍 Neben der Abtei",
+              "foto": null,
+              "credit": "",
+              "suche": "Trifolion Echternach",
+              "lat": 49.81348,
+              "lon": 6.42028
+            },
+            {
+              "titel": "Marktplatz und Dënzelt",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Hübscher Marktplatz mit dem gotischen Gerichtsgebäude „Dënzelt“ und Cafés unter Arkaden.",
+              "adresse": "Place du Marché, 6460 Echternach",
+              "halt": "📍 Zentrum",
+              "foto": "Denzelt.jpg",
+              "credit": "Cornischong, CC BY-SA 3.0",
+              "suche": "Place du Marché Echternach",
+              "lat": 49.81278,
+              "lon": 6.42029
+            },
+            {
+              "titel": "Aal Eechternoach",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Brasserie am Marktplatz mit vielen klar gekennzeichneten veganen Gerichten, z. B. Flammkuchen mit veganem Käse oder Jackfruit-Burger. Nicht rein vegan. Abends besser reservieren.",
+              "adresse": "38 Place du Marché, 6460 Echternach",
+              "halt": "📍 Marktplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Restaurant Aal Eechternoach",
+              "lat": 49.81286,
+              "lon": 6.42026
+            },
+            {
+              "titel": "Echternacher See",
+              "typ": "Spaziergang",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Ruhiger See mit Rundweg, ca. 20 Min. zu Fuß vom Zentrum. Schön für den Abend nach einer Wanderung.",
+              "adresse": "Lac d'Echternach, 6479 Echternach",
+              "halt": "📍 Neben der Jugendherberge",
+              "foto": "Lac D'Echternach, AUG2016.jpg",
+              "credit": "Wauteurz, CC BY-SA 4.0",
+              "suche": "Lac d'Echternach",
+              "lat": 49.79908,
+              "lon": 6.41294
+            }
+          ]
         }
       ],
       "sprache": "fr_lu"
@@ -6930,6 +7194,264 @@
               "lon": 18.04091
             }
           ]
+        },
+        {
+          "id": "banska-stiavnica",
+          "name": "Banská Štiavnica",
+          "art": "Bergstadt & Kunst",
+          "icon": "⛏️",
+          "farbe": "--sonne-dunkel",
+          "lat": 48.4594,
+          "lon": 18.8918,
+          "einstieg": "Eine alte Silberbergbau-Stadt, eingebettet in einen erloschenen Vulkankrater. Die ganze Altstadt ist UNESCO-Welterbe. Viele Künstler, kleine Galerien und Cafés, rundherum Wälder und alte Stauseen.",
+          "anreise": "Über Bratislava nach Zvolen (ca. 2½–3 Std.), dann mit dem Regionalzug über Hronská Dúbrava hinauf nach Banská Štiavnica (ca. 1 Std., Züge etwa alle 2 Std.). Im Pass enthalten. Nur Intercitys brauchen eine Reservierung (wenige Euro), Schnell- und Regionalzüge nicht. Vom Bahnhof ca. 25 Min. zu Fuß bergauf in die Altstadt.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Skautský dom",
+              "text": "Hostel in einem 400 Jahre alten Haus direkt neben der Alten Burg, mit Garten.",
+              "preis": 22,
+              "suche": "Hostel Skautský dom Banská Štiavnica"
+            },
+            {
+              "art": "pension",
+              "name": "Pension in der Altstadt",
+              "text": "Viele kleine Pensionen in alten Bürgerhäusern, oft mit Frühstück.",
+              "preis": 45,
+              "suche": "penzión Banská Štiavnica"
+            },
+            {
+              "art": "camping",
+              "name": "Camping am Počúvadlo-See",
+              "text": "Zeltplatz an einem der alten Stauseen im Wald, ca. 12 km entfernt. Busse fahren selten, Fahrplan vorher prüfen.",
+              "preis": 12,
+              "suche": "Autocamping Počúvadlo"
+            }
+          ],
+          "foto": "Banská Štiavnica, 2018 (17).jpg",
+          "credit": "Draceane, CC BY-SA 4.0",
+          "std": 12,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "anschluss": 1,
+          "musik": {
+            "song": "Silver Springs",
+            "von": "Fleetwood Mac",
+            "text": "Banská Štiavnica wurde mit Silber reich. Die Bergleute bauten Stauseen, um Wasser für die Gruben zu sammeln. Dazu passt dieser Song über Silber und Quellen."
+          },
+          "tipps": [
+            {
+              "titel": "Bergbaumuseum unter Tage",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Freilichtmuseum mit echtem Stollen: Mit Helm und Lampe geht es in einen alten Bergwerksgang. Im Winter eingeschränkt offen, Zeiten vorher prüfen.",
+              "adresse": "Banské múzeum v prírode, J. K. Hella 12, Banská Štiavnica",
+              "halt": "📍 Ca. 30 Min. zu Fuß oder kurz mit dem Bus vom Zentrum",
+              "foto": "969 01 Banská Štiavnica, Slovakia - panoramio (5).jpg",
+              "credit": "Marián Hubinský, CC BY-SA 3.0",
+              "suche": "Banské múzeum v prírode",
+              "lat": 48.45084,
+              "lon": 18.88895
+            },
+            {
+              "titel": "Kalvarienberg",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Barocker Kreuzweg mit über 20 Kapellen auf einem Hügel. Oben weiter Blick über die Stadt und den Krater.",
+              "adresse": "Kalvária, Banská Štiavnica",
+              "halt": "📍 Ca. 30 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Kalvária Banská Štiavnica",
+              "lat": 48.46177,
+              "lon": 18.91395
+            },
+            {
+              "titel": "Alte und Neue Burg",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Zwei Burgen mitten in der Stadt: Die Alte Burg ist ein Museum, die Neue Burg ein weißer Wehrturm mit Blick über die Dächer.",
+              "adresse": "Starozámocká 11, Banská Štiavnica",
+              "halt": "📍 Altstadt",
+              "foto": "Starý zámok - panoramio (1).jpg",
+              "credit": "Jan Starec, CC BY-SA 3.0",
+              "suche": "Starý zámok Banská Štiavnica",
+              "lat": 48.45953,
+              "lon": 18.89099
+            },
+            {
+              "titel": "Lemberg Bistro",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Bistro am Rathausplatz mit Gerichten aus aller Welt, z. B. Ramen und Curry. Öffnungszeiten vorher prüfen.",
+              "adresse": "Radničné námestie 10, Banská Štiavnica",
+              "halt": "📍 Rathausplatz",
+              "foto": "Banská Štiavnica, Lemberg bistro, jedlo (1).jpg",
+              "credit": "Palickap, CC BY 4.0",
+              "suche": "Lemberg Bistro Banská Štiavnica",
+              "lat": 48.45868,
+              "lon": 18.89191
+            },
+            {
+              "titel": "Dreifaltigkeitsplatz",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Steiler Hauptplatz mit Pestsäule, bunten Bürgerhäusern und kleinen Galerien. Abends sitzen hier Studierende und Künstler.",
+              "adresse": "Námestie sv. Trojice, Banská Štiavnica",
+              "halt": "📍 Zentrum",
+              "foto": "Banská Štiavnica, Námestie sv. Trojice (1).jpg",
+              "credit": "Palickap, CC BY 4.0",
+              "suche": "Námestie svätej Trojice Banská Štiavnica",
+              "lat": 48.46108,
+              "lon": 18.89184
+            },
+            {
+              "titel": "Wanderung zu den Tajchy",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Rund um die Stadt liegen alte Stauseen der Bergleute im Wald. Ein schöner Weg führt vom Zentrum zum See Veľká Vodárenská (ca. 45 Min.).",
+              "adresse": "Veľká Vodárenská, Banská Štiavnica",
+              "halt": "📍 Ca. 45 Min. zu Fuß",
+              "foto": "B. Štiavnica - tajch Veľká Vodárenská 01.JPG",
+              "credit": "Patrik Kunec, CC BY-SA 4.0",
+              "suche": "Veľká Vodárenská tajch",
+              "lat": 48.46667,
+              "lon": 18.88866
+            }
+          ]
+        },
+        {
+          "id": "zilina",
+          "name": "Žilina",
+          "art": "Kultur & Berge",
+          "icon": "🎭",
+          "farbe": "--lila",
+          "lat": 49.2234,
+          "lon": 18.7393,
+          "einstieg": "Eine junge Stadt mit Arkaden-Platz, einer starken freien Kulturszene und den Bergen der Malá Fatra direkt vor der Tür. Hier gibt es einen Bahnhof, der zugleich Kulturzentrum ist.",
+          "anreise": "Ab Prag direkt mit dem Eurocity in ca. 5¼ Std., ab Bratislava in ca. 2¾ Std. Im Pass enthalten. Nur die schnellen Intercity- und Pendolino-Züge brauchen eine Reservierung (wenige Euro).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Fontana",
+              "text": "Einfaches Hostel mitten in der Altstadt am Hlinka-Platz, mit Küche.",
+              "preis": 22,
+              "suche": "Hostel Fontana Žilina"
+            },
+            {
+              "art": "pension",
+              "name": "Pension oder Apartment",
+              "text": "Kleine Pensionen und Apartments rund um den Marienplatz, alles zu Fuß.",
+              "preis": 45,
+              "suche": "penzión Žilina centrum"
+            }
+          ],
+          "foto": "Marianske namestie in Zilina (2).jpg",
+          "credit": "Krzysztof Golik, CC BY-SA 4.0",
+          "std": 9,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "Train in Vain",
+            "von": "The Clash",
+            "text": "In Žilina hält der Zug mitten in einem Kulturzentrum. Wer hier aussteigt, fährt sicher nicht umsonst."
+          },
+          "tipps": [
+            {
+              "titel": "Stanica Žilina-Záriečie",
+              "typ": "Kultur & Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kleiner Bahnhof, der noch in Betrieb ist und zugleich ein Kulturzentrum mit Konzerten, Theater, Kino und Café-Bar mit Garten. Café täglich ab Mittag.",
+              "adresse": "Závodská cesta 3, Žilina",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Hauptbahnhof",
+              "foto": "Stanica Zilina Zariecie.jpg",
+              "credit": "Flexaret77, CC BY-SA 3.0",
+              "suche": "Stanica Žilina-Záriečie",
+              "lat": 49.21829,
+              "lon": 18.73087
+            },
+            {
+              "titel": "Neue Synagoge",
+              "typ": "Kunst",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Große Kuppelsynagoge des Architekten Peter Behrens, heute eine Kunsthalle für Gegenwartskunst. Öffnungszeiten vorher prüfen.",
+              "adresse": "Hurbanova 11, Žilina",
+              "halt": "📍 Rand der Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Nová synagóga Žilina",
+              "lat": 49.22467,
+              "lon": 18.73714
+            },
+            {
+              "titel": "Marienplatz",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Quadratischer Platz mit Laubengängen rundherum, Cafés und einer barocken Kirche. Das Herz der Stadt.",
+              "adresse": "Mariánske námestie, Žilina",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Mariánske námestie Žilina",
+              "lat": 49.22342,
+              "lon": 18.73934
+            },
+            {
+              "titel": "VegGo Bistro",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Bistro mit Burgern, Burritos, Pho und Kuchen, hausgemachtes Seitan. Nur werktags mittags offen (ca. 11–16 Uhr), am Wochenende zu.",
+              "adresse": "Kálov 352/7, Žilina",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Marienplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "VegGo Bistro Žilina",
+              "lat": 49.22593,
+              "lon": 18.74045
+            },
+            {
+              "titel": "Burg Strečno",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Burgruine auf einem Felsen über dem Fluss Waag, nur ca. 15 Min. mit dem Zug entfernt. Oben weiter Blick ins Tal. Nur von April bis November offen.",
+              "adresse": "Strečno",
+              "halt": "🚆 Regionalzug bis Strečno, dann ca. 15 Min. zu Fuß",
+              "foto": "Strečno - panoramio.jpg",
+              "credit": "Michal Jakubský, CC BY 3.0",
+              "suche": "Hrad Strečno",
+              "lat": 49.17454,
+              "lon": 18.86216
+            },
+            {
+              "titel": "Malá Fatra",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Wildes Gebirge mit Felsschluchten und Wiesen. Mit dem Bus ca. 1 Std. nach Terchová und ins Vrátna-Tal, dort beginnen viele Wanderwege. Der Bus kostet extra.",
+              "adresse": "Vrátna dolina, Terchová",
+              "halt": "🚌 Bus ab Žilina (ca. 1 Std.)",
+              "foto": "Vrátna dolina MF2.jpg",
+              "credit": "Jerzy Opioła, CC BY-SA 3.0",
+              "suche": "Vrátna dolina",
+              "lat": 49.23302,
+              "lon": 19.03851
+            }
+          ]
         }
       ],
       "sprache": "sk"
@@ -7334,6 +7856,256 @@
               "suche": "Govinda Eger Tűzoltó tér 5",
               "lat": 47.90695,
               "lon": 20.37277
+            }
+          ]
+        },
+        {
+          "id": "szeged",
+          "name": "Szeged",
+          "art": "Jugendstil & Fluss",
+          "icon": "☀️",
+          "farbe": "--sonne-dunkel",
+          "lat": 46.2546,
+          "lon": 20.1486,
+          "einstieg": "Die „Stadt der Sonne“ an der Theiß: Nach einer Flut 1879 neu gebaut, deshalb voller Jugendstil-Paläste. Große Uni, viele junge Leute, im Sommer ein riesiges Freilufttheater.",
+          "anreise": "Erst nach Budapest (siehe dort), dann ab Budapest-Nyugati mit dem Intercity in ca. 2¼ Std. nach Szeged. Im Pass enthalten, für ungarische Intercitys ist eine Platzreservierung Pflicht (wenige Euro).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel 66",
+              "text": "Kleines Hostel mit Gemeinschaftsküche, ca. 15–20 Min. zu Fuß ins Zentrum, 10 Min. zum Bahnhof.",
+              "preis": 18,
+              "suche": "Hostel 66 Szeged"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment in der Innenstadt",
+              "text": "Viele günstige Apartments in der Fußgängerzone und an der Theiß.",
+              "preis": 40,
+              "suche": "apartman Szeged belváros"
+            }
+          ],
+          "foto": "Szeged, dóm 2021 13.jpg",
+          "credit": "Pasztilla aka Attila Terbócs, CC BY-SA 4.0",
+          "std": 12.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Here Comes the Sun",
+            "von": "The Beatles",
+            "text": "Szeged nennt sich „Stadt der Sonne“, weil hier so viele Sonnenstunden zusammenkommen wie kaum anderswo in Ungarn."
+          },
+          "tipps": [
+            {
+              "titel": "Votivkirche und Domplatz",
+              "typ": "Sehenswürdigkeit",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Riesige Backsteinkirche mit zwei Türmen, gebaut nach der Flut. Davor der Domplatz, auf dem im Sommer das Freilufttheater spielt.",
+              "adresse": "Dóm tér, Szeged",
+              "halt": "📍 Zentrum",
+              "foto": "Szeged - Szegedi Dóm (30805313408).jpg",
+              "credit": "Fred Romero, CC BY 2.0",
+              "suche": "Szegedi Fogadalmi templom",
+              "lat": 46.24891,
+              "lon": 20.14919
+            },
+            {
+              "titel": "REÖK-Palais",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Das schönste Jugendstil-Haus der Stadt, mit Seerosen an der Fassade. Drinnen wechselnde Kunst- und Fotoausstellungen.",
+              "adresse": "Tisza Lajos körút 56, Szeged",
+              "halt": "📍 Zentrum",
+              "foto": "Szeged - Reök-palota (29737404547).jpg",
+              "credit": "Fred Romero, CC BY 2.0",
+              "suche": "REÖK Szeged",
+              "lat": 46.25149,
+              "lon": 20.14536
+            },
+            {
+              "titel": "Neue Synagoge",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Eine der schönsten Synagogen Europas, mit einer Glaskuppel wie ein Sternenhimmel. Meist So–Fr geöffnet, Zeiten vorher prüfen.",
+              "adresse": "Jósika utca 10, Szeged",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Domplatz",
+              "foto": "Szeged - Új Zsinagóga (44021910514).jpg",
+              "credit": "Fred Romero, CC BY 2.0",
+              "suche": "Szegedi Új Zsinagóga",
+              "lat": 46.25394,
+              "lon": 20.14265
+            },
+            {
+              "titel": "Szegeder Freilichtspiele",
+              "typ": "Konzerte",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Im Sommer verwandelt sich der Domplatz in eine Freilichtbühne mit Oper, Musical und Konzerten. Karten vorher anschauen.",
+              "adresse": "Dóm tér, Szeged",
+              "halt": "📍 Domplatz",
+              "foto": "Dom ter - panoramio.jpg",
+              "credit": "Mister No, CC BY 3.0",
+              "suche": "Szegedi Szabadtéri Játékok",
+              "lat": 46.2482,
+              "lon": 20.14853
+            },
+            {
+              "titel": "Őrangyal",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Vegetarisches Lokal ohne Ei mit ungarischer und indischer Küche, viele Gerichte vegan. Nur mittags, Mo–Sa. Nicht rein vegan, beim Bestellen nachfragen.",
+              "adresse": "Szent Mihály utca 1, Szeged",
+              "halt": "📍 Innenstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Őrangyal Szeged",
+              "lat": 46.25712,
+              "lon": 20.15163
+            },
+            {
+              "titel": "Theißufer",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Breite Uferpromenade an der Theiß mit Bäumen und Bänken. Abends schön zum Sonnenuntergang, über die Brücke geht es in den Park von Újszeged.",
+              "adresse": "Stefánia sétány, Szeged",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Zentrum",
+              "foto": "Szeged, Tisza-part panorámakép.jpg",
+              "credit": "Gyimesi Gábor, CC BY-SA 3.0",
+              "suche": "Tisza-part Szeged",
+              "lat": 46.25565,
+              "lon": 20.15517
+            }
+          ]
+        },
+        {
+          "id": "gyor",
+          "name": "Győr",
+          "art": "Barock & Flüsse",
+          "icon": "🎻",
+          "farbe": "--lila",
+          "lat": 47.6882,
+          "lon": 17.6343,
+          "einstieg": "Eine barocke Stadt, in der vier Flüsse zusammenfließen. Gepflegte Plätze, Erker an den Häusern, ein bekanntes Ballett und eine Philharmonie. Liegt auf dem Weg nach Budapest.",
+          "anreise": "Über Prag nach Wien, ab Wien direkt mit dem Railjet in ca. 1¼ Std. Im Pass enthalten, Reservierung nicht nötig. Ab Budapest ca. 1¼ Std., dann ist eine Platzreservierung Pflicht (wenige Euro).",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "Pension in der Altstadt",
+              "text": "Kleine Pensionen und Apartments rund um den Széchenyi-Platz.",
+              "preis": 45,
+              "suche": "panzió Győr belváros"
+            },
+            {
+              "art": "hostel",
+              "name": "Studentenwohnheim im Sommer",
+              "text": "In den Semesterferien vermieten Wohnheime der Uni günstige Zimmer. Sonst eher Pension.",
+              "preis": 25,
+              "suche": "kollégium szállás Győr"
+            }
+          ],
+          "foto": "Szechenyi Square - panoramio (4).jpg",
+          "credit": "Mister No, CC BY 3.0",
+          "std": 9.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Take Me to the River",
+            "von": "Talking Heads",
+            "text": "In Győr treffen sich Moson-Donau, Rába, Rábca und Marcal. An Flüssen ist hier wirklich kein Mangel."
+          },
+          "tipps": [
+            {
+              "titel": "Széchenyi-Platz",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Großer barocker Hauptplatz mit Benediktinerkirche und Cafés. Rundherum ruhige Gassen mit Erkern an den Häusern.",
+              "adresse": "Széchenyi tér, Győr",
+              "halt": "📍 Zentrum",
+              "foto": "Széchenyi Square, Győr.jpg",
+              "credit": "goga504, CC BY-SA 4.0",
+              "suche": "Széchenyi tér Győr",
+              "lat": 47.68823,
+              "lon": 17.63425
+            },
+            {
+              "titel": "Kapitelhügel und Basilika",
+              "typ": "Geschichte",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Der älteste Teil der Stadt mit Bischofsburg und Basilika. Drinnen eine kostbare goldene Reliquienbüste des heiligen Ladislaus.",
+              "adresse": "Káptalandomb, Győr",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Széchenyi-Platz",
+              "foto": "Győr székesegyház főhomlokzat.jpg",
+              "credit": "KovacsDaniel, CC BY-SA 3.0",
+              "suche": "Győri bazilika",
+              "lat": 47.68903,
+              "lon": 17.63143
+            },
+            {
+              "titel": "Győrer Ballett und Philharmonie",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Das Ballett von Győr ist eines der bekanntesten in Ungarn, dazu eine eigene Philharmonie. Programm im Nationaltheater vorher anschauen.",
+              "adresse": "Czuczor Gergely utca 7, Győr",
+              "halt": "📍 Innenstadt",
+              "foto": "National Theatre, 2018 Győr.jpg",
+              "credit": "Globetrotter19, CC BY-SA 3.0",
+              "suche": "Győri Nemzeti Színház",
+              "lat": 47.68678,
+              "lon": 17.6359
+            },
+            {
+              "titel": "Vital Café & Bistro",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Café mit Tagesmenü (Suppe und Hauptgericht) und vielen Kuchen, mit kleinem Innenhof. Nur tagsüber, sonntags zu.",
+              "adresse": "Kisfaludy utca 39, Győr",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Vital Cafe Bistro Győr",
+              "lat": 47.6877,
+              "lon": 17.63566
+            },
+            {
+              "titel": "Rába-Ufer und Radó-Insel",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Spazierwege an den Flüssen und eine grüne Insel mitten in der Stadt, über kleine Brücken erreichbar.",
+              "adresse": "Radó-sziget, Győr",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Zentrum",
+              "foto": "Győr, Radó-Sziget, Hősök tere, 2.jpg",
+              "credit": "Christo, CC0",
+              "suche": "Radó-sziget Győr",
+              "lat": 47.68711,
+              "lon": 17.62917
+            },
+            {
+              "titel": "Abtei Pannonhalma",
+              "typ": "Stille",
+              "icon": "⛪",
+              "farbe": "--zweit",
+              "text": "Über 1000 Jahre alte Benediktinerabtei auf einem Hügel, UNESCO-Welterbe, mit Bibliothek und Kräutergarten. Mit dem Bus ca. 40 Min., kostet extra.",
+              "adresse": "Vár 1, Pannonhalma",
+              "halt": "🚌 Bus ab Győr (ca. 40 Min.)",
+              "foto": "The library of Pannonhalma Monastery - panoramio.jpg",
+              "credit": "Raki_Man, CC BY 3.0",
+              "suche": "Pannonhalmi Bencés Főapátság",
+              "lat": 47.55267,
+              "lon": 17.76081
             }
           ]
         }
@@ -7742,6 +8514,264 @@
               "suche": "Loving Hut Maribor",
               "lat": 46.56146,
               "lon": 15.63406
+            }
+          ]
+        },
+        {
+          "id": "ptuj",
+          "name": "Ptuj",
+          "art": "Altstadt & Karneval",
+          "icon": "🔔",
+          "farbe": "--sonne-dunkel",
+          "lat": 46.4198,
+          "lon": 15.8717,
+          "einstieg": "Die älteste Stadt Sloweniens, mit roten Dächern an der Drau und einer Burg auf dem Hügel. Im Februar ziehen hier zottelige Kurenten mit Glocken durch die Gassen und vertreiben den Winter.",
+          "anreise": "Über Maribor (siehe dort), dann mit dem Regionalzug in ca. 30 Min. nach Ptuj. Im Pass enthalten, ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "pension",
+              "name": "MuziKafe",
+              "text": "Kleines Bed & Breakfast in einem Kulturhaus mitten in der Altstadt, mit Café, Terrasse und Galerie im Keller. Eher teurer.",
+              "preis": 90,
+              "suche": "MuziKafe Ptuj"
+            },
+            {
+              "art": "hostel",
+              "name": "Hostel Sonce",
+              "text": "Familiengeführte Pension an der Drau mit Blick auf die Burg. Nur Privatzimmer, kein Schlafsaal. Ca. 5 Min. zu Fuß in die Altstadt.",
+              "preis": 35,
+              "suche": "Hostel Sonce Ptuj"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Terme Ptuj",
+              "text": "Zeltplatz beim Thermalbad am anderen Flussufer, ca. 20 Min. zu Fuß in die Altstadt. Ganzjährig offen.",
+              "preis": 25,
+              "suche": "Camping Terme Ptuj"
+            }
+          ],
+          "foto": "Ptuj Castle, Na Gradu, Ptuj, Slovenia - panoramio.jpg",
+          "credit": "Zoran Kurelić Rabko, CC BY-SA 3.0",
+          "std": 11,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Ring the Bells",
+            "von": "James",
+            "text": "Die Kurenten tragen schwere Kuhglocken am Gürtel. Mit dem Lärm vertreiben sie den Winter."
+          },
+          "tipps": [
+            {
+              "titel": "Kurentovanje",
+              "typ": "Fest",
+              "icon": "🎭",
+              "farbe": "--lila",
+              "text": "Großer Karneval mit Kurenten in Schaffellen, Masken und Glocken. 2027 vom 3. bis 9. Februar, großer Umzug am Sonntag, 7. Februar.",
+              "adresse": "Altstadt, 2250 Ptuj",
+              "halt": "📍 In der ganzen Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Kurentovanje Ptuj",
+              "lat": 46.41998,
+              "lon": 15.87024
+            },
+            {
+              "titel": "Burg Ptuj",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Burg über der Altstadt mit Museum: Musikinstrumente, Waffen und eine Sammlung von Karnevalsmasken. Oben schöner Blick auf die Drau.",
+              "adresse": "Na Gradu 1, 2250 Ptuj",
+              "halt": "📍 Ca. 10 Min. zu Fuß bergauf",
+              "foto": "Ptuj Castle, March 2025.jpg",
+              "credit": "Viktar Palstsiuk, CC BY-SA 4.0",
+              "suche": "Ptujski grad",
+              "lat": 46.42101,
+              "lon": 15.86745
+            },
+            {
+              "titel": "Altstadt und Stadtturm",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Enge Gassen, Plätze und ein mittelalterlicher Stadtturm. Davor steht der Orpheus-Stein, ein römisches Grabmal fast 5 m hoch.",
+              "adresse": "Slovenski trg, 2250 Ptuj",
+              "halt": "📍 Zentrum",
+              "foto": "Ptuj Town Tower.jpg",
+              "credit": "Viktar Palstsiuk, CC BY-SA 4.0",
+              "suche": "Mestni stolp Ptuj",
+              "lat": 46.42016,
+              "lon": 15.8706
+            },
+            {
+              "titel": "Minoritenkloster",
+              "typ": "Stille",
+              "icon": "⛪",
+              "farbe": "--zweit",
+              "text": "Ruhiges Kloster an der Drau mit Kreuzgang und Barocksaal, in dem auch Konzerte stattfinden.",
+              "adresse": "Minoritski trg 1, 2250 Ptuj",
+              "halt": "📍 Am Rand der Altstadt",
+              "foto": "Minorite Monastery of Ptuj.jpg",
+              "credit": "Viktar Palstsiuk, CC BY-SA 4.0",
+              "suche": "Minoritski samostan Ptuj",
+              "lat": 46.41814,
+              "lon": 15.87191
+            },
+            {
+              "titel": "Gostilna Amadeus",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Ptuj nicht. Dieses Gasthaus in der Altstadt passt Gerichte gern vegan an. Beim Bestellen dazusagen. Dienstags zu.",
+              "adresse": "Prešernova ulica 36, 2250 Ptuj",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Gostilna Amadeus Ptuj",
+              "lat": 46.42014,
+              "lon": 15.86621
+            },
+            {
+              "titel": "Drau-Ufer",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Spazierweg an der Drau mit Blick auf Burg und Dächer. Über die Fußgängerbrücke geht es zum Thermalbad.",
+              "adresse": "Dravska ulica, 2250 Ptuj",
+              "halt": "📍 Unterhalb der Altstadt",
+              "foto": "2250 Ptuj, Slovenia - panoramio (9).jpg",
+              "credit": "IIya Kuzhekin, CC BY 3.0",
+              "suche": "Drava Ptuj promenada",
+              "lat": 46.41791,
+              "lon": 15.86892
+            }
+          ]
+        },
+        {
+          "id": "nova-gorica",
+          "name": "Nova Gorica",
+          "art": "Grenzstadt & Fluss",
+          "icon": "🌉",
+          "farbe": "--zweit",
+          "lat": 45.9582,
+          "lon": 13.6475,
+          "einstieg": "Zwei Städte, ein Platz: Nova Gorica in Slowenien und Gorizia in Italien waren 2025 gemeinsam Kulturhauptstadt Europas. Auf dem Bahnhofsplatz kann man mit einem Fuß in jedem Land stehen. Dazu der grüne Fluss Soča.",
+          "anreise": "Über Ljubljana nach Bled oder Jesenice, dann mit der Bohinjbahn durch die Berge nach Nova Gorica (ab Bled Jezero ca. 1¾ Std., wenige Züge am Tag). Im Pass enthalten, ohne Reservierung. Eine der schönsten Bahnstrecken Sloweniens.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Point",
+              "text": "Modernes Hostel im Zentrum mit Einzel- und Doppelzimmern, ca. 200 m von der italienischen Grenze.",
+              "preis": 40,
+              "suche": "Hostel Point Nova Gorica"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer oder Apartment",
+              "text": "Kleine Apartments in Nova Gorica oder drüben in Gorizia, zu Fuß über die Grenze.",
+              "preis": 55,
+              "suche": "apartma Nova Gorica"
+            }
+          ],
+          "foto": "Nova Gorica station (52714537902).jpg",
+          "credit": "Jon Worth, CC BY 2.0",
+          "std": 11.5,
+          "arten": [
+            "stadt",
+            "wasser",
+            "berge"
+          ],
+          "musik": {
+            "song": "Heroes",
+            "von": "David Bowie",
+            "text": "Nova Gorica und Gorizia wurden lange von einer Grenze getrennt und hießen „das kleine Berlin“. Bowies Lied entstand an der Berliner Mauer."
+          },
+          "tipps": [
+            {
+              "titel": "Europaplatz",
+              "typ": "Geschichte",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Platz vor dem alten Bahnhof, mitten durch läuft die Grenze. Ein Mosaik markiert sie, man kann einfach nach Italien hinüberlaufen. Im Bahnhof ein kleines Grenzmuseum.",
+              "adresse": "Kolodvorska pot, 5000 Nova Gorica",
+              "halt": "📍 Am Bahnhof",
+              "foto": "Confine tra italia e slovenia, stazione di nova gorica 01.JPG",
+              "credit": "Sailko, CC BY 3.0",
+              "suche": "Trg Evrope Nova Gorica",
+              "lat": 45.95524,
+              "lon": 13.635
+            },
+            {
+              "titel": "Brücke von Solkan",
+              "typ": "Natur",
+              "icon": "🌳",
+              "farbe": "--gruen-dunkel",
+              "text": "Steinerne Eisenbahnbrücke mit dem größten Steinbogen aller Eisenbahnbrücken der Welt (85 m) über der smaragdgrünen Soča. Wer mit der Bohinjbahn kommt, fährt darüber.",
+              "adresse": "Solkanski most, Solkan",
+              "halt": "📍 Ca. 40 Min. zu Fuß oder kurz mit dem Bus",
+              "foto": "Solkan railway bridge, view from the ground 04.jpg",
+              "credit": "Ajznponar, CC BY-SA 4.0",
+              "suche": "Solkanski most",
+              "lat": 45.97855,
+              "lon": 13.65178
+            },
+            {
+              "titel": "Kloster Kostanjevica",
+              "typ": "Stille",
+              "icon": "⛪",
+              "farbe": "--zweit",
+              "text": "Kloster auf einem Hügel mit dem Grab von Karl X., dem letzten französischen König aus dem Haus Bourbon, und seiner Familie. Dazu ein Garten mit seltenen Bourbon-Rosen (Blüte im Mai).",
+              "adresse": "Škrabčeva ulica 1, 5000 Nova Gorica",
+              "halt": "📍 Ca. 20 Min. zu Fuß vom Zentrum",
+              "foto": "Kostanjevica-NG-Samostan.jpg",
+              "credit": "Ziga, gemeinfrei",
+              "suche": "Samostan Kostanjevica",
+              "lat": 45.95021,
+              "lon": 13.63696
+            },
+            {
+              "titel": "Burg Gorizia",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Mittelalterliche Burg in Italien über der Altstadt von Gorizia, zu Fuß über die Grenze erreichbar. Oben Blick auf beide Städte.",
+              "adresse": "Borgo Castello 36, Gorizia, Italien",
+              "halt": "📍 Ca. 30 Min. zu Fuß vom Europaplatz",
+              "foto": "Castle of Gorizia (2).jpg",
+              "credit": "Krzysztof Golik, CC BY-SA 4.0",
+              "suche": "Castello di Gorizia",
+              "lat": 45.94432,
+              "lon": 13.62777
+            },
+            {
+              "titel": "Vegbistro Hitro in zdravo",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Bistro mit veganem Mittagessen, frischen Smoothies und glutenfreien Süßigkeiten, möglichst aus der Region. Quellen nennen es mal vegan, mal vegetarisch: beim Bestellen nachfragen. Öffnungszeiten vorher prüfen.",
+              "adresse": "Delpinova ulica 7a, 5000 Nova Gorica",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegbistro Hitro in zdravo Nova Gorica",
+              "lat": 45.9562,
+              "lon": 13.64527
+            },
+            {
+              "titel": "Sveta Gora",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Wallfahrtskirche auf einem Berg über dem Soča-Tal, mit weitem Blick bis zu den Alpen und zur Adria. Zu Fuß ca. 2 Std. bergauf ab Solkan.",
+              "adresse": "Sveta Gora",
+              "halt": "🥾 Wanderung ab Solkan (ca. 2 Std.)",
+              "foto": "Sveta Gora Slovenia - monastery.jpg",
+              "credit": "Doremo, CC BY-SA 4.0",
+              "suche": "Sveta Gora bazilika",
+              "lat": 45.99927,
+              "lon": 13.65528
             }
           ]
         }
@@ -10513,6 +11543,130 @@
               "suche": "Trakai"
             }
           ]
+        },
+        {
+          "id": "siauliai",
+          "name": "Šiauliai",
+          "art": "Berg der Kreuze & Museen",
+          "icon": "✝️",
+          "farbe": "--akzent",
+          "lat": 55.9341,
+          "lon": 23.3158,
+          "einstieg": "Die „Stadt der Sonne“ im Norden Litauens. Bekannt ist sie für den Berg der Kreuze, einen Hügel mit über 100.000 Kreuzen. In der Stadt selbst gibt es kleine, ungewöhnliche Museen.",
+          "anreise": "Ab Vilnius mit dem Zug in ca. 2–2½ Std. (Richtung Klaipėda). Im Pass enthalten. Auch ab Kaunas mit Umstieg möglich.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Park Hostel",
+              "text": "Kleines Hostel in einer Villa am Stadtpark, ca. 20 Min. zu Fuß zum Boulevard, mit Gemeinschaftsküche.",
+              "preis": 28,
+              "suche": "Park Hostel Šiauliai"
+            },
+            {
+              "art": "pension",
+              "name": "Apartment im Zentrum",
+              "text": "Günstige Apartments rund um den Boulevard Vilniaus gatvė.",
+              "preis": 40,
+              "suche": "apartamentai Šiauliai centras"
+            }
+          ],
+          "foto": "Sts. Apostels Peter and Paul Cathedral - panoramio.jpg",
+          "credit": "Laima Gūtmane, CC BY-SA 3.0",
+          "std": 17,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Walking on Sunshine",
+            "von": "Katrina and the Waves",
+            "text": "Šiauliai nennt sich „Stadt der Sonne“. Mitten in der Stadt steht eine riesige Sonnenuhr."
+          },
+          "tipps": [
+            {
+              "titel": "Berg der Kreuze",
+              "typ": "Sehenswürdigkeit",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Ein Hügel mit unzähligen Kreuzen jeder Größe, seit fast 200 Jahren von Pilgern aufgestellt. Still, eindrucksvoll und ein wichtiges Symbol für Litauen. Eintritt frei.",
+              "adresse": "Jurgaičiai, Šiaulių raj.",
+              "halt": "🚌 Bus Richtung Joniškis bis Domantai (ca. 15 Min., wenige Busse am Tag), dann ca. 2 km zu Fuß",
+              "foto": null,
+              "credit": "",
+              "suche": "Kryžių kalnas",
+              "lat": 56.01503,
+              "lon": 23.41568
+            },
+            {
+              "titel": "Fotografie-Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Das einzige Fotomuseum Litauens, mit alten Kameras und wechselnden Ausstellungen.",
+              "adresse": "Vilniaus g. 140, Šiauliai",
+              "halt": "📍 Boulevard im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Fotografijos muziejus Šiauliai",
+              "lat": 55.93132,
+              "lon": 23.3154
+            },
+            {
+              "titel": "Fahrrad-Museum",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kleines Museum mit über 100 Jahre alten Fahrrädern, Hochrädern und Kuriositäten aus Šiauliai, wo lange Fahrräder gebaut wurden.",
+              "adresse": "Vilniaus g. 139, Šiauliai",
+              "halt": "📍 Boulevard im Zentrum",
+              "foto": "Šiaulių dviračių muziejus2010 02 1008.JPG",
+              "credit": "Rimantas Lazdynas, CC BY-SA 3.0",
+              "suche": "Dviračių muziejus Šiauliai",
+              "lat": 55.92837,
+              "lon": 23.31985
+            },
+            {
+              "titel": "Boulevard und Sonnenuhr",
+              "typ": "Spaziergang",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Lange Fußgängerzone Vilniaus gatvė mit Cafés. Am Ende der Sonnenuhr-Platz mit einem goldenen Bogenschützen.",
+              "adresse": "Saulės laikrodžio aikštė, Šiauliai",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Saulės laikrodžio aikštė",
+              "lat": 55.93077,
+              "lon": 23.32514
+            },
+            {
+              "titel": "Leja",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Šiauliai nicht. Dieses Restaurant am Boulevard hat klar gekennzeichnete vegane Gerichte, z. B. mit Falafel. Nicht rein vegan.",
+              "adresse": "Vilniaus g. 138, Šiauliai",
+              "halt": "📍 Boulevard im Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Leja Šiauliai",
+              "lat": 55.93118,
+              "lon": 23.31567
+            },
+            {
+              "titel": "Talkša-See",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Kleiner See direkt am Zentrum mit Uferweg. Schön zum Durchatmen nach dem Berg der Kreuze.",
+              "adresse": "Talkšos ežeras, Šiauliai",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Boulevard",
+              "foto": null,
+              "credit": "",
+              "suche": "Talkšos ežeras",
+              "lat": 55.93706,
+              "lon": 23.33515
+            }
+          ]
         }
       ]
     },
@@ -10916,6 +12070,131 @@
               "foto": null,
               "credit": "",
               "suche": "Flåm"
+            }
+          ]
+        },
+        {
+          "id": "trondheim",
+          "name": "Trondheim",
+          "art": "Dom & Popmusik",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 63.4305,
+          "lon": 10.3952,
+          "einstieg": "Alte Königsstadt am Fjord mit Skandinaviens größter mittelalterlicher Kirche, bunten Speicherhäusern am Fluss und vielen Studierenden. Hier steht auch Norwegens Museum für Popmusik.",
+          "anreise": "Ab Oslo mit der Dovrebahn in ca. 6½–7 Std. über das Gebirge. Im Pass, Reservierung Pflicht (wenige Euro). Es gibt auch einen Nachtzug.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Rumi Hostel",
+              "text": "Hostel (früher Trondheim Vandrerhjem) auf einem Hügel mit Blick auf Stadt und Fjord, ca. 15 Min. zu Fuß ins Zentrum. Auch Schlafsäle nur für Frauen. Über Weihnachten zu.",
+              "preis": 45,
+              "suche": "Rumi Hostel Trondheim"
+            },
+            {
+              "art": "pension",
+              "name": "Zimmer oder Apartment",
+              "text": "Kleine Apartments in Bakklandet oder Møllenberg, zu Fuß ins Zentrum.",
+              "preis": 90,
+              "suche": "rom Trondheim sentrum"
+            }
+          ],
+          "foto": "Trondheim, Gamle Bybru - panoramio.jpg",
+          "credit": "Silver, CC BY 3.0",
+          "std": 22,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Take On Me",
+            "von": "a-ha",
+            "text": "Im Rockheim, dem Popmuseum in Trondheim, haben a-ha natürlich ihren Platz. Kaum ein norwegischer Song ist bekannter."
+          },
+          "tipps": [
+            {
+              "titel": "Nidarosdom",
+              "typ": "Sehenswürdigkeit",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Skandinaviens größte mittelalterliche Kirche, hier wurden Norwegens Könige gekrönt. Die Westfassade ist voller Steinfiguren. Eintritt kostet extra. Im Sommer (Juni–August) kann man für ca. 6 € extra auf den Turm.",
+              "adresse": "Kongsgårdsgata 2, 7013 Trondheim",
+              "halt": "📍 Zentrum",
+              "foto": "Nidaros domkirke 2022b.jpg",
+              "credit": "Tulipasylvestris, CC BY-SA 4.0",
+              "suche": "Nidarosdomen",
+              "lat": 63.42693,
+              "lon": 10.39691
+            },
+            {
+              "titel": "Rockheim",
+              "typ": "Musik",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Norwegens Museum für Pop und Rock in einem alten Speicher am Hafen, mit vielen Stationen zum Mitmachen: selbst Musik machen, tanzen, mischen.",
+              "adresse": "Brattørkaia 14, 7010 Trondheim",
+              "halt": "📍 Am Hafen, ca. 5 Min. vom Bahnhof",
+              "foto": "Rockheim IMG 6063.JPG",
+              "credit": "Bjoertvedt, CC BY-SA 3.0",
+              "suche": "Rockheim Trondheim",
+              "lat": 63.43872,
+              "lon": 10.40175
+            },
+            {
+              "titel": "Bakklandet und Alte Stadtbrücke",
+              "typ": "Stadtviertel",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Bunte Holzhäuser und Speicher am Fluss Nidelva, kleine Cafés und Kopfsteinpflaster. Über die rote Alte Stadtbrücke kommt man hinein.",
+              "adresse": "Gamle Bybro, 7013 Trondheim",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Dom",
+              "foto": "View from Gamle Bybro, Trondheim 02.jpg",
+              "credit": "Satdeep Gill, CC BY-SA 4.0",
+              "suche": "Gamle Bybro Trondheim",
+              "lat": 63.42825,
+              "lon": 10.40123
+            },
+            {
+              "titel": "Ringve Musikmuseum",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Musikinstrumente aus aller Welt in einem alten Gutshof mit botanischem Garten auf einer Halbinsel. Mit dem Bus ca. 15 Min.",
+              "adresse": "Lade allé 60, 7041 Trondheim",
+              "halt": "🚌 Bus ab Zentrum (ca. 15 Min.)",
+              "foto": "Ringve botaniske hage 1 (15100598877).jpg",
+              "credit": "NTNU Vitenskapsmuseet, CC BY 2.0",
+              "suche": "Ringve Musikkmuseum",
+              "lat": 63.44743,
+              "lon": 10.45405
+            },
+            {
+              "titel": "Mat fra Hagen",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Komplett veganes Lokal mit Burgern, Wraps, Bowls und einem günstigen Buffet. Öffnungszeiten vorher prüfen.",
+              "adresse": "Thomas Angells gate 10B, 7011 Trondheim",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Mat fra Hagen Midtbyen",
+              "lat": 63.43279,
+              "lon": 10.39937
+            },
+            {
+              "titel": "Festung Kristiansten",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Weiße Festung auf dem Hügel über Bakklandet. Von oben der schönste Blick auf Stadt, Dom und Fjord, Eintritt frei.",
+              "adresse": "Kristianstensbakken 60, 7014 Trondheim",
+              "halt": "📍 Ca. 15 Min. zu Fuß bergauf von Bakklandet",
+              "foto": "Kristiansten festning, 2023.jpg",
+              "credit": "Ssu, CC BY-SA 4.0",
+              "suche": "Kristiansten festning",
+              "lat": 63.42699,
+              "lon": 10.41086
             }
           ]
         }
@@ -11912,6 +13191,26 @@
       "preis": 20,
       "platz": "Bett im Dreier-Schlafwagen",
       "frauen": false
+    },
+    {
+      "von": "oslo",
+      "nach": "trondheim",
+      "zug": "Nachtzug der Dovrebahn (SJ Nord)",
+      "zeit": "Oslo ab ca. 22:50, Trondheim an ca. 6:40",
+      "preis": 95,
+      "platz": "Eigenes Schlafabteil",
+      "frauen": false,
+      "extra": "Samstags fährt kein Nachtzug. Ein Sitzplatz kostet nur ca. 5 €, darauf schläft man aber schlecht. Es gibt auch Liegesessel für ca. 45–55 €. Morgens kann man in Partnerhotels am Bahnhof duschen."
+    },
+    {
+      "von": "trondheim",
+      "nach": "oslo",
+      "zug": "Nachtzug der Dovrebahn (SJ Nord)",
+      "zeit": "Trondheim ab ca. 23:15, Oslo an ca. 7 Uhr",
+      "preis": 95,
+      "platz": "Eigenes Schlafabteil",
+      "frauen": false,
+      "extra": "Samstags fährt kein Nachtzug. Ein Sitzplatz kostet nur ca. 5 €, darauf schläft man aber schlecht. Es gibt auch Liegesessel für ca. 45–55 €."
     }
   ]
 }
