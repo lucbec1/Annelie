@@ -11550,25 +11550,27 @@
       "von": "start",
       "nach": "zuerich",
       "zug": "EuroNight „Canopus“",
-      "zeit": "Leipzig ab ca. 23:50, Zürich an ca. 9 Uhr",
-      "preis": 54,
-      "platz": "Liegeplatz im 6er-Abteil",
-      "frauen": true
+      "zeit": "Leipzig ab ca. 23:55, Zürich an ca. 10 Uhr",
+      "preis": 76,
+      "platz": "Bett im Dreier-Schlafwagen",
+      "frauen": false,
+      "extra": "Diese Fahrt ist deine Hinfahrt aus Deutschland, die gibt es mit dem Pass nur einmal. Im Schlafwagen teilst du nur mit Frauen, außer du reist zu zweit. Nur Sitzplatz: ca. 3 €."
     },
     {
       "von": "start",
       "nach": "basel",
       "zug": "EuroNight „Canopus“",
-      "zeit": "Leipzig ab ca. 23:50, Basel an ca. 7:20",
-      "preis": 54,
-      "platz": "Liegeplatz im 6er-Abteil",
-      "frauen": true
+      "zeit": "Leipzig ab ca. 23:55, Basel an ca. 8:20",
+      "preis": 76,
+      "platz": "Bett im Dreier-Schlafwagen",
+      "frauen": false,
+      "extra": "Diese Fahrt ist deine Hinfahrt aus Deutschland, die gibt es mit dem Pass nur einmal. Im Schlafwagen teilst du nur mit Frauen, außer du reist zu zweit. Nur Sitzplatz: ca. 3 €."
     },
     {
       "von": "zuerich",
       "nach": "graz",
       "zug": "Nightjet",
-      "zeit": "Zürich ab ca. 21:30, Graz an ca. 8:30",
+      "zeit": "Zürich ab ca. 20:40, Graz an ca. 8:25",
       "preis": 35,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": true,
@@ -11578,7 +11580,7 @@
       "von": "graz",
       "nach": "zuerich",
       "zug": "Nightjet",
-      "zeit": "Graz ab ca. 21:45, Zürich an ca. 11:30",
+      "zeit": "Graz ab ca. 21:45, Zürich an ca. 9:20",
       "preis": 35,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": true,
@@ -11588,7 +11590,7 @@
       "von": "zuerich",
       "nach": "budapest",
       "zug": "EuroNight „Kálmán Imre“",
-      "zeit": "Zürich ab ca. 21 Uhr, Budapest an ca. 9:30",
+      "zeit": "Zürich ab ca. 21:40, Budapest an ca. 9:30",
       "preis": 44,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
@@ -11598,7 +11600,7 @@
       "von": "budapest",
       "nach": "zuerich",
       "zug": "EuroNight „Kálmán Imre“",
-      "zeit": "Budapest ab ca. 20 Uhr, Zürich an ca. 8:30",
+      "zeit": "Budapest ab ca. 20:30, Zürich an ca. 8:20",
       "preis": 44,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
@@ -11608,82 +11610,86 @@
       "von": "zuerich",
       "nach": "ljubljana",
       "zug": "EuroNight",
-      "zeit": "Zürich ab ca. 21:30, Ljubljana an ca. 7:50",
+      "zeit": "Zürich ab ca. 20:40, Ljubljana an ca. 8 Uhr",
       "preis": 20,
       "platz": "Liegeplatz im 6er-Abteil",
-      "frauen": false
+      "frauen": false,
+      "extra": "Vom 7. Februar bis 8. Juli 2027 hält der Zug hier nicht (Umleitung)."
     },
     {
       "von": "ljubljana",
       "nach": "zuerich",
       "zug": "EuroNight",
-      "zeit": "Ljubljana ab ca. 22:10, Zürich an ca. 11:30",
+      "zeit": "Ljubljana ab ca. 22:10, Zürich an ca. 9:20",
       "preis": 20,
       "platz": "Liegeplatz im 6er-Abteil",
-      "frauen": false
+      "frauen": false,
+      "extra": "Vom 7. Februar bis 8. Juli 2027 hält der Zug hier nicht (Umleitung)."
     },
     {
       "von": "zuerich",
       "nach": "bled-bohinj",
       "zug": "EuroNight",
-      "zeit": "Zürich ab ca. 21:30, Lesce-Bled an ca. 7 Uhr",
+      "zeit": "Zürich ab ca. 20:40, Lesce-Bled an ca. 7 Uhr",
       "preis": 20,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
-      "extra": "Der Zug hält in Lesce-Bled. Von dort fährt ein Bus in 15 Minuten zum See."
+      "extra": "Vom 7. Februar bis 8. Juli 2027 hält der Zug hier nicht (Umleitung). Der Zug hält in Lesce-Bled, von dort fährt ein Bus zum See."
     },
     {
       "von": "bled-bohinj",
       "nach": "zuerich",
       "zug": "EuroNight",
-      "zeit": "Lesce-Bled ab ca. 21:30, Zürich an ca. 11:30",
+      "zeit": "Lesce-Bled ab ca. 22:55, Zürich an ca. 9:20",
       "preis": 20,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
-      "extra": "Der Zug hält in Lesce-Bled. Von dort fährt ein Bus in 15 Minuten zum See."
+      "extra": "Vom 7. Februar bis 8. Juli 2027 hält der Zug hier nicht (Umleitung). Der Zug hält in Lesce-Bled, von dort fährt ein Bus zum See."
     },
     {
       "von": "zuerich",
       "nach": "zagreb",
       "zug": "EuroNight",
-      "zeit": "Zürich ab ca. 21:30, Zagreb an ca. 10:30",
+      "zeit": "Zürich ab ca. 20:40, Zagreb an ca. 10:30",
       "preis": 20,
       "platz": "Liegeplatz im 6er-Abteil",
-      "frauen": false
+      "frauen": false,
+      "extra": "Von Februar bis Anfang Juli 2027 fährt er einen Umweg: Zagreb ab ca. 18:15, an in Zagreb ca. 11:45."
     },
     {
       "von": "zagreb",
       "nach": "zuerich",
       "zug": "EuroNight",
-      "zeit": "Zagreb ab ca. 20 Uhr, Zürich an ca. 11:30",
+      "zeit": "Zagreb ab ca. 19:40, Zürich an ca. 9:20",
       "preis": 20,
       "platz": "Liegeplatz im 6er-Abteil",
-      "frauen": false
+      "frauen": false,
+      "extra": "Von Februar bis Anfang Juli 2027 fährt er einen Umweg: Zagreb ab ca. 18:15, an in Zagreb ca. 11:45."
     },
     {
       "von": "prag",
       "nach": "hohe-tatra",
       "zug": "EuroNight „Slovakia“",
-      "zeit": "Prag ab ca. 22:15, Poprad an ca. 7:45",
+      "zeit": "Prag ab ca. 22:15, Poprad an ca. 6:50",
       "preis": 9,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": true,
-      "extra": "Ausgestiegen wird in Poprad-Tatry, von dort fährt die Tatra-Bahn in die Berge."
+      "extra": "Ausgestiegen wird in Poprad-Tatry, von dort fährt die Tatra-Bahn in die Berge. Wegen Bauarbeiten fährt er in einzelnen Nächten früher."
     },
     {
       "von": "hohe-tatra",
       "nach": "prag",
       "zug": "EuroNight „Slovakia“",
-      "zeit": "Poprad ab ca. 21:30, Prag an ca. 6:30",
+      "zeit": "Poprad ab ca. 23:40, Prag an ca. 7:45",
       "preis": 9,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": true,
-      "extra": "Ausgestiegen wird in Poprad-Tatry, von dort fährt die Tatra-Bahn in die Berge."
+      "extra": "Ausgestiegen wird in Poprad-Tatry, von dort fährt die Tatra-Bahn in die Berge. Wegen Bauarbeiten fährt er in einzelnen Nächten früher."
     },
     {
       "von": "prag",
       "nach": "krakau",
-      "zug": "EuroNight „Chopin“",
+      "zug": "EuroNight „Carpatia“",
       "zeit": "Prag ab ca. 22:15, Krakau an ca. 7:10",
       "preis": 34,
       "platz": "Liegeplatz im 6er-Abteil",
@@ -11692,7 +11698,7 @@
     {
       "von": "krakau",
       "nach": "prag",
-      "zug": "EuroNight „Chopin“",
+      "zug": "EuroNight „Carpatia“",
       "zeit": "Krakau ab ca. 20:55, Prag an ca. 7:50",
       "preis": 34,
       "platz": "Liegeplatz im 6er-Abteil",
@@ -11703,8 +11709,8 @@
       "nach": "warschau",
       "zug": "EuroNight „Chopin“",
       "zeit": "Prag ab ca. 22:15, Warschau an ca. 8 Uhr",
-      "preis": 34,
-      "platz": "Liegeplatz im 6er-Abteil",
+      "preis": 44,
+      "platz": "Bett im Dreier-Schlafwagen",
       "frauen": false
     },
     {
@@ -11712,89 +11718,81 @@
       "nach": "prag",
       "zug": "EuroNight „Chopin“",
       "zeit": "Warschau ab ca. 19 Uhr, Prag an ca. 7:30",
-      "preis": 34,
-      "platz": "Liegeplatz im 6er-Abteil",
+      "preis": 44,
+      "platz": "Bett im Dreier-Schlafwagen",
       "frauen": false
     },
     {
       "von": "budapest",
       "nach": "krakau",
-      "zug": "EuroNight „Metropol“",
-      "zeit": "Budapest ab ca. 19:30, Krakau an ca. 6 Uhr",
+      "zug": "EuroNight „Metropol-Carpatia“",
+      "zeit": "Budapest-Nyugati ab ca. 19:30, Krakau an ca. 7:15",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "krakau",
       "nach": "budapest",
-      "zug": "EuroNight „Metropol“",
-      "zeit": "Krakau ab ca. 22:40, Budapest an ca. 8:30",
+      "zug": "EuroNight „Metropol-Carpatia“",
+      "zeit": "Krakau ab ca. 21 Uhr, Budapest an ca. 8:30",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "budapest",
       "nach": "warschau",
-      "zug": "EuroNight „Metropol“",
-      "zeit": "Budapest ab ca. 19:30, Warschau an ca. 8:50",
+      "zug": "EuroNight „Metropol-Chopin“",
+      "zeit": "Budapest-Nyugati ab ca. 19:30, Warschau an ca. 8:15",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "warschau",
       "nach": "budapest",
-      "zug": "EuroNight „Metropol“",
+      "zug": "EuroNight „Metropol-Chopin“",
       "zeit": "Warschau ab ca. 19:40, Budapest an ca. 8:30",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "bratislava",
       "nach": "krakau",
-      "zug": "EuroNight „Metropol“",
-      "zeit": "Bratislava ab ca. 22 Uhr, Krakau an ca. 6 Uhr",
+      "zug": "EuroNight „Metropol-Carpatia“",
+      "zeit": "Bratislava ab ca. 22 Uhr, Krakau an ca. 7:15",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "krakau",
       "nach": "bratislava",
-      "zug": "EuroNight „Metropol“",
-      "zeit": "Krakau ab ca. 22:40, Bratislava an ca. 6 Uhr",
+      "zug": "EuroNight „Metropol-Carpatia“",
+      "zeit": "Krakau ab ca. 21 Uhr, Bratislava an ca. 6 Uhr",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "bratislava",
       "nach": "warschau",
-      "zug": "EuroNight „Metropol“",
-      "zeit": "Bratislava ab ca. 22 Uhr, Warschau an ca. 8:50",
+      "zug": "EuroNight „Metropol-Chopin“",
+      "zeit": "Bratislava ab ca. 22 Uhr, Warschau an ca. 8:15",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "warschau",
       "nach": "bratislava",
-      "zug": "EuroNight „Metropol“",
+      "zug": "EuroNight „Metropol-Chopin“",
       "zeit": "Warschau ab ca. 19:40, Bratislava an ca. 6 Uhr",
       "preis": 32,
       "platz": "Bett im Dreier-Schlafwagen",
-      "frauen": false,
-      "extra": "Liegewagen gibt es nur in manchen Monaten (dann ca. 17 €), sonst ein Bett im Schlafwagen."
+      "frauen": false
     },
     {
       "von": "graz",
@@ -11804,7 +11802,7 @@
       "preis": 40,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
-      "extra": "Fährt nur im Sommer (ca. Juni bis September), 3-mal pro Woche."
+      "extra": "Fährt nur im Sommer (ca. Juni bis September), 3-mal pro Woche. Für 2027 noch nicht bestätigt, bitte vorher prüfen."
     },
     {
       "von": "split",
@@ -11814,7 +11812,7 @@
       "preis": 40,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
-      "extra": "Fährt nur im Sommer (ca. Juni bis September), 3-mal pro Woche."
+      "extra": "Fährt nur im Sommer (ca. Juni bis September), 3-mal pro Woche. Für 2027 noch nicht bestätigt, bitte vorher prüfen."
     },
     {
       "von": "maribor",
@@ -11824,7 +11822,7 @@
       "preis": 40,
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": false,
-      "extra": "Fährt nur im Sommer (ca. Juni bis September), 3-mal pro Woche."
+      "extra": "Fährt nur im Sommer (ca. Juni bis September), 3-mal pro Woche. Für 2027 noch nicht bestätigt, bitte vorher prüfen."
     },
     {
       "von": "oslo",
@@ -11834,7 +11832,7 @@
       "preis": 50,
       "platz": "Liegesessel mit Sichtschutz",
       "frauen": false,
-      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein eigenes Schlafabteil kostet ca. 95 €."
+      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein eigenes Schlafabteil kostet ca. 95 €. Über Ostern kann ein Bus statt des Zuges fahren."
     },
     {
       "von": "bergen",
@@ -11844,17 +11842,17 @@
       "preis": 50,
       "platz": "Liegesessel mit Sichtschutz",
       "frauen": false,
-      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein eigenes Schlafabteil kostet ca. 95 €."
+      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein eigenes Schlafabteil kostet ca. 95 €. Über Ostern kann ein Bus statt des Zuges fahren."
     },
     {
       "von": "london",
       "nach": "edinburgh",
       "zug": "Caledonian Sleeper",
-      "zeit": "London ab ca. 23:45, Edinburgh an ca. 7 Uhr",
+      "zeit": "London ab ca. 23:45, Edinburgh an ca. 7:30",
       "preis": 0,
-      "platz": "Liegesessel, ohne Aufpreis",
+      "platz": "Sitzplatz ohne Aufpreis (nur telefonisch reservierbar)",
       "frauen": false,
-      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im Abteil kostet ca. 170 €."
+      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im eigenen Abteil kostet ca. 180 €. Im Februar 2027 fährt er an einigen Abenden zu anderen Zeiten."
     },
     {
       "von": "edinburgh",
@@ -11862,19 +11860,19 @@
       "zug": "Caledonian Sleeper",
       "zeit": "Edinburgh ab ca. 23:30, London an ca. 7 Uhr",
       "preis": 0,
-      "platz": "Liegesessel, ohne Aufpreis",
+      "platz": "Sitzplatz ohne Aufpreis (nur telefonisch reservierbar)",
       "frauen": false,
-      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im Abteil kostet ca. 170 €."
+      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im eigenen Abteil kostet ca. 180 €. Im Februar 2027 fährt er an einigen Abenden zu anderen Zeiten."
     },
     {
       "von": "london",
       "nach": "glasgow",
       "zug": "Caledonian Sleeper",
-      "zeit": "London ab ca. 23:45, Glasgow an ca. 7 Uhr",
+      "zeit": "London ab ca. 23:45, Glasgow an ca. 7:30",
       "preis": 0,
-      "platz": "Liegesessel, ohne Aufpreis",
+      "platz": "Sitzplatz ohne Aufpreis (nur telefonisch reservierbar)",
       "frauen": false,
-      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im Abteil kostet ca. 170 €."
+      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im eigenen Abteil kostet ca. 180 €. Im Februar 2027 fährt er an einigen Abenden zu anderen Zeiten."
     },
     {
       "von": "glasgow",
@@ -11882,9 +11880,38 @@
       "zug": "Caledonian Sleeper",
       "zeit": "Glasgow ab ca. 23:15, London an ca. 7 Uhr",
       "preis": 0,
-      "platz": "Liegesessel, ohne Aufpreis",
+      "platz": "Sitzplatz ohne Aufpreis (nur telefonisch reservierbar)",
       "frauen": false,
-      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im Abteil kostet ca. 170 €."
+      "extra": "Nicht in der Nacht von Samstag auf Sonntag. Ein Bett im eigenen Abteil kostet ca. 180 €. Im Februar 2027 fährt er an einigen Abenden zu anderen Zeiten."
+    },
+    {
+      "von": "stockholm",
+      "nach": "malmoe",
+      "zug": "SJ-Nachtzug",
+      "zeit": "Stockholm ab ca. 23:15, Malmö an ca. 7 Uhr",
+      "preis": 22,
+      "platz": "Liegeplatz im 6er-Abteil",
+      "frauen": false,
+      "extra": "Fährt nicht jeden Tag, die Tage vorher bei SJ prüfen."
+    },
+    {
+      "von": "malmoe",
+      "nach": "stockholm",
+      "zug": "SJ-Nachtzug",
+      "zeit": "Malmö ab ca. 22:15, Stockholm an ca. 6 Uhr",
+      "preis": 22,
+      "platz": "Liegeplatz im 6er-Abteil",
+      "frauen": false,
+      "extra": "Fährt nicht jeden Tag, die Tage vorher bei SJ prüfen."
+    },
+    {
+      "von": "krakau",
+      "nach": "danzig",
+      "zug": "TLK „Karpaty“",
+      "zeit": "Krakau ab ca. 23:45, Danzig an ca. 8:15",
+      "preis": 20,
+      "platz": "Bett im Dreier-Schlafwagen",
+      "frauen": false
     }
   ]
 }
