@@ -413,3 +413,13 @@ h1,h2,h3{text-wrap:balance}
 .wunsch-suchen .knopf{min-height:52px;font-size:16px;padding:10px 12px}
 .quelle{font-size:11px;color:var(--sheet-leise);margin:4px 0 0}
 .sheet > .marke-eigen{display:table}
+
+/* Nachtzug (B44, Sprint 8a) */
+.schlaf.nachtzug{background:linear-gradient(135deg,#25327a,#46307c);color:#fff;margin-bottom:8px}
+.schlaf.nachtzug .schlaf-icon{background:rgba(255,255,255,.16)}
+.schlaf.nachtzug .schlaf-text span,.schlaf.nachtzug .schlaf-preis small{color:rgba(255,255,255,.82)}
+.schlaf.nachtzug.an{background:linear-gradient(135deg,#25327a,#46307c);box-shadow:inset 0 0 0 3px var(--sonne)}
+.nachtzug-info{background:#eef0ff;border-radius:16px;padding:10px 14px;margin:0 0 8px;font-size:14px;color:var(--text)}
+.nachtzug-info p{margin:4px 0}
+.schlaf-danach{margin:14px 2px 8px;font-weight:700;font-size:15px}
+.marke.marke-nacht{background:#e6e8ff;color:#2f3584}
