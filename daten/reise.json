@@ -263,7 +263,8 @@
               "name": "Camping in Troja",
               "text": "Zelten im Grünen an der Moldau, ca. 25 Min. ins Zentrum. Eher im Sommer.",
               "preis": 15,
-              "suche": "Camping Troja Praha"
+              "suche": "Camping Troja Praha",
+              "saison": "sommer"
             }
           ],
           "foto": "Prague 07-2016 view from Lesser Town Tower of Charles Bridge img5.jpg",
@@ -523,7 +524,8 @@
               "name": "Camping Hana",
               "text": "Am Brünner Stausee bei Veverská Bítýška, ca. 20 km draußen. Im Sommer fährt ein Schiff über den See Richtung Brünn. Viel Wald und Wasser, eher für Naturfans. Nur im Sommer.",
               "preis": 12,
-              "suche": "Camping Hana Brněnská přehrada"
+              "suche": "Camping Hana Brněnská přehrada",
+              "saison": "sommer"
             }
           ],
           "foto": "Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg",
@@ -843,7 +845,8 @@
               "name": "Camping am Stadtrand",
               "text": "Einfache Zeltplätze außerhalb, mit Tram oder Bus ins Zentrum. Nur im Sommer.",
               "preis": 14,
-              "suche": "Camping Wrocław"
+              "suche": "Camping Wrocław",
+              "saison": "sommer"
             }
           ],
           "foto": "Wrocław-RYNEK - panorama z kościoła p.w. św. Elżbiety - panoramio.jpg",
@@ -975,7 +978,8 @@
               "name": "Camping Smok",
               "text": "Zeltplatz im Grünen am Stadtrand, mit Bus und Tram ins Zentrum. Eher im Sommer.",
               "preis": 14,
-              "suche": "Camping Smok Kraków"
+              "suche": "Camping Smok Kraków",
+              "saison": "sommer"
             }
           ],
           "foto": "Krakow - Cloth Hall from Basilica - 1.jpg",
@@ -1106,7 +1110,8 @@
               "name": "Camping in Stogi",
               "text": "Zeltplatz im Kiefernwald, mit der Tram ins Zentrum. Nur im Sommer.",
               "preis": 15,
-              "suche": "Camping Stogi Gdańsk"
+              "suche": "Camping Stogi Gdańsk",
+              "saison": "sommer"
             }
           ],
           "foto": "Polen - Danzig - Panorama Motlawa - Panorama Motlawa - panoramio.jpg",
@@ -1238,7 +1243,8 @@
               "name": "Camping am Waldrand",
               "text": "Kleine Zeltplätze am Ortsrand. Nur im Sommer.",
               "preis": 12,
-              "suche": "Camping Szklarska Poręba"
+              "suche": "Camping Szklarska Poręba",
+              "saison": "sommer"
             }
           ],
           "foto": "2015 Szrenica, Karkonosze, Sudety.jpg",
@@ -1649,7 +1655,8 @@
               "name": "Camping Nord-Sam",
               "text": "Zeltplatz am Stadtrand, mit dem Bus in die Stadt. Ostern bis Oktober.",
               "preis": 18,
-              "suche": "Camping Nord-Sam Salzburg"
+              "suche": "Camping Nord-Sam Salzburg",
+              "saison": "apr-okt"
             }
           ],
           "foto": "Salzburg Altstadt Panorama 20240728 Blau P.jpg",
@@ -1781,7 +1788,8 @@
               "name": "Camping am Pichlinger See",
               "text": "Zeltplatz an einem Badesee am Stadtrand. Nur im Sommer.",
               "preis": 18,
-              "suche": "Camping Pichlinger See Linz"
+              "suche": "Camping Pichlinger See Linz",
+              "saison": "sommer"
             }
           ],
           "foto": "LinzvomPöstlingberg aus.jpg",
@@ -1918,7 +1926,8 @@
               "name": "Camping in Graz-Süd",
               "text": "Zeltplatz am Stadtrand, mit dem Bus ins Zentrum. Eher im Sommer.",
               "preis": 18,
-              "suche": "Camping Graz"
+              "suche": "Camping Graz",
+              "saison": "sommer"
             }
           ],
           "foto": "Graz - Schloßberg (b).JPG",
@@ -2049,7 +2058,8 @@
               "name": "Camping Klausner-Höll",
               "text": "Kleiner Zeltplatz am Ortsrand von Hallstatt. April bis Oktober.",
               "preis": 20,
-              "suche": "Camping Klausner-Höll Hallstatt"
+              "suche": "Camping Klausner-Höll Hallstatt",
+              "saison": "apr-okt"
             }
           ],
           "foto": "Hallstätter See 20210918.jpg",
@@ -2321,7 +2331,8 @@
               "name": "Charlottenlund Fort Camping",
               "text": "Zelten in einer alten Festung am Wasser, ca. 20 Min. mit Zug und Bus ins Zentrum. Nur im Sommer.",
               "preis": 28,
-              "suche": "Charlottenlund Fort Camping"
+              "suche": "Charlottenlund Fort Camping",
+              "saison": "sommer"
             }
           ],
           "foto": "2018 - Nyhavn on sunset.jpg",
@@ -2453,7 +2464,8 @@
               "name": "Blommehaven Camping",
               "text": "Im Wald von Marselisborg, ca. 15 Min. mit dem Bus ins Zentrum. Eher im Sommer.",
               "preis": 25,
-              "suche": "Blommehaven Camping Aarhus"
+              "suche": "Blommehaven Camping Aarhus",
+              "saison": "sommer"
             }
           ],
           "foto": "Your rainbow panorama på taget af ARoS Aarhus Kunstmuseum.jpg",
@@ -2585,7 +2597,8 @@
               "name": "Camping am Fjord",
               "text": "Zelten am Wasser außerhalb der Stadt. Nur im Sommer.",
               "preis": 18,
-              "suche": "Camping Roskilde fjord"
+              "suche": "Camping Roskilde fjord",
+              "saison": "sommer"
             }
           ],
           "foto": "Facade Roskilde cathedral Denmark.jpg",
@@ -3123,7 +3136,8 @@
               "name": "City Camping Utrecht",
               "text": "Kleiner, einfacher Platz auf einer Insel in einem Park, ca. 3 km vom Zentrum, mit dem Rad 10 Min. oder mit dem Bus. Nur im Sommer.",
               "preis": 17,
-              "suche": "City Camping Utrecht"
+              "suche": "City Camping Utrecht",
+              "saison": "sommer"
             }
           ],
           "foto": "View of Oudegracht from Vollersbrug, Utrecht 2024-11-28.jpg",
@@ -3254,7 +3268,8 @@
               "name": "Stadscamping Rotterdam",
               "text": "Grüner Platz ca. 2,5 km nördlich vom Zentrum, Bus hält in der Nähe. Eher im Sommer.",
               "preis": 24,
-              "suche": "Stadscamping Rotterdam"
+              "suche": "Stadscamping Rotterdam",
+              "saison": "sommer"
             }
           ],
           "foto": "Cube houses (DSC 3076).jpg",
@@ -3386,7 +3401,8 @@
               "name": "Camping Stadspark",
               "text": "Im großen Stadtpark, ca. 3 km vom Zentrum, mit dem Rad 10 Min. Eher im Sommer.",
               "preis": 18,
-              "suche": "Camping Stadspark Groningen"
+              "suche": "Camping Stadspark Groningen",
+              "saison": "sommer"
             }
           ],
           "foto": "20100523 Grote Markt en Martinitoren Groningen NL.jpg",
@@ -3603,7 +3619,8 @@
               "name": "Camping De Oosterdriessen",
               "text": "An der Maas ca. 5 km südlich der Stadt, am Badesee Pietersplas, mit dem Rad ca. 20 Min., Bus in der Nähe. Nur im Sommer.",
               "preis": 22,
-              "suche": "Camping De Oosterdriessen"
+              "suche": "Camping De Oosterdriessen",
+              "saison": "sommer"
             }
           ],
           "foto": "Maastricht, de Servaasbrug RM28026 en de Sint-Martinuskerk RM27823 IMG 0965 2022-04-03 12.44.jpg",
@@ -3735,7 +3752,8 @@
               "name": "Vakantiepark Kijkduin",
               "text": "In den Dünen am Stadtrand, mit Bus 24 und ca. 15 Min. Fußweg rund 40 Min. ins Zentrum. Eher im Sommer.",
               "preis": 35,
-              "suche": "Vakantiepark Kijkduin Den Haag"
+              "suche": "Vakantiepark Kijkduin Den Haag",
+              "saison": "sommer"
             }
           ],
           "foto": "Den Haag, het Binnenhof diverse RM met de Hofvijver op de voorgrond foto8 2015-08-05 18.56.jpg",
@@ -3794,7 +3812,8 @@
               "name": "Camping Grimbergen",
               "text": "Kleiner, beliebter Platz im Vorort Grimbergen, mit dem Bus (etwa stündlich) ca. 50 Min. ins Zentrum. Nur im Sommer.",
               "preis": 18,
-              "suche": "Camping Grimbergen"
+              "suche": "Camping Grimbergen",
+              "saison": "sommer"
             }
           ],
           "foto": "Grand Place 1-7 during civil twilight, Brussels (DSCF1982).jpg",
@@ -4058,7 +4077,8 @@
               "name": "City Camping Antwerp",
               "text": "Einfacher Stadtplatz am Yachthafen Linkeroever, ca. 3 km vom Zentrum, Bus hält direkt davor. Nur im Sommer.",
               "preis": 18,
-              "suche": "City Camping Antwerp Antwerpen"
+              "suche": "City Camping Antwerp Antwerpen",
+              "saison": "sommer"
             }
           ],
           "foto": "Antwerpen - Station Antwerpen-Centraal (7).jpg",
@@ -4183,7 +4203,8 @@
               "name": "Camping an der Maas",
               "text": "Zeltplätze am Fluss Richtung Anseremme. Nur April bis Oktober.",
               "preis": 18,
-              "suche": "Camping Anseremme Dinant"
+              "suche": "Camping Anseremme Dinant",
+              "saison": "apr-okt"
             }
           ],
           "foto": "Dinant Citadelle Collegiate Notre-Dame Meuse.jpg",
@@ -4582,7 +4603,8 @@
               "name": "Camping Kockelscheuer",
               "text": "Im Wald südlich der Stadt, mit dem Bus ca. 20 Min. ins Zentrum. Nur im Sommer.",
               "preis": 20,
-              "suche": "Camping Kockelscheuer Luxembourg"
+              "suche": "Camping Kockelscheuer Luxembourg",
+              "saison": "sommer"
             }
           ],
           "foto": "Luxembourg City - Grund from Corniche.jpg",
@@ -4962,7 +4984,8 @@
               "name": "Camping de l'Our",
               "text": "Zeltplatz direkt an der Our, ca. 10 Min. zu Fuß in den Ort. Nur von April bis Oktober.",
               "preis": 15,
-              "suche": "Camping de l'Our Vianden"
+              "suche": "Camping de l'Our Vianden",
+              "saison": "apr-okt"
             }
           ],
           "foto": "Vianden Castle - Flickr - enneafive.jpg",
@@ -5627,7 +5650,8 @@
               "name": "Camping am Semnoz",
               "text": "Zeltplätze zwischen Wald und See, nur im Sommerhalbjahr.",
               "preis": 22,
-              "suche": "Camping Le Belvédère Annecy"
+              "suche": "Camping Le Belvédère Annecy",
+              "saison": "sommer"
             },
             {
               "art": "pension",
@@ -5976,7 +6000,8 @@
               "name": "Camping de l'Ill",
               "text": "Direkt am Fluss, ca. 2 km vom Zentrum, Bus hält in der Nähe. Eher im Sommer.",
               "preis": 20,
-              "suche": "Camping de l'Ill Colmar"
+              "suche": "Camping de l'Ill Colmar",
+              "saison": "sommer"
             }
           ],
           "foto": "Maison Pfister Colmar 2011-04.jpg",
@@ -6033,7 +6058,8 @@
               "name": "Camping Waldhort",
               "text": "In Reinach südlich von Basel, mit der Tram 11 ca. 20 Min. in die Stadt. Eher im Sommer.",
               "preis": 25,
-              "suche": "Camping Waldhort Reinach"
+              "suche": "Camping Waldhort Reinach",
+              "saison": "sommer"
             }
           ],
           "foto": "Basel Münster Georgsturm.jpg",
@@ -6165,7 +6191,8 @@
               "name": "Fischer's Fritz",
               "text": "Am Zürichsee in Wollishofen, mit Bus ca. 20 Min. ins Zentrum. Nur im Sommer.",
               "preis": 35,
-              "suche": "Fischer's Fritz Camping Zürich"
+              "suche": "Fischer's Fritz Camping Zürich",
+              "saison": "sommer"
             }
           ],
           "foto": "Zürich view Quaibrücke 20200702.jpg",
@@ -6649,7 +6676,8 @@
               "name": "Camping Eichholz",
               "text": "Zeltplatz direkt an der Aare, Tram in die Stadt. Nur im Sommerhalbjahr.",
               "preis": 25,
-              "suche": "Camping Eichholz Bern"
+              "suche": "Camping Eichholz Bern",
+              "saison": "sommer"
             }
           ],
           "foto": "Altstadt Bern (Südostseite).jpg",
@@ -6781,7 +6809,8 @@
               "name": "TCS Camping Genf-Vésenaz",
               "text": "Am Seeufer in Vésenaz, mit dem Bus ca. 20 Min. ins Zentrum. Nur im Sommer.",
               "preis": 30,
-              "suche": "TCS Camping Genève Vésenaz"
+              "suche": "TCS Camping Genève Vésenaz",
+              "saison": "sommer"
             }
           ],
           "foto": "Jet d'eau de Genève (swiss).jpg",
@@ -6839,7 +6868,8 @@
               "name": "Camping Zlaté Piesky",
               "text": "An einem Badesee am Stadtrand, mit der Tram ca. 25 Min. ins Zentrum. Eher im Sommer.",
               "preis": 15,
-              "suche": "Camping Zlaté Piesky Bratislava"
+              "suche": "Camping Zlaté Piesky Bratislava",
+              "saison": "sommer"
             }
           ],
           "foto": "Bratislava Novy most - panorama 1.jpg",
@@ -6971,7 +7001,8 @@
               "name": "Camping am Fuß der Berge",
               "text": "Zeltplätze bei Tatranská Lomnica, nur im Sommer.",
               "preis": 15,
-              "suche": "Camping Tatranská Lomnica"
+              "suche": "Camping Tatranská Lomnica",
+              "saison": "sommer"
             }
           ],
           "foto": "Panorama High Tatras from Poprad.jpg",
@@ -7093,7 +7124,8 @@
               "name": "Autocamping na ostrove",
               "text": "Auf der Insel in der Waag, zu Fuß ca. 10 Min. in die Altstadt. Nur im Sommer.",
               "preis": 12,
-              "suche": "Autocamping na ostrove Trenčín"
+              "suche": "Autocamping na ostrove Trenčín",
+              "saison": "sommer"
             }
           ],
           "foto": "Panorama to Trenčín, Slovakia from the castle.jpg",
@@ -7501,7 +7533,8 @@
               "name": "Camping in Buda",
               "text": "Kleiner Zeltplatz in den Budaer Hügeln, im Sommer.",
               "preis": 18,
-              "suche": "Camping Budapest Buda"
+              "suche": "Camping Budapest Buda",
+              "saison": "sommer"
             }
           ],
           "foto": "HUN-2015-Budapest-Hungarian Parliament (Budapest) 2015-02.jpg",
@@ -7633,7 +7666,8 @@
               "name": "Familia Privát Camping",
               "text": "Kleiner, ruhiger Platz unter Bäumen, ca. 3 km vom Zentrum, mit Bus Nr. 2 erreichbar. Nur im Sommer.",
               "preis": 12,
-              "suche": "Familia Privát Camping Pécs"
+              "suche": "Familia Privát Camping Pécs",
+              "saison": "sommer"
             }
           ],
           "foto": "Pécs, Széchenyi tér 2022 02.jpg",
@@ -7757,7 +7791,8 @@
               "name": "Tulipán Camping",
               "text": "Im Tal der schönen Frau zwischen Weinkellern, ca. 20 Min. zu Fuß ins Zentrum. Nur im Sommer.",
               "preis": 12,
-              "suche": "Tulipán Kemping Eger"
+              "suche": "Tulipán Kemping Eger",
+              "saison": "sommer"
             }
           ],
           "foto": "Panorama of Eger from the Castle - 2015.jpg",
@@ -8282,7 +8317,8 @@
               "name": "Camping Bled",
               "text": "Zeltplatz am Westende des Sees, im Sommerhalbjahr.",
               "preis": 25,
-              "suche": "Camping Bled"
+              "suche": "Camping Bled",
+              "saison": "sommer"
             }
           ],
           "foto": "Bled Island & Bled Castle (1).jpg",
@@ -9343,7 +9379,8 @@
               "name": "Camping Castel San Pietro",
               "text": "Kleiner Platz im Grünen auf dem Hügel über der Altstadt, zu Fuß 15 Min. nach unten. Nur im Sommer.",
               "preis": 22,
-              "suche": "Camping Castel San Pietro Verona"
+              "suche": "Camping Castel San Pietro Verona",
+              "saison": "sommer"
             }
           ],
           "foto": "Ponte Pietra over the Adige, Verona - 2026-09-12 - 01.jpg",
@@ -9882,7 +9919,8 @@
               "name": "Bredäng Camping",
               "text": "Am See Mälaren im Süden, mit der U-Bahn ca. 20 Min. ins Zentrum. Nur im Sommer.",
               "preis": 25,
-              "suche": "Bredäng Camping Stockholm"
+              "suche": "Bredäng Camping Stockholm",
+              "saison": "sommer"
             }
           ],
           "foto": "Stockholm City Panorama.jpg",
@@ -11197,7 +11235,8 @@
               "name": "Downtown Forest Camping",
               "text": "Hostel und Zeltwiese im Wald direkt neben Užupis, zu Fuß in die Altstadt. Eher im Sommer.",
               "preis": 15,
-              "suche": "Downtown Forest Hostel Camping Vilnius"
+              "suche": "Downtown Forest Hostel Camping Vilnius",
+              "saison": "sommer"
             }
           ],
           "foto": "Vilnius - Panorama 02.jpg",
@@ -11445,7 +11484,8 @@
               "name": "Camping Slėnis",
               "text": "Am See Galvė mit Blick auf die Burg, ca. 4 km vom Ortskern (ca. 30 Min. zu Fuß). Eher im Sommer.",
               "preis": 15,
-              "suche": "Slėnis camping Trakai"
+              "suche": "Slėnis camping Trakai",
+              "saison": "sommer"
             }
           ],
           "foto": "Trakai-Troki.jpg",
@@ -11840,7 +11880,8 @@
               "name": "Bratland Camping",
               "text": "Ruhiger Platz am See, ca. 16 km südöstlich vom Zentrum. Mit der Stadtbahn bis Nesttun, dann mit dem Bus 90. Nur im Sommer.",
               "preis": 20,
-              "suche": "Bratland Camping Bergen"
+              "suche": "Bratland Camping Bergen",
+              "saison": "sommer"
             }
           ],
           "foto": "Bryggen i Bergen - vinter 2025.jpg",
@@ -11959,7 +12000,8 @@
               "name": "Flåm Camping & Hostel",
               "text": "Hostelzimmer, Hütten und Zeltplatz auf einem alten Hof, ca. 4 Min. zu Fuß vom Bahnhof. Mit Küche. Nur ca. Mai bis Oktober.",
               "preis": 50,
-              "suche": "Flåm Camping & Hostel"
+              "suche": "Flåm Camping & Hostel",
+              "saison": "apr-okt"
             },
             {
               "art": "pension",
@@ -11973,7 +12015,8 @@
               "name": "Zelten im Flåmtal",
               "text": "Zeltplatz auf demselben Hof, Gemeinschaftsküche und saubere Bäder. Nur ca. Mai bis Oktober.",
               "preis": 25,
-              "suche": "Flåm Camping"
+              "suche": "Flåm Camping",
+              "saison": "apr-okt"
             }
           ],
           "foto": "Flåm - Aurlandsfjord.jpg",
@@ -12238,7 +12281,8 @@
               "name": "Riga City Camping",
               "text": "Auf der Insel Ķīpsala gegenüber der Altstadt, ca. 25 Min. zu Fuß ins Zentrum. Nur im Sommer.",
               "preis": 20,
-              "suche": "Riga City Camping Ķīpsala"
+              "suche": "Riga City Camping Ķīpsala",
+              "saison": "sommer"
             }
           ],
           "foto": "Rigas skyline (8229121857).jpg",
@@ -12369,7 +12413,8 @@
               "name": "Camping Siguldas Pludmale",
               "text": "Zeltplatz direkt am Ufer der Gauja, ca. 25 Min. zu Fuß vom Bahnhof. Nur ca. Mai bis Oktober.",
               "preis": 13,
-              "suche": "Siguldas Pludmale kempings"
+              "suche": "Siguldas Pludmale kempings",
+              "saison": "apr-okt"
             }
           ],
           "foto": "Turaida Castle - panoramio (1).jpg",
@@ -12491,7 +12536,8 @@
               "name": "Camping Žagarkalns",
               "text": "Zeltplatz am Ufer der Gauja, ca. 5 km vom Zentrum (ca. 1 Std. zu Fuß). Nur Mitte Mai bis Mitte September.",
               "preis": 15,
-              "suche": "Žagarkalns kempings Cēsis"
+              "suche": "Žagarkalns kempings Cēsis",
+              "saison": "sommer"
             }
           ],
           "foto": "Cēsis Castle west tower in 2014.jpg",

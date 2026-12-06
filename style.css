@@ -423,3 +423,9 @@ h1,h2,h3{text-wrap:balance}
 .nachtzug-info p{margin:4px 0}
 .schlaf-danach{margin:14px 2px 8px;font-weight:700;font-size:15px}
 .marke.marke-nacht{background:#e6e8ff;color:#2f3584}
+/* Sprint 9: Usability */
+.zurueck{min-height:44px;padding:10px 12px 10px 0}
+.schlaf-text a{display:inline-block;padding:10px 0 4px;min-height:24px}
+.schritte .text-link{padding:8px 2px;margin:-8px 0}
+.saison-tag{display:inline-block;margin-top:6px;background:#e8f0ff;color:#1d3a8a;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.halt-kopf .halt-dauer{margin-top:2px;font-size:14px;opacity:.9}

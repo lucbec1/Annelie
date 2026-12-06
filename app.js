@@ -42,7 +42,7 @@ const flaggeSvg = id => FLAGGEN[id] ? `<svg viewBox="0 0 30 20" preserveAspectRa
 
 /* ---------- Zustand ---------- */
 let D, GEO; // Inhalte, Ländergrenzen
-const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [], post: [], anim: {}, eigene: [] });
+const LEER = () => ({ v: 2, ticket: false, wie: false, plan: false, wann: null, wochen: null, halte: [], beendet: false, hinweis: null, pack: [], post: [], anim: {}, eigene: [], zweit: null });
 let st = LEER();
 function laden() {
   try {
@@ -106,6 +106,15 @@ const nachtzugZwischen = (a, b) => a && b && !a.eigen && !b.eigen ? (D.nachtzueg
 const vorgaenger = (x, halte = st.halte) => { const i = halte.indexOf(x); return i > 0 ? ziel(halte[i - 1]) : D.start; };
 const nachtzugVon = (x, halte = st.halte) => x.nz ? nachtzugZwischen(vorgaenger(x, halte), ziel(x)) : null;
 
+/* ---------- Zu zweit (Entscheidung 29.11.: Begleitung neutral) ----------
+   Zu zweit teilt man Zimmer und Zeltplatz. Die Kasse zählt nur Annelies Anteil;
+   Hostelbett und Nachtzug-Platz zahlt jede selbst. */
+const ANTEIL = { pension: .5, camping: .6 };
+const anteil = art => st.zweit ? (ANTEIL[art] || 1) : 1;
+const nachtPreis = s => Math.round(s.preis * anteil(s.art));
+// Schlafplatz zur gewählten Reisezeit meist zu? (Feld „saison“ in reise.json)
+const zuInSaison = s => s.saison === 'sommer' ? (st.wann === 'fm' || st.wann === 'on') : s.saison === 'apr-okt' ? st.wann === 'fm' : false;
+
 /* ---------- Interrail-Pass und Reisekasse ---------- */
 function passFuer(reiseTage, dauerTage) {
   const ok = D.pass.stufen.filter(p => p.art === 'flex'
@@ -139,7 +148,8 @@ function rechnen(halte = st.halte) {
     if (n) r.posten.push({ name: `🌙 Nachtzug nach ${ziel(x).name}`, text: `${n.platz} ab ${vorgaenger(x, halte).name} · ca. ${n.preis} €`, summe: n.preis });
     if (x.naechte > 0) {
       const s = schlafOption(x);
-      r.posten.push({ name: ziel(x).name, text: `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} ${D.schlafArten[x.schlaf].name} × ca. ${s.preis} €`, summe: x.naechte * s.preis });
+      const np = nachtPreis(s);
+      r.posten.push({ name: ziel(x).name, text: `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'} ${D.schlafArten[x.schlaf].name} × ca. ${np} €${np !== s.preis ? ' (dein Anteil zu zweit)' : ''}`, summe: x.naechte * np });
     }
   });
   r.rest = D.budget - r.pass.preis - r.posten.reduce((a, b) => a + b.summe, 0);
@@ -226,7 +236,7 @@ function ticketZeigen(ausMenue) {
 function wieZeigen(ausMenue) {
   const p = planPass();
   seiteZeigen(`<div class="seite-innen">
-    ${ausMenue ? '' : punkte(0)}
+    ${ausMenue ? '' : punkte(0, 4)}
     <h1>So funktioniert’s</h1>
     <p class="unter">Mit den 500 € kaufst du dir einen Interrail-Pass und bezahlst deine Schlafplätze.</p>
     <ol class="schritte">
@@ -246,7 +256,7 @@ const WANN = [
 ];
 function wannZeigen(ausMenue) {
   seiteZeigen(`<div class="seite-innen">
-    ${punkte(1)}
+    ${punkte(1, 4)}
     <h1>Wann ungefähr?</h1>
     <p class="unter">Nur grob, damit die App den günstigsten Pass findet. Du kannst es jederzeit ändern.</p>
     <div class="wahl-gitter">${WANN.map(w => `<button class="wahl ${st.wann === w.id ? 'an' : ''}" data-wann="${w.id}"><b>${w.name}</b><span>${w.text}</span>${w.tag ? `<span class="tag">${w.tag}</span>` : ''}</button>`).join('')}</div>
@@ -261,11 +271,22 @@ function dauerZeigen() {
     return `<button class="wahl ${st.wochen === w ? 'an' : ''}" data-wochen="${w}"><b>${w} ${w === 1 ? 'Woche' : 'Wochen'}</b><span>Pass ab ca. ${euro(p.preis)}</span></button>`;
   }).join('');
   seiteZeigen(`<div class="seite-innen">
-    ${punkte(2)}
+    ${punkte(2, 4)}
     <h1>Wie lange?</h1>
     <p class="unter">Ungefähr reicht. Unterwegs darfst du jederzeit länger bleiben.</p>
     <div class="wahl-gitter">${optionen}</div>
     <div class="knoepfe"><button class="knopf knopf-hell" data-wochen="0">Weiß ich noch nicht</button></div>
+  </div>`);
+}
+
+function mitWemZeigen() {
+  const w = (wert, titel, text) => `<button class="wahl ${st.zweit === wert ? 'an' : ''}" data-zweit="${wert ? 1 : 0}"><b>${titel}</b><span>${text}</span></button>`;
+  seiteZeigen(`<div class="seite-innen">
+    ${punkte(3, 4)}
+    <h1>Allein oder zu zweit?</h1>
+    <p class="unter">Zu zweit teilt ihr euch Zimmer und Zelt, dann rechnet die Kasse nur mit deinem Anteil. Du kannst es jederzeit ändern.</p>
+    <div class="wahl-gitter">${w(false, 'Allein', 'Hostelbett oder eigenes Zimmer')}${w(true, 'Zu zweit', 'Zimmer und Zelt teilen')}</div>
+    <div class="knoepfe"><button class="knopf knopf-hell" data-zweit="offen">Weiß ich noch nicht</button></div>
   </div>`);
 }
 
@@ -280,11 +301,11 @@ function passTippZeigen() {
         <p>${p.art === 'flex' ? `Du fährst an ${p.tage} Tagen deiner Wahl, dazwischen bleibst du so lange, wie du magst.` : 'Du fährst jeden Tag so viel Zug, wie du willst.'} ${esc(D.pass.zusatz)}, ${esc(D.pass.stand)}.</p>
         <p>Kaufen musst du ihn erst kurz vor der Reise. Bis dahin plant die App mit dem Preis.</p>
       </div>
-      <p class="unter">Übrig für Schlafplätze: ca. ${euro(D.budget - p.preis)}${wann ? ` · Reisezeit: ${esc(wann.name)}` : ''}</p>`
+      <p class="unter">Übrig für Schlafplätze: ca. ${euro(D.budget - p.preis)}${wann ? ` · Reisezeit: ${esc(wann.name)}` : ''}${st.zweit ? ' · zu zweit' : ''}</p>`
     : `<p class="unter">Sobald du deine ersten Halte planst, sucht die App automatisch den günstigsten Pass aus.</p>`}
     <div class="knoepfe">
       <button class="knopf" data-tun="zur-karte">Zur Karte</button>
-      <button class="knopf knopf-leise" data-tun="plan-aendern">Wann und wie lange ändern</button>
+      <button class="knopf knopf-leise" data-tun="plan-aendern">Reiseplan ändern</button>
     </div>
   </div>`);
 }
@@ -293,7 +314,8 @@ seite.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.dataset.wann) { st.wann = b.dataset.wann; speichern(); return dauerZeigen(); }
-  if (b.dataset.wochen) { st.wochen = +b.dataset.wochen || 0; speichern(); return passTippZeigen(); }
+  if (b.dataset.wochen) { st.wochen = +b.dataset.wochen || 0; speichern(); return mitWemZeigen(); }
+  if (b.dataset.zweit) { st.zweit = b.dataset.zweit === 'offen' ? null : b.dataset.zweit === '1'; speichern(); kasseZeigen(); return passTippZeigen(); }
   switch (b.dataset.tun) {
     case 'ticket-weiter':
       st.ticket = true; postMerken('ticket', true); speichern();
@@ -498,7 +520,7 @@ function blickAuf(punkte, maxZoom = 9, dauer = 1400) {
   const unten = Math.min(sh, innerHeight * .62) + 20;
   const b = new maplibregl.LngLatBounds();
   punkte.forEach(p => b.extend(p));
-  const pad = { top: 140, bottom: unten, left: 80, right: 80 };
+  const pad = { top: 150, bottom: unten, left: 100, right: 100 };
   if (innerHeight - pad.top - pad.bottom < 140) pad.bottom = Math.max(20, innerHeight - pad.top - 140);
   map.stop();
   map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // alten Rand vom Tipp-Zoom vergessen
@@ -754,7 +776,7 @@ function entwurfRoute(aendern) {
 function schlafenMalen(z, aendern) {
   const durch = entwurf.schlaf === 'durch';
   const opt = z.schlafen.find(s => s.art === entwurf.schlaf);
-  const kosten = durch ? 0 : entwurf.naechte * opt.preis;
+  const kosten = durch ? 0 : entwurf.naechte * nachtPreis(opt);
   // Vorschau der Kasse mit diesem Halt
   const e = entwurfRoute(aendern), n = e.nachtzug, nzAn = !!(n && entwurf.nz);
   const rest = rechnen(e.halte).rest;
@@ -762,7 +784,7 @@ function schlafenMalen(z, aendern) {
   sheetSetzen(`
     <button class="zurueck" data-tun="${aendern ? 'halt' : 'fuehrer'}">← ${aendern ? 'zurück zum Halt' : 'zurück zu ' + esc(z.name)}</button>
     <h2>Wo schläfst du in ${esc(z.name)}?</h2>
-    <p class="unter">Nur eine Idee, gebucht wird nichts. Du kannst es später ändern.</p>
+    <p class="unter">Nur eine Idee, gebucht wird nichts. Du kannst es später ändern.${st.zweit ? ' Zu zweit zählt bei Zimmer und Zelt nur dein Anteil.' : ''}</p>
     ${n ? `<button class="schlaf nachtzug ${nzAn ? 'an' : ''}" data-nz="1" aria-pressed="${nzAn}">
         <span class="schlaf-icon">🌙</span>
         <span class="schlaf-text"><b>Im Nachtzug hierher</b><span>${esc(n.zug)} ab ${esc(von.name)}: abends einsteigen, morgens in ${esc(z.name)} aufwachen.</span></span>
@@ -775,8 +797,8 @@ function schlafenMalen(z, aendern) {
       <p class="schlaf-danach">${nzAn ? `Und nach der Ankunft in ${esc(z.name)}?` : `Oder ganz normal hinfahren und hier schlafen:`}</p>` : ''}
     <div class="schlaf-liste">${z.schlafen.map(s => `<button class="schlaf ${entwurf.schlaf === s.art ? 'an' : ''}" data-schlaf="${s.art}">
         <span class="schlaf-icon">${D.schlafArten[s.art].icon}</span>
-        <span class="schlaf-text"><b>${esc(D.schlafArten[s.art].name)}</b><span>${esc(s.name)}: ${esc(s.text)}</span>${entwurf.schlaf === s.art && s.suche ? `<a href="${mapsLink(s.suche)}" target="_blank" rel="noopener">In Google Maps ansehen ↗</a>` : ''}</span>
-        <span class="schlaf-preis">ca. ${s.preis} €<small>pro Nacht</small></span></button>`).join('')}
+        <span class="schlaf-text"><b>${esc(D.schlafArten[s.art].name)}</b><span>${esc(s.name)}: ${esc(s.text)}</span>${zuInSaison(s) ? `<span class="saison-tag">❄️ Zu deiner Reisezeit meist geschlossen</span>` : ''}${entwurf.schlaf === s.art && s.suche ? `<a href="${mapsLink(s.suche)}" target="_blank" rel="noopener">In Google Maps ansehen ↗</a>` : ''}</span>
+        <span class="schlaf-preis">ca. ${nachtPreis(s)} €<small>${nachtPreis(s) !== s.preis ? 'dein Anteil' : 'pro Nacht'}</small></span></button>`).join('')}
       <button class="schlaf ${durch ? 'an' : ''}" data-schlaf="durch">
         <span class="schlaf-icon">${D.schlafArten.durch.icon}</span>
         <span class="schlaf-text"><b>Nur Durchfahrt</b><span>Kurz anschauen und am selben Tag weiter.</span></span>
@@ -785,7 +807,7 @@ function schlafenMalen(z, aendern) {
     ${durch ? '' : `<div class="naechte"><span><b>Wie viele Nächte?</b><small>ca. ${euro(kosten)} insgesamt</small></span>
       <span class="zaehler"><button data-naechte="-1" aria-label="Eine Nacht weniger" ${entwurf.naechte <= 1 ? 'disabled' : ''}>−</button><output>${entwurf.naechte}</output><button data-naechte="1" aria-label="Eine Nacht mehr" ${entwurf.naechte >= 14 ? 'disabled' : ''}>+</button></span></div>`}
     <div class="knoepfe"><button class="knopf" data-tun="${aendern ? 'schlafen-speichern' : 'losfahren'}">${aendern ? 'Speichern' : 'Losfahren 🚆'}</button></div>
-    <p class="hinweis">Danach bleiben in der Kasse ca. ${euro(rest)}</p>`);
+    <p class="hinweis">Danach bleiben in der Kasse ca. ${euro(rest)} · Reise ca. ${reiseDaten(e.halte).dauer} Tage mit Heimfahrt</p>`);
   sheet.dataset.aendern = aendern ? '1' : '';
 }
 
@@ -854,7 +876,7 @@ async function zeigeHalt() {
   const zuLangePlan = st.wochen && r.dauer > st.wochen * 7;
   sheetSetzen(`
     <div class="halt-kopf">${zielBild(z)}
-      <span><h2>${esc(z.name)}</h2>${z.eigen ? '<span class="marke-eigen">📍 Dein Wunschziel · nicht geprüft</span>' : ''}<p>${esc(l.name)} · ${schlafText}${st.halte.length > 1 ? ` · Halt ${pos} von ${st.halte.length}` : ''}</p></span></div>
+      <span><h2>${esc(z.name)}</h2>${z.eigen ? '<span class="marke-eigen">📍 Dein Wunschziel · nicht geprüft</span>' : ''}<p>${esc(l.name)} · ${schlafText}${st.halte.length > 1 ? ` · Halt ${pos} von ${st.halte.length}` : ''}</p><p class="halt-dauer">🗓️ Bisher ca. ${r.dauer} Tage mit Heimfahrt</p></span></div>
     ${h ? `<div class="warnung info"><b>Ich habe deine Route sortiert</b>${[D.start, ...st.halte.map(ziel), D.start].map(p => esc(p.name)).join(' → ')}<br>So sparst du ca. ${h.std} Zugfahrt, ohne Zickzack.</div>` : ''}
     ${zuLangePlan ? `<div class="warnung"><b>Länger als geplant</b>Deine Route dauert jetzt ca. ${r.dauer} Tage, geplant waren ${st.wochen * 7}. Ist aber kein Problem, wenn du mehr Zeit hast.</div>` : ''}
     ${r.rest < 0 ? `<div class="warnung"><b>Die Kasse ist leer geschaut</b>Das sind nur Schätzwerte. Vielleicht eine Nacht weniger oder ein günstigerer Schlafplatz?</div>` : ''}
@@ -869,7 +891,7 @@ async function zeigeHalt() {
       <button class="klein" data-tun="reisefuehrer">Reiseführer</button>
       <button class="klein" data-tun="schlafen-aendern">Schlafen ändern</button>
       <button class="klein" data-tun="rueckgaengig">Halt rückgängig</button>
-      <button class="klein" data-tun="beenden">Reise beenden</button>
+      <button class="klein" data-tun="beenden">Fertig geplant</button>
     </div>`);
   await kartenBereit;
   laenderMarkieren([]);
@@ -982,12 +1004,13 @@ sheet.addEventListener('keydown', e => {
 
 /* ---------- Menü, Rückfragen ---------- */
 function menueZeigen() {
-  const gleis = (nr, tun, titel, unter) => `<button data-tun="${tun}"><span class="gleis">${nr}</span><span class="gleis-text"><b>${titel}</b><small>${unter}</small></span></button>`;
+  let nr = 0;
+  const gleis = (_, tun, titel, unter) => (++nr,  `<button data-tun="${tun}"><span class="gleis">${nr}</span><span class="gleis-text"><b>${titel}</b><small>${unter}</small></span></button>`);
   dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Fahrplan</h2><span>LB Lucas Bummelzug</span></div>
     <div class="menue-liste">
       ${gleis(1, 'm-ticket', 'Dein Geschenk', 'Das Ticket von Luca')}
       ${gleis(2, 'm-wie', 'So funktioniert’s', 'Pass, Schlafplätze, losfahren')}
-      ${gleis(3, 'm-plan', 'Wann und wie lange', 'Reisezeit ändern')}
+      ${gleis(3, 'm-plan', 'Dein Reiseplan', 'Wann, wie lange, allein oder zu zweit')}
       ${st.halte.length ? gleis(4, 'm-reise', 'Meine Reise', 'Alle Halte im Überblick') : ''}
       ${gleis(5, 'packliste', 'Packliste', packStand())}
       ${gleis(6, 'postfach', 'Post von Luca', postStand())}
@@ -1381,7 +1404,7 @@ function passHilfeZurueck() {
 const B64 = { an: s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
   ab: s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))) };
 function planLink() {
-  const code = [st.wann || '', st.wochen || '', ...st.halte.map(x => [x.land, x.ziel, x.schlaf, x.naechte].concat(x.nz ? [1] : []).join('.'))].join('_');
+  const code = [st.wann || '', (st.wochen || '') + (st.zweit ? 'z' : ''), ...st.halte.map(x => [x.land, x.ziel, x.schlaf, x.naechte].concat(x.nz ? [1] : []).join('.'))].join('_');
   const eigene = st.eigene.filter(e => st.halte.some(x => x.ziel === e.id)).map(e => [e.id, e.name, e.ort, e.land, e.landName, e.lat, e.lon]);
   return location.origin + location.pathname + '#plan=' + B64.an(code) + (eigene.length ? '&eigen=' + B64.an(JSON.stringify(eigene)) : '');
 }
@@ -1390,7 +1413,7 @@ function planText() {
     const n = (nachtzugVon(x) ? '🌙 Nachtzug, ' : '') + (x.naechte ? `${x.naechte} ${x.naechte === 1 ? 'Nacht' : 'Nächte'}, ${D.schlafArten[x.schlaf].name}` : 'Durchfahrt');
     return `${i + 1}. ${ziel(x).name}${ziel(x).eigen ? ' 📍' : ''} (${n})`;
   });
-  return ['🚆 Meine Reise', '', `Start: ${D.start.name}`, ...z, `🏠 zurück nach ${D.start.name}`, '',
+  return ['🚆 Meine Reise' + (st.zweit ? ' (zu zweit)' : ''), '', `Start: ${D.start.name}`, ...z, `🏠 zurück nach ${D.start.name}`, '',
     `🎫 Pass: ${r.pass.text}, ca. ${euro(r.pass.preis)}`, `💰 übrig: ca. ${euro(Math.max(r.rest, 0))}`, '',
     'Plan öffnen:', planLink()].join('\n');
 }
@@ -1415,7 +1438,7 @@ function linkPlanPruefen() {
     const halte = teile.map((t, i) => { const [l, z, s, n, nz] = t.split('.'); return Object.assign({ land: l, ziel: z, schlaf: s, naechte: +n || 0, nr: i + 1 }, nz === '1' ? { nz: true } : {}); })
       .filter(x => land(x.land) && zielVon(x.land, x.ziel) && zielVon(x.land, x.ziel).schlafen.some(s => s.art === x.schlaf || x.schlaf === 'durch'));
     if (!halte.length) return;
-    linkPlan = { wann: wann || null, wochen: +wochen || null, halte, eigene: eigene.filter(e => halte.some(x => x.ziel === e.id)) };
+    linkPlan = { wann: wann || null, wochen: parseInt(wochen, 10) || null, zweit: /z/.test(wochen) || null, halte, eigene: eigene.filter(e => halte.some(x => x.ziel === e.id)) };
   } catch (e) { return; }
   const gleich = JSON.stringify(st.halte.map(x => [x.land, x.ziel])) === JSON.stringify(linkPlan.halte.map(x => [x.land, x.ziel]));
   if (gleich) { linkPlan = null; return; }
@@ -1426,7 +1449,7 @@ function linkPlanPruefen() {
 }
 function planUebernehmen() {
   if (!linkPlan) return dialogZu();
-  Object.assign(st, { ticket: true, wie: true, plan: true, wann: linkPlan.wann, wochen: linkPlan.wochen, halte: linkPlan.halte, eigene: linkPlan.eigene || [], beendet: true, hinweis: null });
+  Object.assign(st, { ticket: true, wie: true, plan: true, wann: linkPlan.wann, wochen: linkPlan.wochen, zweit: linkPlan.zweit, halte: linkPlan.halte, eigene: linkPlan.eigene || [], beendet: true, hinweis: null });
   st.anim = Object.assign({}, st.anim, { erster: true, laender: [...new Set(linkPlan.halte.map(x => x.land))] });
   postMerken('ticket', true);
   linkPlan = null; speichern(); dialogZu();
@@ -1484,7 +1507,7 @@ function schaetzSchlafen(cc, name) {
   return [
     { art: 'hostel', name: 'Hostel vor Ort', text: 'Schätzpreis. Such dir eins in Google Maps aus.', preis: preis('hostel'), suche: 'Hostel ' + name },
     { art: 'pension', name: 'Pension oder Airbnb', text: 'Schätzpreis. Vor Ort oft günstiger als gedacht.', preis: preis('pension'), suche: 'Pension ' + name },
-    { art: 'camping', name: 'Camping in der Nähe', text: 'Schätzpreis. Nur im Sommerhalbjahr sinnvoll.', preis: preis('camping'), suche: 'Camping ' + name }
+    { art: 'camping', name: 'Camping in der Nähe', text: 'Schätzpreis. Nur im Sommerhalbjahr sinnvoll.', saison: 'sommer', preis: preis('camping'), suche: 'Camping ' + name }
   ];
 }
 function eigeneEinbauen(liste) {
