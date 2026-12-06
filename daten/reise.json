@@ -802,6 +802,138 @@
             "von": "Gustav Mahler",
             "text": "Mahler war 1883 ein paar Monate Kapellmeister am Theater in Olmütz. Groß, wild, für Kopfhörer im Zug."
           }
+        },
+        {
+          "id": "pilsen",
+          "name": "Pilsen",
+          "art": "Puppen & Kirchturm",
+          "icon": "🎭",
+          "farbe": "--lila",
+          "lat": 49.7475,
+          "lon": 13.3776,
+          "einstieg": "Eine lebendige Studentenstadt mit dem höchsten Kirchturm Tschechiens. Hier wurden die berühmten Holzpuppen Spejbl und Hurvínek erfunden, und unter der Altstadt liegen kilometerlange Gänge.",
+          "anreise": "Ab Prag mit dem Zug in ca. 1½ Std., fast jede Stunde. Im Pass enthalten, ohne Reservierung. Aus Deutschland auch über Cheb (Eger) oder mit dem Leo-Express-Zug München–Regensburg–Prag.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Rolnické náměstí",
+              "text": "Einfaches Haus mit kleinen Zimmern und Apartments im Norden der Stadt, ca. 15 Min. mit der Straßenbahn ins Zentrum. Kein echter Schlafsaal.",
+              "preis": 25,
+              "suche": "Hostel Plzeň Rolnické náměstí"
+            },
+            {
+              "art": "pension",
+              "name": "Pension City",
+              "text": "Kleine Pension mit Frühstück, nur wenige Schritte vom Hauptplatz.",
+              "preis": 55,
+              "suche": "Pension City Plzeň"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Ostende",
+              "text": "Zeltplatz am Bolevec-See im Norden der Stadt, mit Bus und Straßenbahn ins Zentrum. Nur im Sommer.",
+              "preis": 15,
+              "suche": "Autocamp Ostende Plzeň",
+              "saison": "sommer"
+            }
+          ],
+          "foto": "Plzeň, katedrála svatého Bartoloměje, profil.jpg",
+          "credit": "Honza Groh (Jagro), CC BY-SA 3.0",
+          "std": 5,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Puppet on a String",
+            "von": "Sandie Shaw",
+            "text": "In Pilsen erfand Josef Skupa die Holzpuppen Spejbl und Hurvínek. Dazu passt dieser Song über eine Puppe an Fäden."
+          },
+          "tipps": [
+            {
+              "titel": "Kathedrale St. Bartholomäus",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Gotische Kirche mitten auf dem großen Hauptplatz. Ihr Turm ist mit über 100 m der höchste Kirchturm Tschechiens. Ca. 300 Stufen bis zur Aussicht in 62 m Höhe.",
+              "adresse": "náměstí Republiky, 301 00 Plzeň",
+              "halt": "📍 Hauptplatz",
+              "foto": "Plzeň - Náměstí Republiky - Panorama View 360° 16.jpg",
+              "credit": "Txllxt TxllxT, CC BY-SA 4.0",
+              "suche": "Katedrála svatého Bartoloměje Plzeň",
+              "lat": 49.74748,
+              "lon": 13.37751
+            },
+            {
+              "titel": "Puppenmuseum",
+              "typ": "Museum",
+              "icon": "🎭",
+              "farbe": "--lila",
+              "text": "Buntes Museum über das tschechische Puppentheater, mit Spejbl und Hurvínek. Viele Puppen darf man selbst bewegen.",
+              "adresse": "náměstí Republiky 23, 301 00 Plzeň",
+              "halt": "📍 Am Hauptplatz",
+              "foto": "Plzen Namesti republiky 23 Muzeum loutek.jpg",
+              "credit": "JiriMatejicek, CC BY-SA 4.0",
+              "suche": "Muzeum loutek Plzeň",
+              "lat": 49.74638,
+              "lon": 13.37694
+            },
+            {
+              "titel": "Große Synagoge",
+              "typ": "Geschichte",
+              "icon": "🕍",
+              "farbe": "--akzent",
+              "text": "Eine der größten Synagogen der Welt, mit Ausstellungen und Konzerten. Freitags und samstags geschlossen.",
+              "adresse": "Sady Pětatřicátníků 11, 301 00 Plzeň",
+              "halt": "📍 Ca. 5 Min. zu Fuß vom Hauptplatz",
+              "foto": "Plzeň, Velká synagoga (1).jpg",
+              "credit": "Palickap, CC BY-SA 4.0",
+              "suche": "Velká synagoga Plzeň",
+              "lat": 49.74667,
+              "lon": 13.37276
+            },
+            {
+              "titel": "Pilsner Unterwelt",
+              "typ": "Abenteuer",
+              "icon": "🕯️",
+              "farbe": "--sonne-dunkel",
+              "text": "Führung durch alte Keller und Gänge unter der Altstadt, ca. 1 Std. Im Januar geschlossen. Drinnen ist es kühl, eine Jacke hilft.",
+              "adresse": "Veleslavínova 6, 301 00 Plzeň (Eingang im Brauereimuseum)",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Plzeňské historické podzemí",
+              "lat": 49.74826,
+              "lon": 13.38034
+            },
+            {
+              "titel": "DEPO2015",
+              "typ": "Kultur",
+              "icon": "🎨",
+              "farbe": "--sonne-dunkel",
+              "text": "Kreatives Zentrum in einem alten Depot der Pilsner Busse und Straßenbahnen, entstanden für die Kulturhauptstadt 2015. Ausstellungen, Werkstätten und ein Café.",
+              "adresse": "Presslova 14, 301 00 Plzeň",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "DEPO2015 Plzeň",
+              "lat": 49.73777,
+              "lon": 13.38237
+            },
+            {
+              "titel": "Vegebistro",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Pilsen kaum. Dieses vegetarische Bistro kocht mittags viele vegane Gerichte, klar gekennzeichnet. Nur werktags.",
+              "adresse": "V Šipce 10, 301 00 Plzeň",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Hauptbahnhof",
+              "foto": null,
+              "credit": "",
+              "suche": "Vegebistro Plzeň",
+              "lat": 49.74309,
+              "lon": 13.37347
+            }
+          ]
         }
       ],
       "sprache": "cs"
@@ -2291,6 +2423,140 @@
             "von": "Heinrich Isaac",
             "text": "Eines der ältesten Lieder über den Abschied von einer Stadt, um 1500. Ruhig und schön."
           }
+        },
+        {
+          "id": "bregenz",
+          "name": "Bregenz & Bodensee",
+          "art": "See & Festspiele",
+          "icon": "🎭",
+          "farbe": "--lila",
+          "lat": 47.5031,
+          "lon": 9.7471,
+          "einstieg": "Eine kleine Stadt direkt am Bodensee, mit Bergen im Rücken. Im Sommer wird hier Oper auf einer riesigen Bühne im See gespielt, das ganze Jahr gibt es Kunst und einen Blick über drei Länder.",
+          "anreise": "Ab München mit dem Eurocity Richtung Zürich in ca. 2 Std. Ab Innsbruck mit dem Railjet über den Arlberg ca. 2½ Std., ab Zürich ca. 1½ Std. Im Pass enthalten, ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "JUFA Hotel Bregenz",
+              "text": "Jugend- und Familienhotel nahe am See, ca. 10 Min. zu Fuß vom Bahnhof. Kleine Zimmer mit Frühstück, kein Schlafsaal (zu zweit günstiger).",
+              "preis": 75,
+              "suche": "JUFA Hotel Bregenz"
+            },
+            {
+              "art": "pension",
+              "name": "Pension in der Oberstadt",
+              "text": "Kleine Pensionen und Gästezimmer gibt es in der Altstadt und am Hang. Eher teurer.",
+              "preis": 90,
+              "suche": "Pension Bregenz"
+            },
+            {
+              "art": "camping",
+              "name": "Seecamping Bregenz",
+              "text": "Großer Platz direkt am Seeufer, ca. 30 Min. zu Fuß ins Zentrum. Nur im Sommer.",
+              "preis": 25,
+              "suche": "Seecamping Bregenz",
+              "saison": "sommer"
+            }
+          ],
+          "foto": "Bregenz, Seebühne, Bodenseeblick.jpg",
+          "credit": "Karsten Ratzke, CC0",
+          "std": 6.5,
+          "arten": [
+            "stadt",
+            "wasser",
+            "berge"
+          ],
+          "musik": {
+            "song": "Bohemian Rhapsody",
+            "von": "Queen",
+            "text": "Auf der Seebühne läuft große Oper mit riesigen Kulissen. Dazu passt die berühmteste Rock-Oper."
+          },
+          "tipps": [
+            {
+              "titel": "Seebühne",
+              "typ": "Musik",
+              "icon": "🎭",
+              "farbe": "--lila",
+              "text": "Riesige Bühne im Bodensee für die Bregenzer Festspiele (Juli–August). Im Winter steht dort die Kulisse von „La traviata“ mit einem riesigen zerbrochenen Spiegel.",
+              "adresse": "Platz der Wiener Symphoniker 1, 6900 Bregenz",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Bregenz-Seebühne-November 2018-01.jpg",
+              "credit": "Asurnipal, CC BY-SA 4.0",
+              "suche": "Seebühne Bregenz",
+              "lat": 47.50566,
+              "lon": 9.73808
+            },
+            {
+              "titel": "Kunsthaus Bregenz",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Ein leuchtender Glaswürfel des Architekten Peter Zumthor mit wechselnden Ausstellungen moderner Kunst.",
+              "adresse": "Karl-Tizian-Platz, 6900 Bregenz",
+              "halt": "📍 Am Seeufer",
+              "foto": "Bregenz asv2022-10 img28 Kunsthaus.jpg",
+              "credit": "A.Savin, FAL",
+              "suche": "Kunsthaus Bregenz",
+              "lat": 47.50499,
+              "lon": 9.7473
+            },
+            {
+              "titel": "Pfänder",
+              "typ": "Ausblick",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "Mit der Seilbahn auf gut 1.000 m. Oben Blick über den ganzen Bodensee bis in die Schweiz und nach Deutschland. Nicht im Pass, ca. 19 € hin und zurück. Vom 11.1. bis 19.2.2027 Pause.",
+              "adresse": "Steinbruchgasse 4, 6900 Bregenz",
+              "halt": "📍 Talstation ca. 10 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Pfänderbahn Talstation",
+              "lat": 47.50494,
+              "lon": 9.75306
+            },
+            {
+              "titel": "Oberstadt und Martinsturm",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Ruhige mittelalterliche Oberstadt auf dem Hügel. Der Martinsturm hat die größte Zwiebelhaube Mitteleuropas. Das kleine Museum oben ist nur von Mai bis Oktober offen.",
+              "adresse": "Martinsgasse, 6900 Bregenz",
+              "halt": "📍 Ca. 10 Min. zu Fuß bergauf",
+              "foto": "Bregenz asv2022-10 img04 Martinsturm.jpg",
+              "credit": "A.Savin, FAL",
+              "suche": "Martinsturm Bregenz",
+              "lat": 47.50108,
+              "lon": 9.74925
+            },
+            {
+              "titel": "vorarlberg museum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Landesmuseum mit einer weißen Fassade aus vielen Betonblüten. Drinnen Geschichte, Kunst und oben ein Blick auf den See. Montags zu.",
+              "adresse": "Kornmarktplatz 1, 6900 Bregenz",
+              "halt": "📍 Zentrum",
+              "foto": "Bregenz Vorarlberg-Museum 2024.jpg",
+              "credit": "Rendor Thuces Al'Nachkar, CC BY-SA 4.0",
+              "suche": "vorarlberg museum",
+              "lat": 47.50459,
+              "lon": 9.74664
+            },
+            {
+              "titel": "Lieblingscafé",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Café mit nur veganer und vegetarischer Küche, bio und regional. Die veganen Kuchen sind in Bregenz bekannt. Nicht rein vegan.",
+              "adresse": "Maurachgasse 6, 6900 Bregenz",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Lieblingscafé Bregenz",
+              "lat": 47.5022,
+              "lon": 9.74748
+            }
+          ]
         }
       ]
     },
@@ -2962,6 +3228,138 @@
             "von": "Pjotr Tschaikowsky",
             "text": "Shakespeares Drama in 20 Minuten Musik. Am besten auf der Mauer von Kronborg hören."
           }
+        },
+        {
+          "id": "aalborg",
+          "name": "Aalborg",
+          "art": "Fjord & Musik",
+          "icon": "🎻",
+          "farbe": "--lila",
+          "lat": 57.0488,
+          "lon": 9.9217,
+          "einstieg": "Eine junge Stadt am Limfjord im Norden Dänemarks. Am Wasser stehen ein Konzerthaus und ein Architektur-Zentrum, in der Altstadt bunte Fachwerkhäuser, und gleich über dem Fjord liegt ein Gräberfeld der Wikinger.",
+          "anreise": "Ab Aarhus mit dem Zug in ca. 1½ Std., ab Kopenhagen ca. 4½ Std. Im Pass enthalten, ohne Reservierung.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Danhostel Aalborg",
+              "text": "Jugendherberge im Grünen am Jachthafen und Fjord, ca. 2–3 km vom Zentrum, Bus 2. Nur kleine Zimmer, kein Schlafsaal (zu zweit günstiger). Bettwäsche kostet extra.",
+              "preis": 65,
+              "suche": "Danhostel Aalborg"
+            },
+            {
+              "art": "pension",
+              "name": "Gästezimmer in der Stadt",
+              "text": "Kleine Pensionen und Zimmer über Airbnb gibt es in der Innenstadt. Eher teurer.",
+              "preis": 85,
+              "suche": "Bed and Breakfast Aalborg"
+            },
+            {
+              "art": "camping",
+              "name": "Aalborg Camping Strandparken",
+              "text": "Zeltplatz am Fjord neben der Jugendherberge, im Sommer lebhaft. Fast das ganze Jahr offen, nur im Winter kurz zu.",
+              "preis": 25,
+              "suche": "Aalborg Familie Camping Strandparken"
+            }
+          ],
+          "foto": "Utzon Center, west side, Aalborg.jpg",
+          "credit": "Liberaler Humanist, CC BY-SA 3.0",
+          "std": 9.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Waterfront",
+            "von": "Simple Minds",
+            "text": "In Aalborg ist das Fjordufer zur Kulturmeile geworden. Dazu passt dieser Song über das Leben am Wasser."
+          },
+          "tipps": [
+            {
+              "titel": "Musikkens Hus",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Modernes Konzerthaus direkt am Fjord, Heimat des Aalborger Sinfonieorchesters. Für Studierende gibt es oft Rabatt.",
+              "adresse": "Musikkens Plads 1, 9000 Aalborg",
+              "halt": "📍 Am Fjord, ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Musikkens Hus, Musiktheater, Aalborg, Dänemark.jpg",
+              "credit": "Danmark2011, CC BY-SA 4.0",
+              "suche": "Musikkens Hus Aalborg",
+              "lat": 57.04746,
+              "lon": 9.93292
+            },
+            {
+              "titel": "Utzon Center",
+              "typ": "Architektur",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Zentrum für Architektur und Design am Wasser, das letzte Bauwerk von Jørn Utzon. Er baute das Opernhaus in Sydney und wuchs in Aalborg auf.",
+              "adresse": "Slotspladsen 4, 9000 Aalborg",
+              "halt": "📍 Am Fjord",
+              "foto": "Utzon Center, Aalborg - DSC08507.jpg",
+              "credit": "Daderot, CC0",
+              "suche": "Utzon Center",
+              "lat": 57.04946,
+              "lon": 9.92641
+            },
+            {
+              "titel": "Kunsten",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Museum für moderne Kunst in einem hellen Bau von Alvar Aalto, mit Skulpturenpark.",
+              "adresse": "Kong Christians Allé 50, 9000 Aalborg",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Bahnhof",
+              "foto": "Aalto-Kunsten-Aalborg-01.jpg",
+              "credit": "Kou07kou, CC BY-SA 4.0",
+              "suche": "Kunsten Aalborg",
+              "lat": 57.04255,
+              "lon": 9.90578
+            },
+            {
+              "titel": "Lindholm Høje",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Großes Gräberfeld der Wikinger auf einem Hügel, mit Steinen in Form von Schiffen. Daneben ein kleines Museum.",
+              "adresse": "Vendilavej 11, 9400 Nørresundby",
+              "halt": "📍 Ca. 15 Min. mit dem Bus über den Fjord",
+              "foto": "Lindholm Høje, 21.07.2018, Photo 10.jpg",
+              "credit": "Liberaler Humanist, CC BY-SA 3.0",
+              "suche": "Lindholm Høje",
+              "lat": 57.07688,
+              "lon": 9.91228
+            },
+            {
+              "titel": "Altstadt und Jens Bangs Stenhus",
+              "typ": "Altstadt",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Krumme Gassen mit bunten Fachwerkhäusern rund um die Budolfi-Kirche. Das prächtige Steinhaus eines Kaufmanns von 1624 gilt als schönstes Renaissance-Bürgerhaus Dänemarks (nur von außen).",
+              "adresse": "Østerågade 9, 9000 Aalborg",
+              "halt": "📍 Zentrum",
+              "foto": "Jens Bangs Stenhus, Østerågade, Aalborg.jpg",
+              "credit": "Liberaler Humanist, CC BY-SA 3.0",
+              "suche": "Jens Bangs Stenhus",
+              "lat": 57.04847,
+              "lon": 9.92106
+            },
+            {
+              "titel": "Morgen, Middag & Kaffe",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Kleines rein veganes Café im Kulturhaus Huset. Nur Mo–Do mittags. Abends gibt es im selben Haus ein günstiges vegetarisches Buffet.",
+              "adresse": "Hasserisgade 10, 9000 Aalborg",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Huset Aalborg Hasserisgade 10",
+              "lat": 57.04692,
+              "lon": 9.91022
+            }
+          ]
         }
       ],
       "sprache": "da"
@@ -5216,6 +5614,139 @@
               "suche": "Lac d'Echternach",
               "lat": 49.79908,
               "lon": 6.41294
+            }
+          ]
+        },
+        {
+          "id": "wiltz",
+          "name": "Wiltz",
+          "art": "Ardennen & Schloss",
+          "icon": "🏰",
+          "farbe": "--gruen-dunkel",
+          "lat": 49.9665,
+          "lon": 5.9325,
+          "einstieg": "Ein kleines Städtchen in den bewaldeten Ardennen, mit einem Schloss über dem Tal. Im Sommer gibt es Theater und Konzerte im Schlosspark, das ganze Jahr Wanderwege und Gärten.",
+          "anreise": "Ab Luxemburg-Stadt mit dem Zug in ca. 1 Std., meist mit Umstieg in Kautenbach. Zug und Bus sind in Luxemburg gratis.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Jugendherberge Wiltz",
+              "text": "Jugendherberge in einer alten Brauerei in der Oberstadt, mit Frühstück. Viele Familien und Gruppen.",
+              "preis": 35,
+              "suche": "Youth hostel Wiltz"
+            },
+            {
+              "art": "pension",
+              "name": "Spiritsofgarden",
+              "text": "Rein veganes Bed & Breakfast in einem Dorf bei Wiltz, mit Bio-Frühstück aus dem eigenen Garten. Nur ein Zimmer, mindestens 2 Nächte. Bus hält vor der Tür.",
+              "preis": 80,
+              "suche": "Spiritsofgarden Vegan Nocher-Route"
+            },
+            {
+              "art": "camping",
+              "name": "Camping Kaul",
+              "text": "Großer Platz im Grünen am Stadtrand, ca. 15 Min. zu Fuß ins Zentrum. Nur von Frühling bis Herbst.",
+              "preis": 25,
+              "suche": "Camping Kaul Wiltz",
+              "saison": "apr-okt"
+            }
+          ],
+          "foto": "Wiltz castle 2012-07.JPG",
+          "credit": "Zinneke, CC BY-SA 3.0",
+          "std": 8.7,
+          "arten": [
+            "stadt",
+            "berge"
+          ],
+          "musik": {
+            "song": "A Forest",
+            "von": "The Cure",
+            "text": "Wiltz liegt mitten in den Wäldern der Ardennen. Dazu passt dieser dunkle, schöne Song über einen Wald."
+          },
+          "tipps": [
+            {
+              "titel": "Schloss Wiltz",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Schloss aus dem 17. Jahrhundert über der Stadt. Im Park steht eine Freilichtbühne für das Festival im Juni und Juli mit Theater und Konzerten.",
+              "adresse": "Rue du Château, 9516 Wiltz",
+              "halt": "📍 Oberstadt",
+              "foto": "Wiltz castle D.JPG",
+              "credit": "Zinneke, CC BY-SA 3.0 LU",
+              "suche": "Château de Wiltz",
+              "lat": 49.96647,
+              "lon": 5.93857
+            },
+            {
+              "titel": "Museum im Schloss",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Kleines Museum über Brauerei und Gerberei, zwei alte Handwerke der Stadt, dazu eine Ausstellung über die Ardennen-Schlacht.",
+              "adresse": "Rue du Château, 9516 Wiltz",
+              "halt": "📍 Im Schloss",
+              "foto": null,
+              "credit": "",
+              "suche": "Musée national d'art brassicole Wiltz",
+              "lat": 49.96647,
+              "lon": 5.93857
+            },
+            {
+              "titel": "Jardin de Wiltz",
+              "typ": "Garten",
+              "icon": "🌿",
+              "farbe": "--gruen-dunkel",
+              "text": "Verwunschener Garten am Hang mit Skulpturen, Wasser und Wegen, angelegt von Künstlern und gepflegt von einem sozialen Projekt. Das ganze Jahr offen.",
+              "adresse": "8, rue de la Montagne, 9538 Wiltz",
+              "halt": "📍 Zwischen Unter- und Oberstadt",
+              "foto": "Jardin de Wiltz 01.jpg",
+              "credit": "PlayMistyForMe, CC BY-SA 1.0",
+              "suche": "Jardin de Wiltz",
+              "lat": 49.96021,
+              "lon": 5.93286
+            },
+            {
+              "titel": "Denkmal des Generalstreiks",
+              "typ": "Geschichte",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Ende August 1942 begann in Wiltz ein Streik gegen die deutsche Besatzung. Das Denkmal in Form eines Leuchtturms erinnert an die 21 Menschen, die dafür ihr Leben ließen.",
+              "adresse": "35, Rue du Château, 9516 Wiltz",
+              "halt": "📍 Oberstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Monument national de la grève Wiltz",
+              "lat": 49.96664,
+              "lon": 5.93394
+            },
+            {
+              "titel": "Naturpark Öewersauer",
+              "typ": "Natur",
+              "icon": "🌲",
+              "farbe": "--gruen-dunkel",
+              "text": "Waldiger Naturpark um einen langen Stausee mit Wanderwegen und dem Burgdorf Esch-sur-Sûre. Mit dem Bus ab Wiltz in ca. 20 Min., gratis. Sonntags fährt wenig.",
+              "adresse": "Esch-sur-Sûre",
+              "halt": "📍 Ca. 20 Min. mit dem Bus",
+              "foto": "Esch-Saure Lake.JPG",
+              "credit": "Nikilux, CC BY-SA 3.0 LU",
+              "suche": "Naturpark Öewersauer",
+              "lat": 49.91125,
+              "lon": 5.93512
+            },
+            {
+              "titel": "Ale Moart",
+              "typ": "Vegan essen",
+              "icon": "🥐",
+              "farbe": "--sonne-dunkel",
+              "text": "Ein rein veganes Lokal gibt es in Wiltz nicht. In diesem kleinen Laden gibt es veganes Brot, Croissants und Schokobrötchen aus der Bäckerei eines Sozialprojekts. Nach „vegan“ fragen. Nur werktags.",
+              "adresse": "13 Grand-Rue, 9530 Wiltz",
+              "halt": "📍 Unterstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "Ale Moart Wiltz",
+              "lat": 49.96566,
+              "lon": 5.9368
             }
           ]
         }
@@ -7484,6 +8015,130 @@
               "lon": 19.03851
             }
           ]
+        },
+        {
+          "id": "kosice",
+          "name": "Košice",
+          "art": "Gotik & Theater",
+          "icon": "⛪",
+          "farbe": "--akzent",
+          "lat": 48.7208,
+          "lon": 21.2577,
+          "einstieg": "Die zweitgrößte Stadt der Slowakei, ganz im Osten. Die lange Hauptstraße ist voller bunter Häuser, in der Mitte stehen ein riesiger gotischer Dom und ein prächtiges Theater. Im Sommer tanzt dazwischen ein Brunnen zur Musik.",
+          "anreise": "Ab Žilina mit dem Schnellzug in ca. 3 Std., ab Bratislava ca. 4½–6 Std. Nur die Züge der Staatsbahn ZSSK sind im Pass, nicht die gelben RegioJet und die schwarzen Leo Express. Der schnelle IC braucht eine Reservierung (ab ca. 3 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Cassovia Hostel",
+              "text": "Neues, sauberes Hostel nah an der Altstadt, ca. 15 Min. zu Fuß vom Bahnhof. Mit Frauenschlafsaal mit eigenem Bad.",
+              "preis": 18,
+              "suche": "Cassovia Hostel Košice"
+            },
+            {
+              "art": "pension",
+              "name": "Penzión in der Altstadt",
+              "text": "Kleine Pensionen gibt es rund um die Hauptstraße, oft mit Frühstück.",
+              "preis": 50,
+              "suche": "Penzión Košice Staré Mesto"
+            }
+          ],
+          "foto": "Košice - Dóm svätej Alžbety (3).jpg",
+          "credit": "Ladislav Luppa, CC BY-SA 4.0",
+          "std": 13,
+          "arten": [
+            "stadt"
+          ],
+          "musik": {
+            "song": "Wassermusik",
+            "von": "Georg Friedrich Händel",
+            "text": "Im Dom und im Theater klingt klassische Musik. Im Sommer tanzt sogar ein Brunnen vor dem Theater dazu."
+          },
+          "tipps": [
+            {
+              "titel": "Elisabethdom",
+              "typ": "Ausblick",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Größte Kirche der Slowakei und der östlichste gotische Dom Europas. Man kann auf den Turm steigen. Im Winter gelten kürzere Öffnungszeiten.",
+              "adresse": "Hlavné námestie 3, 040 01 Košice",
+              "halt": "📍 Hauptstraße",
+              "foto": "Dóm svätej Alžbety a Kaplnka sv. Michala, Košice, Slovensko.jpg",
+              "credit": "Maroš Mráz, CC BY 2.5",
+              "suche": "Dóm svätej Alžbety Košice",
+              "lat": 48.72027,
+              "lon": 21.25822
+            },
+            {
+              "titel": "Singender Brunnen",
+              "typ": "Musik",
+              "icon": "🎶",
+              "farbe": "--lila",
+              "text": "Brunnen zwischen Dom und Theater, dessen Wasser zu Musik und Licht tanzt. Nur im Sommer an, im Winter ist er abgedeckt.",
+              "adresse": "Hlavná, 040 01 Košice",
+              "halt": "📍 Hauptstraße",
+              "foto": "Singender Brunnen Staatstheater Kosice.JPG",
+              "credit": "Herbert wie, CC BY-SA 4.0",
+              "suche": "Spievajúca fontána Košice",
+              "lat": 48.7212,
+              "lon": 21.25761
+            },
+            {
+              "titel": "Nationaltheater Košice",
+              "typ": "Konzerte",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Prächtiges altes Theater mit Oper, Ballett und Schauspiel. Karten sind oft günstig.",
+              "adresse": "Hlavná 58, 040 01 Košice",
+              "halt": "📍 Hauptstraße",
+              "foto": "Štátne divadlo - panoramio.jpg",
+              "credit": "Jan Starec, CC BY-SA 3.0",
+              "suche": "Národné divadlo Košice",
+              "lat": 48.72175,
+              "lon": 21.25755
+            },
+            {
+              "titel": "Ostslowakisches Museum",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Im Keller liegt der Goldschatz von Košice: fast 3.000 Goldmünzen, 1935 beim Bau eines Hauses gefunden.",
+              "adresse": "Námestie Maratónu mieru 2, 040 01 Košice",
+              "halt": "📍 Nordende der Altstadt",
+              "foto": "Východoslovenské muzeum v Košicích.jpg",
+              "credit": "V0lkanic, CC BY 4.0",
+              "suche": "Východoslovenské múzeum Košice",
+              "lat": 48.72728,
+              "lon": 21.25332
+            },
+            {
+              "titel": "Kasárne Kulturpark",
+              "typ": "Kultur",
+              "icon": "🎸",
+              "farbe": "--lila",
+              "text": "Kulturzentrum in einer alten Kaserne, entstanden für die Kulturhauptstadt 2013. Ausstellungen, Konzerte und Werkstätten.",
+              "adresse": "Kukučínova 2, 040 01 Košice",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Dom",
+              "foto": "Kasárne-Kulturpark - panoramio.jpg",
+              "credit": "Jan Starec, CC BY-SA 3.0",
+              "suche": "Kasárne Kulturpark Košice",
+              "lat": 48.71375,
+              "lon": 21.25626
+            },
+            {
+              "titel": "VE.DOM.E Vegan Bistro",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Rein veganes Bistro mit wechselndem Tagesmenü aus drei Gängen. Nur mittags unter der Woche offen, am Wochenende zu.",
+              "adresse": "Floriánska 28, 040 01 Košice",
+              "halt": "📍 Altstadt",
+              "foto": null,
+              "credit": "",
+              "suche": "VE.DOM.E Vegan Bistro Košice",
+              "lat": 48.71747,
+              "lon": 21.24535
+            }
+          ]
         }
       ],
       "sprache": "sk"
@@ -8808,6 +9463,132 @@
               "suche": "Sveta Gora bazilika",
               "lat": 45.99927,
               "lon": 13.65528
+            }
+          ]
+        },
+        {
+          "id": "skocjan",
+          "name": "Škocjan & Karst",
+          "art": "Höhlen & Karst",
+          "icon": "💧",
+          "farbe": "--gruen-dunkel",
+          "lat": 45.6631,
+          "lon": 13.99,
+          "einstieg": "Im Karst verschwindet ein ganzer Fluss unter der Erde. Die Škocjan-Höhlen sind eine riesige unterirdische Schlucht, man geht auf einer schmalen Brücke hoch über dem Wasser. Darüber liegen Steindörfer, Weinberge und Pferdeweiden.",
+          "anreise": "Ab Ljubljana mit dem Zug Richtung Koper oder Sežana in ca. 1½ Std. bis Divača. Im Pass enthalten, ohne Reservierung. Vom Bahnhof ca. 50 Min. (4 km) auf einem markierten Weg zu den Höhlen. Wegen Bauarbeiten fahren in Slowenien manchmal Ersatzbusse.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Hostel Škrla",
+              "text": "Kleines Haus in einem alten Karst-Hof im Dorf Matavun, nur ein paar Schritte vom Höhleneingang. Mit Garten und Küche zum Selberkochen.",
+              "preis": 30,
+              "suche": "Hostel Škrla Divača"
+            },
+            {
+              "art": "pension",
+              "name": "Penzion Risnik",
+              "text": "Einfache Pension mit Restaurant im Ort Divača, nah am Bahnhof.",
+              "preis": 60,
+              "suche": "Penzion Risnik Divača"
+            }
+          ],
+          "foto": "Skocjan Caves, view of Velika dolina's western wall 04.jpg",
+          "credit": "Ajznponar, CC0",
+          "std": 11.5,
+          "anschluss": 1,
+          "arten": [
+            "wasser",
+            "berge"
+          ],
+          "musik": {
+            "song": "Underground",
+            "von": "David Bowie",
+            "text": "Der Fluss Reka verschwindet hier im Untergrund. Er fließt ca. 34 km unter dem Karst und kommt in Italien kurz vor dem Meer wieder ans Licht."
+          },
+          "tipps": [
+            {
+              "titel": "Škocjan-Höhlen",
+              "typ": "Höhle",
+              "icon": "⛰️",
+              "farbe": "--gruen-dunkel",
+              "text": "UNESCO-Welterbe: eine riesige unterirdische Schlucht, durch die der Fluss Reka rauscht. Nur mit Führung. Im Winter 2 Termine am Tag (10 und 13 Uhr), ca. 1½ Std. und viele Stufen. Drinnen ca. 12 Grad.",
+              "adresse": "Škocjan 2, 6215 Divača",
+              "halt": "📍 Ca. 50 Min. zu Fuß vom Bahnhof Divača",
+              "foto": "Škocjan Caves (1508978875).jpg",
+              "credit": "inyucho, CC BY 2.0",
+              "suche": "Škocjanske jame",
+              "lat": 45.66349,
+              "lon": 13.9931
+            },
+            {
+              "titel": "Lehrpfad Škocjan",
+              "typ": "Wanderung",
+              "icon": "🥾",
+              "farbe": "--zweit",
+              "text": "Rundweg von ca. 2 km um tiefe Einsturz-Dolinen und durch das kleine Dorf Škocjan, mit Aussichtspunkten.",
+              "adresse": "Škocjan, 6215 Divača",
+              "halt": "📍 Am Höhleneingang",
+              "foto": "Škocjan, 2013 (07).jpg",
+              "credit": "Draceane, CC BY-SA 4.0",
+              "suche": "Učna pot Škocjan",
+              "lat": 45.66266,
+              "lon": 13.99566
+            },
+            {
+              "titel": "Gestüt Lipica",
+              "typ": "Ausflug",
+              "icon": "🐴",
+              "farbe": "--akzent",
+              "text": "Seit über 400 Jahren werden hier die weißen Lipizzaner gezüchtet. Führungen über das Gestüt und durch die Ställe.",
+              "adresse": "Lipica 5, 6210 Sežana",
+              "halt": "📍 Zug bis Sežana, dann Taxi (ca. 10–15 €) oder gut 1 Std. zu Fuß",
+              "foto": "Lipica Stud Farm, park path.jpg",
+              "credit": "Ajznponar, CC0",
+              "suche": "Kobilarna Lipica",
+              "lat": 45.66795,
+              "lon": 13.88549
+            },
+            {
+              "titel": "Štanjel",
+              "typ": "Ausflug",
+              "icon": "🏘️",
+              "farbe": "--sonne-dunkel",
+              "text": "Altes Karstdorf aus Stein auf einem Hügel, mit Burg und dem verträumten Ferrari-Garten. Mit dem Zug über Sežana, vom Bahnhof ca. 20 Min. bergauf.",
+              "adresse": "Štanjel, 6222 Štanjel",
+              "halt": "📍 Ca. 1 Std. mit dem Zug",
+              "foto": "Štanjel view (2).jpg",
+              "credit": "Ramón from Llanera, España, CC BY-SA 2.0",
+              "suche": "Štanjel",
+              "lat": 45.81787,
+              "lon": 13.84825
+            },
+            {
+              "titel": "Škrateljnova domačija",
+              "typ": "Museum",
+              "icon": "🎬",
+              "farbe": "--akzent",
+              "text": "Altes Karsthaus in Divača mit einer Ausstellung über die Stummfilm-Schauspielerin Ita Rina, die hier ihre Kindheit verbrachte.",
+              "adresse": "Kraška cesta 26, 6215 Divača",
+              "halt": "📍 Ort Divača",
+              "foto": null,
+              "credit": "",
+              "suche": "Škrateljnova domačija Divača",
+              "lat": 45.68411,
+              "lon": 13.97102
+            },
+            {
+              "titel": "Pizzeria Etna",
+              "typ": "Vegan essen",
+              "icon": "🍕",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es hier nicht. Diese Pizzeria am Bahnhof Divača hat mehrere klar gekennzeichnete vegane Gerichte. Montags zu. Sonst in der Hostelküche selbst kochen.",
+              "adresse": "Kolodvorska 3a, 6215 Divača",
+              "halt": "📍 Am Bahnhof Divača",
+              "foto": null,
+              "credit": "",
+              "suche": "Pizzeria Etna Divača",
+              "lat": 45.6826,
+              "lon": 13.9707
             }
           ]
         }
@@ -12637,6 +13418,131 @@
               "lon": 25.27123
             }
           ]
+        },
+        {
+          "id": "liepaja",
+          "name": "Liepāja",
+          "art": "Musik & Ostsee",
+          "icon": "🎸",
+          "farbe": "--lila",
+          "lat": 56.5047,
+          "lon": 21.0108,
+          "einstieg": "Lettlands Stadt der Musik, ganz im Westen an der Ostsee. Hier steht ein Konzerthaus aus bernsteinfarbenem Glas, in den Kneipen spielen Bands, und im Norden liegt eine alte Marinestadt mit goldenen Kirchenkuppeln.",
+          "anreise": "Ab Riga mit dem Zug in gut 3 Std., meist nur 1 Zug am Tag (abends ab Riga). Im Pass enthalten. Viel öfter fährt der Bus (ca. 3 Std., nicht im Pass, ca. 10–15 €).",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "Liepu Hostelis",
+              "text": "Kleines Hostel mitten im Zentrum am Rosenplatz, alles Wichtige ist in 10 Min. zu Fuß erreichbar.",
+              "preis": 15,
+              "suche": "Liepu Hostelis Liepāja"
+            },
+            {
+              "art": "pension",
+              "name": "Gästezimmer im Zentrum",
+              "text": "Kleine Apartments und Gästehäuser gibt es zwischen Altstadt und Seepark.",
+              "preis": 50,
+              "suche": "Guesthouse Liepāja"
+            }
+          ],
+          "foto": "Liepaja tramway passing Holy Trinity Cathedral.jpg",
+          "credit": "Sekreterare, CC0",
+          "std": 24.5,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Blowin' in the Wind",
+            "von": "Bob Dylan",
+            "text": "Liepāja nennt sich „die Stadt, in der der Wind geboren wird“. Hier weht fast immer eine frische Brise vom Meer."
+          },
+          "tipps": [
+            {
+              "titel": "Große Bernsteinhalle",
+              "typ": "Musik",
+              "icon": "🎻",
+              "farbe": "--lila",
+              "text": "Konzerthaus aus bernsteinfarbenem Glas, Heimat des Sinfonieorchesters Liepāja. Abends leuchtet das ganze Haus.",
+              "adresse": "Radio iela 8, Liepāja",
+              "halt": "📍 Zentrum, am Kanal",
+              "foto": null,
+              "credit": "",
+              "suche": "Lielais Dzintars",
+              "lat": 56.51142,
+              "lon": 21.01057
+            },
+            {
+              "titel": "Dreifaltigkeitskathedrale",
+              "typ": "Musik",
+              "icon": "⛪",
+              "farbe": "--akzent",
+              "text": "Barocke Kirche mit einer der größten mechanischen Orgeln der Welt. Im Sommer gibt es Orgelkonzerte, vom Turm sieht man über die Stadt.",
+              "adresse": "Lielā iela 9, Liepāja",
+              "halt": "📍 Altstadt",
+              "foto": "Holy Trinity Cathedral in Liepaja 02.jpg",
+              "credit": "---=XEON=---, CC BY 3.0",
+              "suche": "Svētās Trīsvienības katedrāle Liepāja",
+              "lat": 56.50984,
+              "lon": 21.01335
+            },
+            {
+              "titel": "Karosta",
+              "typ": "Geschichte",
+              "icon": "🏰",
+              "farbe": "--akzent",
+              "text": "Alte Marinestadt im Norden, gebaut für die Flotte des Zaren. Die orthodoxe Kathedrale mit goldenen Kuppeln und die lange Nordmole lohnen den Ausflug.",
+              "adresse": "Katedrāles iela 7, Liepāja",
+              "halt": "📍 Ca. 20 Min. mit dem Bus",
+              "foto": "Karosta Naval Cathedral in 2017 (4).jpg",
+              "credit": "AgrisR, CC BY-SA 4.0",
+              "suche": "Svētā Nikolaja jūras katedrāle Karosta",
+              "lat": 56.5529,
+              "lon": 21.01234
+            },
+            {
+              "titel": "Museum Liepāja",
+              "typ": "Museum",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Stadtmuseum in einer alten Villa am Seepark, mit Bernstein, Geschichte und Kunst. Eintritt frei. Im Winter Mo und Di zu.",
+              "adresse": "Kūrmājas prospekts 16, Liepāja",
+              "halt": "📍 Am Seepark",
+              "foto": "Liepājas Muzejs. Ziema.jpg",
+              "credit": "Augustadels, CC BY-SA 4.0",
+              "suche": "Liepājas muzejs",
+              "lat": 56.51081,
+              "lon": 21.00201
+            },
+            {
+              "titel": "Seepark und Ostsee",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Langer Park mit alten Bäumen zwischen Stadt und Meer. Dahinter ein breiter Sandstrand, perfekt für einen windigen Spaziergang.",
+              "adresse": "Jūrmalas parks, Liepāja",
+              "halt": "📍 Ca. 10 Min. zu Fuß vom Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Jūrmalas parks Liepāja",
+              "lat": 56.50697,
+              "lon": 20.99419
+            },
+            {
+              "titel": "Valhalla Wine & Coffee",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Liepāja nicht. Diese Bar mit Café hat viele klar gekennzeichnete vegane Gerichte. Nicht rein vegan.",
+              "adresse": "Jūras iela 24, Liepāja",
+              "halt": "📍 Zentrum",
+              "foto": null,
+              "credit": "",
+              "suche": "Valhalla Wine & Coffee Liepāja",
+              "lat": 56.51158,
+              "lon": 21.00875
+            }
+          ]
         }
       ]
     },
@@ -13018,6 +13924,131 @@
               "suche": "koduKOHVIK Viljandi",
               "lat": 58.36529,
               "lon": 25.59696
+            }
+          ]
+        },
+        {
+          "id": "narva",
+          "name": "Narva",
+          "art": "Burg am Fluss",
+          "icon": "🏰",
+          "farbe": "--akzent",
+          "lat": 59.3772,
+          "lon": 28.1903,
+          "einstieg": "Estlands östlichste Stadt, direkt am breiten Narva-Fluss an der Grenze. Hier stehen sich zwei mächtige Burgen gegenüber, dazu kommen Bastionen, eine Promenade und eine riesige alte Textilfabrik.",
+          "anreise": "Ab Tallinn mit Elron in ca. 2 Std., mehrmals am Tag. Im Pass enthalten, ohne Reservierung. Wegen Bauarbeiten fährt zwischen Tapa und Narva manchmal ein Ersatzbus.",
+          "schlafen": [
+            {
+              "art": "hostel",
+              "name": "H18B Eurohotel",
+              "text": "Kleines, günstiges Hostel mit Schlafsaal am Einkaufszentrum, ca. 15 Min. zu Fuß zur Burg. Rezeption nur online, Check-in bis 18:30.",
+              "preis": 25,
+              "suche": "H18B Eurohotel Narva"
+            },
+            {
+              "art": "pension",
+              "name": "Narva Castle Rooms",
+              "text": "Zwei Zimmer direkt im Burghof, vom Museum vermietet. Abends hat man den Hof für sich. Schnell ausgebucht.",
+              "preis": 60,
+              "suche": "Narva Castle Rooms"
+            }
+          ],
+          "foto": "Narva Hermanni linnus 2020 01.jpg",
+          "credit": "Vaido Otsar, CC BY-SA 4.0",
+          "std": 29,
+          "arten": [
+            "stadt",
+            "wasser"
+          ],
+          "musik": {
+            "song": "Spiegel im Spiegel",
+            "von": "Arvo Pärt",
+            "text": "Estlands berühmtester Komponist. In Narva spiegeln sich zwei Burgen im Fluss, ganz ruhig, wie diese Musik."
+          },
+          "tipps": [
+            {
+              "titel": "Hermannsburg",
+              "typ": "Burg",
+              "icon": "🏰",
+              "farbe": "--lila",
+              "text": "Mittelalterliche Burg direkt am Fluss, mit Museum und 51 m hohem Turm. Gegenüber am anderen Ufer liegt die Festung Iwangorod. Im Winter Mo und Di zu.",
+              "adresse": "Peetri plats 7, Narva",
+              "halt": "📍 Ca. 15 Min. zu Fuß vom Bahnhof",
+              "foto": "Narva Hermann Castle 09.jpg",
+              "credit": "Ad Meskens, CC BY-SA 4.0",
+              "suche": "Narva linnus",
+              "lat": 59.37556,
+              "lon": 28.20043
+            },
+            {
+              "titel": "Flusspromenade",
+              "typ": "Am Wasser",
+              "icon": "💧",
+              "farbe": "--zweit",
+              "text": "Breiter Spazierweg unterhalb der Burg und der Bastionen, mit Blick auf beide Burgen.",
+              "adresse": "Narva jõepromenaad, Narva",
+              "halt": "📍 Unterhalb der Burg",
+              "foto": "Narva jõepromenaad 2020 01.jpg",
+              "credit": "Vaido Otsar, CC BY-SA 4.0",
+              "suche": "Narva promenaad",
+              "lat": 59.37594,
+              "lon": 28.20579
+            },
+            {
+              "titel": "Bastionen",
+              "typ": "Geschichte",
+              "icon": "🏛️",
+              "farbe": "--akzent",
+              "text": "Mächtige Wälle aus dem 17. Jahrhundert. Mit Führung (vorher anmelden) geht es in die dunklen Gänge. Im Winter nur wenige Termine, drinnen ca. 0 Grad.",
+              "adresse": "Pimeaia 3, Narva",
+              "halt": "📍 Ca. 5 Min. zu Fuß von der Burg",
+              "foto": "Bastion Victoria.jpg",
+              "credit": "Anton Võlitok, CC BY-SA 4.0",
+              "suche": "Narva bastionid",
+              "lat": 59.38166,
+              "lon": 28.20553
+            },
+            {
+              "titel": "Narva Kunstgalerie",
+              "typ": "Museum",
+              "icon": "🎨",
+              "farbe": "--akzent",
+              "text": "Kunstmuseum in einem alten Speicher auf den Bastionen. Mo und Di zu.",
+              "adresse": "Vestervalli 21, Narva",
+              "halt": "📍 Auf den Bastionen",
+              "foto": "Art Gallery of Narva Museum - panoramio.jpg",
+              "credit": "Laima Gūtmane, CC BY-SA 3.0",
+              "suche": "Narva Kunstigalerii",
+              "lat": 59.38252,
+              "lon": 28.19645
+            },
+            {
+              "titel": "Kreenholm",
+              "typ": "Geschichte",
+              "icon": "🏭",
+              "farbe": "--sonne-dunkel",
+              "text": "Riesige Textilfabrik aus rotem Backstein auf einer Insel am Wasserfall, früher eine der größten Europas. Führungen nur von April bis Oktober, im Winter sieht man sie vom Ufer aus.",
+              "adresse": "Joala 21, Narva",
+              "halt": "📍 Ca. 30 Min. zu Fuß vom Zentrum",
+              "foto": "Kreenholmi juhtkonna hoone 14018-2.jpg",
+              "credit": "Geonarva, CC BY-SA 3.0 EE",
+              "suche": "Kreenholmi manufaktuur",
+              "lat": 59.35729,
+              "lon": 28.18964
+            },
+            {
+              "titel": "Kohvik Muna",
+              "typ": "Vegan essen",
+              "icon": "🥗",
+              "farbe": "--zweit",
+              "text": "Ein rein veganes Lokal gibt es in Narva nicht. Dieses Uni-Café am Rathausplatz hat nur wenige vegane Gerichte. Beim Bestellen genau nachfragen.",
+              "adresse": "Raekoja plats 2, Narva",
+              "halt": "📍 Rathausplatz",
+              "foto": null,
+              "credit": "",
+              "suche": "Kohvik Muna Narva",
+              "lat": 59.37906,
+              "lon": 28.1997
             }
           ]
         }
@@ -14094,6 +15125,26 @@
       "platz": "Eigenes Schlafabteil",
       "frauen": false,
       "extra": "Samstags fährt kein Nachtzug. Ein Sitzplatz kostet nur ca. 5 €, darauf schläft man aber schlecht. Es gibt auch Liegesessel für ca. 45–55 €."
+    },
+    {
+      "von": "prag",
+      "nach": "kosice",
+      "zug": "EuroNight „Slovakia“ (ČD)",
+      "zeit": "Prag ab ca. 22 Uhr, Košice an ca. 8 Uhr",
+      "preis": 9,
+      "platz": "Liegeplatz im 6er-Abteil",
+      "frauen": true,
+      "extra": "4er-Abteil ca. 13 €, Bett im Schlafwagen ab ca. 18 € (Frauen und Männer getrennt, abschließbare Tür). Wegen Bauarbeiten Zeiten vorher prüfen."
+    },
+    {
+      "von": "kosice",
+      "nach": "prag",
+      "zug": "EuroNight „Slovakia“ (ČD)",
+      "zeit": "Košice ab ca. 21 Uhr, Prag an ca. 8 Uhr",
+      "preis": 9,
+      "platz": "Liegeplatz im 6er-Abteil",
+      "frauen": true,
+      "extra": "4er-Abteil ca. 13 €, Bett im Schlafwagen ab ca. 18 € (Frauen und Männer getrennt, abschließbare Tür). Wegen Bauarbeiten Zeiten vorher prüfen."
     }
   ]
 }
