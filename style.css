@@ -212,6 +212,7 @@ h1,h2,h3{text-wrap:balance}
 .halt-zeile:active{transform:scale(.98)}
 .halt-zeile .pfeil{flex:none;font-size:26px;line-height:1;opacity:.8}
 .route-liste .heim{padding:6px 0 6px 10px}
+.route-hinweis{margin:-4px 0 12px}
 .knopf-fertig{background:#fff;color:var(--gruen-dunkel);font-weight:800}
 
 /* Dialog (Menü, Rückfragen, Kasse) */

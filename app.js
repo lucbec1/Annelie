@@ -950,6 +950,7 @@ async function zeigeEnde(animieren) {
     <h2>Deine Reise</h2>
     <p class="unter">${st.halte.length} ${st.halte.length === 1 ? 'Halt' : 'Halte'} · ${r.naechte} ${r.naechte === 1 ? 'Nacht' : 'Nächte'} · ca. ${r.dauer} Tage · ${euro(Math.max(r.rest, 0))} übrig<br>Tipp auf einen Halt für Reiseführer und Schlafplatz.</p>
     <ul class="route-liste">${routenListe()}</ul>
+    <p class="hinweis route-hinweis">„Verbindung ansehen“ öffnet Google Maps. Fernbusse dort sind nicht im Pass.</p>
     <div class="pass-ende"><span>🎫</span><span><b>Dein Pass: ${esc(r.pass.text)}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise</span></div>
     ${deExtra() ? `<div class="warnung"><b>Achtung, Deutschland</b>Deine Route fährt zwischendurch durch Deutschland. Dafür brauchst du vielleicht ein extra Ticket. <button class="text-link" data-tun="pass-hilfe">Mehr dazu</button></div>` : ''}
     ${st.beendet ? `<div class="knoepfe">
