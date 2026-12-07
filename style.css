@@ -111,6 +111,11 @@ h1,h2,h3{text-wrap:balance}
 .menue{position:relative;overflow:hidden;height:54px;border:0;border-radius:14px;background:#fff;color:var(--text);box-shadow:var(--schatten);font:800 16px var(--schrift);letter-spacing:.01em;padding:0 16px 0 22px}
 .menue-band{position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--bahnrot)}
 .menue:active{transform:scale(.97)}
+/* Meine Reise (B53) unter dem Fahrplan-Knopf */
+.oben-rechts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.reise-knopf{display:flex;align-items:center;gap:7px;min-height:48px;border:0;border-radius:999px;background:#fff;color:var(--text);box-shadow:var(--schatten);font:700 15px var(--schrift);padding:0 8px 0 14px}
+.reise-knopf:active{transform:scale(.97)}
+.reise-zahl{min-width:26px;height:26px;border-radius:13px;background:var(--sonne);display:grid;place-items:center;font-weight:800;font-size:14px;padding:0 6px}
 
 /* Untere Fläche */
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet-bg);color:var(--sheet-text);
@@ -198,7 +203,16 @@ h1,h2,h3{text-wrap:balance}
 .route-liste .heim .nr{background:#fff}
 .route-liste span{flex:1;display:flex;flex-direction:column}
 .route-liste small{color:var(--sheet-leise);font-size:13px}
-.route-liste .fahrt{flex:none;font-size:13px;color:var(--sheet-leise);text-align:right}
+/* Fahrplan der Reise (B52, B60): Halte antippbar, dazwischen Etappen */
+.route-liste li.etappe{gap:10px;padding:2px 0 2px 14px;margin-left:14px;border-left:3px dotted rgba(255,255,255,.45);border-bottom:0;justify-content:space-between;min-height:44px}
+.route-liste .fahrt{flex:none;font-size:14px;color:var(--sheet-leise)}
+.route-liste .etappe a{flex:none;color:#fff;font-size:14px;font-weight:700;text-underline-offset:3px;padding:10px 0}
+.route-liste li{border-bottom:0}
+.halt-zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;background:rgba(255,255,255,.14);padding:10px 12px 10px 10px;min-height:60px}
+.halt-zeile:active{transform:scale(.98)}
+.halt-zeile .pfeil{flex:none;font-size:26px;line-height:1;opacity:.8}
+.route-liste .heim{padding:6px 0 6px 10px}
+.knopf-fertig{background:#fff;color:var(--gruen-dunkel);font-weight:800}
 
 /* Dialog (Menü, Rückfragen, Kasse) */
 .dialog{position:fixed;inset:0;z-index:40;background:rgba(20,20,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}

@@ -3,7 +3,7 @@
    - Inhalte (reise.json) und Startseite: immer zuerst frisch aus dem Netz, sonst aus dem Speicher.
    - Fotos, Schrift und Kartenstücke: beim ersten Anschauen gemerkt, danach auch ohne Netz da.
    Neue Version: VERSION erhöhen. */
-const VERSION = 'v5.6';
+const VERSION = 'v6.0';
 const APP = 'app-' + VERSION;
 const BILDER = 'bilder-1';
 const KARTE = 'karte-1';
@@ -11,7 +11,7 @@ const SCHRIFT = 'schrift-1';
 const MAX_BILDER = 600, MAX_KARTE = 2500;
 
 const KERN = [
-  './', 'index.html', 'style.css?v=5.6', 'app.js?v=5.6', 'manifest.webmanifest',
+  './', 'index.html', 'style.css?v=6.0', 'app.js?v=6.0', 'manifest.webmanifest',
   'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
   'daten/reise.json', 'daten/laender.geojson',
   'bilder/start.jpg', 'bilder/annelie.jpg', 'bilder/luca-kopf.jpg',
