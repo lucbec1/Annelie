@@ -279,9 +279,9 @@ h1,h2,h3{text-wrap:balance}
 .anreise b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-bottom:2px}
 
 /* ---------- Sprint 3: Reiseart, Musik-Tipp, Packliste ---------- */
-.reisearten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}
-.reiseart{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:76px;border:0;border-radius:18px;background:#fff;color:var(--text);font:700 16px var(--schrift);padding:10px 4px}
-.reiseart span{font-size:28px;line-height:1}
+.reisearten{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.reiseart{display:flex;align-items:center;gap:10px;min-height:60px;border:0;border-radius:18px;background:#fff;color:var(--text);font:700 16px/1.2 var(--schrift);padding:8px 12px;text-align:left}
+.reiseart span{flex:none;font-size:26px;line-height:1}
 .ziele + .knopf-wuerfel{width:100%}
 .musik{display:flex;align-items:center;gap:12px;background:var(--zweit);color:#fff;border-radius:16px;padding:10px 12px;margin:0 0 14px;text-decoration:none}
 .musik-icon{flex:none;font-size:26px}
@@ -444,3 +444,29 @@ h1,h2,h3{text-wrap:balance}
 .schritte .text-link{padding:8px 2px;margin:-8px 0}
 .saison-tag{display:inline-block;margin-top:6px;background:#e8f0ff;color:#1d3a8a;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
 .halt-kopf .halt-dauer{margin-top:2px;font-size:14px;opacity:.9}
+
+/* Sprint 11b: Länder-Steckbrief (B55) */
+.steckbrief{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
+.steckbrief p{margin:0;font-size:15px;line-height:1.4}
+.highlights{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.highlights span{background:var(--sonne);color:var(--text);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.steckbrief .praktisch{font-size:13px;color:var(--sheet-leise)}
+/* Merkliste (B59) */
+.titel-zeile{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.titel-zeile h2{flex:1}
+.merk-knopf{flex:none;min-height:44px;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:none;color:#fff;font:700 15px var(--schrift);padding:6px 14px;margin-top:-2px}
+.merk-knopf span{font-size:18px}
+.merk-knopf.an{background:#fff;color:var(--zweit);border-color:#fff}
+.merk-tipp{margin:4px 0 6px;font-size:14px;color:var(--sheet-leise)}
+/* Routen-Ideen (B64) */
+.ideen-knopf{box-shadow:inset 0 0 0 3px var(--gruen-dunkel)}
+.ideen{display:grid;gap:10px}
+.idee{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px;background:#fff;color:var(--text)}
+.idee-icon{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--sonne) 35%,#fff)}
+.idee-text{flex:1;display:flex;flex-direction:column;gap:1px}
+.idee-text strong{font-size:18px}
+.idee-text span{font-size:14px;color:var(--text)}
+.idee-text small{font-size:13px;color:var(--leise);font-weight:600}
+.idee .pfeil{flex:none;font-size:26px;color:var(--leise)}
+.idee-kasse{display:grid;grid-template-columns:1fr auto;gap:6px 12px;background:#fff;color:var(--text);border-radius:16px;padding:12px 14px;margin:6px 0 12px;font-size:15px}
+.idee-kasse b{text-align:right}

@@ -271,7 +271,8 @@
           "credit": "A.Savin, Free Art License",
           "std": 3.6,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Magické noci",
@@ -663,7 +664,8 @@
           "credit": "Jerzy Strzelecki, CC BY-SA 3.0",
           "std": 7.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Die Moldau",
@@ -681,7 +683,7 @@
           "lat": 49.5938,
           "lon": 17.2509,
           "einstieg": "Olmütz hat die zweitälteste Uni Tschechiens, ein barockes Zentrum voller Brunnen und kaum Touristen. Abends gehört die Stadt den Studierenden.",
-          "anreise": "Mit dem Fernzug über Prag (ab Prag ca. 2–2½ Std.). Im Pass enthalten sind die Züge der ČD. Die gelben RegioJet- und die Leo-Express-Züge gelten nicht.",
+          "anreise": "Mit dem Fernzug über Prag (ab Prag ca. 2–2½ Std.). Im Pass enthalten sind die Züge der ČD. Die gelben RegioJet- und die Leo-Express-Züge gelten auch, aber nur mit Reservierung (0–3 €).",
           "tipps": [
             {
               "titel": "Dreifaltigkeitssäule",
@@ -936,7 +938,16 @@
           ]
         }
       ],
-      "sprache": "cs"
+      "sprache": "cs",
+      "steckbrief": {
+        "text": "Gleich hinter der Grenze und trotzdem eine eigene Welt: Konzertkeller, Jugendstil und Kaffeehäuser in jeder Stadt. Dazu Sandsteinfelsen und Wälder, mit dem Zug in kurzer Zeit erreichbar.",
+        "highlights": [
+          "Konzertkeller in Prag",
+          "Studentenstadt Brno",
+          "Felsen der Böhmischen Schweiz"
+        ],
+        "praktisch": "Krone (CZK) · günstiger als zu Hause · Züge der ČD im Pass, meist ohne Reservierung; die gelben RegioJet und Leo Express nur mit Reservierung (0–3 €)"
+      }
     },
     "PL": {
       "name": "Polen",
@@ -956,7 +967,7 @@
           "lat": 51.11,
           "lon": 17.032,
           "einstieg": "Breslau (Wrocław) ist jung, bunt und voller Brücken. Überall stehen kleine Bronze-Zwerge herum, und die Kneipen im alten jüdischen Viertel sind gemütlicher als jede Partymeile.",
-          "anreise": "Direkt mit dem Eurocity ab Leipzig, zweimal am Tag (ca. 3½ Std.). Im Pass enthalten, in Polen eventuell Platzreservierung für ein paar Euro.",
+          "anreise": "Direkt mit dem Eurocity ab Leipzig, zweimal am Tag (ca. 3½ Std.). Im Pass enthalten, dazu eine Platzreservierung (Pflicht, ca. 5 €).",
           "schlafen": [
             {
               "art": "hostel",
@@ -1204,7 +1215,8 @@
           ],
           "std": 7.0,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Atmosphere",
@@ -1734,7 +1746,8 @@
           "std": 7.0,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Warszawa",
@@ -1743,7 +1756,16 @@
           }
         }
       ],
-      "sprache": "pl"
+      "sprache": "pl",
+      "steckbrief": {
+        "text": "Lebendige Unistädte voller Bars, Musik und starker Museen, die viel über Europas Geschichte erzählen. Dazu viel vegane Küche zu kleinen Preisen und Berge im Süden.",
+        "highlights": [
+          "Kazimierz in Krakau",
+          "Museen in Warschau",
+          "Riesengebirge"
+        ],
+        "praktisch": "Złoty (PLN) · günstiger als zu Hause · Fernzüge nur mit Reservierung (meist unter 1 €, Pendolino ca. 10 €), Regionalzüge ohne"
+      }
     },
     "AT": {
       "name": "Österreich",
@@ -2020,7 +2042,8 @@
           ],
           "std": 6.0,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Station to Station",
@@ -2152,7 +2175,8 @@
           ],
           "std": 9.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Just Like Heaven",
@@ -2464,7 +2488,8 @@
           "arten": [
             "stadt",
             "wasser",
-            "berge"
+            "berge",
+            "kultur"
           ],
           "musik": {
             "song": "Bohemian Rhapsody",
@@ -2558,7 +2583,16 @@
             }
           ]
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Berge, Seen und Städte mit viel Kunst und Musik, alles gut mit dem Zug verbunden. Die Bahn fährt bis mitten in die Alpen.",
+        "highlights": [
+          "Seen im Salzkammergut",
+          "Kunst und Elektronik in Linz",
+          "Berge um Innsbruck"
+        ],
+        "praktisch": "Euro · etwa wie zu Hause · ÖBB- und Westbahn-Züge im Pass, ohne Reservierung"
+      }
     },
     "DK": {
       "name": "Dänemark",
@@ -2692,7 +2726,8 @@
           "std": 7.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "The Lord's Favorite",
@@ -2825,7 +2860,8 @@
           "std": 8.0,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Comforting Sounds",
@@ -2958,7 +2994,8 @@
           "std": 7.0,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Lithium",
@@ -3089,7 +3126,8 @@
           "credit": "Jebulon, CC0",
           "std": 6.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Fynsk Forår",
@@ -3267,7 +3305,8 @@
           "std": 9.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Waterfront",
@@ -3362,7 +3401,16 @@
           ]
         }
       ],
-      "sprache": "da"
+      "sprache": "da",
+      "steckbrief": {
+        "text": "Design, Fahrräder und Wasser überall: Hier wirkt alles entspannt und durchdacht. Viele vegane Cafés und Konzertorte, gerade in den Studentenstädten.",
+        "highlights": [
+          "Kopenhagen am Wasser",
+          "Kunstmuseum ARoS in Aarhus",
+          "Musikstadt Roskilde"
+        ],
+        "praktisch": "Krone (DKK) · deutlich teurer als zu Hause · im Pass ohne Reservierung; nur Züge von und nach Deutschland brauchen im Hochsommer eine (ca. 4 €)"
+      }
     },
     "NL": {
       "name": "Niederlande",
@@ -3496,7 +3544,8 @@
           "std": 6.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Smells Like Teen Spirit (Live at the Paradiso)",
@@ -3761,7 +3810,8 @@
           "std": 7.0,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Concrete",
@@ -3893,7 +3943,8 @@
           ],
           "std": 7.0,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "This Charming Man",
@@ -4159,7 +4210,8 @@
           "std": 7.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Radar Love",
@@ -4168,7 +4220,16 @@
           }
         }
       ],
-      "sprache": "nl"
+      "sprache": "nl",
+      "steckbrief": {
+        "text": "Grachten, Fahrräder und weltberühmte Museen, dazu ein kleines Land mit kurzen Wegen. Von Stadt zu Stadt sind es oft weniger als eine Stunde Zug.",
+        "highlights": [
+          "Museen in Amsterdam",
+          "Architektur in Rotterdam",
+          "Studentenstadt Utrecht"
+        ],
+        "praktisch": "Euro · teurer als zu Hause · Inlandszüge im Pass ohne Reservierung"
+      }
     },
     "BE": {
       "name": "Belgien",
@@ -4569,7 +4630,8 @@
           ],
           "std": 7.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Suds & Soda",
@@ -4961,7 +5023,16 @@
           }
         }
       ],
-      "sprache": "fr"
+      "sprache": "fr",
+      "steckbrief": {
+        "text": "Mittelalterliche Gassen, Comics an den Hauswänden und viel Kunst auf kleinem Raum. Gent und Brüssel liegen nur eine halbe Stunde auseinander.",
+        "highlights": [
+          "Studentenstadt Gent",
+          "Comics in Brüssel",
+          "Maastal bei Dinant"
+        ],
+        "praktisch": "Euro · teurer als zu Hause · Inlandszüge im Pass ohne Reservierung"
+      }
     },
     "LU": {
       "name": "Luxemburg",
@@ -5344,7 +5415,8 @@
           "credit": "Olivier Teyssandier, CC BY-SA 4.0",
           "std": 8.0,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Metall auf Metall",
@@ -5751,7 +5823,16 @@
           ]
         }
       ],
-      "sprache": "fr_lu"
+      "sprache": "fr_lu",
+      "steckbrief": {
+        "text": "Ein kleines Land mit tiefen Schluchten, Burgen und Wäldern. Eine Hauptstadt voller Museen, in einer Stunde bist du im Grünen.",
+        "highlights": [
+          "Altstadt über den Schluchten",
+          "Burg Vianden",
+          "Wolfsschlucht bei Echternach"
+        ],
+        "praktisch": "Euro · teurer als zu Hause · Bus und Bahn im ganzen Land gratis, innerhalb Luxemburgs ist der Pass gar nicht nötig"
+      }
     },
     "FR": {
       "name": "Frankreich",
@@ -5888,7 +5969,8 @@
           ],
           "std": 8.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Cherchez le garçon",
@@ -6019,7 +6101,8 @@
           ],
           "std": 6.7,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Mere Mortal",
@@ -6407,7 +6490,8 @@
           "credit": "Velvet, CC BY-SA 3.0",
           "std": 9.0,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Le P'tit Quinquin",
@@ -6539,7 +6623,8 @@
           "credit": "Eric Gaba, CC BY-SA 3.0",
           "std": 7.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Statue of Liberty",
@@ -6548,7 +6633,16 @@
           }
         }
       ],
-      "sprache": "fr"
+      "sprache": "fr",
+      "steckbrief": {
+        "text": "Kunst an jeder Ecke, Bergseen und Städte, die man zu Fuß erkundet. Paris ist das große Ziel, aber auch Straßburg, Lyon und Annecy lohnen sich sehr.",
+        "highlights": [
+          "Museen in Paris",
+          "See von Annecy",
+          "Altstadt von Straßburg"
+        ],
+        "praktisch": "Euro · etwa wie zu Hause, Paris teurer · TGV nur mit Reservierung (ca. 10–20 €, früh buchen), manche Intercités auch; Regionalzüge ohne"
+      }
     },
     "CH": {
       "name": "Schweiz",
@@ -6684,7 +6778,8 @@
           "std": 6.7,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Sound and Vision",
@@ -6817,7 +6912,8 @@
           "std": 7.7,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Hedi's Head",
@@ -6949,7 +7045,8 @@
           "std": 8.0,
           "arten": [
             "berge",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Siegfried-Idyll",
@@ -7082,7 +7179,8 @@
           "arten": [
             "stadt",
             "wasser",
-            "berge"
+            "berge",
+            "kultur"
           ],
           "musik": {
             "song": "Favourite",
@@ -7358,7 +7456,16 @@
           },
           "sprache": "fr"
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Seen, Berge und Bahnstrecken wie im Bilderbuch, dazu Städte mit sehr guten Kunstmuseen. Teuer, aber wer übernachtet, fährt meist gratis Bus und Tram.",
+        "highlights": [
+          "Kunst in Basel",
+          "Vierwaldstättersee",
+          "Weinberge am Genfersee"
+        ],
+        "praktisch": "Franken (CHF) · deutlich teurer als zu Hause · im Pass ohne Reservierung, einige Bergbahnen nur mit Rabatt"
+      }
     },
     "SK": {
       "name": "Slowakei",
@@ -7408,7 +7515,8 @@
           "std": 8,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Pokoj v duši",
@@ -7664,7 +7772,8 @@
           "std": 9,
           "arten": [
             "stadt",
-            "berge"
+            "berge",
+            "kultur"
           ],
           "musik": {
             "song": "Well I Wonder",
@@ -7922,7 +8031,8 @@
           "std": 9,
           "arten": [
             "stadt",
-            "berge"
+            "berge",
+            "kultur"
           ],
           "musik": {
             "song": "Train in Vain",
@@ -8025,7 +8135,7 @@
           "lat": 48.7208,
           "lon": 21.2577,
           "einstieg": "Die zweitgrößte Stadt der Slowakei, ganz im Osten. Die lange Hauptstraße ist voller bunter Häuser, in der Mitte stehen ein riesiger gotischer Dom und ein prächtiges Theater. Im Sommer tanzt dazwischen ein Brunnen zur Musik.",
-          "anreise": "Ab Žilina mit dem Schnellzug in ca. 3 Std., ab Bratislava ca. 4½–6 Std. Nur die Züge der Staatsbahn ZSSK sind im Pass, nicht die gelben RegioJet und die schwarzen Leo Express. Der schnelle IC braucht eine Reservierung (ab ca. 3 €).",
+          "anreise": "Ab Žilina mit dem Schnellzug in ca. 3 Std., ab Bratislava ca. 4½–6 Std. Im Pass enthalten. Der schnelle IC und die gelben RegioJet- und schwarzen Leo-Express-Züge brauchen eine Reservierung (ca. 1–10 €).",
           "schlafen": [
             {
               "art": "hostel",
@@ -8046,7 +8156,8 @@
           "credit": "Ladislav Luppa, CC BY-SA 4.0",
           "std": 13,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Wassermusik",
@@ -8141,7 +8252,16 @@
           ]
         }
       ],
-      "sprache": "sk"
+      "sprache": "sk",
+      "steckbrief": {
+        "text": "Hohe Berge, Burgen und kleine Städte mit viel Kultur, noch wenig überlaufen. Die Hohe Tatra erreichst du sogar mit dem Nachtzug aus Prag.",
+        "highlights": [
+          "Hohe Tatra",
+          "Bergstadt Banská Štiavnica",
+          "Bratislava an der Donau"
+        ],
+        "praktisch": "Euro · günstiger als zu Hause · ZSSK, RegioJet und Leo Express im Pass; Intercitys und RegioJet nur mit Reservierung (ca. 1–10 €)"
+      }
     },
     "DE": {
       "name": "Deutschland",
@@ -8197,7 +8317,8 @@
           "std": 10,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Allegro barbaro",
@@ -8329,7 +8450,8 @@
           "credit": "Pasztilla aka Attila Terbócs, CC BY-SA 4.0",
           "std": 13,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Friday I'm in Love",
@@ -8800,7 +8922,16 @@
           ]
         }
       ],
-      "sprache": "hu"
+      "sprache": "hu",
+      "steckbrief": {
+        "text": "Budapest ist Musik, Thermalbad und Kaffeehaus zugleich. Außerhalb warten Jugendstil, Weinberge und ruhige Städte am Fluss.",
+        "highlights": [
+          "Budapest an der Donau",
+          "Kunststadt Pécs",
+          "Jugendstil in Szeged"
+        ],
+        "praktisch": "Forint (HUF) · günstiger als zu Hause · Intercitys mit Reservierung (wenige Euro), andere Züge ohne"
+      }
     },
     "SI": {
       "name": "Slowenien",
@@ -8848,7 +8979,8 @@
           "credit": "Valerio2468, CC BY-SA 4.0",
           "std": 10,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Life Is Life",
@@ -9593,7 +9725,16 @@
           ]
         }
       ],
-      "sprache": "sl"
+      "sprache": "sl",
+      "steckbrief": {
+        "text": "Kleines Land, große Natur: Alpenseen, Höhlen und grüne Flüsse, alles nah beieinander. Ljubljana ist eine entspannte Hauptstadt mit viel Kultur.",
+        "highlights": [
+          "Seen Bled und Bohinj",
+          "Höhlen von Škocjan",
+          "Ljubljana am Fluss"
+        ],
+        "praktisch": "Euro · etwas günstiger als zu Hause · im Pass ohne Reservierung, wegen Bauarbeiten manchmal Ersatzbusse"
+      }
     },
     "IT": {
       "name": "Italien",
@@ -9641,7 +9782,8 @@
           "credit": "Ввласенко, CC BY-SA 3.0",
           "std": 10.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Piazza Grande",
@@ -9773,7 +9915,8 @@
           "std": 13,
           "arten": [
             "stadt",
-            "berge"
+            "berge",
+            "kultur"
           ],
           "musik": {
             "song": "Tutti i miei sbagli",
@@ -10036,7 +10179,8 @@
           "credit": "Setafano Stabile, CC BY-SA 3.0",
           "std": 11,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Male di miele",
@@ -10169,7 +10313,8 @@
           "std": 9,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Romeo and Juliet",
@@ -10301,7 +10446,8 @@
           "std": 10.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Die vier Jahreszeiten: Der Winter",
@@ -10396,7 +10542,16 @@
           ]
         }
       ],
-      "sprache": "it"
+      "sprache": "it",
+      "steckbrief": {
+        "text": "Kunst, Oper und Altstädte, dazu die Dolomiten gleich hinter dem Brenner. Bologna und Turin sind Studentenstädte mit viel veganer Küche.",
+        "highlights": [
+          "Bologna unter Arkaden",
+          "Kunst in Venedig",
+          "Berge um Bozen"
+        ],
+        "praktisch": "Euro · etwa wie zu Hause · Fern- und Schnellzüge nur mit Reservierung (ca. 3–13 €), Regionalzüge ohne; die Italo-Züge nicht"
+      }
     },
     "SE": {
       "name": "Schweden",
@@ -10709,7 +10864,8 @@
           "std": 13.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Dancing On My Own",
@@ -10936,7 +11092,16 @@
           ]
         }
       ],
-      "sprache": "sv"
+      "sprache": "sv",
+      "steckbrief": {
+        "text": "Weite Natur und Städte am Wasser, voller Design und Musik. Vegan essen ist hier leicht, und im Sommer wird es abends kaum dunkel.",
+        "highlights": [
+          "Stockholm auf Inseln",
+          "Schären vor Göteborg",
+          "Malmö über die Brücke"
+        ],
+        "praktisch": "Krone (SEK) · teurer als zu Hause · Schnellzüge mit Reservierung (wenige Euro), Regionalzüge ohne"
+      }
     },
     "GB": {
       "name": "Großbritannien",
@@ -10976,7 +11141,8 @@
           "credit": "Paul Bryan, CC BY-SA 2.0",
           "std": 10,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "London Calling",
@@ -11101,7 +11267,8 @@
           "std": 12.5,
           "arten": [
             "stadt",
-            "berge"
+            "berge",
+            "kultur"
           ],
           "musik": {
             "song": "Love Will Tear Us Apart",
@@ -11204,7 +11371,7 @@
           "lat": 55.9533,
           "lon": -3.1883,
           "einstieg": "Edinburgh sieht aus wie gemalt: eine Burg auf dem Felsen, dunkle Gassen, viele Gratis-Museen und mitten in der Stadt ein echter Berg, den man in einer Stunde besteigt.",
-          "anreise": "Nach London wie dort beschrieben (Eurostar mit Reservierung ca. 35 €, Reisepass und ETA). Dann ab London King's Cross mit dem Schnellzug, ca. 4½ Std., im Pass. Eine kostenlose Reservierung bei LNER ist empfohlen.",
+          "anreise": "Nach London wie dort beschrieben (Eurostar mit Reservierung ca. 35 €, Reisepass und ETA). Dann ab London King's Cross mit dem Schnellzug, ca. 4½ Std., im Pass. Bei LNER brauchst du eine Reservierung, sie ist kostenlos.",
           "schlafen": [
             {
               "art": "hostel",
@@ -11357,7 +11524,8 @@
           "credit": "Colin Park, CC BY-SA 2.0",
           "std": 15.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Take Me Out",
@@ -11452,7 +11620,16 @@
           ]
         }
       ],
-      "sprache": "en"
+      "sprache": "en",
+      "steckbrief": {
+        "text": "Die Heimat vieler Bands: Plattenläden, kleine Clubs und große Museen, die oft gratis sind. In Schottland warten Hügel und Altstädte.",
+        "highlights": [
+          "Gratis-Museen in London",
+          "Musikstadt Manchester",
+          "Edinburgh"
+        ],
+        "praktisch": "Pfund (GBP) · teurer als zu Hause · Eurostar nur mit Reservierung (ca. 35 €), dazu Reisepass und ETA; Inlandszüge meist ohne, nach Edinburgh kostenlose Reservierung"
+      }
     },
     "HR": {
       "name": "Kroatien",
@@ -11501,7 +11678,8 @@
           "credit": "Fred Romero, CC BY 2.0",
           "std": 11,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Balkan",
@@ -11625,7 +11803,8 @@
           "credit": "Vojtěch Dočkal, CC BY-SA 4.0",
           "std": 13,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Die vier Jahreszeiten: Der Herbst",
@@ -11976,7 +12155,16 @@
             }
           ]
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Alte Städte, Museen und das Meer, dazu Berge im Hinterland. Am schönsten ist es außerhalb des Hochsommers.",
+        "highlights": [
+          "Museen in Zagreb",
+          "Hafenstadt Rijeka",
+          "Palast von Split"
+        ],
+        "praktisch": "Euro · günstiger als zu Hause · meist ohne Reservierung, Zagreb–Split am besten mit (ca. 1–4 €); Busse nicht im Pass"
+      }
     },
     "LT": {
       "name": "Litauen",
@@ -12024,7 +12212,8 @@
           "credit": "Lestat (Jan Mehlich), CC BY-SA 3.0",
           "std": 15,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Peaches en Regalia",
@@ -12148,7 +12337,8 @@
           "credit": "Wiki Asmah, CC BY 4.0",
           "std": 13.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Zombiai",
@@ -12395,7 +12585,8 @@
           "credit": "Laima Gūtmane, CC BY-SA 3.0",
           "std": 17,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Walking on Sunshine",
@@ -12489,7 +12680,16 @@
             }
           ]
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Barocke Kirchen, eine kleine Künstlerrepublik und viel Grün. Vilnius ist bunt, jung und überraschend vegan.",
+        "highlights": [
+          "Altstadt von Vilnius",
+          "Moderne in Kaunas",
+          "Wasserburg Trakai"
+        ],
+        "praktisch": "Euro · günstiger als zu Hause · Fernzüge mit Reservierung (wenige Euro); Busse nicht im Pass"
+      }
     },
     "NO": {
       "name": "Norwegen",
@@ -12537,7 +12737,8 @@
           "std": 15.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Take On Me",
@@ -12671,7 +12872,8 @@
           "arten": [
             "stadt",
             "berge",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Misread",
@@ -12928,7 +13130,8 @@
           "std": 22,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Take On Me",
@@ -13022,7 +13225,16 @@
             }
           ]
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Fjorde, Gebirge und einige der schönsten Bahnstrecken der Welt. Oslo und Bergen haben starke Museen und eine lebendige Musikszene.",
+        "highlights": [
+          "Bergen und die Bergenbahn",
+          "Oper in Oslo",
+          "Fjord bei Flåm"
+        ],
+        "praktisch": "Krone (NOK) · deutlich teurer als zu Hause · Fernzüge mit Reservierung (wenige Euro), Flåmsbana nur mit Rabatt"
+      }
     },
     "LV": {
       "name": "Lettland",
@@ -13070,7 +13282,8 @@
           "credit": "Guillaume Speurt, CC BY-SA 2.0",
           "std": 21,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "My Star",
@@ -13450,7 +13663,8 @@
           "std": 24.5,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Blowin' in the Wind",
@@ -13544,7 +13758,16 @@
             }
           ]
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Riga hat so viel Jugendstil wie kaum eine andere Stadt, dazu Märkte und eine junge Musikszene. Draußen warten Burgen, Flusstäler und die Ostsee.",
+        "highlights": [
+          "Jugendstil in Riga",
+          "Flusstal bei Sigulda",
+          "Musikstadt Liepāja"
+        ],
+        "praktisch": "Euro · günstiger als zu Hause · Regionalzüge im Pass ohne Reservierung; Busse nicht im Pass"
+      }
     },
     "EE": {
       "name": "Estland",
@@ -13584,7 +13807,8 @@
           "credit": "kallerna, CC BY-SA 3.0",
           "std": 27,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Spiegel im Spiegel",
@@ -13708,7 +13932,8 @@
           "credit": "Cayambe, CC BY-SA 4.0",
           "std": 24.5,
           "arten": [
-            "stadt"
+            "stadt",
+            "kultur"
           ],
           "musik": {
             "song": "Mu isamaa on minu arm",
@@ -13833,7 +14058,8 @@
           "std": 29,
           "arten": [
             "stadt",
-            "wasser"
+            "wasser",
+            "kultur"
           ],
           "musik": {
             "song": "Kauges külas",
@@ -14052,7 +14278,16 @@
             }
           ]
         }
-      ]
+      ],
+      "steckbrief": {
+        "text": "Eine Altstadt wie aus dem Mittelalter, Holzhäuser und viel Wald. Estland ist klein, digital und liebt Musik, hier singt das ganze Land gemeinsam.",
+        "highlights": [
+          "Altstadt von Tallinn",
+          "Unistadt Tartu",
+          "Volksmusik in Viljandi"
+        ],
+        "praktisch": "Euro · etwa wie zu Hause · Elron-Züge im Pass, 2. Klasse ohne Reservierung"
+      }
     }
   },
   "reisearten": [
@@ -14073,6 +14308,12 @@
       "name": "Am Wasser",
       "lang": "Am Wasser",
       "icon": "🌊"
+    },
+    {
+      "id": "kultur",
+      "name": "Museen & Musik",
+      "lang": "Museen & Musik",
+      "icon": "🎸"
     }
   ],
   "packliste": [
@@ -15145,6 +15386,121 @@
       "platz": "Liegeplatz im 6er-Abteil",
       "frauen": true,
       "extra": "4er-Abteil ca. 13 €, Bett im Schlafwagen ab ca. 18 € (Frauen und Männer getrennt, abschließbare Tür). Wegen Bauarbeiten Zeiten vorher prüfen."
+    }
+  ],
+  "routenIdeen": [
+    {
+      "id": "nachtzug",
+      "name": "Nachtzug-Abenteuer",
+      "icon": "🌙",
+      "text": "Drei Musikstädte, dazwischen schläfst du zweimal im Zug und wachst in der nächsten Stadt auf.",
+      "halte": [
+        {
+          "land": "CZ",
+          "ziel": "prag",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "PL",
+          "ziel": "krakau",
+          "schlaf": "hostel",
+          "naechte": 2,
+          "nz": true
+        },
+        {
+          "land": "HU",
+          "ziel": "budapest",
+          "schlaf": "hostel",
+          "naechte": 2,
+          "nz": true
+        }
+      ]
+    },
+    {
+      "id": "berge",
+      "name": "Berge & Seen",
+      "icon": "⛰️",
+      "text": "Bergseen in Österreich und Slowenien, zum Schluss eine kleine, entspannte Hauptstadt.",
+      "halte": [
+        {
+          "land": "AT",
+          "ziel": "salzkammergut",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "SI",
+          "ziel": "bled-bohinj",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "SI",
+          "ziel": "ljubljana",
+          "schlaf": "hostel",
+          "naechte": 2
+        }
+      ],
+      "hinweis": {
+        "wann": [
+          "fm",
+          "aj"
+        ],
+        "text": "Vom 8. Februar bis 9. Juli 2027 ist die Tauernbahn gesperrt. Der Zug nach Slowenien fährt dann außen herum über die Steiermark, das dauert etwas länger."
+      }
+    },
+    {
+      "id": "ostsee",
+      "name": "Musik & Ostsee",
+      "icon": "🎧",
+      "text": "Konzertorte, Design und Wasser überall, einmal über die Brücke nach Schweden.",
+      "halte": [
+        {
+          "land": "DK",
+          "ziel": "aarhus",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "DK",
+          "ziel": "kopenhagen",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "SE",
+          "ziel": "malmoe",
+          "schlaf": "hostel",
+          "naechte": 2
+        }
+      ]
+    },
+    {
+      "id": "kunst",
+      "name": "Kunst & Kanäle",
+      "icon": "🎨",
+      "text": "Große Museen, Grachten und Comics, mit kurzen Fahrten von Stadt zu Stadt.",
+      "halte": [
+        {
+          "land": "NL",
+          "ziel": "amsterdam",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "BE",
+          "ziel": "gent",
+          "schlaf": "hostel",
+          "naechte": 2
+        },
+        {
+          "land": "BE",
+          "ziel": "bruessel",
+          "schlaf": "hostel",
+          "naechte": 2
+        }
+      ]
     }
   ]
 }
