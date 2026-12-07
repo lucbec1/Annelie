@@ -14409,7 +14409,7 @@
         ],
         [
           "warm",
-          "Warmer Pulli (im Frühjahr wird es abends kalt)"
+          "Warmer Pulli für kühle Abende"
         ],
         [
           "apotheke",
@@ -15500,6 +15500,67 @@
           "schlaf": "hostel",
           "naechte": 2
         }
+      ]
+    }
+  ],
+  "packExtra": [
+    {
+      "wenn": "winter",
+      "gruppe": "Für die kalte Jahreszeit",
+      "dinge": [
+        [
+          "muetze",
+          "Mütze, Schal und Handschuhe"
+        ],
+        [
+          "jacke",
+          "Warme Jacke"
+        ],
+        [
+          "thermo",
+          "Lange Unterwäsche für Ausflüge in die Berge"
+        ],
+        [
+          "socken",
+          "Dicke Socken"
+        ]
+      ]
+    },
+    {
+      "wenn": "sommer",
+      "gruppe": "Für die Sonne",
+      "dinge": [
+        [
+          "sonne",
+          "Sonnencreme und Sonnenbrille"
+        ],
+        [
+          "kappe",
+          "Kappe oder Hut"
+        ]
+      ]
+    },
+    {
+      "wenn": "camping",
+      "gruppe": "Fürs Camping",
+      "dinge": [
+        [
+          "zelt",
+          "Zelt",
+          "Zelt (zu zweit reicht eins)"
+        ],
+        [
+          "schlafsack",
+          "Schlafsack"
+        ],
+        [
+          "isomatte",
+          "Isomatte"
+        ],
+        [
+          "stirnlampe",
+          "Stirnlampe"
+        ]
       ]
     }
   ]

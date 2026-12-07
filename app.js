@@ -1,4 +1,4 @@
-/* Annelies Reise – v6.1 (Sprint 11b: Länder-Steckbriefe, Museen & Musik, Merkliste, Routen-Ideen)
+/* Annelies Reise – v6.2 (Sprint 11c: Karte ohne Überlappung, Kassen-Text, Packliste je Reisezeit, Menü-Symbol)
    Ablauf: Ticket → So funktioniert's → Wann? → Wie lange? → Pass-Tipp → Karte:
    Land → Ziele (Pins) → Reiseführer → Schlafen → Zug fährt → Halt → weiter.
    Inhalte: daten/reise.json. Gespeichert wird nur im Browser (kein Konto). */
@@ -134,6 +134,12 @@ function reiseDaten(halte = st.halte) {
   const reiseTage = 1 + halte.filter(x => x.naechte > 0 || nachtzugVon(x, halte)).length;
   return { naechte, reiseTage, dauer: Math.max(naechte + 1, reiseTage) };
 }
+// B61: verständliche Pass-Namen statt Fachwort „Reisetage“
+const monate = n => n === 1 ? '1 Monat' : n + ' Monate';
+const passName = p => p.art === 'flex' ? `Pass für ${p.tage} Zugtage (${monate(p.monate)} gültig)` : `Pass für ${p.dauer === 31 ? '1 Monat' : p.dauer + ' Tage'} am Stück`;
+const passBedarf = r => r.pass.art === 'flex'
+  ? `du brauchst ${r.reiseTage} davon (${r.reiseTage <= 2 ? 'Hin- und Heimfahrt' : `Hinfahrt, ${r.reiseTage - 2}× weiter, Heimfahrt`}) · ${r.dauer} Tage unterwegs`
+  : `du bist ${r.dauer} Tage unterwegs und fährst so oft du willst`;
 function planPass() { // Empfehlung aus „Wie lange?“, bevor geplant ist
   if (!st.wochen) return null;
   const dauer = st.wochen * 7;
@@ -178,11 +184,11 @@ function kasseDetails() {
   const r = rechnen();
   let zeilen = '';
   if (r.pass) {
-    zeilen += `<tr><td>Interrail-Pass<small>${esc(r.pass.text)} · ${r.reiseTage} Reisetage, ${r.dauer} Tage unterwegs</small></td><td>− ${euro(r.pass.preis)}</td></tr>`;
+    zeilen += `<tr><td>Interrail-Pass<small>${esc(passName(r.pass))}: ${esc(passBedarf(r))}</small></td><td>− ${euro(r.pass.preis)}</td></tr>`;
     r.posten.forEach(p => { zeilen += `<tr><td>${esc(p.name)}<small>${esc(p.text)}</small></td><td>− ${euro(p.summe)}</td></tr>`; });
   } else {
     const p = planPass();
-    zeilen = `<tr><td colspan="2">Noch alles drin. Such dir deinen ersten Halt aus!${p ? `<small>Dein Pass-Tipp: ${esc(p.text)} für ca. ${euro(p.preis)}</small>` : ''}</td></tr>`;
+    zeilen = `<tr><td colspan="2">Noch alles drin. Such dir deinen ersten Halt aus!${p ? `<small>Dein Pass-Tipp: ${esc(passName(p))} für ca. ${euro(p.preis)}</small>` : ''}</td></tr>`;
   }
   dialog(`<h2 id="dialog-titel">Deine Reisekasse</h2>
     <table class="rechnung"><tr><td>Startguthaben</td><td>${euro(r.budget)}</td></tr>${zeilen}
@@ -245,7 +251,7 @@ function wieZeigen(ausMenue) {
     <p class="unter">Mit den 500 € kaufst du dir einen Interrail-Pass und bezahlst deine Schlafplätze.</p>
     <ol class="schritte">
       <li><span class="nr" style="background:var(--sonne)">🗺️</span><span><b>Route planen</b>Hier in der App: Land für Land, Halt für Halt. Die Reisekasse rechnet mit.</span></li>
-      <li><span class="nr" style="background:#ffd6ea">🎫</span><span><b>Interrail-Pass kaufen</b>Kurz vor der Reise auf der <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">offiziellen Interrail-Seite</a>${p ? `. Dein Tipp: ${esc(p.text)}, ca. ${euro(p.preis)}` : '. Welcher Pass passt, zeigt dir die App'}. <button class="text-link" data-tun="pass-hilfe">So geht’s</button></span></li>
+      <li><span class="nr" style="background:#ffd6ea">🎫</span><span><b>Interrail-Pass kaufen</b>Kurz vor der Reise auf der <a href="${esc(D.pass.kaufen)}" target="_blank" rel="noopener">offiziellen Interrail-Seite</a>${p ? `. Dein Tipp: ${esc(passName(p))}, ca. ${euro(p.preis)}` : '. Welcher Pass passt, zeigt dir die App'}. <button class="text-link" data-tun="pass-hilfe">So geht’s</button></span></li>
       <li><span class="nr" style="background:#dfe6ff">🚆</span><span><b>Losfahren</b>Mit dem Pass steigst du einfach in die Züge. Schlafplätze kannst du unterwegs spontan buchen.</span></li>
     </ol>
     <div class="knoepfe"><button class="knopf" data-tun="${ausMenue ? 'zur-karte' : 'wie-weiter'}">${ausMenue ? 'Zurück zur Karte' : 'Verstanden'}</button></div>
@@ -301,7 +307,7 @@ function passTippZeigen() {
     <h1>${p ? 'Dein Pass-Tipp' : 'Alles klar!'}</h1>
     ${p ? `<div class="pass-karte">
         <span class="pass-preis">ca. ${euro(p.preis)}</span>
-        <span class="pass-name">${esc(D.pass.name)}: ${esc(p.text)}</span>
+        <span class="pass-name">${esc(D.pass.name)}: ${esc(passName(p))}</span>
         <p>${p.art === 'flex' ? `Du fährst an ${p.tage} Tagen deiner Wahl, dazwischen bleibst du so lange, wie du magst.` : 'Du fährst jeden Tag so viel Zug, wie du willst.'} ${esc(D.pass.zusatz)}, ${esc(D.pass.stand)}.</p>
         <p>Kaufen musst du ihn erst kurz vor der Reise. Bis dahin plant die App mit dem Preis.</p>
       </div>
@@ -341,10 +347,19 @@ function start() {
 function zurKarte() {
   seiteZu();
   kasseZeigen();
+  menueZeigenEinmal();
   setTimeout(() => { datumsPost(); postWeiter(); }, 1500);
   if (st.beendet) return zeigeEnde(false);
   if (st.halte.length) return zeigeHalt();
   return zeigeLaender();
+}
+
+// B66: Beim ersten Kartenbesuch leuchtet „☰ Fahrplan“ einmal kurz auf
+function menueZeigenEinmal() {
+  if (st.anim.menue) return;
+  st.anim = Object.assign({}, st.anim, { menue: true }); speichern();
+  const k = $('menue-knopf');
+  setTimeout(() => { k.classList.add('puls'); setTimeout(() => k.classList.remove('puls'), 3600); }, 700);
 }
 
 /* =========================================================
@@ -352,8 +367,45 @@ function zurKarte() {
    ========================================================= */
 let map, kartenBereit, lokMarker, lokEl;
 let marker = [];
-const markerWeg = () => { marker.forEach(m => m.remove()); marker = []; };
+const markerWeg = () => { marker.forEach(m => m.remove()); marker = []; namenOrdnen(); };
 const LAND_BOX = {};
+
+/* B56: Namen auf der Karte überlappen nicht. Jeder Name sucht sich einen freien Platz am Punkt
+   (unten, rechts, links, oben). Wichtigere Ziele (weiter vorn in der Liste) dürfen zuerst wählen.
+   Findet ein Name keinen Platz, bleibt nur der Punkt (antippbar); beim Hineinzoomen kommt er zurück.
+   Die Lok wird kleiner, solange Ziele zu sehen sind, und kein Name liegt unter ihr oder unter den Knöpfen. */
+let ordnenGeplant = false;
+function namenOrdnen() {
+  if (ordnenGeplant) return;
+  ordnenGeplant = true;
+  requestAnimationFrame(() => { ordnenGeplant = false; namenJetzt(); });
+}
+const NAME_PLATZ = ['', 'pos-r', 'pos-l', 'pos-o'];
+function namenJetzt() {
+  const pins = marker.map(m => m.getElement()).filter(el => el.classList.contains('pin') && el.querySelector('.pin-name'));
+  if (lokEl) lokEl.classList.toggle('klein', pins.length > 0);
+  if (!pins.length) return;
+  const rect = e => e && !e.hidden && e.getClientRects().length ? e.getBoundingClientRect() : null;
+  const sperre = [rect(lokEl), rect($('kasse')), rect($('menue-knopf')), rect($('reise-knopf'))].filter(r => r && r.width);
+  const unten = Math.min(innerHeight, rect(sheet) ? rect(sheet).top : innerHeight);
+  const punkte = pins.map(el => el.querySelector('.pin-punkt').getBoundingClientRect());
+  const ueber = (a, b, r) => a.left < b.right + r && a.right > b.left - r && a.top < b.bottom + r && a.bottom > b.top - r;
+  const frei = [];
+  pins.forEach((el, i) => {
+    const d = punkte[i], nb = el.querySelector('.pin-name').getBoundingClientRect();
+    const w = nb.width, h = nb.height, cx = (d.left + d.right) / 2, cy = (d.top + d.bottom) / 2;
+    const box = (l, t) => ({ left: l, top: t, right: l + w, bottom: t + h });
+    const kandidaten = [box(cx - w / 2, d.bottom + 4), box(d.right + 6, cy - h / 2), box(d.left - 6 - w, cy - h / 2), box(cx - w / 2, d.top - 4 - h)];
+    const passt = n => n.left >= 2 && n.right <= innerWidth - 2 && n.top >= 0 && n.bottom <= unten - 4
+      && !frei.some(f => ueber(n, f, 3))
+      && !punkte.some((p, j) => j !== i && ueber(n, p, 1))
+      && !sperre.some(s => ueber(n, s, 0));
+    const k = d.bottom > 0 && d.top < unten ? kandidaten.findIndex(passt) : -1;
+    NAME_PLATZ.forEach((c, n) => c && el.classList.toggle(c, n === k));
+    el.classList.toggle('ohne-name', k < 0);
+    if (k >= 0) frei.push(kandidaten[k]);
+  });
+}
 
 function karteStarten() {
   map = new maplibregl.Map({
@@ -406,6 +458,9 @@ function ebenenAnlegen() {
   });
   map.on('mouseenter', 'laender-wahl', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'laender-wahl', () => { map.getCanvas().style.cursor = ''; });
+  map.on('move', namenOrdnen); map.on('resize', namenOrdnen);
+  sheet.addEventListener('transitionend', namenOrdnen);
+  if (window.ResizeObserver) new ResizeObserver(namenOrdnen).observe(sheet);
   // Strecke
   const leer = { type: 'FeatureCollection', features: [] };
   map.addSource('route', { type: 'geojson', data: leer });
@@ -529,6 +584,7 @@ function blickAuf(punkte, maxZoom = 9, dauer = 1400) {
   map.stop();
   map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); // alten Rand vom Tipp-Zoom vergessen
   map.fitBounds(b, { padding: pad, maxZoom, duration: ruhig ? 0 : dauer });
+  namenOrdnen();
 }
 const boxPunkte = id => { const b = LAND_BOX[id]; return b ? [[b[0], b[1]], [b[2], b[3]]] : []; };
 
@@ -829,7 +885,7 @@ async function zeigeIdee(id) {
       <li class="heim"><span class="nr">🏠</span><span><b>Zurück nach ${esc(D.start.name)}</b><small>mit deinem Pass</small></span></li>
     </ul>
     <div class="idee-kasse">
-      <span>🎫 Pass: ${esc(r.pass.text)}</span><b>ca. ${euro(r.pass.preis)}</b>
+      <span>🎫 ${esc(passName(r.pass))}</span><b>ca. ${euro(r.pass.preis)}</b>
       <span>🛏️ Schlafen${halte.some(x => nachtzugVon(x, halte)) ? ' und Nachtzüge' : ''}</span><b>ca. ${euro(schlafen)}</b>
       <span>💰 Bleibt übrig</span><b>ca. ${euro(Math.max(r.rest, 0))}</b>
       <span>🗓️ Dauer mit Heimfahrt</span><b>ca. ${r.dauer} Tage</b>
@@ -1108,7 +1164,7 @@ async function zeigeEnde(animieren) {
     ${ideeNeu ? '<div class="warnung info"><b>Idee übernommen 💡</b>Jetzt ist es deine Route. Tipp auf einen Halt, um Nächte oder Schlafplatz zu ändern, oder plane weiter.</div>' : ''}
     <ul class="route-liste">${routenListe()}</ul>
     <p class="hinweis route-hinweis">„Verbindung ansehen“ öffnet Google Maps. Fernbusse dort sind nicht im Pass.</p>
-    <div class="pass-ende"><span>🎫</span><span><b>Dein Pass: ${esc(r.pass.text)}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise</span></div>
+    <div class="pass-ende"><span>🎫</span><span><b>Dein ${esc(passName(r.pass))}</b>ca. ${euro(r.pass.preis)} · kaufen kurz vor der Reise</span></div>
     ${deExtra() ? `<div class="warnung"><b>Achtung, Deutschland</b>Deine Route fährt zwischendurch durch Deutschland. Dafür brauchst du vielleicht ein extra Ticket. <button class="text-link" data-tun="pass-hilfe">Mehr dazu</button></div>` : ''}
     ${st.beendet ? `<div class="knoepfe">
       <button class="knopf" data-tun="pass-hilfe">So kaufst du deinen Pass</button>
@@ -1246,13 +1302,34 @@ function menueZeigen() {
     ${st.halte.length ? '<button class="neu-link" data-tun="neu">Ganz neu planen</button>' : ''}
     <button class="knopf knopf-leise" data-tun="zu">Schließen</button>`);
 }
-const packAlle = () => D.packliste.flatMap(g => g.dinge.map(x => x[0]));
+// B63: Packliste passt sich an Reisezeit (Winter/Sonne) und Camping an
+function packAnlaesse() {
+  const a = [];
+  if (st.wann === 'fm' || st.wann === 'on') a.push('winter');
+  if (st.wann === 'aj' || st.wann === 'js') a.push('sommer');
+  if (st.halte.some(x => x.schlaf === 'camping' && x.naechte > 0)) a.push('camping');
+  return a;
+}
+function packGruppen() {
+  const an = packAnlaesse();
+  const extra = (D.packExtra || []).filter(g => an.includes(g.wenn))
+    .map(g => ({ gruppe: g.gruppe, dinge: g.dinge.map(([id, text, zuZweit]) => [id, st.zweit && zuZweit ? zuZweit : text]) }));
+  return D.packliste.concat(extra);
+}
+function packHinweis() {
+  const an = packAnlaesse(), w = WANN.find(x => x.id === st.wann), teile = [];
+  if (w && (an.includes('winter') || an.includes('sommer'))) teile.push('deine Reisezeit ' + w.name);
+  if (an.includes('camping')) teile.push('Camping');
+  return teile.length ? `<p class="pack-hinweis">Passend für ${esc(teile.join(' und '))}.</p>` : '';
+}
+const packAlle = () => packGruppen().flatMap(g => g.dinge.map(x => x[0]));
 const packStand = () => { const n = packAlle().length, k = packAlle().filter(id => st.pack.includes(id)).length; return k ? `${k} von ${n} eingepackt` : 'Zum Abhaken'; };
 function packlisteZeigen() {
   const alle = packAlle(), fertig = alle.every(id => st.pack.includes(id));
   dialog(`<h2 id="dialog-titel">Packliste</h2>
     <p class="pack-stand">${fertig ? 'Alles eingepackt. Gute Reise! 🚆' : packStand()}</p>
-    ${D.packliste.map(g => `<h3 class="pack-gruppe">${esc(g.gruppe)}</h3><div class="pack-liste">${g.dinge.map(([id, text]) =>
+    ${packHinweis()}
+    ${packGruppen().map(g => `<h3 class="pack-gruppe">${esc(g.gruppe)}</h3><div class="pack-liste">${g.dinge.map(([id, text]) =>
       `<button class="pack ${st.pack.includes(id) ? 'an' : ''}" data-pack="${id}" aria-pressed="${st.pack.includes(id)}"><span class="pack-haken" aria-hidden="true"></span>${esc(text)}</button>`).join('')}</div>`).join('')}
     <button class="knopf knopf-blau" data-tun="zu">Fertig</button>`);
 }
@@ -1599,14 +1676,14 @@ function passHilfeZeigen(von) {
     <h1>So kaufst du deinen Pass</h1>
     ${p ? `<div class="pass-karte">
         <span class="pass-preis">ca. ${euro(p.preis)}</span>
-        <span class="pass-name">${esc(D.pass.name)}: ${esc(p.text)}</span>
-        <p>${esc(D.pass.zusatz)}${r ? ` · passt zu deiner Route mit ${r.reiseTage} Reisetagen` : ''}. ${esc(D.pass.stand)}.</p>
+        <span class="pass-name">${esc(D.pass.name)}: ${esc(passName(p))}</span>
+        <p>${esc(D.pass.zusatz)}${r && p.art === 'flex' ? ` · deine Route braucht ${r.reiseTage} Zugtage` : ''}. ${esc(D.pass.stand)}.</p>
       </div>`
     : `<p class="unter">Plan erst ein paar Halte, dann sagt dir die App, welcher Pass passt.</p>`}
     <ol class="schritte">
-      <li><span class="nr" style="background:var(--sonne)">🎫</span><span><b>Pass kaufen</b>Auf der offiziellen Interrail-Seite: <i>Global Pass</i>${p ? `, <i>${esc(p.text)}</i>` : ''}, <i>Jugend</i>, <i>2. Klasse</i>, <i>Mobile Pass</i>. Geht bis 11 Monate vor der Reise. In den ersten 7 Tagen kannst du ihn kostenlos zurückgeben.</span></li>
+      <li><span class="nr" style="background:var(--sonne)">🎫</span><span><b>Pass kaufen</b>Auf der offiziellen Interrail-Seite: <i>Global Pass</i>${p ? `, <i>${esc(p.text)}</i>${p.art === 'flex' ? ' (Reisetage heißen dort die Tage, an denen du Zug fährst)' : ''}` : ''}, <i>Jugend</i>, <i>2. Klasse</i>, <i>Mobile Pass</i>. Geht bis 11 Monate vor der Reise. In den ersten 7 Tagen kannst du ihn kostenlos zurückgeben.</span></li>
       <li><span class="nr" style="background:#ffd6ea">📱</span><span><b>App „Rail Planner“ laden</b>Dort die Passnummer aus der E-Mail eintragen. Dein Name muss so geschrieben sein wie im Ausweis.</span></li>
-      <li><span class="nr" style="background:#dfe6ff">🚆</span><span><b>Losfahren</b>Am ersten Reisetag den Pass in der App starten und jede Fahrt vor dem Einsteigen eintragen. Das Handy braucht etwa alle 3 Tage kurz Internet.</span></li>
+      <li><span class="nr" style="background:#dfe6ff">🚆</span><span><b>Losfahren</b>Am ersten Zugtag den Pass in der App starten und jede Fahrt vor dem Einsteigen eintragen. Das Handy braucht etwa alle 3 Tage kurz Internet.</span></li>
     </ol>
     <div class="pass-tipps">
       <p><b>💸 Rabatt-Tipp</b>Interrail hat ab und zu Rabatt-Wochen. Dann lohnt es sich, früher zu kaufen.</p>
@@ -1641,7 +1718,7 @@ function planText() {
     return `${i + 1}. ${ziel(x).name}${ziel(x).eigen ? ' 📍' : ''} (${n})`;
   });
   return ['🚆 Meine Reise' + (st.zweit ? ' (zu zweit)' : ''), '', `Start: ${D.start.name}`, ...z, `🏠 zurück nach ${D.start.name}`, '',
-    `🎫 Pass: ${r.pass.text}, ca. ${euro(r.pass.preis)}`, `💰 übrig: ca. ${euro(Math.max(r.rest, 0))}`, '',
+    `🎫 ${passName(r.pass)}, ca. ${euro(r.pass.preis)}`, `💰 übrig: ca. ${euro(Math.max(r.rest, 0))}`, '',
     'Plan öffnen:', planLink()].join('\n');
 }
 function planTeilen() {
