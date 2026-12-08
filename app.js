@@ -210,8 +210,8 @@ function tween(dauer, fn) {
     requestAnimationFrame(schritt);
   });
 }
-function dialog(html) { $('dialog-inhalt').innerHTML = html; $('dialog').hidden = false; const k = $('dialog-inhalt').querySelector('button'); if (k) k.focus(); }
-const dialogZu = () => { $('dialog').hidden = true; setTimeout(postWeiter, 400); };
+function dialog(html) { $('dialog-inhalt').innerHTML = html; $('dialog').hidden = false; const k = $('dialog-inhalt').querySelector('button:not([data-spiel])'); if (k) k.focus(); }
+const dialogZu = () => { spielerAlleZu($('dialog-inhalt')); $('dialog').hidden = true; setTimeout(postWeiter, 400); };
 
 /* =========================================================
    Vollbild-Seiten
@@ -917,6 +917,40 @@ function ideeUebernehmen() {
 // Spotify: feste Song-Adresse, wenn hinterlegt („spotify“ = Track-ID), sonst Suche in der Spotify-App
 const spotify = m => m.spotify ? 'https://open.spotify.com/track/' + m.spotify : 'https://open.spotify.com/search/' + encodeURIComponent(m.song + ' ' + m.von);
 
+/* Spotify-Player (B68): spielt direkt in der App. Der Player lädt erst beim Antippen (spart Daten, nichts läuft von allein),
+   immer nur einer gleichzeitig; darunter steht der Weg in die Spotify-App (ganze Länge, falls der Player nur kurz anspielt).
+   Markup: <button data-spiel="track:ID" aria-expanded="false">…</button><div class="spieler" hidden></div> */
+const playlistId = url => { const t = /playlist\/([A-Za-z0-9]+)/.exec(url || ''); return t ? t[1] : ''; };
+function spielerZu(b) {
+  const box = b.nextElementSibling;
+  if (box && box.classList.contains('spieler')) { box.innerHTML = ''; box.hidden = true; }
+  b.setAttribute('aria-expanded', 'false'); b.classList.remove('an');
+}
+const spielerAlleZu = wo => (wo || document).querySelectorAll('[data-spiel][aria-expanded="true"]').forEach(spielerZu);
+function spielerUmschalten(b) {
+  const offen = b.getAttribute('aria-expanded') === 'true', box = b.nextElementSibling;
+  spielerAlleZu();
+  if (offen || !box) return;
+  const [art, id] = b.dataset.spiel.split(':');
+  box.innerHTML = (navigator.onLine === false ? '<p class="spieler-offline">Für Musik brauchst du Internet. Sobald du wieder Netz hast, einfach nochmal antippen.</p>'
+    : `<iframe src="https://open.spotify.com/embed/${art}/${id}?utm_source=generator&theme=0" height="${art === 'playlist' ? 352 : 152}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify-Player"></iframe>`)
+    + `<a class="spieler-app" href="https://open.spotify.com/${art}/${id}" target="_blank" rel="noopener">In der Spotify-App öffnen ↗</a>`;
+  box.hidden = false; b.setAttribute('aria-expanded', 'true'); b.classList.add('an');
+  box.scrollIntoView({ block: 'nearest', behavior: ruhig ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-spiel]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); spielerUmschalten(b);
+}, true);
+// Soundtrack-Karte im Reiseführer: mit fester Song-Adresse als Player, sonst wie bisher als Link
+function musikKarte(m) {
+  const innen = `<span class="musik-icon" aria-hidden="true">🎧</span>
+      <span class="musik-text"><b>Dein Soundtrack</b><span><strong>${esc(m.song)}</strong> · ${esc(m.von)}</span><small>${esc(m.text)}</small></span>`;
+  return m.spotify
+    ? `<div class="musik-box"><button class="musik" data-spiel="track:${esc(m.spotify)}" aria-expanded="false" aria-label="${esc(m.song)} anhören">${innen}<span class="musik-los" aria-hidden="true"></span></button><div class="spieler" hidden></div></div>`
+    : `<a class="musik" href="${spotify(m)}" target="_blank" rel="noopener">${innen}<span class="musik-los" aria-label="In Spotify anhören"></span></a>`;
+}
+
 // Reiseführer eines geplanten Halts (B52/B53): Halt-Infos oben, Aktionen unten
 const zurueckTun = () => vonReise ? 'reise' : 'halt';
 const zurueckText = () => vonReise ? 'zurück zu deiner Reise' : 'zurück zum Halt';
@@ -942,8 +976,7 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
     ${lucasBei(zid).map(t => lucasKarte(t)).join('')}
     <p class="einstieg">${esc(z.einstieg)}</p>
     ${z.anreise ? `<div class="anreise"><b>So kommst du hin</b>${esc(z.anreise)}</div>` : ''}
-    ${z.musik ? `<a class="musik" href="${spotify(z.musik)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
-      <span class="musik-text"><b>Dein Soundtrack</b><span><strong>${esc(z.musik.song)}</strong> · ${esc(z.musik.von)}</span><small>${esc(z.musik.text)}</small></span><span class="musik-los" aria-label="In Spotify anhören">▶</span></a>` : ''}
+    ${z.musik ? musikKarte(z.musik) : ''}
     <div class="tipps">${z.tipps.map((t, i) => `<div class="tipp" role="button" tabindex="0" data-i="${i}">
         ${t.foto ? `<img class="tipp-bild hat-gross" src="${foto(t.foto, 160)}" alt="" loading="lazy">` : `<span class="tipp-ersatz" style="background:color-mix(in srgb,var(${t.farbe}) 25%,#fff)">${t.icon}</span>`}
         <span class="tipp-text">
@@ -1465,12 +1498,16 @@ function postfachZeigen() {
 }
 function soundtrackZeigen() {
   const songs = st.halte.map(x => ({ z: ziel(x), m: ziel(x).musik })).filter(s => s.m);
-  const pl = D.post && D.post.playlist;
+  const pl = D.post && D.post.playlist, plId = playlistId(pl);
+  const plInnen = `<span class="musik-icon" aria-hidden="true">🎧</span>
+      <span class="musik-text"><b>Playlist von Luca</b><strong>Annelies Reise</strong><small>Alle Songs der Reise</small></span><span class="musik-los" aria-hidden="true"></span>`;
+  const songInnen = s => `<span><b>${esc(s.m.song)}</b><small>${esc(s.m.von)} · ${esc(s.z.name)}</small></span><span class="song-los" aria-hidden="true"></span>`;
   dialog(`<div class="tafel-kopf"><h2 id="dialog-titel">Dein Soundtrack</h2><span>Gleis 7</span></div>
-    ${pl ? `<a class="musik playlist" href="${esc(pl)}" target="_blank" rel="noopener"><span class="musik-icon" aria-hidden="true">🎧</span>
-      <span class="musik-text"><b>Playlist von Luca</b><strong>Annelies Reise</strong><small>Alle Songs der Reise in Spotify</small></span><span class="musik-los" aria-hidden="true">▶</span></a>` : ''}
-    ${songs.length ? `<p class="unter-dunkel">Zu deinen Halten:</p><div class="song-liste">${songs.map(s =>
-      `<a href="${spotify(s.m)}" target="_blank" rel="noopener"><span><b>${esc(s.m.song)}</b><small>${esc(s.m.von)} · ${esc(s.z.name)}</small></span><span class="song-los" aria-label="In Spotify anhören">▶</span></a>`).join('')}</div>`
+    ${plId ? `<div class="musik-box"><button class="musik playlist" data-spiel="playlist:${esc(plId)}" aria-expanded="false">${plInnen}</button><div class="spieler" hidden></div></div>`
+      : pl ? `<a class="musik playlist" href="${esc(pl)}" target="_blank" rel="noopener">${plInnen}</a>` : ''}
+    ${songs.length ? `<p class="unter-dunkel">Zu deinen Halten:</p><div class="song-liste">${songs.map(s => s.m.spotify
+      ? `<div class="song-zeile"><button data-spiel="track:${esc(s.m.spotify)}" aria-expanded="false" aria-label="${esc(s.m.song)} anhören">${songInnen(s)}</button><div class="spieler" hidden></div></div>`
+      : `<a href="${spotify(s.m)}" target="_blank" rel="noopener">${songInnen(s)}</a>`).join('')}</div>`
     : '<p class="unter-dunkel">Zu jedem Halt gibt es einen Song. Plane deinen ersten Halt, dann sammelt sich hier dein Soundtrack.</p>'}
     <button class="knopf knopf-blau" data-tun="zu">Schließen</button>`);
 }
