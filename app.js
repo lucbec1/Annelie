@@ -1,4 +1,4 @@
-/* Annelies Reise – v6.2 (Sprint 11c: Karte ohne Überlappung, Kassen-Text, Packliste je Reisezeit, Menü-Symbol)
+/* Annelies Reise – v6.4 (Sprint 12: Zurück-Geste, feste Knöpfe, Einstieg, Steckbrief, Pass-Preis, Lok, Abschluss)
    Ablauf: Ticket → So funktioniert's → Wann? → Wie lange? → Pass-Tipp → Karte:
    Land → Ziele (Pins) → Reiseführer → Schlafen → Zug fährt → Halt → weiter.
    Inhalte: daten/reise.json. Gespeichert wird nur im Browser (kein Konto). */
@@ -166,10 +166,21 @@ function rechnen(halte = st.halte) {
   return r;
 }
 
-let kassenStand = null;
+let kassenStand = null, passStand = null;
+// B74: Wechselt der Pass (z. B. vom Tipp zum Pass, den die Route wirklich braucht), sagt die Kasse kurz, um wie viel
+function passWechselZeigen(r) {
+  const preis = r.pass ? r.pass.preis : (planPass() || {}).preis || null;
+  const vorher = passStand; passStand = preis;
+  if (!r.pass || !preis || vorher === null || vorher === preis) return;
+  const d = preis - vorher, el = $('kasse-pass');
+  el.textContent = `🎫 Pass ${d < 0 ? 'günstiger' : 'teurer'}: ${d < 0 ? '−' : '+'}${Math.abs(Math.round(d))} €`;
+  el.classList.toggle('plus', d < 0);
+  el.classList.remove('zeigen'); void el.offsetWidth; el.classList.add('zeigen');
+}
 function kasseZeigen() {
   const r = rechnen(), el = $('kasse-zahl');
   $('kasse').classList.toggle('knapp', r.rest < 40);
+  passWechselZeigen(r);
   if (kassenStand === null || ruhig) { el.textContent = Math.round(r.rest); kassenStand = r.rest; return; }
   const von = kassenStand, diff = r.rest - von;
   kassenStand = r.rest;
@@ -188,7 +199,7 @@ function kasseDetails() {
     r.posten.forEach(p => { zeilen += `<tr><td>${esc(p.name)}<small>${esc(p.text)}</small></td><td>− ${euro(p.summe)}</td></tr>`; });
   } else {
     const p = planPass();
-    zeilen = `<tr><td colspan="2">Noch alles drin. Such dir deinen ersten Halt aus!${p ? `<small>Dein Pass-Tipp: ${esc(passName(p))} für ca. ${euro(p.preis)}</small>` : ''}</td></tr>`;
+    zeilen = `<tr><td colspan="2">Noch alles drin. Such dir deinen ersten Halt aus!${p ? `<small>Dein Pass-Tipp: ${esc(passName(p))} für ca. ${euro(p.preis)}. Der Preis passt sich deiner Route an.</small>` : ''}</td></tr>`;
   }
   dialog(`<h2 id="dialog-titel">Deine Reisekasse</h2>
     <table class="rechnung"><tr><td>Startguthaben</td><td>${euro(r.budget)}</td></tr>${zeilen}
@@ -217,6 +228,7 @@ const dialogZu = () => { spielerAlleZu($('dialog-inhalt')); $('dialog').hidden =
    Vollbild-Seiten
    ========================================================= */
 const seite = $('seite');
+let seiteArt = ''; // B69: welche Vollbild-Seite gerade offen ist (für die Zurück-Geste)
 function seiteZeigen(html, blau = true) {
   seite.className = 'seite' + (blau ? ' blau' : '');
   seite.innerHTML = html;
@@ -224,11 +236,11 @@ function seiteZeigen(html, blau = true) {
   seite.scrollTop = 0;
   $('sheet').innerHTML = '';
 }
-const seiteZu = () => { seite.hidden = true; seite.innerHTML = ''; };
+const seiteZu = () => { seite.hidden = true; seite.innerHTML = ''; seiteArt = ''; };
 const punkte = (an, n = 3) => `<div class="schritt-punkte" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i === an ? 'an' : ''}"></i>`).join('')}</div>`;
 
 function ticketZeigen(ausMenue) {
-  seiteZeigen('', false);
+  seiteZeigen('', false); seiteArt = 'ticket';
   seite.appendChild($('ticket-vorlage').content.cloneNode(true));
   if (ausMenue) seite.querySelector('[data-tun="ticket-weiter"]').textContent = 'Zurück zur Karte';
   seite.dataset.ausMenue = ausMenue ? '1' : '';
@@ -256,6 +268,7 @@ function wieZeigen(ausMenue) {
     </ol>
     <div class="knoepfe"><button class="knopf" data-tun="${ausMenue ? 'zur-karte' : 'wie-weiter'}">${ausMenue ? 'Zurück zur Karte' : 'Verstanden'}</button></div>
   </div>`);
+  seiteArt = 'wie'; seite.dataset.ausMenue = ausMenue ? '1' : '';
 }
 
 const WANN = [
@@ -264,15 +277,17 @@ const WANN = [
   { id: 'js', name: 'Ende Juli – September', text: 'meist vorlesungsfrei, mehr los' },
   { id: 'on', name: 'Oktober – November', text: 'bunter Herbst, wenig Touristen' }
 ];
+const frageZurueck = text => `<button class="zurueck" data-tun="frage-zurueck">← ${text}</button>`;
 function wannZeigen(ausMenue) {
   seiteZeigen(`<div class="seite-innen">
+    ${frageZurueck(st.plan ? 'zurück zur Karte' : 'zurück')}
     ${punkte(1, 4)}
     <h1>Wann ungefähr?</h1>
     <p class="unter">Nur grob, damit die App den günstigsten Pass findet. Du kannst es jederzeit ändern.</p>
     <div class="wahl-gitter">${WANN.map(w => `<button class="wahl ${st.wann === w.id ? 'an' : ''}" data-wann="${w.id}"><b>${w.name}</b><span>${w.text}</span>${w.tag ? `<span class="tag">${w.tag}</span>` : ''}</button>`).join('')}</div>
     <div class="knoepfe"><button class="knopf knopf-hell" data-wann="offen">Weiß ich noch nicht</button></div>
   </div>`);
-  seite.dataset.ausMenue = ausMenue ? '1' : '';
+  seiteArt = 'wann'; seite.dataset.ausMenue = ausMenue ? '1' : '';
 }
 
 function dauerZeigen() {
@@ -281,23 +296,27 @@ function dauerZeigen() {
     return `<button class="wahl ${st.wochen === w ? 'an' : ''}" data-wochen="${w}"><b>${w} ${w === 1 ? 'Woche' : 'Wochen'}</b><span>Pass ab ca. ${euro(p.preis)}</span></button>`;
   }).join('');
   seiteZeigen(`<div class="seite-innen">
+    ${frageZurueck('zurück')}
     ${punkte(2, 4)}
     <h1>Wie lange?</h1>
     <p class="unter">Ungefähr reicht. Unterwegs darfst du jederzeit länger bleiben.</p>
     <div class="wahl-gitter">${optionen}</div>
     <div class="knoepfe"><button class="knopf knopf-hell" data-wochen="0">Weiß ich noch nicht</button></div>
   </div>`);
+  seiteArt = 'dauer';
 }
 
 function mitWemZeigen() {
   const w = (wert, titel, text) => `<button class="wahl ${st.zweit === wert ? 'an' : ''}" data-zweit="${wert ? 1 : 0}"><b>${titel}</b><span>${text}</span></button>`;
   seiteZeigen(`<div class="seite-innen">
+    ${frageZurueck('zurück')}
     ${punkte(3, 4)}
     <h1>Allein oder zu zweit?</h1>
     <p class="unter">Zu zweit teilt ihr euch Zimmer und Zelt, dann rechnet die Kasse nur mit deinem Anteil. Du kannst es jederzeit ändern.</p>
     <div class="wahl-gitter">${w(false, 'Allein', 'Hostelbett oder eigenes Zimmer')}${w(true, 'Zu zweit', 'Zimmer und Zelt teilen')}</div>
     <div class="knoepfe"><button class="knopf knopf-hell" data-zweit="offen">Weiß ich noch nicht</button></div>
   </div>`);
+  seiteArt = 'mitwem';
 }
 
 function passTippZeigen() {
@@ -309,7 +328,7 @@ function passTippZeigen() {
         <span class="pass-preis">ca. ${euro(p.preis)}</span>
         <span class="pass-name">${esc(D.pass.name)}: ${esc(passName(p))}</span>
         <p>${p.art === 'flex' ? `Du fährst an ${p.tage} Tagen deiner Wahl, dazwischen bleibst du so lange, wie du magst.` : 'Du fährst jeden Tag so viel Zug, wie du willst.'} ${esc(D.pass.zusatz)}, ${esc(D.pass.stand)}.</p>
-        <p>Kaufen musst du ihn erst kurz vor der Reise. Bis dahin plant die App mit dem Preis.</p>
+        <p><b>Der Preis passt sich deiner Route an.</b> Sobald du Halte planst, rechnet die App mit dem Pass, der wirklich passt. Oft wird er dann günstiger. Kaufen musst du ihn erst kurz vor der Reise.</p>
       </div>
       <p class="unter">Übrig für Schlafplätze: ca. ${euro(D.budget - p.preis)}${wann ? ` · Reisezeit: ${esc(wann.name)}` : ''}${st.zweit ? ' · zu zweit' : ''}</p>`
     : `<p class="unter">Sobald du deine ersten Halte planst, sucht die App automatisch den günstigsten Pass aus.</p>`}
@@ -318,6 +337,7 @@ function passTippZeigen() {
       <button class="knopf knopf-leise" data-tun="plan-aendern">Reiseplan ändern</button>
     </div>
   </div>`);
+  seiteArt = 'passtipp';
 }
 
 seite.addEventListener('click', e => {
@@ -335,6 +355,7 @@ seite.addEventListener('click', e => {
     case 'zur-karte': st.plan = true; speichern(); return zurKarte();
     case 'pass-hilfe': return passHilfeZeigen(seite.dataset.zurueck || 'wie');
     case 'pass-zurueck': return passHilfeZurueck();
+    case 'frage-zurueck': return zurueckSchritt();
   }
 });
 
@@ -383,7 +404,7 @@ function namenOrdnen() {
 const NAME_PLATZ = ['', 'pos-r', 'pos-l', 'pos-o'];
 function namenJetzt() {
   const pins = marker.map(m => m.getElement()).filter(el => el.classList.contains('pin') && el.querySelector('.pin-name'));
-  if (lokEl) lokEl.classList.toggle('klein', pins.length > 0);
+  if (lokEl) lokEl.classList.toggle('klein', pins.length > 0 || map.getZoom() < 6); // B75: in der Europa-Ansicht kleiner
   if (!pins.length) return;
   const rect = e => e && !e.hidden && e.getClientRects().length ? e.getBoundingClientRect() : null;
   const sperre = [rect(lokEl), rect($('kasse')), rect($('menue-knopf')), rect($('reise-knopf'))].filter(r => r && r.width);
@@ -537,7 +558,8 @@ function lokSetzen() {
       <circle cx="121" cy="38" r="2.2" fill="#ffe14d" stroke-width="1.5"/>
     </g></svg><img src="bilder/annelie.jpg" alt=""></div>`;
   lokEl = halter.firstElementChild;
-  lokMarker = new maplibregl.Marker({ element: halter, anchor: 'bottom' }).setLngLat(hierLngLat()).addTo(map);
+  // B75: Lok steht ein Stück über dem Punkt, damit der Name des Halts frei bleibt
+  lokMarker = new maplibregl.Marker({ element: halter, anchor: 'bottom', offset: [0, -14] }).setLngLat(hierLngLat()).addTo(map);
 }
 
 function streckeZeichnen(zug) { // zug: { von, p, ohne } = Fahrstück während der Animation
@@ -681,10 +703,13 @@ async function zeigeLaender() {
   const liste = angebotLaender().filter(id => !(st.halte.length && id === letzter().land));
   const nah = Object.fromEntries(liste.map(id => [id, naechstesZiel(id)]));
   const sortiert = liste.slice().sort((a, b) => !!nah[b] - !!nah[a] || (nah[a] && nah[b] ? nah[a].km - nah[b].km : 0));
+  // B72 (Option A): Routen-Ideen und Familienbesuch ganz oben, dann Länder, dann der Rest
+  const oben = [erstes && (D.routenIdeen || []).length ? ideenKnopf() : '', familieKnopf()].filter(Boolean);
   sheetSetzen(`
     ${erstes ? '' : '<button class="zurueck" data-tun="halt">← zurück zum Halt</button>'}
     <h2>${erstes ? 'Wohin geht’s zuerst?' : 'Welches Land als Nächstes?'}</h2>
-    <p class="unter">${erstes ? 'Dein Zug wartet in Leipzig. Tipp ein Land an, hier oder auf der Karte.' : 'Diese Länder erreichst du gut mit dem Zug.'}</p>
+    <p class="unter">${erstes ? 'Dein Zug wartet in Leipzig. Nimm eine fertige Idee oder tipp ein Land an.' : 'Diese Länder erreichst du gut mit dem Zug.'}</p>
+    ${oben.length ? `<div class="einstieg-oben">${oben.join('')}</div>${erstes ? '<p class="oder">Oder such dir ein Land aus:</p>' : ''}` : ''}
     <div class="laender">${sortiert.map(id => {
       const l = land(id), n = l.ziele.length;
       return `<button class="land-karte" data-land="${id}" ${nah[id] ? '' : 'disabled'}>${flaggeSvg(id)}<b>${esc(l.name)}</b><span>${nah[id] ? n + ' Ziele' + (erstes ? '' : ' · ab ' + nah[id].zeit.replace('ca. ', '')) : n ? 'alle besucht' : 'kommt bald'}</span></button>`;
@@ -692,9 +717,7 @@ async function zeigeLaender() {
     ${sortiert.some(id => nah[id]) ? `<p class="oder">Oder sag, worauf du Lust hast:</p>
     <div class="reisearten">${D.reisearten.map(a => `<button class="reiseart" data-art="${a.id}"><span aria-hidden="true">${a.icon}</span>${esc(a.name)}</button>`).join('')}</div>
     ${wuerfelKnopf(sortiert.filter(id => nah[id]))}` : ''}
-    ${erstes && (D.routenIdeen || []).length ? ideenKnopf() : ''}
-    ${wunschKnopf('laender')}
-    ${familieKnopf()}`);
+    ${wunschKnopf('laender')}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
   const mitInhalt = sortiert.filter(id => land(id).ziele.length);
@@ -713,7 +736,7 @@ async function zeigeZiele(lid) {
     <button class="zurueck" data-tun="${zurueck[0]}">← ${zurueck[1]}</button>
     <h2>Wohin in ${esc(inLand(lid))}?</h2>
     ${steckbrief(l)}
-    <p class="unter">Fahrzeit ab ${esc(vonHier.name)}. Tipp ein Ziel an für deinen Mini-Reiseführer.</p>
+    <p class="unter">Tipp ein Ziel an für deinen Reiseführer. Fahrzeit ab ${esc(vonHier.name)}.</p>
     <div class="ziele">${ziele.map(({ z, w, war }) => `<button class="ziel" data-ziel="${z.id}" ${war ? 'disabled style="opacity:.6"' : ''}>
         ${zielBild(z)}
         <span class="ziel-text"><strong>${esc(z.name)}</strong><span>${war ? (z === vonHier ? 'Hier bist du gerade' : 'Hier warst du schon') : esc(z.art)}</span>${!war && z === naechstes.z && st.halte.length && naechstes.um < 200 ? '<span class="marke">liegt gut auf dem Weg</span>' : ''}${!war && nachtzugZwischen(vonHier, z) ? '<span class="marke marke-nacht">🌙 auch per Nachtzug</span>' : ''}${!war ? lucasMarke(z.id) : ''}</span>
@@ -765,12 +788,23 @@ async function zeigeArt(art) {
   });
   if (liste.length) blickAuf([...liste.map(x => [x.z.lon, x.z.lat]), hierLngLat()], 7.5);
 }
-/* Länder-Steckbrief (B55): 2 Sätze, 3 Highlights, 1 Zeile Praktisches */
+/* Länder-Steckbrief (B55, kompakter B73): 1 Satz + 3 antippbare Highlights,
+   der Rest (zweiter Satz, Geld, Preise, Zug in einfacher Sprache) hinter „Mehr über …“ */
+const UEBER_LAND = { CH: 'die Schweiz', SK: 'die Slowakei', NL: 'die Niederlande' };
 function steckbrief(l) {
   const s = l.steckbrief; if (!s) return '';
-  return `<div class="steckbrief"><p>${esc(s.text)}</p>
-    <div class="highlights">${s.highlights.map(h => `<span>${esc(h)}</span>`).join('')}</div>
-    <p class="praktisch"><span aria-hidden="true">💶</span> ${esc(s.praktisch)}</p></div>`;
+  const lid = Object.keys(D.laender).find(id => D.laender[id] === l);
+  const t = /^(.+?[.!?])\s+([\s\S]*)$/.exec(s.text) || [s.text, s.text, ''];
+  const hl = s.highlights.map(h => typeof h === 'string' ? { text: h } : h);
+  const zeile = (icon, titel, text) => text ? `<li><span aria-hidden="true">${icon}</span><span><b>${titel}</b> ${esc(text)}</span></li>` : '';
+  return `<div class="steckbrief"><p>${esc(t[1])}</p>
+    <div class="highlights">${hl.map(h => h.ziel && zielVon(lid, h.ziel)
+      ? `<button class="highlight" data-hl="${lid}:${esc(h.ziel)}">${esc(h.text)} <span aria-hidden="true">›</span></button>`
+      : `<span>${esc(h.text)}</span>`).join('')}</div>
+    <details class="mehr-land"><summary>Mehr über ${esc(UEBER_LAND[lid] || l.name)}</summary>
+      ${t[2] ? `<p>${esc(t[2])}</p>` : ''}
+      <ul class="praktisch-liste">${zeile('💶', 'Geld:', s.geld)}${zeile('🛒', 'Preise:', s.preise)}${zeile('🚆', 'Zug:', s.zug)}${s.praktisch ? zeile('💶', '', s.praktisch) : ''}</ul>
+    </details></div>`;
 }
 
 /* Merkliste (B59): Herz im Reiseführer, Gleis „Gemerkt“, bleibt gespeichert und im Plan-Link */
@@ -988,8 +1022,8 @@ async function zeigeFuehrer(lid, zid, nurAnsehen, gewuerfelt) {
           <a href="${mapsLink(t.suche || t.titel + ' ' + z.name)}" target="_blank" rel="noopener">In Google Maps öffnen ↗</a></span>
       </div>`).join('')}</div>
     ${sprachHilfe(lid, z)}
-    ${nurAnsehen ? haltAktionen() : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button>
-      ${wuerfelQuelle ? `<button class="knopf knopf-wuerfel" data-tun="nochmal">🎲 Nochmal würfeln</button>` : ''}</div>`}`);
+    ${nurAnsehen ? haltAktionen() : `${wuerfelQuelle ? `<div class="knoepfe"><button class="knopf knopf-wuerfel" data-tun="nochmal">🎲 Nochmal würfeln</button></div>` : ''}
+      <div class="knoepfe fest-unten"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button></div>`}`);
   await kartenBereit;
   markerWeg(); karteAktualisieren();
   const mitOrt = z.tipps.map((t, i) => ({ t, i })).filter(x => x.t.lat);
@@ -1190,10 +1224,11 @@ async function zeigeEnde(animieren) {
   if (!st.halte.length) return zeigeLaender();
   const r = rechnen();
   setTimeout(() => { ideeNeu = false; }, 0); // Hinweis nur direkt nach dem Übernehmen
+  const zahlen = `${st.halte.length} ${st.halte.length === 1 ? 'Halt' : 'Halte'} · ${r.naechte} ${r.naechte === 1 ? 'Nacht' : 'Nächte'} · ca. ${r.dauer} Tage · ${euro(Math.max(r.rest, 0))} übrig`;
   sheetSetzen(`
-    ${st.beendet ? '' : `<button class="zurueck" data-tun="halt">← weiterplanen</button>`}
+    ${st.beendet ? feierKarte(zahlen) : `<button class="zurueck" data-tun="halt">← weiterplanen</button>
     <h2>Deine Reise</h2>
-    <p class="unter">${st.halte.length} ${st.halte.length === 1 ? 'Halt' : 'Halte'} · ${r.naechte} ${r.naechte === 1 ? 'Nacht' : 'Nächte'} · ca. ${r.dauer} Tage · ${euro(Math.max(r.rest, 0))} übrig<br>Tipp auf einen Halt für Reiseführer und Schlafplatz.</p>
+    <p class="unter">${zahlen}<br>Tipp auf einen Halt für Reiseführer und Schlafplatz.</p>`}
     ${ideeNeu ? '<div class="warnung info"><b>Idee übernommen 💡</b>Jetzt ist es deine Route. Tipp auf einen Halt, um Nächte oder Schlafplatz zu ändern, oder plane weiter.</div>' : ''}
     <ul class="route-liste">${routenListe()}</ul>
     <p class="hinweis route-hinweis">„Verbindung ansehen“ öffnet Google Maps. Fernbusse dort sind nicht im Pass.</p>
@@ -1202,8 +1237,10 @@ async function zeigeEnde(animieren) {
     ${st.beendet ? `<div class="knoepfe">
       <button class="knopf" data-tun="pass-hilfe">So kaufst du deinen Pass</button>
       <button class="knopf knopf-whatsapp" data-tun="teilen">Plan an Luca schicken</button>
-      <button class="knopf knopf-hell" data-tun="packliste">🎒 Zur Packliste</button>
-      <button class="knopf knopf-hell" data-tun="weiterplanen">Weiterplanen</button>
+    </div>
+    <div class="ruhige-liste">
+      <button data-tun="packliste"><span aria-hidden="true">🎒</span>Packliste<span class="pfeil" aria-hidden="true">›</span></button>
+      <button data-tun="weiterplanen"><span aria-hidden="true">✏️</span>Weiterplanen<span class="pfeil" aria-hidden="true">›</span></button>
     </div>` : `<div class="knoepfe">
       <button class="knopf" data-tun="halt">Weiterplanen</button>
       ${st.halte.length > 1 ? `<button class="knopf knopf-fertig" data-tun="beenden">Fertig geplant ✓</button>` : ''}
@@ -1221,6 +1258,21 @@ async function zeigeEnde(animieren) {
   blickAuf(pts, 8);
 }
 
+/* B76: Abschluss als Geschenk-Moment. Feier-Karte mit dem Zugbegleiter Luca;
+   in Sprint 5 steht hier Lucas „Ende“-Nachricht (post.nachrichten, moment „ende“), sonst ein kurzer Gruß */
+const endeNachricht = () => postAlle().find(n => n.moment === 'ende' && (!n.ab || n.ab <= heute()));
+function feierKarte(zahlen) {
+  const n = endeNachricht();
+  const text = n ? (n.text || n.unterschrift || '') : 'Alles geplant! Jetzt nur noch Pass kaufen, Rucksack packen und los. Gute Reise, Annelie!';
+  return `<div class="feier-karte">
+    <h2>Deine Reise steht! 🎉</h2>
+    <p class="feier-zahlen">${zahlen}</p>
+    <div class="feier-gruss"><span class="feier-figur" aria-hidden="true">${figur().replace(/gesicht-post/g, 'gesicht-feier')}</span>
+      <p><small>${n ? 'Post von Luca' : 'Zugbegleiter Luca'}</small>${n && n.foto ? `<img src="bilder/${esc(n.foto)}" alt="${esc(n.unterschrift || 'Foto von Luca')}">` : ''}${esc(text)}${n ? audioHtml(n) : ''}</p></div>
+  </div>
+  <p class="unter feier-tipp">Tipp auf einen Halt für Reiseführer und Schlafplatz.</p>`;
+}
+
 /* ---------- Aktionen im Sheet ---------- */
 sheet.addEventListener('click', e => {
   const tipp = e.target.closest('.tipp');
@@ -1233,6 +1285,11 @@ sheet.addEventListener('click', e => {
   if (b.dataset.zl) { const [l, z] = b.dataset.zl.split(':'); return zeigeFuehrer(l, z); }
   if (b.dataset.treffer) return wunschWaehlen(+b.dataset.treffer);
   if (b.dataset.merk) { const [l, z] = b.dataset.merk.split(':'); return merkOeffnen(l, z); }
+  if (b.dataset.hl) { // B73: Highlight im Steckbrief öffnet das Ziel
+    const [l, z] = b.dataset.hl.split(':'), x = st.halte.find(y => y.land === l && y.ziel === z);
+    if (x) { aktHalt = x; vonReise = true; return zeigeFuehrer(l, z, true); }
+    return zeigeFuehrer(l, z);
+  }
   if (b.dataset.idee) return zeigeIdee(b.dataset.idee);
   if (b.dataset.halt) { // Halt in „Meine Reise“ antippen → sein Reiseführer
     aktHalt = st.halte.find(x => x.nr === +b.dataset.halt); if (!aktHalt) return;
@@ -1282,9 +1339,10 @@ sheet.addEventListener('click', e => {
     case 'naechstes-land': return zeigeLaender();
     case 'beenden':
       st.beendet = true; speichern();
+      // B76: Lucas Ende-Nachricht steht direkt in der Feier-Karte (und im Postfach), keine zweite Sprechblase
+      postAlle().filter(n => n.moment === 'ende' && (!n.ab || n.ab <= heute())).forEach(n => postMerken(n.id, true));
       return zeigeEnde(true).then(async () => {
-        if (!st.anim.pfiff) { st.anim.pfiff = true; speichern(); pfeifen(); await warte(1800); }
-        post('ende');
+        if (!st.anim.pfiff) { st.anim.pfiff = true; speichern(); pfeifen(); konfetti(); await warte(1800); }
       });
     case 'weiterplanen': st.beendet = false; speichern(); karteAktualisieren(); return zeigeHalt();
     case 'neu': return neuFragen();
@@ -1413,6 +1471,73 @@ const dialogInhaltStand = t => { const el = $('dialog-inhalt').querySelector('.p
 $('menue-knopf').addEventListener('click', menueZeigen);
 $('kasse').addEventListener('click', kasseDetails);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dialog').hidden) dialogZu(); });
+
+/* =========================================================
+   B69: Android-Zurück-Geste geht einen Schritt zurück, statt die App zu verlassen.
+   Jeder Bildschirmwechsel nach einem Antippen legt einen Eintrag in die Browser-Historie
+   (nur nach Antippen, sonst überspringt Chrome die Einträge). Die Zurück-Geste macht dann,
+   was der Zurück-Knopf des Bildschirms macht: Nachricht oder Fenster schließen, Seite zurück,
+   sonst „← zurück“ in der unteren Fläche. Auf dem Startbildschirm kommt erst ein Hinweis,
+   erst ein zweites Zurück verlässt die App.
+   ========================================================= */
+let tiefe = (history.state && history.state.ar) || 0, zurueckLaeuft = false, uebersprung = 0;
+const bildschirm = () => [
+  $('post-blase').hidden ? '' : 'post',
+  $('dialog').hidden ? '' : (($('dialog-titel') || {}).textContent || 'dialog'),
+  seite.hidden ? '' : seiteArt,
+  ansicht, aktLand, aktZiel, vonReise ? 1 : 0
+].join('|');
+function zurueckSchritt() {
+  const blase = $('post-blase');
+  if (!blase.hidden) { const k = blase.querySelector('.post-karte'); if (k) k.click(); return true; }
+  if (!$('dialog').hidden) { dialogZu(); return true; }
+  if (!seite.hidden) {
+    switch (seiteArt) {
+      case 'ticket': if (seite.dataset.ausMenue) { zurKarte(); return true; } return false;
+      case 'wie': if (seite.dataset.ausMenue) { zurKarte(); return true; } ticketZeigen(); return true;
+      case 'wann': if (st.plan) { zurKarte(); return true; } wieZeigen(); return true;
+      case 'dauer': wannZeigen(st.plan); return true;
+      case 'mitwem': dauerZeigen(); return true;
+      case 'passtipp': mitWemZeigen(); return true;
+      case 'passhilfe': passHilfeZurueck(); return true;
+    }
+    return false;
+  }
+  if (faehrt) return true; // während der Zugfahrt passiert nichts
+  const z = sheet.querySelector('button.zurueck');
+  if (z) { z.click(); return true; }
+  return false;
+}
+let hinweisZeit = null;
+function schliessHinweis() {
+  let el = document.querySelector('.zurueck-hinweis');
+  if (!el) { el = document.createElement('div'); el.className = 'zurueck-hinweis'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.textContent = 'Nochmal zurück, um die App zu schließen';
+  el.hidden = false;
+  clearTimeout(hinweisZeit); hinweisZeit = setTimeout(() => { el.hidden = true; }, 2600);
+}
+document.addEventListener('click', () => {
+  if (zurueckLaeuft || !D) return;
+  const vorher = bildschirm();
+  setTimeout(() => {
+    if (zurueckLaeuft || bildschirm() === vorher) return;
+    tiefe++; history.pushState({ ar: tiefe }, '');
+  }, 60);
+}, true);
+addEventListener('popstate', e => {
+  const neu = (e.state && e.state.ar) || 0;
+  if (uebersprung) { uebersprung--; tiefe = neu; return; }
+  if (neu >= tiefe) { tiefe = neu; return; } // vorwärts: nichts tun
+  tiefe = neu;
+  zurueckLaeuft = true;
+  let geschafft = false;
+  try { geschafft = zurueckSchritt(); } catch (fehler) { console.error(fehler); }
+  setTimeout(() => { zurueckLaeuft = false; }, 120);
+  if (geschafft) return;
+  // Startbildschirm: übrige Einträge aufbrauchen, damit das nächste Zurück wirklich schließt
+  if (tiefe > 0) { uebersprung++; history.go(-tiefe); }
+  schliessHinweis();
+});
 
 
 /* =========================================================
@@ -1732,7 +1857,7 @@ function passHilfeZeigen(von) {
       <button class="knopf knopf-hell" data-tun="pass-zurueck">Zurück</button>
     </div>
   </div>`);
-  seite.dataset.zurueck = 'pass';
+  seite.dataset.zurueck = 'pass'; seiteArt = 'passhilfe';
 }
 function passHilfeZurueck() {
   seite.dataset.zurueck = '';
@@ -2013,7 +2138,7 @@ async function zeigeWunschZiel(z, nurAnsehen) {
       <a class="knopf knopf-hell" href="${mapsLink('vegan restaurant ' + z.name)}" target="_blank" rel="noopener">🌱 Vegan essen hier</a>
       <a class="knopf knopf-hell" href="${mapsLink('Hostel ' + z.name)}" target="_blank" rel="noopener">🛏️ Hostels hier</a>
     </div>
-    ${nurAnsehen ? haltAktionen() : `<div class="knoepfe"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button></div>`}`);
+    ${nurAnsehen ? haltAktionen() : `<div class="knoepfe fest-unten"><button class="knopf" data-tun="schlafen">Hierhin fahren 🚆</button></div>`}`);
   await kartenBereit;
   laenderMarkieren([]); markerWeg(); karteAktualisieren();
   const ort = document.createElement('div');

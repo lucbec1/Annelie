@@ -948,11 +948,22 @@
       "steckbrief": {
         "text": "Gleich hinter der Grenze und trotzdem eine eigene Welt: Konzertkeller, Jugendstil und Kaffeehäuser in jeder Stadt. Dazu Sandsteinfelsen und Wälder, mit dem Zug in kurzer Zeit erreichbar.",
         "highlights": [
-          "Konzertkeller in Prag",
-          "Studentenstadt Brno",
-          "Felsen der Böhmischen Schweiz"
+          {
+            "text": "Konzertkeller in Prag",
+            "ziel": "prag"
+          },
+          {
+            "text": "Studentenstadt Brno",
+            "ziel": "brno"
+          },
+          {
+            "text": "Felsen der Böhmischen Schweiz",
+            "ziel": "boehmische-schweiz"
+          }
         ],
-        "praktisch": "Krone (CZK) · günstiger als zu Hause · Züge der ČD im Pass, meist ohne Reservierung; die gelben RegioJet und Leo Express nur mit Reservierung (0–3 €)"
+        "geld": "Krone (CZK)",
+        "preise": "günstiger als zu Hause",
+        "zug": "Mit dem Pass steigst du in die meisten Züge einfach ein. Nur für die gelben Züge (RegioJet, Leo Express) brauchst du vorher eine Platzkarte, ca. 0–3 €."
       }
     },
     "PL": {
@@ -1772,11 +1783,22 @@
       "steckbrief": {
         "text": "Lebendige Unistädte voller Bars, Musik und starker Museen, die viel über Europas Geschichte erzählen. Dazu viel vegane Küche zu kleinen Preisen und Berge im Süden.",
         "highlights": [
-          "Kazimierz in Krakau",
-          "Museen in Warschau",
-          "Riesengebirge"
+          {
+            "text": "Kazimierz in Krakau",
+            "ziel": "krakau"
+          },
+          {
+            "text": "Museen in Warschau",
+            "ziel": "warschau"
+          },
+          {
+            "text": "Riesengebirge",
+            "ziel": "riesengebirge"
+          }
         ],
-        "praktisch": "Złoty (PLN) · günstiger als zu Hause · Fernzüge nur mit Reservierung (meist unter 1 €, Pendolino ca. 10 €), Regionalzüge ohne"
+        "geld": "Złoty (PLN)",
+        "preise": "günstiger als zu Hause",
+        "zug": "Für Fernzüge brauchst du eine Platzkarte, meist unter 1 € (Pendolino ca. 10 €). In Regionalzüge steigst du einfach ein."
       }
     },
     "AT": {
@@ -2605,11 +2627,22 @@
       "steckbrief": {
         "text": "Berge, Seen und Städte mit viel Kunst und Musik, alles gut mit dem Zug verbunden. Die Bahn fährt bis mitten in die Alpen.",
         "highlights": [
-          "Seen im Salzkammergut",
-          "Kunst und Elektronik in Linz",
-          "Berge um Innsbruck"
+          {
+            "text": "Seen im Salzkammergut",
+            "ziel": "salzkammergut"
+          },
+          {
+            "text": "Kunst und Elektronik in Linz",
+            "ziel": "linz"
+          },
+          {
+            "text": "Berge um Innsbruck",
+            "ziel": "innsbruck"
+          }
         ],
-        "praktisch": "Euro · etwa wie zu Hause · ÖBB- und Westbahn-Züge im Pass, ohne Reservierung"
+        "geld": "Euro",
+        "preise": "etwa wie zu Hause",
+        "zug": "Einfach einsteigen: Alle Züge (ÖBB und Westbahn) gehen mit dem Pass, ohne Platzkarte."
       }
     },
     "DK": {
@@ -3429,11 +3462,22 @@
       "steckbrief": {
         "text": "Design, Fahrräder und Wasser überall: Hier wirkt alles entspannt und durchdacht. Viele vegane Cafés und Konzertorte, gerade in den Studentenstädten.",
         "highlights": [
-          "Kopenhagen am Wasser",
-          "Kunstmuseum ARoS in Aarhus",
-          "Musikstadt Roskilde"
+          {
+            "text": "Kopenhagen am Wasser",
+            "ziel": "kopenhagen"
+          },
+          {
+            "text": "Kunstmuseum ARoS in Aarhus",
+            "ziel": "aarhus"
+          },
+          {
+            "text": "Musikstadt Roskilde",
+            "ziel": "roskilde"
+          }
         ],
-        "praktisch": "Krone (DKK) · deutlich teurer als zu Hause · im Pass ohne Reservierung; nur Züge von und nach Deutschland brauchen im Hochsommer eine (ca. 4 €)"
+        "geld": "Krone (DKK)",
+        "preise": "deutlich teurer als zu Hause",
+        "zug": "Einfach einsteigen, ohne Platzkarte. Nur für Züge von und nach Deutschland brauchst du im Hochsommer eine, ca. 4 €."
       }
     },
     "NL": {
@@ -4254,11 +4298,22 @@
       "steckbrief": {
         "text": "Grachten, Fahrräder und weltberühmte Museen, dazu ein kleines Land mit kurzen Wegen. Von Stadt zu Stadt sind es oft weniger als eine Stunde Zug.",
         "highlights": [
-          "Museen in Amsterdam",
-          "Architektur in Rotterdam",
-          "Studentenstadt Utrecht"
+          {
+            "text": "Museen in Amsterdam",
+            "ziel": "amsterdam"
+          },
+          {
+            "text": "Architektur in Rotterdam",
+            "ziel": "rotterdam"
+          },
+          {
+            "text": "Studentenstadt Utrecht",
+            "ziel": "utrecht"
+          }
         ],
-        "praktisch": "Euro · teurer als zu Hause · Inlandszüge im Pass ohne Reservierung"
+        "geld": "Euro",
+        "preise": "teurer als zu Hause",
+        "zug": "Einfach einsteigen: Alle Züge im Land gehen mit dem Pass, ohne Platzkarte."
       }
     },
     "BE": {
@@ -5063,11 +5118,22 @@
       "steckbrief": {
         "text": "Mittelalterliche Gassen, Comics an den Hauswänden und viel Kunst auf kleinem Raum. Gent und Brüssel liegen nur eine halbe Stunde auseinander.",
         "highlights": [
-          "Studentenstadt Gent",
-          "Comics in Brüssel",
-          "Maastal bei Dinant"
+          {
+            "text": "Studentenstadt Gent",
+            "ziel": "gent"
+          },
+          {
+            "text": "Comics in Brüssel",
+            "ziel": "bruessel"
+          },
+          {
+            "text": "Maastal bei Dinant",
+            "ziel": "dinant"
+          }
         ],
-        "praktisch": "Euro · teurer als zu Hause · Inlandszüge im Pass ohne Reservierung"
+        "geld": "Euro",
+        "preise": "teurer als zu Hause",
+        "zug": "Einfach einsteigen: Alle Züge im Land gehen mit dem Pass, ohne Platzkarte."
       }
     },
     "LU": {
@@ -5869,11 +5935,22 @@
       "steckbrief": {
         "text": "Ein kleines Land mit tiefen Schluchten, Burgen und Wäldern. Eine Hauptstadt voller Museen, in einer Stunde bist du im Grünen.",
         "highlights": [
-          "Altstadt über den Schluchten",
-          "Burg Vianden",
-          "Wolfsschlucht bei Echternach"
+          {
+            "text": "Altstadt über den Schluchten",
+            "ziel": "luxemburg-stadt"
+          },
+          {
+            "text": "Burg Vianden",
+            "ziel": "vianden"
+          },
+          {
+            "text": "Wolfsschlucht bei Echternach",
+            "ziel": "echternach"
+          }
         ],
-        "praktisch": "Euro · teurer als zu Hause · Bus und Bahn im ganzen Land gratis, innerhalb Luxemburgs ist der Pass gar nicht nötig"
+        "geld": "Euro",
+        "preise": "teurer als zu Hause",
+        "zug": "Bus und Bahn sind in ganz Luxemburg kostenlos. Den Pass brauchst du hier gar nicht."
       }
     },
     "FR": {
@@ -6685,11 +6762,22 @@
       "steckbrief": {
         "text": "Kunst an jeder Ecke, Bergseen und Städte, die man zu Fuß erkundet. Paris ist das große Ziel, aber auch Straßburg, Lyon und Annecy lohnen sich sehr.",
         "highlights": [
-          "Museen in Paris",
-          "See von Annecy",
-          "Altstadt von Straßburg"
+          {
+            "text": "Museen in Paris",
+            "ziel": "paris"
+          },
+          {
+            "text": "See von Annecy",
+            "ziel": "annecy"
+          },
+          {
+            "text": "Altstadt von Straßburg",
+            "ziel": "strassburg"
+          }
         ],
-        "praktisch": "Euro · etwa wie zu Hause, Paris teurer · TGV nur mit Reservierung (ca. 10–20 €, früh buchen), manche Intercités auch; Regionalzüge ohne"
+        "geld": "Euro",
+        "preise": "etwa wie zu Hause, Paris teurer",
+        "zug": "Für die schnellen TGV brauchst du eine Platzkarte (ca. 10–20 €, früh holen), für manche Intercités auch. In Regionalzüge steigst du einfach ein."
       }
     },
     "CH": {
@@ -7514,11 +7602,22 @@
       "steckbrief": {
         "text": "Seen, Berge und Bahnstrecken wie im Bilderbuch, dazu Städte mit sehr guten Kunstmuseen. Teuer, aber wer übernachtet, fährt meist gratis Bus und Tram.",
         "highlights": [
-          "Kunst in Basel",
-          "Vierwaldstättersee",
-          "Weinberge am Genfersee"
+          {
+            "text": "Kunst in Basel",
+            "ziel": "basel"
+          },
+          {
+            "text": "Vierwaldstättersee",
+            "ziel": "luzern"
+          },
+          {
+            "text": "Weinberge am Genfersee",
+            "ziel": "lausanne"
+          }
         ],
-        "praktisch": "Franken (CHF) · deutlich teurer als zu Hause · im Pass ohne Reservierung, einige Bergbahnen nur mit Rabatt"
+        "geld": "Franken (CHF)",
+        "preise": "deutlich teurer als zu Hause",
+        "zug": "Einfach einsteigen, ohne Platzkarte. Manche Bergbahnen kosten extra, mit dem Pass gibt es Rabatt."
       }
     },
     "SK": {
@@ -8316,11 +8415,22 @@
       "steckbrief": {
         "text": "Hohe Berge, Burgen und kleine Städte mit viel Kultur, noch wenig überlaufen. Die Hohe Tatra erreichst du sogar mit dem Nachtzug aus Prag.",
         "highlights": [
-          "Hohe Tatra",
-          "Bergstadt Banská Štiavnica",
-          "Bratislava an der Donau"
+          {
+            "text": "Hohe Tatra",
+            "ziel": "hohe-tatra"
+          },
+          {
+            "text": "Bergstadt Banská Štiavnica",
+            "ziel": "banska-stiavnica"
+          },
+          {
+            "text": "Bratislava an der Donau",
+            "ziel": "bratislava"
+          }
         ],
-        "praktisch": "Euro · günstiger als zu Hause · ZSSK, RegioJet und Leo Express im Pass; Intercitys und RegioJet nur mit Reservierung (ca. 1–10 €)"
+        "geld": "Euro",
+        "preise": "günstiger als zu Hause",
+        "zug": "Alle Züge gehen mit dem Pass. Für Intercitys und die gelben RegioJet-Züge brauchst du eine Platzkarte, ca. 1–10 €."
       }
     },
     "DE": {
@@ -8991,11 +9101,22 @@
       "steckbrief": {
         "text": "Budapest ist Musik, Thermalbad und Kaffeehaus zugleich. Außerhalb warten Jugendstil, Weinberge und ruhige Städte am Fluss.",
         "highlights": [
-          "Budapest an der Donau",
-          "Kunststadt Pécs",
-          "Jugendstil in Szeged"
+          {
+            "text": "Budapest an der Donau",
+            "ziel": "budapest"
+          },
+          {
+            "text": "Kunststadt Pécs",
+            "ziel": "pecs"
+          },
+          {
+            "text": "Jugendstil in Szeged",
+            "ziel": "szeged"
+          }
         ],
-        "praktisch": "Forint (HUF) · günstiger als zu Hause · Intercitys mit Reservierung (wenige Euro), andere Züge ohne"
+        "geld": "Forint (HUF)",
+        "preise": "günstiger als zu Hause",
+        "zug": "Für Intercitys brauchst du eine Platzkarte für wenige Euro. In andere Züge steigst du einfach ein."
       }
     },
     "SI": {
@@ -9800,11 +9921,22 @@
       "steckbrief": {
         "text": "Kleines Land, große Natur: Alpenseen, Höhlen und grüne Flüsse, alles nah beieinander. Ljubljana ist eine entspannte Hauptstadt mit viel Kultur.",
         "highlights": [
-          "Seen Bled und Bohinj",
-          "Höhlen von Škocjan",
-          "Ljubljana am Fluss"
+          {
+            "text": "Seen Bled und Bohinj",
+            "ziel": "bled-bohinj"
+          },
+          {
+            "text": "Höhlen von Škocjan",
+            "ziel": "skocjan"
+          },
+          {
+            "text": "Ljubljana am Fluss",
+            "ziel": "ljubljana"
+          }
         ],
-        "praktisch": "Euro · etwas günstiger als zu Hause · im Pass ohne Reservierung, wegen Bauarbeiten manchmal Ersatzbusse"
+        "geld": "Euro",
+        "preise": "etwas günstiger als zu Hause",
+        "zug": "Einfach einsteigen, ohne Platzkarte. Wegen Bauarbeiten fährt manchmal ein Bus statt des Zugs."
       }
     },
     "IT": {
@@ -10623,11 +10755,22 @@
       "steckbrief": {
         "text": "Kunst, Oper und Altstädte, dazu die Dolomiten gleich hinter dem Brenner. Bologna und Turin sind Studentenstädte mit viel veganer Küche.",
         "highlights": [
-          "Bologna unter Arkaden",
-          "Kunst in Venedig",
-          "Berge um Bozen"
+          {
+            "text": "Bologna unter Arkaden",
+            "ziel": "bologna"
+          },
+          {
+            "text": "Kunst in Venedig",
+            "ziel": "venedig"
+          },
+          {
+            "text": "Berge um Bozen",
+            "ziel": "bozen"
+          }
         ],
-        "praktisch": "Euro · etwa wie zu Hause · Fern- und Schnellzüge nur mit Reservierung (ca. 3–13 €), Regionalzüge ohne; die Italo-Züge nicht"
+        "geld": "Euro",
+        "preise": "etwa wie zu Hause",
+        "zug": "Für schnelle Züge brauchst du eine Platzkarte, ca. 3–13 €. In Regionalzüge steigst du einfach ein. Die Italo-Züge gehen nicht mit dem Pass."
       }
     },
     "SE": {
@@ -11177,11 +11320,22 @@
       "steckbrief": {
         "text": "Weite Natur und Städte am Wasser, voller Design und Musik. Vegan essen ist hier leicht, und im Sommer wird es abends kaum dunkel.",
         "highlights": [
-          "Stockholm auf Inseln",
-          "Schären vor Göteborg",
-          "Malmö über die Brücke"
+          {
+            "text": "Stockholm auf Inseln",
+            "ziel": "stockholm"
+          },
+          {
+            "text": "Schären vor Göteborg",
+            "ziel": "goeteborg"
+          },
+          {
+            "text": "Malmö über die Brücke",
+            "ziel": "malmoe"
+          }
         ],
-        "praktisch": "Krone (SEK) · teurer als zu Hause · Schnellzüge mit Reservierung (wenige Euro), Regionalzüge ohne"
+        "geld": "Krone (SEK)",
+        "preise": "teurer als zu Hause",
+        "zug": "Für Schnellzüge brauchst du eine Platzkarte für wenige Euro. In Regionalzüge steigst du einfach ein."
       }
     },
     "GB": {
@@ -11709,11 +11863,22 @@
       "steckbrief": {
         "text": "Die Heimat vieler Bands: Plattenläden, kleine Clubs und große Museen, die oft gratis sind. In Schottland warten Hügel und Altstädte.",
         "highlights": [
-          "Gratis-Museen in London",
-          "Musikstadt Manchester",
-          "Edinburgh"
+          {
+            "text": "Gratis-Museen in London",
+            "ziel": "london"
+          },
+          {
+            "text": "Musikstadt Manchester",
+            "ziel": "manchester"
+          },
+          {
+            "text": "Edinburgh",
+            "ziel": "edinburgh"
+          }
         ],
-        "praktisch": "Pfund (GBP) · teurer als zu Hause · Eurostar nur mit Reservierung (ca. 35 €), dazu Reisepass und ETA; Inlandszüge meist ohne, nach Edinburgh kostenlose Reservierung"
+        "geld": "Pfund (GBP)",
+        "preise": "teurer als zu Hause",
+        "zug": "Für den Eurostar brauchst du eine Platzkarte (ca. 35 €), dazu deinen Reisepass und die Einreise-Erlaubnis ETA. In Züge im Land steigst du meist einfach ein, nach Edinburgh mit kostenloser Platzkarte."
       }
     },
     "HR": {
@@ -12248,11 +12413,22 @@
       "steckbrief": {
         "text": "Alte Städte, Museen und das Meer, dazu Berge im Hinterland. Am schönsten ist es außerhalb des Hochsommers.",
         "highlights": [
-          "Museen in Zagreb",
-          "Hafenstadt Rijeka",
-          "Palast von Split"
+          {
+            "text": "Museen in Zagreb",
+            "ziel": "zagreb"
+          },
+          {
+            "text": "Hafenstadt Rijeka",
+            "ziel": "rijeka"
+          },
+          {
+            "text": "Palast von Split",
+            "ziel": "split"
+          }
         ],
-        "praktisch": "Euro · günstiger als zu Hause · meist ohne Reservierung, Zagreb–Split am besten mit (ca. 1–4 €); Busse nicht im Pass"
+        "geld": "Euro",
+        "preise": "günstiger als zu Hause",
+        "zug": "Meist einfach einsteigen. Für Zagreb–Split lieber eine Platzkarte holen, ca. 1–4 €. Busse gehen nicht mit dem Pass."
       }
     },
     "LT": {
@@ -12777,11 +12953,22 @@
       "steckbrief": {
         "text": "Barocke Kirchen, eine kleine Künstlerrepublik und viel Grün. Vilnius ist bunt, jung und überraschend vegan.",
         "highlights": [
-          "Altstadt von Vilnius",
-          "Moderne in Kaunas",
-          "Wasserburg Trakai"
+          {
+            "text": "Altstadt von Vilnius",
+            "ziel": "vilnius"
+          },
+          {
+            "text": "Moderne in Kaunas",
+            "ziel": "kaunas"
+          },
+          {
+            "text": "Wasserburg Trakai",
+            "ziel": "trakai"
+          }
         ],
-        "praktisch": "Euro · günstiger als zu Hause · Fernzüge mit Reservierung (wenige Euro); Busse nicht im Pass"
+        "geld": "Euro",
+        "preise": "günstiger als zu Hause",
+        "zug": "Für Fernzüge brauchst du eine Platzkarte für wenige Euro. Busse gehen nicht mit dem Pass."
       }
     },
     "NO": {
@@ -13326,11 +13513,22 @@
       "steckbrief": {
         "text": "Fjorde, Gebirge und einige der schönsten Bahnstrecken der Welt. Oslo und Bergen haben starke Museen und eine lebendige Musikszene.",
         "highlights": [
-          "Bergen und die Bergenbahn",
-          "Oper in Oslo",
-          "Fjord bei Flåm"
+          {
+            "text": "Bergen und die Bergenbahn",
+            "ziel": "bergen"
+          },
+          {
+            "text": "Oper in Oslo",
+            "ziel": "oslo"
+          },
+          {
+            "text": "Fjord bei Flåm",
+            "ziel": "flaam"
+          }
         ],
-        "praktisch": "Krone (NOK) · deutlich teurer als zu Hause · Fernzüge mit Reservierung (wenige Euro), Flåmsbana nur mit Rabatt"
+        "geld": "Krone (NOK)",
+        "preise": "deutlich teurer als zu Hause",
+        "zug": "Für Fernzüge brauchst du eine Platzkarte für wenige Euro. Die Flåm-Bahn kostet extra, mit dem Pass gibt es Rabatt."
       }
     },
     "LV": {
@@ -13863,11 +14061,22 @@
       "steckbrief": {
         "text": "Riga hat so viel Jugendstil wie kaum eine andere Stadt, dazu Märkte und eine junge Musikszene. Draußen warten Burgen, Flusstäler und die Ostsee.",
         "highlights": [
-          "Jugendstil in Riga",
-          "Flusstal bei Sigulda",
-          "Musikstadt Liepāja"
+          {
+            "text": "Jugendstil in Riga",
+            "ziel": "riga"
+          },
+          {
+            "text": "Flusstal bei Sigulda",
+            "ziel": "sigulda"
+          },
+          {
+            "text": "Musikstadt Liepāja",
+            "ziel": "liepaja"
+          }
         ],
-        "praktisch": "Euro · günstiger als zu Hause · Regionalzüge im Pass ohne Reservierung; Busse nicht im Pass"
+        "geld": "Euro",
+        "preise": "günstiger als zu Hause",
+        "zug": "In Regionalzüge steigst du einfach ein, ohne Platzkarte. Busse gehen nicht mit dem Pass."
       }
     },
     "EE": {
@@ -14387,11 +14596,22 @@
       "steckbrief": {
         "text": "Eine Altstadt wie aus dem Mittelalter, Holzhäuser und viel Wald. Estland ist klein, digital und liebt Musik, hier singt das ganze Land gemeinsam.",
         "highlights": [
-          "Altstadt von Tallinn",
-          "Unistadt Tartu",
-          "Volksmusik in Viljandi"
+          {
+            "text": "Altstadt von Tallinn",
+            "ziel": "tallinn"
+          },
+          {
+            "text": "Unistadt Tartu",
+            "ziel": "tartu"
+          },
+          {
+            "text": "Volksmusik in Viljandi",
+            "ziel": "viljandi"
+          }
         ],
-        "praktisch": "Euro · etwa wie zu Hause · Elron-Züge im Pass, 2. Klasse ohne Reservierung"
+        "geld": "Euro",
+        "preise": "etwa wie zu Hause",
+        "zug": "Einfach einsteigen: Die Elron-Züge gehen in der 2. Klasse ohne Platzkarte."
       }
     }
   },
