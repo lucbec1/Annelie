@@ -1,0 +1,569 @@
+/* Annelies Reise – Sprint 2: Look „A+B“ (Farben Pop, Schrift Outfit, Bahnticket) */
+:root{
+  color-scheme:light;
+  --grund:#f3f5ff; --flaeche:#ffffff; --text:#14142b; --leise:#5c5f80;
+  --akzent:#2f5bff; --zweit:#ff4fa3; --sonne:#c6f432; --lila:#7b5cff;
+  --gruen-dunkel:#2bb673; --sonne-dunkel:#f5a300;
+  --wasser:#d6e0ff; --land:#ffffff; --gruen:#e3f8c4; --strasse:#ffe0ef; --grenze:#b9b2ff;
+  --radius:22px; --schatten:0 8px 24px rgba(20,20,60,.16);
+  --schrift:'Outfit',system-ui,sans-serif;
+  --sheet-bg:#2f5bff; --sheet-text:#ffffff; --sheet-leise:#dbe3ff;
+  --bahnrot:#e3051b;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{overflow:hidden;-webkit-tap-highlight-color:transparent;font:17px/1.45 var(--schrift);background:var(--grund);color:var(--text)}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+h1,h2,h3{text-wrap:balance}
+
+/* ---------- Knöpfe ---------- */
+.knopf{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:999px;font:700 19px var(--schrift);padding:12px 20px;background:var(--sonne);color:var(--text);text-decoration:none}
+.knopf:active{transform:scale(.98)}
+.knopf-rot{background:var(--bahnrot);color:#fff}
+.knopf-blau{background:var(--akzent);color:#fff}
+.knopf-hell{background:rgba(255,255,255,.16);color:inherit}
+.knopf-leise{background:transparent;color:inherit;opacity:.85;min-height:46px;font-size:16px;font-weight:600}
+.knopf:focus-visible,.wahl:focus-visible,.tipp:focus-visible{outline:3px solid var(--zweit);outline-offset:3px}
+.knoepfe{display:grid;gap:10px;margin-top:6px}
+.klein-reihe{display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin-top:6px}
+.klein{background:none;border:0;padding:10px 4px;font-size:15px;font-weight:600;color:var(--sheet-leise);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Vollbild-Seiten ---------- */
+.seite{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#eef0f4;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.seite.blau{background:var(--akzent);color:#fff}
+.seite-innen{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:14px}
+.seite h1{margin:8px 0 0;font:800 30px/1.1 var(--schrift)}
+.seite .unter{margin:0;font-size:17px;opacity:.85}
+.seite .knoepfe{margin-top:auto;padding-top:10px}
+.schritt-punkte{display:flex;gap:6px;justify-content:center;margin-top:4px}
+.schritt-punkte i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3}
+.schritt-punkte i.an{opacity:1;width:22px;border-radius:4px}
+
+/* So funktioniert's */
+.schritte{display:grid;gap:12px;margin:6px 0 0;padding:0;list-style:none}
+.schritte li{display:flex;gap:14px;align-items:flex-start;background:#fff;color:var(--text);border-radius:18px;padding:14px}
+.schritte .nr{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.schritte b{display:block;font-size:18px}
+.schritte span{font-size:15px;color:var(--leise)}
+.schritte a{color:var(--akzent);font-weight:700}
+
+/* Auswahl-Kacheln (Wann, Wie lange) */
+.wahl-gitter{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wahl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:18px;padding:16px;background:#fff;color:var(--text);min-height:84px}
+.wahl b{font-size:19px}
+.wahl span{font-size:14px;color:var(--leise)}
+.wahl .tag{margin-top:4px;background:var(--sonne);color:var(--text);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+.wahl.an{box-shadow:inset 0 0 0 3px var(--sonne)}
+
+/* Pass-Tipp */
+.pass-karte{background:#fff;color:var(--text);border-radius:22px;padding:18px;display:grid;gap:6px}
+.pass-karte .pass-preis{font:800 44px/1 var(--schrift);color:var(--akzent)}
+.pass-karte .pass-name{font-weight:700;font-size:18px}
+.pass-karte p{margin:0;font-size:15px;color:var(--leise)}
+.pass-karte a{color:var(--akzent);font-weight:700}
+
+/* ---------- Bahnticket ---------- */
+.ticket{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(20,20,40,.12);overflow:hidden;overflow:clip;max-width:460px;margin:0 auto}
+.ticket-kopf{background:var(--bahnrot);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 18px}
+.ticket-marke{display:flex;align-items:center;gap:8px;font:800 18px var(--schrift);letter-spacing:-.01em;white-space:nowrap}
+.lb-zeichen{display:inline-grid;place-items:center;width:40px;height:30px;border-radius:15px;background:#fff;color:var(--bahnrot);font:800 17px/1 var(--schrift);letter-spacing:-.04em}
+.ticket-art{margin-left:auto;font-size:12px;font-weight:600;opacity:.9;text-align:right;line-height:1.2;white-space:nowrap}
+.ticket-koerper{padding:16px 18px 6px}
+.ticket-reise{display:flex;gap:14px;align-items:center}
+.ticket-foto{flex:none;width:84px;height:84px;border-radius:14px;object-fit:cover;object-position:50% 22%}
+.ticket-strecke{font-size:14px;color:var(--leise);line-height:1.35}
+.ticket-strecke b{display:block;font:800 21px/1.15 var(--schrift);color:var(--text);margin-bottom:2px}
+.ticket-zeilen{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.ticket-zeilen dt{color:var(--leise)}
+.ticket-zeilen dd{margin:0;font-weight:600}
+.verspaetung{color:var(--bahnrot)}
+.ticket-riss{position:relative;height:28px;margin:6px 0}
+.ticket-riss::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed #d5d8e3}
+.ticket-riss::after,.ticket-riss i{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#eef0f4;transform:translateY(-50%)}
+.ticket-riss::after{right:-13px}.ticket-riss i{left:-13px}
+.ticket-preis{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px}
+.ticket-angebot{display:inline-block;background:var(--bahnrot);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.ticket-preis s{display:block;font-size:13px;color:var(--leise)}
+.ticket-betrag{font:800 46px/1 var(--schrift);letter-spacing:-.02em;color:var(--bahnrot)}
+.ticket-code{flex:none;width:86px;height:86px;border:6px solid #fff;outline:1px solid #e3e5ec;border-radius:6px}
+.ticket-wofuer{margin:10px 18px 0;font-size:15px;font-weight:600}
+.ticket-gruss{display:flex;gap:10px;align-items:center;margin:14px 18px 0;padding:10px 14px 0 4px;background:#f6f7fb;border-radius:12px;font-size:15px;overflow:hidden}
+.ticket-gruss p{margin:0 0 12px;flex:1}
+.ticket-gruss small{display:block;font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.schaffner{flex:none;width:128px;height:160px;display:block;margin-left:-4px;align-self:flex-end}
+.ticket-fuss{padding:16px 18px 18px}
+
+/* ---------- Karte ---------- */
+#karte{position:fixed;inset:0;background:var(--wasser)}
+.oben{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.oben>*{pointer-events:auto}
+.kasse{position:relative;display:flex;align-items:center;gap:10px;background:var(--text);color:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:var(--schatten)}
+.kasse-icon{width:38px;height:38px;border-radius:50%;background:var(--sonne);display:grid;place-items:center;font-size:20px}
+.kasse-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.kasse-text small{font-size:12px;color:#c9cbe6;font-weight:600}
+.kasse-text strong{font:800 22px var(--schrift);font-variant-numeric:tabular-nums}
+.kasse.knapp .kasse-icon{background:var(--zweit)}
+.kasse-delta{position:absolute;left:58px;top:100%;margin-top:6px;background:var(--zweit);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:2px 10px;opacity:0;pointer-events:none}
+.kasse-delta.plus{background:var(--gruen-dunkel)}
+.kasse-delta.zeigen{animation:delta 2.2s ease forwards}
+@keyframes delta{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+.menue{position:relative;overflow:hidden;height:54px;border:0;border-radius:14px;background:#fff;color:var(--text);box-shadow:var(--schatten);font:800 16px var(--schrift);letter-spacing:.01em;padding:0 16px 0 22px}
+.menue-band{position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--bahnrot)}
+.menue:active{transform:scale(.97)}
+/* Meine Reise (B53) unter dem Fahrplan-Knopf */
+.oben-rechts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.reise-knopf{display:flex;align-items:center;gap:7px;min-height:48px;border:0;border-radius:999px;background:#fff;color:var(--text);box-shadow:var(--schatten);font:700 15px var(--schrift);padding:0 8px 0 14px}
+.reise-knopf:active{transform:scale(.97)}
+.reise-zahl{min-width:26px;height:26px;border-radius:13px;background:var(--sonne);display:grid;place-items:center;font-weight:800;font-size:14px;padding:0 6px}
+
+/* Untere Fläche */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet-bg);color:var(--sheet-text);
+  border-radius:var(--radius) var(--radius) 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.sheet:empty{display:none}
+.griff{width:44px;height:5px;border-radius:3px;background:currentColor;opacity:.25;margin:0 auto 12px}
+.sheet h2{margin:0 0 4px;font:800 26px/1.15 var(--schrift)}
+.sheet .unter{margin:0 0 14px;color:var(--sheet-leise);font-size:15px}
+.zurueck{background:none;border:0;padding:4px 0 8px;font-weight:700;font-size:15px;color:var(--sheet-leise)}
+.hinweis{margin:10px 0 0;font-size:14px;color:var(--sheet-leise);text-align:center}
+.warnung{background:#fff;color:var(--text);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;border-left:6px solid var(--zweit)}
+.warnung b{display:block}
+.warnung .knopf{min-height:46px;font-size:16px;margin-top:8px}
+
+/* Länder-Kacheln */
+.laender{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.land-karte{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:88px;border:0;border-radius:18px;padding:12px;background:#fff;color:var(--text);text-align:left}
+.land-karte svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.land-karte b,.land-karte span{position:relative}
+.land-karte b{font-size:18px}
+.land-karte span{font-size:13px;color:var(--leise);font-weight:600}
+.land-karte:disabled{opacity:.55;cursor:default}
+
+/* Ziel-Liste */
+.ziele{display:grid;gap:10px}
+.ziel{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px;background:#fff;color:var(--text)}
+.ziel-farbe{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.ziel-text{flex:1;display:flex;flex-direction:column}
+.ziel-text strong{font-size:18px}
+.ziel-text span{font-size:14px;color:var(--leise)}
+.ziel-text .marke{align-self:flex-start;margin-top:3px;background:var(--sonne);color:var(--text);border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
+.ziel-weg{flex:none;text-align:right;font-size:13px;color:var(--leise);font-weight:600;line-height:1.25}
+.ziel-weg b{display:block;font-size:16px;color:var(--text)}
+
+/* Reiseführer */
+.einstieg{margin:0 0 14px;font-size:16px}
+.tipps{display:grid;gap:8px;margin-bottom:16px}
+.tipp{display:flex;flex-wrap:wrap;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:10px 12px;background:#fff;color:var(--text);cursor:pointer}
+.tipp.aktiv{box-shadow:inset 0 0 0 3px var(--zweit)}
+.tipp-bild,.tipp-ersatz{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:#e8ebf7}
+.tipp-ersatz{display:grid;place-items:center;font-size:28px}
+.tipp-text{flex:1;display:flex;flex-direction:column}
+.tipp-kopf{display:flex;align-items:center;gap:8px}
+.tipp-kopf strong{font-size:16px}
+.tipp-nr{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;line-height:1;color:#fff}
+.tipp-text>span{font-size:14px;color:var(--leise)}
+.linie{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:13px;font-weight:600;color:var(--text)!important}
+.linie i{font-style:normal;display:inline-block;border-radius:6px;padding:1px 7px;color:#fff;font-weight:800;font-size:12px}
+.linie i.tram{background:#d9232e}.linie i.metro-a{background:#1a9e4a}.linie i.metro-b{background:#f5b800;color:#14142b}.linie i.metro-c{background:#d9232e}
+.tipp-mehr{display:none;width:100%}
+.tipp.aktiv .tipp-mehr{display:block}
+.tipp-mehr img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:#e8ebf7}
+.tipp-mehr small{display:block;font-size:11px;color:var(--leise);margin-top:4px}
+.tipp-mehr a{display:inline-block;margin-top:6px;font-size:15px;font-weight:700;color:var(--akzent)}
+.tipp.aktiv .tipp-bild.hat-gross{display:none}
+
+/* Schlafen */
+.schlaf-liste{display:grid;gap:8px;margin-bottom:12px}
+.schlaf{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;padding:12px;background:#fff;color:var(--text)}
+.schlaf.an{box-shadow:inset 0 0 0 3px var(--sonne);background:#fbffe9}
+.schlaf-icon{flex:none;width:46px;height:46px;border-radius:50%;background:#eef1ff;display:grid;place-items:center;font-size:22px}
+.schlaf-text{flex:1;display:flex;flex-direction:column}
+.schlaf-text b{font-size:16px}
+.schlaf-text span{font-size:14px;color:var(--leise)}
+.schlaf-text a{font-size:14px;font-weight:700;color:var(--akzent)}
+.schlaf-preis{flex:none;text-align:right;font-weight:800;font-size:16px}
+.schlaf-preis small{display:block;font-weight:600;font-size:12px;color:var(--leise)}
+.naechte{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.14);border-radius:18px;padding:10px 12px;margin-bottom:12px}
+.naechte b{font-size:17px}
+.naechte small{display:block;font-size:13px;color:var(--sheet-leise);font-weight:600}
+.zaehler{display:flex;align-items:center;gap:10px}
+.zaehler button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--text);font-size:26px;font-weight:700;line-height:1}
+.zaehler button:disabled{opacity:.4}
+.zaehler output{min-width:28px;text-align:center;font:800 24px var(--schrift)}
+
+/* Halt / Übersicht */
+.halt-kopf{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.halt-kopf .ziel-farbe{width:56px;height:56px}
+.halt-kopf h2{margin:0}
+.halt-kopf p{margin:0;color:var(--sheet-leise);font-size:15px}
+.route-liste{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:0}
+.route-liste li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.route-liste li:last-child{border-bottom:0}
+.route-liste .nr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sonne);color:var(--text);display:grid;place-items:center;font-weight:800;font-size:14px}
+.route-liste .heim .nr{background:#fff}
+.route-liste span{flex:1;display:flex;flex-direction:column}
+.route-liste small{color:var(--sheet-leise);font-size:13px}
+/* Fahrplan der Reise (B52, B60): Halte antippbar, dazwischen Etappen */
+.route-liste li.etappe{gap:10px;padding:2px 0 2px 14px;margin-left:14px;border-left:3px dotted rgba(255,255,255,.45);border-bottom:0;justify-content:space-between;min-height:44px}
+.route-liste .fahrt{flex:none;font-size:14px;color:var(--sheet-leise)}
+.route-liste .etappe a{flex:none;color:#fff;font-size:14px;font-weight:700;text-underline-offset:3px;padding:10px 0}
+.route-liste li{border-bottom:0}
+.halt-zeile{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;background:rgba(255,255,255,.14);padding:10px 12px 10px 10px;min-height:60px}
+.halt-zeile:active{transform:scale(.98)}
+.halt-zeile .pfeil{flex:none;font-size:26px;line-height:1;opacity:.8}
+.route-liste .heim{padding:6px 0 6px 10px}
+.route-hinweis{margin:-4px 0 12px}
+.knopf-fertig{background:#fff;color:var(--gruen-dunkel);font-weight:800}
+
+/* Dialog (Menü, Rückfragen, Kasse) */
+.dialog{position:fixed;inset:0;z-index:40;background:rgba(20,20,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.dialog-karte{width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;background:#fff;color:var(--text);border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.dialog h2{margin:0 0 12px;font:800 24px var(--schrift)}
+.dialog p{margin:0 0 12px}
+.tafel-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:3px solid var(--bahnrot);padding-bottom:8px;margin-bottom:12px}
+.tafel-kopf h2{margin:0}
+.tafel-kopf span{font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.06em}
+.menue-liste{display:grid;margin-bottom:6px}
+.menue-liste button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid #e7e7f0;background:none;padding:12px 2px;color:var(--text)}
+.menue-liste button:last-child{border-bottom:0}
+.gleis{flex:none;width:44px;height:44px;border-radius:8px;background:var(--akzent);color:#fff;display:grid;place-items:center;font:800 22px var(--schrift)}
+.gleis-text{display:flex;flex-direction:column;line-height:1.2}
+.gleis-text b{font-size:18px}
+.gleis-text small{font-size:14px;color:var(--leise);font-weight:500}
+.neu-link{display:block;margin:6px auto 4px;border:0;background:none;color:var(--bahnrot);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:8px}
+.dialog .knopf-leise{color:var(--leise)}
+.rechnung{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:12px}
+.rechnung td{padding:8px 0;border-bottom:1px solid #e6e8f2;vertical-align:top}
+.rechnung td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:10px}
+.rechnung small{display:block;color:var(--leise);font-size:13px}
+.rechnung .endsumme td{border-bottom:0;font-size:20px;font-weight:800}
+.klein-text{font-size:14px;color:var(--leise)}
+
+/* Pins auf der Karte */
+.pin{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0;cursor:pointer}
+.pin-punkt{width:18px;height:18px;border-radius:50%;box-shadow:var(--schatten);border:3px solid #fff}
+.pin-name{background:var(--flaeche);color:var(--text);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;box-shadow:var(--schatten);white-space:nowrap}
+.pin-name small{font-weight:600;color:var(--leise);margin-left:4px}
+.pin.besucht .pin-punkt{opacity:.55}
+.pin-tipp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;border:3px solid #fff;box-shadow:var(--schatten);font-size:15px;padding:0}
+.pin-tipp.aktiv{transform:scale(1.3)}
+.pin-halt{width:18px;height:18px;border-radius:50%;background:var(--sonne);border:3px solid var(--text)}
+.pin-halt.start{background:var(--akzent)}
+
+/* Lok */
+.lok{position:relative;width:132px;height:62px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));transition:transform .3s}
+.lok svg{width:100%;height:100%;display:block}
+.lok img{position:absolute;left:48px;top:16px;width:19px;height:19px;border-radius:5px;object-fit:cover;object-position:50% 30%}
+.lok.links{transform:scaleX(-1)}
+.lok.links img{transform:scaleX(-1)}
+
+.maplibregl-ctrl-attrib{font-size:10px}
+.maplibregl-ctrl-bottom-right{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.ziel-foto{object-fit:cover;padding:0;background:#e8ebf7}
+.ziel-titelbild{margin:0 0 12px}
+.ziel-titelbild img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;background:rgba(255,255,255,.15)}
+.ziel-titelbild figcaption{font-size:11px;color:var(--sheet-leise);margin-top:4px}
+
+/* Sprint 3: Überrasch mich, blasse Nachbar-Ziele */
+.oder{text-align:center;margin:14px 0 6px;font-size:15px;opacity:.8}
+.knopf-wuerfel{background:rgba(255,255,255,.14);color:inherit;border:2px dashed rgba(255,255,255,.45)}
+.ziele + .knopf-wuerfel{margin-top:12px}
+.sheet > .knopf-wuerfel{width:100%}
+.gewuerfelt{display:inline-block;background:var(--sonne);color:var(--text);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;margin:0 0 6px}
+.pin.blass{opacity:.6}
+.pin.blass .pin-punkt{width:12px;height:12px;background:#9aa3b2;border-width:2px}
+.pin.blass .pin-name{font-size:11px;font-weight:600;padding:2px 8px;box-shadow:none}
+.warnung.info{border-left-color:var(--gruen-dunkel)}
+.anreise{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+.anreise b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin-bottom:2px}
+
+/* ---------- Sprint 3: Reiseart, Musik-Tipp, Packliste ---------- */
+.reisearten{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.reiseart{display:flex;align-items:center;gap:10px;min-height:60px;border:0;border-radius:18px;background:#fff;color:var(--text);font:700 16px/1.2 var(--schrift);padding:8px 12px;text-align:left}
+.reiseart span{flex:none;font-size:26px;line-height:1}
+.ziele + .knopf-wuerfel{width:100%}
+.musik{display:flex;align-items:center;gap:12px;background:var(--zweit);color:#fff;border-radius:16px;padding:10px 12px;margin:0 0 14px;text-decoration:none}
+.musik-icon{flex:none;font-size:26px}
+.musik-text{flex:1;display:flex;flex-direction:column;font-size:15px;line-height:1.3}
+.musik-text b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.9}
+.musik-text strong{font-size:17px}
+.musik-text small{font-size:13px;opacity:.92;margin-top:2px}
+.musik-los{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--zweit);display:grid;place-items:center;font-size:16px;padding-left:3px}
+.pack-stand{font-weight:700;color:var(--akzent)}
+.pack-gruppe{margin:14px 0 6px;font:800 14px var(--schrift);text-transform:uppercase;letter-spacing:.05em;color:var(--leise)}
+.pack-liste{display:grid;gap:6px}
+.pack{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;border:0;border-radius:14px;background:#f1f3fb;color:var(--text);padding:10px 12px;font-size:16px}
+.pack-haken{flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--akzent);display:grid;place-items:center}
+.pack.an{background:color-mix(in srgb,var(--sonne) 35%,#fff)}
+.pack.an .pack-haken{background:var(--akzent)}
+.pack.an .pack-haken::after{content:'';width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.dialog .knopf-blau{margin-top:16px}
+
+/* ---------- Sprint 4: Post von Luca (B32) ---------- */
+.post-zahl{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--bahnrot);color:#fff;font:800 13px var(--schrift);vertical-align:2px}
+.post-blase{position:fixed;left:12px;right:12px;top:calc(80px + env(safe-area-inset-top));z-index:30;max-width:480px;margin:0 auto;opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .3s}
+.post-blase.da{opacity:1;transform:none}
+.post-karte{display:flex;align-items:flex-end;gap:6px;width:100%;border:0;background:none;padding:0;text-align:left}
+.post-figur{flex:none;width:66px;height:82px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+.post-figur svg{width:100%;height:100%;display:block}
+.post-sprech{position:relative;flex:1;display:flex;flex-direction:column;gap:4px;background:#fff;color:var(--text);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:var(--schatten);font-size:17px;line-height:1.35;margin-bottom:10px}
+.post-sprech small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--bahnrot)}
+.post-sprech img{width:100%;max-height:200px;object-fit:cover;border-radius:12px}
+.post-sprech em{font-style:normal;font-size:12px;color:var(--leise)}
+.briefe{display:grid;gap:12px;margin-bottom:6px}
+.brief{background:#f6f7ff;border-radius:18px;padding:12px 14px}
+.brief.neu{box-shadow:inset 0 0 0 2px var(--zweit)}
+.brief header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.brief header img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.brief header time{font-size:14px;color:var(--leise)}
+.neu-marke{margin-left:auto;background:var(--zweit);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800}
+.brief p{margin:0;font-size:17px}
+.brief figure{margin:0 0 8px}
+.brief figure img{width:100%;border-radius:12px;display:block}
+.brief figcaption{font-size:14px;color:var(--leise);margin-top:4px}
+.post-noch{font-size:15px;color:var(--leise);text-align:center}
+
+/* Soundtrack (Gleis 7) */
+.unter-dunkel{font-size:15px;color:var(--leise)}
+.musik.playlist{background:#1db954}
+.musik.playlist .musik-los{color:#1db954}
+.song-liste{display:grid;margin-bottom:4px}
+.song-liste a{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid #e7e7f0;color:var(--text);text-decoration:none}
+.song-liste a:last-child{border-bottom:0}
+.song-liste span:first-child{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.song-liste small{font-size:14px;color:var(--leise)}
+.song-los{flex:none;width:38px;height:38px;border-radius:50%;background:var(--zweit);color:#fff;display:grid;place-items:center;font-size:14px;padding-left:3px}
+/* Spotify-Player (B68) */
+button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
+.musik-box{margin:0 0 14px}
+.musik-box .musik{margin:0}
+.musik-box .musik.an{border-radius:16px 16px 0 0}
+.musik-los::before,.song-los::before{content:'▶'}
+.an .musik-los::before,.an .song-los::before{content:'✕'}
+.an .musik-los,.an .song-los{padding-left:0}
+.song-zeile{border-bottom:1px solid #e7e7f0}
+.song-zeile:last-child{border-bottom:0}
+.song-zeile button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;border:0;background:none;font:inherit;text-align:left;color:var(--text);cursor:pointer}
+.song-zeile button span:first-child{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.spieler{background:#f4f4f8;border-radius:0 0 16px 16px;padding:8px 8px 10px}
+.song-zeile .spieler{border-radius:12px;margin:0 0 10px}
+.spieler iframe{display:block;width:100%;border:0;border-radius:12px;background:#282828}
+.spieler-app{display:block;text-align:center;margin-top:8px;font-size:15px;font-weight:700;color:var(--zweit);text-decoration:none}
+.spieler-offline{margin:6px 4px;font-size:15px;color:var(--leise)}
+
+/* ---------- Sprint 4: Animationen (B31) ---------- */
+.konfetti{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
+.gruss{position:fixed;left:50%;top:32%;z-index:36;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translate(-50%,-50%);animation:gruss 2s ease forwards}
+.gruss-flagge{width:120px;height:80px;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(20,20,60,.3);transform-origin:left center;animation:wehen .5s ease-in-out 3 alternate}
+.gruss-flagge svg{width:100%;height:100%;display:block}
+.gruss b{background:#fff;color:var(--text);border-radius:999px;padding:8px 18px;font:800 22px var(--schrift);box-shadow:var(--schatten);white-space:nowrap}
+@keyframes gruss{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
+@keyframes wehen{from{transform:perspective(300px) rotateY(0) skewY(0)}to{transform:perspective(300px) rotateY(-18deg) skewY(-3deg)}}
+.dampf{position:absolute;left:52px;top:-6px;width:30px;height:30px;pointer-events:none}
+.dampf i{position:absolute;left:8px;bottom:0;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(20,20,43,.15);opacity:0;animation:dampf 1.4s ease-out forwards}
+.dampf i:nth-child(2){animation-delay:.25s}
+.dampf i:nth-child(3){animation-delay:.5s}
+.dampf b{position:absolute;left:28px;top:-34px;background:#fff;border-radius:12px;padding:2px 10px;font:800 15px var(--schrift);box-shadow:var(--schatten);white-space:nowrap;animation:tuut 1.8s ease forwards}
+.lok.links .dampf b{transform:scaleX(-1)}
+@keyframes dampf{0%{opacity:.95;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-18px,-46px) scale(2.2)}}
+@keyframes tuut{0%{opacity:0;translate:0 6px}15%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.gruss,.gruss-flagge{animation:none}.post-blase{transition:none}}
+
+/* ---------- Sprint 4: Lucas Tipps (B30) ---------- */
+.ziel-text .marke-luca{background:var(--zweit);color:#fff}
+.luca-tipp{display:flex;flex-direction:column;gap:3px;background:#fff;color:var(--text);border-radius:18px;padding:12px 14px;margin:0 0 14px;text-decoration:none;box-shadow:inset 0 0 0 3px var(--zweit)}
+.luca-kopf{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.luca-kopf img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.luca-kopf b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--zweit)}
+.luca-herz{margin-left:auto;color:var(--zweit);font-size:22px;line-height:1}
+.luca-foto{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:4px}
+.luca-tipp strong{font-size:18px}
+.luca-tipp small{font-size:14px;color:var(--leise)}
+.luca-text{font-size:16px;margin-top:2px}
+.luca-los{margin-top:6px;font-size:15px;font-weight:700;color:var(--akzent)}
+.luca-liste{display:grid;gap:0}
+.luca-liste .luca-tipp{background:#f6f7ff}
+
+/* ---------- Persönliches: Familienbesuch (B16), Sprachnachricht (B34) ---------- */
+.familie-knopf{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;border:0;border-radius:18px;padding:12px 14px;background:#fff;color:var(--text);text-align:left;font:inherit;box-shadow:inset 0 0 0 3px var(--zweit)}
+.familie-knopf > span:first-child{font-size:30px}
+.familie-knopf span:last-child{display:flex;flex-direction:column;line-height:1.3}
+.familie-knopf b{font-size:17px}
+.familie-knopf small{font-size:14px;color:var(--leise)}
+.post-audio{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.post-audio b{font-size:14px}
+.post-audio audio{width:100%}
+.post-karte{cursor:pointer}
+
+/* Sprachhilfen (B17) */
+.sprache{background:rgba(255,255,255,.14);border-radius:16px;padding:0 14px;margin:14px 0}
+.sprache summary{cursor:pointer;font-weight:700;font-size:16px;padding:12px 0;list-style:none}
+.sprache summary::-webkit-details-marker{display:none}
+.sprache summary::after{content:'＋';float:right}
+.sprache[open] summary::after{content:'－'}
+.sprache ul{list-style:none;margin:0;padding:0 0 12px;display:grid;gap:10px}
+.sprache li{display:flex;flex-direction:column;line-height:1.3}
+.sprache li small{font-size:13px;opacity:.85}
+.sprache li b{font-size:18px}
+.sprache li i{font-size:14px;opacity:.85}
+.sprache p{margin:0 0 12px;font-size:14px;opacity:.9}
+
+/* Aufs Handy legen (B18) */
+.handy-schritte{margin:8px 0 14px;padding-left:22px;display:grid;gap:10px;font-size:17px}
+
+/* Sprint 6: Pass-Hilfe, Plan teilen, Offline */
+.text-link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--akzent);text-decoration:underline;cursor:pointer}
+.warnung .text-link{display:inline}
+.pass-ende{display:flex;gap:12px;align-items:center;background:#fff;color:var(--text);border-radius:16px;padding:12px 14px;margin:10px 0;font-size:15px;border-left:6px solid var(--akzent)}
+.pass-ende>span:first-child{font-size:26px}
+.pass-ende b{display:block;font-size:16px}
+.knopf-whatsapp{background:#25d366;color:#0b2e17}
+.pass-tipps{display:grid;gap:10px;margin:14px 0 0}
+.pass-tipps p{margin:0;background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}
+.pass-tipps b{display:block;font-size:16px;margin-bottom:2px}
+.pass-tipps .achtung{display:block;margin-top:6px;background:#fff;color:var(--text);border-radius:10px;padding:8px 10px;font-weight:600}
+.seite .knoepfe a.knopf{box-sizing:border-box}
+.offline-hinweis{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--text);color:#fff;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}
+.offline-hinweis b{color:var(--sonne)}
+.offline-hinweis[hidden]{display:none}
+
+/* Wunschziel (B43) */
+.wunsch-knopf{box-shadow:inset 0 0 0 3px var(--sonne)}
+.wunsch-suche{display:grid;gap:10px;margin:0 0 12px}
+.wunsch-suche input{width:100%;min-height:58px;border:0;border-radius:18px;padding:0 18px;font:600 19px var(--schrift);color:var(--text);background:#fff}
+.wunsch-suche input:focus-visible{outline:3px solid var(--sonne);outline-offset:2px}
+.wunsch-info{margin:8px 0;font-size:15px;color:var(--sheet-leise)}
+.wunsch-titel{margin:16px 0 8px;font:800 18px var(--schrift)}
+.marke-eigen{display:inline-block;background:var(--sonne);color:var(--text);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin:0 0 6px}
+.halt-kopf .marke-eigen{margin:2px 0 2px}
+.eigen-hinweis{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.ziel-text .marke-warn{background:#ffe0ef;color:#9a1458}
+.wiki-tipp{text-decoration:none}
+.wiki-tipp .tipp-text > span:last-child{font-size:14px;color:var(--leise)}
+.wunsch-suchen{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.wunsch-suchen .knopf{min-height:52px;font-size:16px;padding:10px 12px}
+.quelle{font-size:11px;color:var(--sheet-leise);margin:4px 0 0}
+.sheet > .marke-eigen{display:table}
+
+/* Nachtzug (B44, Sprint 8a) */
+.schlaf.nachtzug{background:linear-gradient(135deg,#25327a,#46307c);color:#fff;margin-bottom:8px}
+.schlaf.nachtzug .schlaf-icon{background:rgba(255,255,255,.16)}
+.schlaf.nachtzug .schlaf-text span,.schlaf.nachtzug .schlaf-preis small{color:rgba(255,255,255,.82)}
+.schlaf.nachtzug.an{background:linear-gradient(135deg,#25327a,#46307c);box-shadow:inset 0 0 0 3px var(--sonne)}
+.nachtzug-info{background:#eef0ff;border-radius:16px;padding:10px 14px;margin:0 0 8px;font-size:14px;color:var(--text)}
+.nachtzug-info p{margin:4px 0}
+.schlaf-danach{margin:14px 2px 8px;font-weight:700;font-size:15px}
+.marke.marke-nacht{background:#e6e8ff;color:#2f3584}
+/* Sprint 9: Usability */
+.zurueck{min-height:44px;padding:10px 12px 10px 0}
+.schlaf-text a{display:inline-block;padding:10px 0 4px;min-height:24px}
+.schritte .text-link{padding:8px 2px;margin:-8px 0}
+.saison-tag{display:inline-block;margin-top:6px;background:#e8f0ff;color:#1d3a8a;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.halt-kopf .halt-dauer{margin-top:2px;font-size:14px;opacity:.9}
+
+/* Sprint 11b: Länder-Steckbrief (B55) */
+.steckbrief{background:rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
+.steckbrief p{margin:0;font-size:15px;line-height:1.4}
+.highlights{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.highlights span{background:var(--sonne);color:var(--text);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.steckbrief .praktisch{font-size:13px;color:var(--sheet-leise)}
+/* Merkliste (B59) */
+.titel-zeile{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.titel-zeile h2{flex:1}
+.merk-knopf{flex:none;min-height:44px;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:none;color:#fff;font:700 15px var(--schrift);padding:6px 14px;margin-top:-2px}
+.merk-knopf span{font-size:18px}
+.merk-knopf.an{background:#fff;color:var(--zweit);border-color:#fff}
+.merk-tipp{margin:4px 0 6px;font-size:14px;color:var(--sheet-leise)}
+/* Routen-Ideen (B64) */
+.ideen-knopf{box-shadow:inset 0 0 0 3px var(--gruen-dunkel)}
+.ideen{display:grid;gap:10px}
+.idee{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:16px;padding:12px;background:#fff;color:var(--text)}
+.idee-icon{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--sonne) 35%,#fff)}
+.idee-text{flex:1;display:flex;flex-direction:column;gap:1px}
+.idee-text strong{font-size:18px}
+.idee-text span{font-size:14px;color:var(--text)}
+.idee-text small{font-size:13px;color:var(--leise);font-weight:600}
+.idee .pfeil{flex:none;font-size:26px;color:var(--leise)}
+.idee-kasse{display:grid;grid-template-columns:1fr auto;gap:6px 12px;background:#fff;color:var(--text);border-radius:16px;padding:12px 14px;margin:6px 0 12px;font-size:15px}
+.idee-kasse b{text-align:right}
+/* Sprint 11c */
+.menue-icon{font-size:18px;margin-right:7px;vertical-align:-1px}
+.menue.puls{animation:puls 1.1s ease-in-out 3}
+@keyframes puls{0%,100%{box-shadow:var(--schatten);transform:none}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--bahnrot) 35%,transparent),var(--schatten);transform:scale(1.06)}}
+.pin::before{content:'';position:absolute;inset:-12px;border-radius:50%}
+.pin .pin-name{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%)}
+.pin.pos-r .pin-name{top:50%;left:calc(100% + 6px);transform:translateY(-50%)}
+.pin.pos-l .pin-name{top:50%;left:auto;right:calc(100% + 6px);transform:translateY(-50%)}
+.pin.pos-o .pin-name{top:auto;bottom:calc(100% + 4px)}
+.pin.ohne-name .pin-name{visibility:hidden}
+.lok{transform-origin:50% 100%}
+.lok.klein{transform:scale(.68)}
+.lok.klein.links{transform:scale(-.68,.68)}
+.pack-hinweis{margin:-4px 0 10px;color:var(--leise);font-size:14px}
+@media (prefers-reduced-motion:reduce){.menue.puls{animation:none;outline:3px solid var(--bahnrot)}}
+
+/* ---------- Sprint 12: Feinschliff ---------- */
+/* B69: Zurück auf den Reiseplan-Fragen, Hinweis vor dem Schließen */
+.seite .zurueck{align-self:flex-start;color:inherit;opacity:.85;margin:-6px 0 -10px}
+.zurueck-hinweis{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--text);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none}
+/* B70/B71: wichtigster Knopf bleibt unten sichtbar, der Rest scrollt dahinter */
+.seite:has(> .ticket){padding-bottom:0}
+.seite:has(> .ticket) .ticket{border-radius:18px 18px 0 0}
+.ticket-fuss{position:sticky;bottom:0;z-index:2;padding:22px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 16px)}
+/* bis an den unteren Rand der Fläche (deren Innenabstand wird mit überdeckt) */
+.fest-unten{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:3;margin:6px -18px calc(-18px - env(safe-area-inset-bottom));padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(color-mix(in srgb,var(--sheet-bg) 0%,transparent),var(--sheet-bg) 16px)}
+/* B72: Einstieg – Ideen und Familienbesuch oben */
+.einstieg-oben{display:grid;gap:10px;margin:0 0 4px}
+.einstieg-oben .familie-knopf{margin-top:0;min-height:64px}
+/* B73: Steckbrief kompakt, Highlights antippbar */
+.steckbrief .highlights{margin:8px 0 2px}
+.highlight{display:inline-flex;align-items:center;gap:4px;min-height:36px;border:0;border-radius:999px;background:var(--sonne);color:var(--text);padding:5px 11px;font:700 14px/1.2 var(--schrift);text-align:left}
+.highlight span{font-size:17px;line-height:1}
+.highlight:active{transform:scale(.97)}
+.steckbrief:has(.mehr-land){padding-bottom:4px;margin-bottom:10px}
+.mehr-land summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;padding:6px 0;min-height:44px;display:flex;align-items:center;gap:6px}
+.mehr-land summary::-webkit-details-marker{display:none}
+.mehr-land summary::after{content:'＋';margin-left:auto}
+.mehr-land[open] summary::after{content:'－'}
+.mehr-land > p{margin:6px 0 8px;font-size:15px}
+.praktisch-liste{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:8px}
+.praktisch-liste li{display:flex;gap:10px;font-size:15px;line-height:1.4}
+.praktisch-liste li > span:first-child{flex:none}
+/* B74: Pass-Wechsel kurz an der Kasse */
+.kasse-pass{margin-top:40px;background:var(--text);white-space:nowrap}
+.kasse-pass.plus{background:var(--gruen-dunkel)}
+.kasse-pass.zeigen{animation:delta 3.2s ease forwards}
+/* B75: Lok über dem Halt */
+.lok{filter:drop-shadow(0 10px 8px rgba(0,0,0,.22))}
+/* B76: Abschluss als Geschenk-Moment */
+.feier-karte{background:#fff;color:var(--text);border-radius:22px;padding:16px 16px 0;margin:2px 0 12px;overflow:hidden;box-shadow:inset 0 -6px 0 var(--sonne)}
+.feier-karte h2{color:var(--text);margin:0 0 2px}
+.feier-zahlen{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--leise)}
+.feier-gruss{display:flex;gap:8px;align-items:flex-end}
+.feier-figur{flex:none;width:92px}
+.feier-figur svg{width:92px;height:115px;display:block}
+.feier-gruss p{flex:1;margin:0 0 16px;background:#f3f5ff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:16px;line-height:1.4}
+.feier-gruss small{display:block;font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.feier-gruss img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin:4px 0 6px;display:block}
+.feier-tipp{margin-top:-2px!important}
+.ruhige-liste{display:grid;margin:12px 0 4px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.14)}
+.ruhige-liste button{display:flex;align-items:center;gap:12px;min-height:54px;border:0;border-bottom:1px solid rgba(255,255,255,.16);background:none;color:#fff;text-align:left;padding:8px 14px;font:600 17px var(--schrift)}
+.ruhige-liste button:last-child{border-bottom:0}
+.ruhige-liste .pfeil{margin-left:auto;font-size:24px;opacity:.8}
+
+/* ---------- Sprint 5: Tresor (B78) ---------- */
+.tresor{position:fixed;inset:0;display:grid;place-items:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(120% 80% at 50% 0%,#5b7dff 0%,var(--akzent) 55%,#2140d8 100%);overflow:auto}
+.tresor-karte{width:100%;max-width:380px;margin-top:48px;background:var(--flaeche);border-radius:28px;box-shadow:var(--schatten);padding:28px 22px 22px;text-align:center}
+.tresor-bild{width:96px;height:96px;border-radius:50%;display:block;margin:-76px auto 10px;border:5px solid #fff;box-shadow:var(--schatten)}
+.tresor h1{font-size:30px;font-weight:800;margin:0 0 4px}
+.tresor p{margin:0 0 18px;color:var(--leise)}
+.tresor-feld{display:block;width:100%;min-height:60px;border:2px solid var(--wasser);border-radius:18px;padding:12px 18px;font:600 20px var(--schrift);color:var(--text);background:var(--grund);text-align:center;outline:0}
+.tresor-feld:focus{border-color:var(--akzent)}
+.tresor .tresor-hinweis{min-height:24px;margin:8px 0 10px;font-weight:600;color:var(--bahnrot)}
+.tresor-karte.wackeln{animation:wackeln .4s}
+@keyframes wackeln{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.tresor-karte.wackeln{animation:none}}
+.tresor-laden{position:fixed;inset:0;display:grid;place-items:center;background:var(--akzent)}
+.tresor-laden span{width:44px;height:44px;border-radius:50%;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:drehen .9s linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}

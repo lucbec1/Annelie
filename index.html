@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e3051b">
+<meta name="robots" content="noindex">
+<title>Annelies Reise</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="bilder/icon/icon-192.png">
+<link rel="apple-touch-icon" href="bilder/icon/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=6.5.0">
+</head>
+<body>
+
+<!-- Tresor (B78): Die Inhalte der App sind verschlüsselt und öffnen sich erst mit dem Passwort. -->
+<main id="tresor" class="tresor" hidden>
+  <form id="tresor-form" class="tresor-karte" autocomplete="off">
+    <img class="tresor-bild" src="bilder/icon/icon-192.png" alt="">
+    <h1>Hallo! 🎁</h1>
+    <p>Gib das Passwort von Luca ein.</p>
+    <input id="tresor-feld" class="tresor-feld" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Passwort" placeholder="Passwort">
+    <p id="tresor-hinweis" class="tresor-hinweis" role="status"></p>
+    <button id="tresor-knopf" class="knopf knopf-rot" type="submit">Los geht’s 🚂</button>
+  </form>
+</main>
+<div id="tresor-laden" class="tresor-laden" aria-label="Lädt"><span></span></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="tresor.js?v=6.5.0"></script>
+</body>
+</html>
