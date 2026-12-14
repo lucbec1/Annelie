@@ -8,7 +8,7 @@ danach wieder verschlüsselt.
   TRESOR_PASSWORT='…' python3 werkzeug/tresor.py auf   # tresor/ → quelle/
   TRESOR_PASSWORT='…' python3 werkzeug/tresor.py zu    # quelle/ → tresor/
 
-Das Passwort steht nirgends; Luca nennt es im Chat.
+Das Passwort steht nicht im Repository (es ist öffentlich), sondern nur in Lucas privaten Notizen.
 Groß-/Kleinschreibung und Leerzeichen zählen nicht (wie in tresor.js).
 
 quelle/
