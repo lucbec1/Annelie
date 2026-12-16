@@ -35,7 +35,7 @@ async function entpacken(key, buf) {
   return new Response(strom).arrayBuffer();
 }
 
-async function oeffnen(key) {
+async function oeffnen(key, neu) {
   const inhalt = JSON.parse(new TextDecoder().decode(await entpacken(key, await inhaltBin)));
   // Fotos und Sprachnachrichten entschlüsseln (einzeln; ein fehlendes Foto hält die App nicht auf)
   const bilder = {};
@@ -45,7 +45,7 @@ async function oeffnen(key) {
       bilder[name] = URL.createObjectURL(new Blob([roh], { type: m.typ }));
     } catch (e) { console.warn('Tresor: ' + name + ' fehlt', e); }
   }));
-  window.TRESOR = { daten: JSON.parse(inhalt.daten), bilder };
+  window.TRESOR = { daten: JSON.parse(inhalt.daten), bilder, neu: !!neu }; // neu: Passwort gerade eingetippt
   const html = inhalt.html.replace(/bilder\/([\w.-]+)/g, (alles, n) => bilder[n] || alles);
   $('tresor').remove();
   $('tresor-laden').remove();
@@ -72,7 +72,7 @@ function tresorZeigen() {
     try {
       const key = await schluesselAus(feld.value);
       try { await inhaltBin; } catch (err) { inhaltBin = holen('tresor/inhalt.bin'); }
-      await oeffnen(key);
+      await oeffnen(key, true);
       try { localStorage.setItem(MERKEN, zuB64(await crypto.subtle.exportKey('raw', key))); } catch (err) {}
     } catch (err) {
       knopf.disabled = false; knopf.textContent = text;

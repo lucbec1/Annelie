@@ -77,7 +77,6 @@ h1,h2,h3{text-wrap:balance}
 .ticket-zeilen{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
 .ticket-zeilen dt{color:var(--leise)}
 .ticket-zeilen dd{margin:0;font-weight:600}
-.verspaetung{color:var(--bahnrot)}
 .ticket-riss{position:relative;height:28px;margin:6px 0}
 .ticket-riss::before{content:"";position:absolute;left:18px;right:18px;top:50%;border-top:2px dashed #d5d8e3}
 .ticket-riss::after,.ticket-riss i{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#eef0f4;transform:translateY(-50%)}
