@@ -305,12 +305,12 @@ h1,h2,h3{text-wrap:balance}
 
 /* ---------- Sprint 4: Post von Luca (B32) ---------- */
 .post-zahl{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--bahnrot);color:#fff;font:800 13px var(--schrift);vertical-align:2px}
-.post-blase{position:fixed;left:12px;right:12px;top:calc(80px + env(safe-area-inset-top));z-index:30;max-width:480px;margin:0 auto;opacity:0;transform:translateY(-14px);transition:opacity .3s,transform .3s}
-.post-blase.da{opacity:1;transform:none}
-.post-karte{display:flex;align-items:flex-end;gap:6px;width:100%;border:0;background:none;padding:0;text-align:left}
-.post-figur{flex:none;width:66px;height:82px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
-.post-figur svg{width:100%;height:100%;display:block}
-.post-sprech{position:relative;flex:1;display:flex;flex-direction:column;gap:4px;background:#fff;color:var(--text);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:var(--schatten);font-size:17px;line-height:1.35;margin-bottom:10px}
+.post-blase{position:fixed;inset:0;z-index:30;pointer-events:none}
+.post-blase.da .post-sprech{opacity:1;transform:none}
+.post-karte{position:absolute;left:12px;right:12px;top:calc(80px + env(safe-area-inset-top));max-width:480px;margin:0 auto;pointer-events:auto;text-align:left}
+.post-figur{position:absolute;filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}
+.post-sprech::after{content:'';position:absolute;top:calc(100% - 1px);left:var(--zipfel,40px);width:26px;height:13px;margin-left:-13px;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.post-sprech{position:relative;display:flex;flex-direction:column;gap:4px;background:#fff;color:var(--text);border-radius:20px;padding:12px 14px;box-shadow:var(--schatten);font-size:17px;line-height:1.35;opacity:0;transform:translateY(14px) scale(.92);transform-origin:var(--zipfel,40px) 100%;transition:opacity .25s .2s,transform .35s .2s cubic-bezier(.3,1.5,.6,1)}
 .post-sprech small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--bahnrot)}
 .post-sprech img{width:100%;max-height:200px;object-fit:cover;border-radius:12px}
 .post-sprech em{font-style:normal;font-size:12px;color:var(--leise)}
@@ -371,7 +371,7 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .lok.links .dampf b{transform:scaleX(-1)}
 @keyframes dampf{0%{opacity:.95;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-18px,-46px) scale(2.2)}}
 @keyframes tuut{0%{opacity:0;translate:0 6px}15%{opacity:1;translate:0 0}80%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.gruss,.gruss-flagge{animation:none}.post-blase{transition:none}}
+@media (prefers-reduced-motion: reduce){.gruss,.gruss-flagge{animation:none}.post-sprech{transition:none}}
 
 /* ---------- Sprint 4: Lucas Tipps (B30) ---------- */
 .ziel-text .marke-luca{background:var(--zweit-tief);color:#fff}
@@ -545,7 +545,7 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .feier-zahlen{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--leise)}
 .feier-gruss{display:flex;gap:8px;align-items:flex-end}
 .feier-figur{flex:none;width:92px}
-.feier-figur svg{width:92px;height:115px;display:block}
+.feier-figur svg{width:92px;height:134px;margin-top:14px}
 .feier-gruss p{flex:1;margin:0 0 16px;background:#f3f5ff;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:16px;line-height:1.4}
 .feier-gruss small{display:block;font-size:12px;font-weight:700;color:var(--leise);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
 .feier-gruss img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin:4px 0 6px;display:block}
@@ -591,3 +591,63 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .karte-fehlt{font-family:var(--schrift);position:absolute;left:24px;right:24px;top:calc(150px + env(safe-area-inset-top));margin:0;text-align:center;font-weight:600;color:var(--text)}
 .halt-kopf .halt-dauer,.oder,.musik-text b,.musik-text small,.ticket-art{opacity:1}
 .halt-zeile small{color:#fff}
+/* ---------- Schaffner Luca, ganze Figur (B82) ---------- */
+.luca-figur{width:100%;height:100%;display:block;overflow:visible}
+.luca-figur.nach-links{transform:scaleX(-1)}
+.sf-arm,.sf-unterarm,.sf-bein,.sf-unterbein{transition:transform .2s}
+.sf-alles{transform-origin:80px 212px}
+.sf-kopf{transform-origin:80px 100px}
+.sf-schatten{transform-origin:80px 214px}
+.sf-arm.sf-l{transform:rotate(14deg)} .sf-arm.sf-r{transform:rotate(-14deg)}
+.sf-kelle{opacity:0}
+.steht .sf-alles{animation:sf-atmen 2.6s ease-in-out infinite}
+.steht .sf-kopf,.winkt .sf-kopf,.zeigt .sf-kopf{animation:sf-nicken 2.6s ease-in-out infinite}
+/* rennt (nach rechts; .nach-links spiegelt) */
+.rennt .sf-alles{animation:sf-huepf .26s ease-in-out infinite alternate}
+.rennt .sf-kopf{animation:sf-kopf-rennt .26s ease-in-out infinite alternate}
+.rennt .sf-bein.sf-l{animation:sf-bein .52s linear infinite} .rennt .sf-bein.sf-r{animation:sf-bein .52s linear -.26s infinite}
+.rennt .sf-l .sf-unterbein{animation:sf-knie .52s linear infinite} .rennt .sf-r .sf-unterbein{animation:sf-knie .52s linear -.26s infinite}
+.rennt .sf-arm.sf-r{animation:sf-arm .52s ease-in-out infinite} .rennt .sf-arm.sf-l{animation:sf-arm .52s ease-in-out -.26s infinite}
+.rennt .sf-unterarm{transform:rotate(-80deg)}
+.rennt .sf-schatten{animation:sf-schatten .26s ease-in-out infinite alternate}
+/* winkt */
+.winkt .sf-alles{animation:sf-atmen 1.2s ease-in-out infinite}
+.winkt .sf-arm.sf-r{transform:rotate(-138deg)}
+.winkt .sf-r .sf-unterarm{animation:sf-winken .42s ease-in-out infinite alternate}
+/* jubelt */
+.jubelt .sf-alles{animation:sf-sprung .62s cubic-bezier(.3,0,.4,1) infinite}
+.jubelt .sf-schatten{animation:sf-sprung-schatten .62s cubic-bezier(.3,0,.4,1) infinite}
+.jubelt .sf-arm.sf-r{animation:sf-jubel-r .31s ease-in-out infinite alternate} .jubelt .sf-arm.sf-l{animation:sf-jubel-l .31s ease-in-out infinite alternate}
+.jubelt .sf-bein.sf-l{animation:sf-gr-l .62s ease-in-out infinite} .jubelt .sf-bein.sf-r{animation:sf-gr-r .62s ease-in-out infinite}
+/* zeigt (nach rechts) */
+.zeigt .sf-alles{animation:sf-atmen 1.6s ease-in-out infinite}
+.zeigt .sf-arm.sf-r{animation:sf-zeigen .7s ease-in-out infinite alternate}
+.zeigt .sf-arm.sf-l{transform:rotate(38deg)} .zeigt .sf-l .sf-unterarm{transform:rotate(-88deg)}
+/* Abfahrt: Kelle hoch */
+.kelle .sf-kelle{opacity:1}
+.kelle .sf-arm.sf-r{transform:rotate(-150deg)} .kelle .sf-r .sf-unterarm{animation:sf-kelle .3s ease-in-out infinite alternate}
+/* springt ins Bild */
+.landet .sf-alles{animation:sf-landen .6s cubic-bezier(.4,0,.6,1) both}
+.landet .sf-schatten{animation:sf-landen-schatten .6s ease-in both}
+.landet .sf-arm.sf-r{transform:rotate(-130deg)} .landet .sf-arm.sf-l{transform:rotate(130deg)}
+@keyframes sf-atmen{50%{transform:scale(1.015,.98)}}
+@keyframes sf-nicken{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes sf-huepf{from{transform:translateY(0) rotate(9deg)}to{transform:translateY(-9px) rotate(7deg)}}
+@keyframes sf-kopf-rennt{from{transform:rotate(-7deg) translateY(1px)}to{transform:rotate(-3deg) translateY(-2px)}}
+@keyframes sf-bein{0%{transform:rotate(-52deg)}50%{transform:rotate(48deg)}75%{transform:rotate(-12deg)}100%{transform:rotate(-52deg)}}
+@keyframes sf-knie{0%{transform:rotate(18deg)}25%{transform:rotate(8deg)}50%{transform:rotate(38deg)}75%{transform:rotate(98deg)}100%{transform:rotate(18deg)}}
+@keyframes sf-arm{0%,100%{transform:rotate(-58deg)}50%{transform:rotate(62deg)}}
+@keyframes sf-schatten{to{transform:scaleX(.78)}}
+@keyframes sf-winken{from{transform:rotate(-48deg)}to{transform:rotate(14deg)}}
+@keyframes sf-sprung{0%,100%{transform:scale(1.07,.9)}18%{transform:scale(.97,1.04)}50%{transform:translateY(-24px)}82%{transform:scale(.98,1.02)}}
+@keyframes sf-sprung-schatten{50%{transform:scaleX(.6)}}
+@keyframes sf-jubel-r{from{transform:rotate(-128deg)}to{transform:rotate(-152deg)}}
+@keyframes sf-jubel-l{from{transform:rotate(128deg)}to{transform:rotate(152deg)}}
+@keyframes sf-gr-l{0%,100%{transform:rotate(3deg)}50%{transform:rotate(24deg)}}
+@keyframes sf-gr-r{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-24deg)}}
+@keyframes sf-zeigen{from{transform:rotate(-78deg)}to{transform:rotate(-90deg)}}
+@keyframes sf-kelle{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+@keyframes sf-landen{0%{transform:translateY(-190px) scale(.95,1.06)}60%{transform:translateY(0) scale(1)}75%{transform:scale(1.12,.84)}88%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes sf-landen-schatten{0%{transform:scaleX(.2)}60%,100%{transform:none}}
+.begleiter{width:62px;height:90px;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.begleiter.weg{opacity:0!important;pointer-events:none}

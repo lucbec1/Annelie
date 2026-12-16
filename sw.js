@@ -4,7 +4,7 @@
    - Verschlüsselte Fotos/Sprachnachrichten (tresor/m/…): Name ändert sich mit dem Inhalt, darum aus dem Speicher.
    - Fotos und Kartenstücke: beim ersten Anschauen gemerkt, danach auch ohne Netz da.
    Neue Version: VERSION erhöhen. */
-const VERSION = 'v6.9.0';
+const VERSION = 'v6.10.0';
 const APP = 'app-' + VERSION;
 const BILDER = 'bilder-1';
 const KARTE = 'karte-1';
@@ -12,7 +12,7 @@ const TRESOR_M = 'tresor-m-1';
 const MAX_BILDER = 600, MAX_KARTE = 2500;
 
 const KERN = [
-  './', 'index.html', 'style.css?v=6.9.0', 'tresor.js?v=6.9.0', 'manifest.webmanifest',
+  './', 'index.html', 'style.css?v=6.10.0', 'tresor.js?v=6.10.0', 'manifest.webmanifest',
   'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css',
   'tresor/inhalt.bin', 'daten/laender.geojson',
   'vendor/outfit/outfit-latin.woff2', 'vendor/outfit/outfit-latin-ext.woff2',
