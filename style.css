@@ -1,13 +1,17 @@
+/* Schrift liegt in der App (vendor/outfit), kein Abruf bei Google */
+@font-face{font-family:'Outfit';font-weight:100 900;font-display:swap;src:url(vendor/outfit/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-weight:100 900;font-display:swap;src:url(vendor/outfit/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Annelies Reise – Sprint 2: Look „A+B“ (Farben Pop, Schrift Outfit, Bahnticket) */
 :root{
   color-scheme:light;
   --grund:#f3f5ff; --flaeche:#ffffff; --text:#14142b; --leise:#5c5f80;
-  --akzent:#2f5bff; --zweit:#ff4fa3; --sonne:#c6f432; --lila:#7b5cff;
+  --akzent:#2450f0; --zweit:#ff4fa3; --sonne:#c6f432; --lila:#6d4df2;
+  --zweit-tief:#d1246f; --gruen-tief:#14784a; /* dunkle Töne für weiße bzw. farbige Schrift */
   --gruen-dunkel:#2bb673; --sonne-dunkel:#f5a300;
   --wasser:#d6e0ff; --land:#ffffff; --gruen:#e3f8c4; --strasse:#ffe0ef; --grenze:#b9b2ff;
   --radius:22px; --schatten:0 8px 24px rgba(20,20,60,.16);
   --schrift:'Outfit',system-ui,sans-serif;
-  --sheet-bg:#2f5bff; --sheet-text:#ffffff; --sheet-leise:#dbe3ff;
+  --sheet-bg:#2450f0; --sheet-text:#ffffff; --sheet-leise:#e8edff;
   --bahnrot:#e3051b;
 }
 *{box-sizing:border-box;min-width:0}
@@ -102,8 +106,8 @@ h1,h2,h3{text-wrap:balance}
 .kasse-text small{font-size:12px;color:#c9cbe6;font-weight:600}
 .kasse-text strong{font:800 22px var(--schrift);font-variant-numeric:tabular-nums}
 .kasse.knapp .kasse-icon{background:var(--zweit)}
-.kasse-delta{position:absolute;left:58px;top:100%;margin-top:6px;background:var(--zweit);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:2px 10px;opacity:0;pointer-events:none}
-.kasse-delta.plus{background:var(--gruen-dunkel)}
+.kasse-delta{position:absolute;left:58px;top:100%;margin-top:6px;background:var(--zweit-tief);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:2px 10px;opacity:0;pointer-events:none}
+.kasse-delta.plus{background:var(--gruen-tief)}
 .kasse-delta.zeigen{animation:delta 2.2s ease forwards}
 @keyframes delta{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
 .menue{position:relative;overflow:hidden;height:54px;border:0;border-radius:14px;background:#fff;color:var(--text);box-shadow:var(--schatten);font:800 16px var(--schrift);letter-spacing:.01em;padding:0 16px 0 22px}
@@ -212,7 +216,7 @@ h1,h2,h3{text-wrap:balance}
 .halt-zeile .pfeil{flex:none;font-size:26px;line-height:1;opacity:.8}
 .route-liste .heim{padding:6px 0 6px 10px}
 .route-hinweis{margin:-4px 0 12px}
-.knopf-fertig{background:#fff;color:var(--gruen-dunkel);font-weight:800}
+.knopf-fertig{background:#fff;color:var(--gruen-tief);font-weight:800}
 
 /* Dialog (Menü, Rückfragen, Kasse) */
 .dialog{position:fixed;inset:0;z-index:40;background:rgba(20,20,43,.45);display:flex;align-items:flex-end;justify-content:center;padding:0}
@@ -282,13 +286,13 @@ h1,h2,h3{text-wrap:balance}
 .reiseart{display:flex;align-items:center;gap:10px;min-height:60px;border:0;border-radius:18px;background:#fff;color:var(--text);font:700 16px/1.2 var(--schrift);padding:8px 12px;text-align:left}
 .reiseart span{flex:none;font-size:26px;line-height:1}
 .ziele + .knopf-wuerfel{width:100%}
-.musik{display:flex;align-items:center;gap:12px;background:var(--zweit);color:#fff;border-radius:16px;padding:10px 12px;margin:0 0 14px;text-decoration:none}
+.musik{display:flex;align-items:center;gap:12px;background:var(--zweit-tief);color:#fff;border-radius:16px;padding:10px 12px;margin:0 0 14px;text-decoration:none}
 .musik-icon{flex:none;font-size:26px}
 .musik-text{flex:1;display:flex;flex-direction:column;font-size:15px;line-height:1.3}
 .musik-text b{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.9}
 .musik-text strong{font-size:17px}
 .musik-text small{font-size:13px;opacity:.92;margin-top:2px}
-.musik-los{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--zweit);display:grid;place-items:center;font-size:16px;padding-left:3px}
+.musik-los{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--zweit-tief);display:grid;place-items:center;font-size:16px;padding-left:3px}
 .pack-stand{font-weight:700;color:var(--akzent)}
 .pack-gruppe{margin:14px 0 6px;font:800 14px var(--schrift);text-transform:uppercase;letter-spacing:.05em;color:var(--leise)}
 .pack-liste{display:grid;gap:6px}
@@ -316,7 +320,7 @@ h1,h2,h3{text-wrap:balance}
 .brief header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .brief header img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 30%}
 .brief header time{font-size:14px;color:var(--leise)}
-.neu-marke{margin-left:auto;background:var(--zweit);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800}
+.neu-marke{margin-left:auto;background:var(--zweit-tief);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800}
 .brief p{margin:0;font-size:17px}
 .brief figure{margin:0 0 8px}
 .brief figure img{width:100%;border-radius:12px;display:block}
@@ -325,14 +329,14 @@ h1,h2,h3{text-wrap:balance}
 
 /* Soundtrack (Gleis 7) */
 .unter-dunkel{font-size:15px;color:var(--leise)}
-.musik.playlist{background:#1db954}
-.musik.playlist .musik-los{color:#1db954}
+.musik.playlist{background:#12753a}
+.musik.playlist .musik-los{color:#12753a}
 .song-liste{display:grid;margin-bottom:4px}
 .song-liste a{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid #e7e7f0;color:var(--text);text-decoration:none}
 .song-liste a:last-child{border-bottom:0}
 .song-liste span:first-child{flex:1;display:flex;flex-direction:column;line-height:1.25}
 .song-liste small{font-size:14px;color:var(--leise)}
-.song-los{flex:none;width:38px;height:38px;border-radius:50%;background:var(--zweit);color:#fff;display:grid;place-items:center;font-size:14px;padding-left:3px}
+.song-los{flex:none;width:38px;height:38px;border-radius:50%;background:var(--zweit-tief);color:#fff;display:grid;place-items:center;font-size:14px;padding-left:3px}
 /* Spotify-Player (B68) */
 button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .musik-box{margin:0 0 14px}
@@ -348,7 +352,7 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .spieler{background:#f4f4f8;border-radius:0 0 16px 16px;padding:8px 8px 10px}
 .song-zeile .spieler{border-radius:12px;margin:0 0 10px}
 .spieler iframe{display:block;width:100%;border:0;border-radius:12px;background:#282828}
-.spieler-app{display:block;text-align:center;margin-top:8px;font-size:15px;font-weight:700;color:var(--zweit);text-decoration:none}
+.spieler-app{display:block;text-align:center;margin-top:8px;font-size:15px;font-weight:700;color:var(--zweit-tief);text-decoration:none}
 .spieler-offline{margin:6px 4px;font-size:15px;color:var(--leise)}
 
 /* ---------- Sprint 4: Animationen (B31) ---------- */
@@ -370,11 +374,11 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.gruss,.gruss-flagge{animation:none}.post-blase{transition:none}}
 
 /* ---------- Sprint 4: Lucas Tipps (B30) ---------- */
-.ziel-text .marke-luca{background:var(--zweit);color:#fff}
+.ziel-text .marke-luca{background:var(--zweit-tief);color:#fff}
 .luca-tipp{display:flex;flex-direction:column;gap:3px;background:#fff;color:var(--text);border-radius:18px;padding:12px 14px;margin:0 0 14px;text-decoration:none;box-shadow:inset 0 0 0 3px var(--zweit)}
 .luca-kopf{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .luca-kopf img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:50% 30%}
-.luca-kopf b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--zweit)}
+.luca-kopf b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--zweit-tief)}
 .luca-herz{margin-left:auto;color:var(--zweit);font-size:22px;line-height:1}
 .luca-foto{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-bottom:4px}
 .luca-tipp strong{font-size:18px}
@@ -472,7 +476,7 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .titel-zeile h2{flex:1}
 .merk-knopf{flex:none;min-height:44px;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:none;color:#fff;font:700 15px var(--schrift);padding:6px 14px;margin-top:-2px}
 .merk-knopf span{font-size:18px}
-.merk-knopf.an{background:#fff;color:var(--zweit);border-color:#fff}
+.merk-knopf.an{background:#fff;color:var(--zweit-tief);border-color:#fff}
 .merk-tipp{margin:4px 0 6px;font-size:14px;color:var(--sheet-leise)}
 /* Routen-Ideen (B64) */
 .ideen-knopf{box-shadow:inset 0 0 0 3px var(--gruen-dunkel)}
@@ -531,7 +535,7 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .praktisch-liste li > span:first-child{flex:none}
 /* B74: Pass-Wechsel kurz an der Kasse */
 .kasse-pass{margin-top:40px;background:var(--text);white-space:nowrap}
-.kasse-pass.plus{background:var(--gruen-dunkel)}
+.kasse-pass.plus{background:var(--gruen-tief)}
 .kasse-pass.zeigen{animation:delta 3.2s ease forwards}
 /* B75: Lok über dem Halt */
 .lok{filter:drop-shadow(0 10px 8px rgba(0,0,0,.22))}
@@ -579,3 +583,11 @@ button.musik{width:100%;border:0;font:inherit;text-align:left;cursor:pointer}
 .joker-platz .klein-reihe{margin-top:8px}
 .gruss-joker{font-size:72px;line-height:1;transform-origin:center bottom;animation:wehen .5s ease-in-out 3 alternate}
 @media (prefers-reduced-motion: reduce){.gruss-joker{animation:none}}
+
+/* v6.9: Lesbarkeit und Karte ohne Anzeige */
+/* Nummern auf Pink, Orange und Grün dunkel statt weiß */
+:is(.tipp-nr,.pin-tipp)[style*="--zweit"],:is(.tipp-nr,.pin-tipp)[style*="--sonne-dunkel"],:is(.tipp-nr,.pin-tipp)[style*="--gruen-dunkel"]{color:var(--text)}
+.pin,.pin-tipp{font-family:var(--schrift)}
+.karte-fehlt{font-family:var(--schrift);position:absolute;left:24px;right:24px;top:calc(150px + env(safe-area-inset-top));margin:0;text-align:center;font-weight:600;color:var(--text)}
+.halt-kopf .halt-dauer,.oder,.musik-text b,.musik-text small,.ticket-art{opacity:1}
+.halt-zeile small{color:#fff}

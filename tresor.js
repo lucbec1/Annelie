@@ -45,6 +45,11 @@ async function oeffnen(key, neu) {
       bilder[name] = URL.createObjectURL(new Blob([roh], { type: m.typ }));
     } catch (e) { console.warn('Tresor: ' + name + ' fehlt', e); }
   }));
+  // Fotos gleich beim ersten Öffnen fürs Offline-Lesen merken (gleicher Speicher wie in sw.js)
+  if (window.caches) caches.open('tresor-m-1').then(c => Object.values(inhalt.medien).forEach(async m => {
+    const pfad = 'tresor/m/' + m.id + '.bin';
+    try { if (!await c.match(pfad)) await c.add(pfad); } catch (e) {}
+  })).catch(() => {});
   window.TRESOR = { daten: JSON.parse(inhalt.daten), bilder, neu: !!neu }; // neu: Passwort gerade eingetippt
   const html = inhalt.html.replace(/bilder\/([\w.-]+)/g, (alles, n) => bilder[n] || alles);
   $('tresor').remove();
